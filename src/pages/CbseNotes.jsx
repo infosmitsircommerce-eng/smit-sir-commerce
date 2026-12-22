@@ -12,7 +12,7 @@ import { getHubMaterials, seoHubs } from '../data/seoMaterials';
 
 const PATH = '/cbse-notes';
 const TITLE = 'Free CBSE Commerce Notes Class 11 & 12';
-const DESCRIPTION = 'Free CBSE Class 11–12 Commerce notes with chapter-wise PDFs for Economics and Business Studies, plus connected practice and revision support.';
+const DESCRIPTION = 'Free CBSE Class 11–12 Commerce notes with chapter-wise PDFs for Economics, Business Studies and Accountancy, plus connected practice and revision support.';
 
 const faqItems = [
   {
@@ -21,11 +21,11 @@ const faqItems = [
   },
   {
     question: 'Which Class 11 Commerce notes are available?',
-    answer: 'The Class 11 collection currently includes chapter-wise Microeconomics notes. Each available chapter has its own page with a PDF, key topics and exam-focused revision guidance.',
+    answer: 'Class 11 includes Microeconomics chapter notes and free Business Studies, Accountancy and Statistics for Economics revision workbooks.',
   },
   {
     question: 'Which Class 12 Commerce notes are available?',
-    answer: 'The Class 12 collection includes Business Studies, Macroeconomics and Indian Economic Development notes. The library is organised by subject and chapter so students can open the exact topic they need.',
+    answer: 'The Class 12 collection includes Business Studies, Accountancy, Macroeconomics and Indian Economic Development notes. The library is organised by subject and chapter so students can open the exact topic they need.',
   },
   {
     question: 'Can I download the CBSE notes PDF?',
@@ -101,7 +101,7 @@ export default function CbseNotes() {
             <span className="eyebrow">Free study material • No registration</span>
             <h1 className="mt-5">Free CBSE Commerce Notes for Class 11 &amp; 12</h1>
             <p className="mt-5 text-lg leading-relaxed" style={{ color: 'var(--muted)' }}>
-              Find free CBSE Commerce notes for Class 11 and Class 12 in one organised library. Open chapter-wise PDF notes for Economics and Business Studies, revise the important concepts, and move directly into practice for the same topic.
+              Find free CBSE Commerce notes for Class 11 and Class 12 in one organised library. Open chapter-wise PDF notes for Economics and Business Studies and free Accountancy revision workbooks, revise the important concepts, and move directly into practice for the same topic.
             </p>
             <p className="mt-3 leading-7" style={{ color: 'var(--muted)' }}>
               The aim is simple: instead of searching for scattered PDFs, students can choose a class, subject and chapter, study the notes online or download the PDF, then continue with practice and exam-preparation resources on the same website.
@@ -123,6 +123,11 @@ export default function CbseNotes() {
       </section>
 
       <main className="page-container section-padding">
+        <section className="card-paper p-6 mb-8">
+          <h2 className="text-2xl font-semibold" style={{ color: 'var(--ink)' }}>Free revision workbooks and practice papers</h2>
+          <p className="mt-2" style={{color:'var(--muted)'}}>Class 11 and 12 Accountancy, Business Studies and Statistics for Economics — 50 topic maps, solved applications and 40-mark practice papers.</p>
+          <a href="/cbse-commerce-workbooks.html" className="btn-primary inline-flex mt-4 gap-2">Open the free workbooks <ArrowRight className="w-4 h-4" /></a>
+        </section>
         <section>
           <span className="eyebrow">Choose your class and subject</span>
           <h2 className="text-3xl mt-3 mb-3" style={{ fontFamily: 'var(--font-serif)', color: 'var(--ink)' }}>

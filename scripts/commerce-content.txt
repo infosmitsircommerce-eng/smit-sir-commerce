@@ -1,0 +1,355 @@
+@12|Business Studies|bst12
+#Nature and Significance of Management
+Management|Getting work done through people toward common goals. Effectiveness means achieving targets; efficiency means achieving them with minimum resources. Both matter.
+Objectives|Organisational: survival, profit and growth; social: responsible conduct and useful products; personal: pay, recognition and development.
+Nature|Management uses systematic knowledge (science) and personal skill (art). It has professional features but entry is not universally restricted. It is goal-oriented, pervasive, multidimensional, continuous, collective, dynamic and intangible.
+Levels|Top managers set policy; middle managers translate policy into departmental plans; supervisors guide daily workers. Planning, organising, staffing, directing and controlling are linked functions.
+Coordination|The deliberate integration of group efforts: it unifies departments, avoids duplication and is needed at every level, especially when work grows larger and more specialised.
+?A bakery reaches its sales target but wastes ingredients. Identify the missing quality and suggest two improvements.|Efficiency is weak despite effectiveness. Standardise portion sizes, train staff and monitor wastage; maintain the sales goal.
+#Principles of Management
+Meaning|Principles are flexible guidelines based on observation and experience. They improve resource use, decision-making, training, responsiveness and social responsibility; not rigid laws.
+Fayol (1–7)|Division of work, authority with responsibility, discipline, unity of command (one boss), unity of direction (one plan for one objective), subordination of individual to general interest, fair remuneration.
+Fayol (8–14)|Balance centralisation and decentralisation; scalar chain with permitted gang plank; order; equity; stability of personnel; initiative; esprit de corps (team spirit).
+Taylor principles|Science not rule of thumb, harmony not discord, cooperation not individualism, and development of each worker to greatest efficiency and prosperity. Mental revolution is a change in attitudes.
+Taylor techniques|Functional foremanship; standardisation and simplification; method, motion, time and fatigue studies; differential piece wage system rewards performance above standard.
+?A worker receives different instructions from two managers. A second worker is praised for suggesting a better process. Name the two Fayol principles.|Unity of command is violated; initiative is encouraged. One reporting boss reduces conflict; suggestions develop ownership.
+#Business Environment
+Meaning|All external forces that affect a firm. They are complex, uncertain, changing, relative to context and interrelated; specific forces include customers and competitors.
+Importance|Opportunities and first-mover advantage, early warning of threats, access to useful resources, adaptation, better planning and performance.
+Dimensions|Economic: income and rates; social: values and lifestyle; technological: methods and innovation; political: stability and policy attitudes; legal: binding laws.
+Policy changes|Liberalisation removes unnecessary restrictions; privatisation increases private role; globalisation integrates economies. Reforms can increase competition, choices and technological change.
+Application|A new pollution rule is legal; demand for environmentally friendly products is social; cheaper solar technology is technological. More than one dimension can interact.
+?A clothing firm sees changing preferences for recycled textiles and introduces water-saving machinery. Identify the dimensions and benefit.|Social preferences and technological change; early recognition creates an opportunity and helps the firm adapt.
+#Planning
+Meaning|Deciding beforehand what to do and how. It focuses on objectives, is primary, pervasive, continuous, forward-looking, involves decisions and requires thinking.
+Importance and limits|Gives direction, reduces uncertainty and duplication, encourages innovation, aids decisions and sets control standards. Can be rigid, costly, time-consuming and ineffective in fast-changing conditions; does not guarantee success.
+Process|Set objectives; develop premises/assumptions; identify alternatives; evaluate alternatives; select; implement; follow up.
+Standing plans|Policy guides decisions; procedure gives chronological steps; method specifies one way of doing a task; rule states what must or must not be done.
+Other plans|Objective is an end; strategy is broad action to compete; programme combines activities and resources; budget expresses expected results numerically. Programmes and budgets are often single-use.
+?A shop sets a 10% growth target, compares delivery options and chooses one. Identify three planning steps.|Setting objectives, identifying/evaluating alternatives and selecting a course. The plan must then be implemented and followed up.
+#Organising
+Meaning and process|Identify and divide work, group related tasks, assign duties, establish reporting relationships. Benefits: specialisation, clarity, optimum use, adaptation, development and expansion.
+Structures|Functional: grouped by activity (sales, finance); efficient specialisation but departmental conflict possible. Divisional: grouped by product; clear results and flexibility but duplications.
+Formal and informal|Formal structure is deliberately designed with defined authority. Informal relations arise naturally, aid communication and social needs but may spread rumours.
+Delegation|Authority is the right to decide; responsibility is the duty to perform; accountability is answerability for results. A manager delegates authority and responsibility but remains accountable to superiors.
+Decentralisation|Systematic distribution of decision authority across levels; promotes initiative, managerial growth and faster decisions. Centralisation retains more authority at the top.
+?A firm selling shoes and bags creates separate product divisions with their own marketing and finance staff. Identify structure, one merit and limitation.|Divisional structure. Clear product accountability and flexibility; duplicated functions may raise cost.
+#Staffing
+Meaning|Finding, developing and retaining the right people. It improves performance, employee satisfaction, continuity, growth and optimal use of human resources.
+Process|Estimate manpower needs; recruit; select; place and orient; train and develop; appraise; promote and plan careers; compensate.
+Recruitment|Attracting candidates, a positive process. Internal sources: transfer and promotion; external: advertisements, agencies, campus placement and online recruitment.
+Selection|Screen applications; tests; interviews; references; selection decision; medical examination as appropriate; job offer; employment contract.
+Training and development|Training improves current job skill; development prepares for wider responsibilities. On-job: apprenticeship, coaching, internship, job rotation; off-job: vestibule training. Induction introduces the organisation.
+?A retailer transfers a worker to a nearby store and teaches new cash software on the job. Identify the recruitment source and training method.|Transfer is an internal source; coaching/on-the-job training teaches a real job skill.
+#Directing
+Meaning|Guiding, inspiring and communicating so people act. It starts action, integrates efforts, motivates, helps stability and adapts employees to change.
+Elements|Supervision monitors and guides work; motivation energises behaviour; leadership influences people; communication creates shared understanding.
+Maslow and incentives|Physiological, safety, social, esteem and self-actualisation needs. Financial incentives: pay, bonus, profit sharing. Non-financial: status, recognition, job enrichment, participation, security.
+Leadership|Autocratic: leader decides; democratic: group participates; laissez-faire: high freedom. Suitability depends on task, time, skills and situation.
+Communication|Sender, encoding, message/media, decoding, receiver, feedback; noise can interrupt. Formal channels follow hierarchy, informal channels are social. Semantic, psychological, organisational and personal barriers need clear language, listening and feedback.
+?A supervisor invites employees to suggest shifts and publicly recognises good work. Identify style and incentive.|Democratic leadership and employee recognition (non-financial incentive). Participation and esteem can strengthen motivation.
+#Controlling
+Meaning|Compare actual performance with standards and correct deviations. It is goal-oriented, pervasive and continuous; improves resources, discipline, motivation and coordination.
+Planning relationship|Planning sets targets and standards; control checks them and feeds learning into revised plans. Planning without control cannot reveal progress; control without standards has no basis.
+Steps|Set performance standards; measure actual results; compare with standards; analyse deviations; take corrective action.
+Deviation analysis|Critical point control focuses on key performance areas. Management by exception focuses attention on significant deviations rather than every minor variation.
+Action|Revise processes, train people, improve resources or revise unrealistic standards. External changes can limit control; cost and resistance are limitations.
+?Target output is 500 units, actual 450. Calculate deviation and explain actions.|Shortfall 50 units (10% of target). Investigate the cause, prioritise significant variation and take appropriate corrective action.
+#Financial Management
+Objective|Finance management plans, obtains and uses finance to maximise shareholder wealth through sound investment and funding decisions. It is not merely maximising current accounting profit.
+Three decisions|Investment: where funds go (long-term assets or working assets); financing: debt/equity mix; dividend: distribute or retain earnings. Consider cash flow, risk, return, cost and constraints.
+Financial planning|Estimate needs and availability to avoid shortage or excess. Financing decisions consider cost, risk, floatation costs, cash flow, control, fixed operating costs and market conditions.
+Capital structure|Debt and equity mix. Debt interest is fixed; more debt raises financial risk. Trading on equity may raise EPS when return on investment exceeds debt cost but can magnify losses.
+Fixed and working capital|Fixed capital funds long-term assets; working capital funds daily operations. Requirements depend on business nature, scale, technology, operating cycle, credit terms, seasonal demand and growth.
+?A seasonal manufacturer needs more inventory before festivals. Identify capital need and two factors.|Working capital; seasonal demand and operating cycle/credit terms. More stocks and slower collection tie up funds.
+#Financial Markets
+Meaning|Connect savers and users of finance, mobilise savings, aid price discovery, provide liquidity and reduce transaction costs.
+Markets|Money market: short-term funds generally up to one year. Capital market: medium/long-term finance. Primary market issues new securities; secondary market trades existing ones.
+Instruments|Treasury bills, commercial paper, call money, certificates of deposit and commercial bills are textbook money-market examples; equity shares and debentures finance longer-term needs.
+Stock exchange|Organised market for existing securities; liquidity, price discovery, safety through rules and capital allocation. Trading commonly uses a broker, demat account, order placement, execution and settlement.
+SEBI|Protect investors, develop securities market and regulate intermediaries and trading. Depository holds securities electronically; depository participant provides account services.
+?A company sells fresh shares; a year later an investor sells them through an exchange. Identify each market.|Primary market for fresh issuance (funds go to issuer); secondary market for resale (funds go to selling investor).
+#Marketing Management
+Meaning|Understand and satisfy customer needs through exchange. Selling focuses on converting product into cash; marketing begins with needs. Philosophies: production, product, selling, marketing and societal marketing.
+Functions|Gather market information, plan, design product, standardise/grade, package and label, brand, support customers, price, promote, distribute, transport and store.
+Product and price|Product is a bundle of benefits. Brand identifies it; packaging protects/presents; label informs. Price depends on cost, utility/demand, competition, objectives, legal constraints and marketing methods.
+Place|Channel choice (direct/indirect) depends on product, market, firm and competition. Physical distribution covers order processing, transport, warehousing and inventory.
+Promotion|Advertising is paid non-personal communication; personal selling uses direct interaction; sales promotion gives short-term incentives; public relations builds goodwill. Mix depends on audience, budget and product.
+?A new juice uses a recyclable bottle, introductory discount and supermarkets. Link each to a marketing mix element.|Product (packaging); promotion (sales promotion); place (distribution). The pricing decision sets the regular price and discount level.
+#Consumer Protection
+Importance|Consumers need protection from unsafe products, unfair practices and misinformation. Businesses gain trust and long-term goodwill through fair dealing.
+Rights|Safety, information, choice, being heard, seeking redressal and consumer education/awareness. Responsibilities: read labels, check quality marks, keep bills, use products safely and complain honestly.
+Consumer|A buyer of goods or hirer/user of services for consideration with exclusions including resale/commercial purposes (self-employment livelihood exception for qualifying goods). The Consumer Protection Act 2019 includes online transactions.
+Redressal|District, State and National Consumer Disputes Redressal Commissions. Eligible consumers, recognised associations, governments and other specified parties can complain as provided by law.
+Relief and support|Possible orders include repair, replacement, refund, compensation and stopping unfair practices. Consumer organisations educate and assist. Follow current official jurisdiction rules rather than memorising outdated monetary limits.
+?A customer receives an unsafe appliance despite a safety claim and has the bill. Identify two rights and one remedy.|Right to safety and right to information; seek refund/replacement or other appropriate relief through seller or consumer commission.
+@11|Business Studies|bst11
+#Nature and Purpose of Business
+Trade history|India's trade included indigenous banking (hundis), merchant networks, intermediaries, ports and inland transport. Trade centres linked textiles, spices and other goods to wider markets.
+Economic activities|Business produces or exchanges goods/services regularly for earning income with risk; profession uses specialised qualification and service; employment works under a contract for remuneration.
+Objectives|Profit supports survival and growth; innovation, productivity, customer needs, worker welfare and social responsibility matter too. Business risk is uncertainty of inadequate profit or loss.
+Industry|Primary extracts or breeds resources; secondary processes/manufactures or constructs; tertiary supports production through services.
+Commerce|Trade connects buyers and sellers: internal/external, wholesale/retail. Auxiliaries include banking, insurance, transport, warehousing, communication and advertising.
+?A farmer grows cotton; a mill makes cloth; a wholesaler distributes it. Classify each.|Primary industry, secondary manufacturing and commerce (wholesale trade), respectively.
+#Forms of Business Organisation
+Sole proprietorship|One owner controls and takes profits but has unlimited liability, limited finance and continuity challenges.
+Partnership|Agreement to share profits of business carried on by all or any acting for all (mutual agency). Deed records terms. Registration is important; non-registration limits legal enforcement. Active, sleeping, secret, nominal and estoppel partners differ.
+HUF and cooperative|HUF business arises from family membership under applicable Hindu law and is managed by karta. Cooperative is member-owned, service-oriented, democratic, generally limited liability; capital and professional management may be limited.
+Company|Separate legal entity, continuity and generally limited liability. Private company restricts share transfer/public invitation; public company can raise public funds subject to rules; OPC has one member. Compliance and formation can be complex.
+Formation and choice|Promotion, incorporation and, where applicable, capital subscription/commencement compliance. MOA sets scope, AOA internal rules, prospectus invites public subscription. Choose based on capital, risk, control, continuity, flexibility and compliance.
+?Three friends want shared control but worry about personal liability. Compare partnership and company.|Ordinary partnership is simpler, flexible, mutual agency but generally unlimited liability. A limited company offers separate entity and generally limited liability, with more compliance.
+#Public, Private and Global Enterprises
+Sectors|Private enterprises owned by private persons; public enterprises owned/controlled by government. Objectives can include profit, service, balanced development and strategic needs.
+Departmental undertaking|Integral part of ministry, financed through government budget, direct parliamentary control; strong accountability but procedural rigidity.
+Statutory corporation|Created by special law, separate legal entity, operational autonomy within statute; public accountability and potential political interference.
+Government company|At least 51% paid-up share capital held by central/state governments (alone/together), includes subsidiary under law. Separate company framework; flexibility and possible government influence.
+Global firms and collaboration|MNCs operate in several countries and bring finance, technology and marketing networks. Joint venture combines partners' resources and risks. PPP involves public and private collaboration in project/service delivery.
+?A railway-like service is run as a government department. Identify form and one trade-off.|Departmental undertaking; direct public control and accountability but procedural delays may limit flexibility.
+#Business Services
+Meaning and banking|Services are intangible, variable, often inseparable and perishable. Bank accounts: savings, current, recurring, fixed deposit and flexible/multiple-option arrangements.
+Bank facilities|Bank draft is prepaid instrument; overdraft allows agreed excess withdrawal; cash credit allows borrowing up to limit. E-banking includes NEFT, RTGS, IMPS and UPI (features vary).
+Insurance principles|Utmost good faith, insurable interest, indemnity (not life insurance), contribution, subrogation, proximate cause and mitigation of loss. Policies transfer defined risks for premium.
+Insurance types|Life covers human life according to policy; health covers medical costs as specified; fire covers insured fire loss; marine covers insured transit risks.
+Postal services|Mail, registered post, parcel, Speed Post and couriers help move documents and goods, with different proof, tracking and delivery options.
+?Stock is insured for Rs 1 lakh but an insured fire causes Rs 30,000 loss. What principle applies?|Indemnity: compensation is limited to actual covered loss, subject to terms and limits, not automatic payment of the entire sum insured.
+#Emerging Modes of Business
+E-business|Using electronic networks for business transactions and processes, broader than e-commerce (online buying/selling).
+Scope|B2B firm-to-firm; B2C firm-to-consumer; C2C consumer-to-consumer; intra-business internal digital transactions. Examples include online procurement and customer support.
+Benefits|Wider reach, speed, lower some operating costs, continuous access and easier information exchange.
+Challenges|Digital access, cybersecurity, privacy, fraud, delivery and trust; not all products can be assessed online. Traditional business offers face-to-face interaction and physical inspection.
+Responsible process|Clear product descriptions, secure payment, order confirmation, tracking, refund terms, privacy protection and accessible support help create trust.
+?A manufacturer orders packaging online from a supplier and sells products through its own site. Classify both.|B2B procurement and B2C retail; both are e-business.
+#Social Responsibility and Business Ethics
+Meaning|Social responsibility recognises business obligations beyond immediate profit toward affected groups and the environment. Legal compliance is a minimum, not the whole responsibility.
+Case for responsibility|Long-term interest, reputation, reduced conflict, better employees, social stability and responsible use of resources. Critics point to costs and limits of business expertise.
+Stakeholders|Owners/investors: fair returns and disclosure; employees: safety and fairness; customers: quality and honesty; government: taxes and compliance; community: responsible conduct.
+Environment|Reduce waste, pollution and resource use; use safer processes, environmental audits, training and compliance. Prevent damage rather than only clean it later.
+Ethics|Principles of right conduct; top management commitment, written code, compliance mechanisms, employee involvement and monitoring help build ethical culture.
+?A factory treats wastewater and offers safe working gear even when competitors cut corners. Identify responsibilities.|Environmental/community responsibility and employee safety; ethical conduct supports long-term trust.
+#Sources of Business Finance
+Meaning|Finance is money for starting, operating and expanding business. Fixed capital buys durable assets; working capital supports daily operations.
+Owners' funds|Equity shares represent ownership and voting rights; preference shares have priority in specified dividends and capital repayment; retained earnings reinvest profit.
+Borrowed funds|Debentures/bonds represent debt, banks and institutions lend, public deposits borrow from eligible public, trade credit delays supplier payment, inter-corporate deposits are company-to-company borrowing.
+Choice|Match duration, cost, financial risk, control, flexibility, purpose, credit standing and legal terms. Debt creates repayment/interest obligations; equity dilutes ownership.
+Trade-offs|Retained earnings avoid new issuance but limited by profit; equity lacks fixed interest but dilutes control; debt may be cheaper but raises default risk.
+?A shop wants 30 days to pay a supplier without issuing shares. Identify source and limitation.|Trade credit. It reduces immediate cash pressure but is limited by supplier terms and creditworthiness.
+#Small Business and Entrepreneurship
+Entrepreneurship|Identify opportunity, organise resources, take calculated risk and create value. Development involves idea, feasibility, plan, finance, launch and review.
+Start-up and IPR|Startup India supports qualifying ventures through ecosystem measures. Funding may include savings, bootstrapping, loans, angels and venture capital. Patents, trademarks, copyright and designs protect different creations.
+MSME|Micro, small and medium enterprises are classified under applicable investment and turnover criteria. Use the current notified thresholds for the exam, not older isolated figures.
+Role|Employment, local resources, rural development, regional balance, entrepreneurship, exports and supply chains. Constraints include finance, technology, skills and marketing.
+Support|NSIC supports marketing, raw materials/credit facilitation and technology services; DIC provides district-level guidance and assistance. Schemes and eligibility may change.
+?A rural food unit creates local employment but struggles to market goods. Explain two benefits and one support agency.|Local employment and value addition to local crops; NSIC can support marketing or DIC can guide schemes.
+#Internal Trade
+Meaning|Trade within national borders; wholesalers buy in bulk and sell to retailers, retailers sell to final consumers.
+Wholesale services|Bulk purchase, stockholding, risk bearing, grading, transport, finance and market information support manufacturers and retailers.
+Retail services|Convenient supply, variety, small quantities, advice, after-sales support and feedback to suppliers.
+Retail types|Itinerant sellers move locations; fixed shops operate from premises. Departmental stores offer varied departments at one location; chain stores operate similar outlets under common ownership.
+GST|Destination-based tax on supply; input tax credit generally reduces cascading subject to law; intra-state CGST/SGST, inter-state IGST. Regime and rates depend on applicable rules.
+?A brand operates ten similar stores with central stock and standard pricing. What type and benefit?|Chain stores; standardised operations and bulk buying, though less local flexibility.
+#International Business
+Meaning and benefits|Cross-border trade and business. Firms access wider markets, resources and economies of scale; nations earn foreign exchange and specialise. Exchange risk, law, logistics and culture are challenges.
+Export flow|Enquiry and quotation; order/indent; creditworthiness and finance; production/packing; applicable inspection and customs; shipment; documents and payment.
+Import flow|Enquiry and quotation; applicable import requirements and foreign exchange; order and letter of credit if agreed; shipment; arrival, customs clearance and payment.
+Documents|Indent orders goods; LC is bank undertaking subject to terms; shipping order reserves space; shipping bill supports customs export clearance; mate's receipt acknowledges loading; bill of lading evidences receipt/carriage.
+Payment and WTO|Documents against payment (DP) released on payment; documents against acceptance (DA) on acceptance of bill terms. WTO administers trade agreements, facilitates negotiations and dispute settlement.
+?An exporter asks for a bank undertaking before shipping. Identify document and why useful.|Letter of credit: bank promises payment on compliant documents under its terms, reducing payment uncertainty.
+@12|Accountancy|acc12
+#Partnership Fundamentals
+Agreement|Partnership involves sharing profits and mutual agency. Deed states capital, profit ratio, salary, interest, drawings and other terms. Absent deed: equal profits/losses; no salary or interest on capital/drawings; partner loan interest 6% p.a.
+Appropriation|Interest on partner loan is charge against profit. Interest on capital, partner salary/commission and share of profit are appropriations under agreement; interest on drawings is credited to appropriation.
+Capital accounts|Fixed capital: permanent capital in capital account, routine adjustments in current account. Fluctuating capital: all such items in capital account.
+Guarantee and adjustments|Calculate normal shares; guarantor(s) bear deficiency in agreed ratio. Past adjustment compares correct amounts with amounts already credited/debited; record net difference among partners.
+Worked example|Profit Rs 90,000 before appropriation; salary A Rs 10,000, interest on capital A Rs 5,000 and B Rs 3,000; balance Rs 72,000 in 3:2 = 43,200 and 28,800. A total 58,200; B 31,800.
+?A and B share equally. Profit 80,000 after loan interest; A is guaranteed 50,000 by B. Find shares.|Normal 40,000 each; A deficiency 10,000 borne by B. A 50,000 and B 30,000.
+#Goodwill and Change in Profit Sharing Ratio
+Goodwill|Value of reputation, customer loyalty and earning capacity. Factors include location, quality, risk, profitability and management. Value at reconstitution; adjust through capital/current accounts as appropriate.
+Valuation|Average profit x years purchase; super profit = average profit - normal profit (capital employed x normal return); goodwill = super profit x years purchase.
+Capitalisation|Capitalised value = average profit x 100 / normal rate (%); goodwill = capitalised value - actual capital employed. Capitalisation of super profit = super profit x 100 / normal rate.
+Change in ratio|Sacrifice = old share - new share; gain = new - old. Gaining partners compensate sacrificing partners for goodwill. Revaluation profit/loss and past reserves/losses belong to old partners in old ratio unless otherwise required.
+Worked example|A:B old 3:2, new 1:1. A sacrifices 1/10, B gains 1/10. Goodwill 60,000: B Capital Dr 6,000; To A Capital 6,000.
+?Average profit 90,000; capital employed 600,000; normal return 10%; three years purchase of super profits. Calculate goodwill.|Normal profit 60,000; super profit 30,000; goodwill 90,000.
+#Admission of a Partner
+Ratio|Determine new and sacrificing ratios. If C gets 1/5 entirely in old 3:2 ratio, old partners retain 4/5: A 12/25, B 8/25, C 5/25.
+Goodwill|Incoming partner compensates sacrificing partners. If premium brought in cash: Bank Dr To Premium for Goodwill; Premium Dr To sacrificing partners' capital/current in sacrificing ratio.
+Revaluation|Increase in assets/decrease in liabilities credited to revaluation; opposite debited. Transfer profit/loss to old partners in old ratio. Distribute accumulated profits/reserves or losses to old partners as applicable.
+Capital alignment|After goodwill and reserve/revaluation adjustments, calculate target capitals using new ratio and total capital. Bring cash for shortage, withdraw excess if agreed.
+Worked example|C brings 20,000 goodwill for 1/5: A and B sacrifice 3:2, receive 12,000 and 8,000. Revaluation profit 15,000: old 3:2 shares 9,000 and 6,000.
+?A and B share 2:1. C gets 1/4 from A and B in old ratio. Calculate new ratios and divide goodwill premium 12,000.|A 1/2, B 1/4, C 1/4 (2:1:1). Sacrifice 2:1, A gets 8,000, B gets 4,000.
+#Retirement and Death of a Partner
+Gaining ratio|Remaining partner's gain = new share minus old share. Gaining partners compensate retiring/deceased partner for their goodwill share. Adjust through capital/current accounts.
+Retiring amount|Opening capital + share of reserves and revaluation profit + goodwill + due remuneration/profit - drawings/losses. Transfer unpaid balance to retiring partner loan account.
+Death|Calculate deceased share of estimated profit to date on time or sales basis as specified. Transfer total payable to executor account and settle or carry liability.
+Revaluation and reserves|Profit/loss on revaluation allocated to all old partners in old ratio. Accumulated profits/losses similarly adjusted; then prepare revised balance sheet and capital accounts.
+Worked example|A:B:C old 2:2:1, B retires, A:C new 3:2. A gain 1/5; C gain 1/5. Goodwill 100,000, B share 40,000; A and C each debit 20,000, B credited 40,000.
+?C dies after 3 months. Previous annual profit 120,000, time basis, share 1/4. Calculate estimated profit to date.|120,000 x 3/12 x 1/4 = 7,500. Credit C capital; final amount goes to executor.
+#Dissolution of Partnership Firm
+Meaning|Dissolution of partnership changes relationship, business may continue; dissolution of firm ends partnership business. Settlement follows agreed terms and applicable law.
+Realisation|Transfer assets other than cash/bank and fictitious assets to Realisation Dr; external liabilities to Realisation Cr. Realise assets and pay liabilities through bank; partner takeovers through capital.
+Expenses and unrecorded items|Realisation expenses borne by firm: Realisation Dr To Cash/Bank. Unrecorded asset sold: Bank Dr To Realisation; unrecorded liability paid: Realisation Dr To Bank.
+Settlement|Pay external creditors, then partner loans, then capitals (subject to law). Realisation profit/loss divided in old ratio. Bank account closes after receipts and payments.
+Worked example|Assets book 100,000 sold 85,000; external creditors 30,000 paid 28,000; expenses 2,000. Loss = 15,000 - 2,000 + 2,000 = 15,000; old 3:2 bears 9,000 and 6,000.
+?Assets book 60,000 realised 66,000; liability 20,000 settled 19,000; expenses 3,000. Find realisation result.|Profit = 6,000 + 1,000 - 3,000 = 4,000; transfer to partners' capital in old ratio.
+#Accounting for Share Capital
+Capital terms|Authorised maximum; issued offered; subscribed accepted; called-up demanded; paid-up received/credited as paid. Equity and preference shares have different rights. Private placement and ESOP are distinct issue methods.
+Issue and allotment|Bank Dr To Share Application; application transferred to capital; allotment/call due Dr To Share Capital and premium if due; receipt Bank Dr To due account. Securities premium is separately credited.
+Pro-rata|When oversubscribed, excess application may be refunded or adjusted toward allotment. Apply ratio to find shares applied/allotted and remaining amount due. Calls in advance are liability, arrears reduce called-up capital.
+Forfeiture|Share Capital Dr for called-up nominal amount, Securities Premium Dr only if due but unpaid; credit unpaid calls and Share Forfeiture with nominal amount received. Reissue discount cannot exceed forfeited amount on reissued shares.
+Worked example|100 shares Rs 10 fully called, Rs 7 received: forfeiture Share Capital Dr 1,000; To Calls in Arrears 300; To Share Forfeiture 700. Reissue full at Rs 9: Bank Dr 900; Forfeiture Dr 100; To Capital 1,000. Transfer 600 to Capital Reserve.
+?200 shares Rs 10, Rs 8 called and Rs 6 received; forfeited and reissued fully paid at Rs 9. Find capital reserve.|Forfeited nominal received 1,200. Reissue discount 200. Capital reserve 1,000.
+#Accounting for Debentures
+Meaning|Debenture is evidence of company debt. Interest is a charge against profit. Issue may be at par, premium or discount; redemption terms may create additional loss.
+Issue entries|Bank Dr for proceeds; Loss/Discount on Issue Dr where applicable; To Debentures at face value; To Securities Premium or Premium on Redemption as specified.
+Non-cash issue|For asset purchase: Asset Dr To Vendor, then Vendor Dr To Debentures and premium as applicable; calculate number using issue price. Collateral security supports a loan; follow prescribed accounting/disclosure method.
+Interest and loss|Interest = face value x annual rate x time. Debenture Interest Dr To Debentureholders (tax treatment if specified); interest charge transferred to P&L. Discount/loss written off per prescribed syllabus, using securities premium where available as allowed.
+Worked example|1,000 debentures Rs 100 at 95, redeem at 110. Bank Dr 95,000; Loss on Issue Dr 15,000; To Debentures 100,000; To Premium on Redemption 10,000.
+?500 debentures of Rs 100, 8% p.a., issued at par on 1 October; year ends 31 March. Find interest.|50,000 x 8% x 6/12 = 2,000, a charge against profit.
+#Financial Statements and Analysis
+Statements|Company balance sheet shows assets, equity and liabilities at a date; statement of profit and loss reports revenue, expenses and profit for a period under Schedule III as prescribed.
+Classification|Non-current/current assets and liabilities; equity includes share capital and other equity. Distinguish operating revenue from other income. Classify using relevant criteria, not only account name.
+Purpose and limits|Analysis supports comparison, liquidity, solvency, efficiency and profitability assessment. Historical cost, accounting policies, inflation, window dressing and missing qualitative factors limit interpretation.
+Comparative statements|Absolute change = current - previous; percentage change = change / previous x 100 (when base nonzero).
+Common-size|Balance-sheet items as percentage of total assets or total equity/liabilities; P&L items usually as percentage of revenue from operations. Compare firms of different size.
+?Sales rise from 400,000 to 500,000 and cost from 240,000 to 325,000. Compute sales growth and both cost percentages.|Sales growth 25%; cost/sales 60% and 65%; cost share rose 5 percentage points despite sales growth.
+#Accounting Ratios
+Liquidity|Current ratio = current assets/current liabilities. Quick ratio = quick assets/current liabilities; quick assets exclude inventory and prepaid expenses.
+Solvency|Debt-equity = long-term debt/shareholders' funds; total assets-to-debt = total assets/long-term debt; proprietary = shareholders' funds/total assets; interest coverage = EBIT/interest; debt/capital employed.
+Activity|Inventory turnover = cost of revenue from operations/average inventory; receivables turnover = net credit revenue/average trade receivables; payables turnover = net credit purchases/average trade payables. Fixed/net asset and working capital turnover use revenue from operations over respective asset/capital balances.
+Profitability|Gross profit ratio = gross profit/revenue x 100; operating ratio = (cost of revenue + operating expenses)/revenue x 100; operating profit ratio = operating profit/revenue x 100; net profit ratio = net profit/revenue x 100 (specify before/after tax); ROI = EBIT/capital employed x 100.
+Worked example|Current assets 150,000; inventory 45,000, prepaid 5,000; liabilities 75,000. Current 2:1; quick 100,000/75,000 = 1.33:1. Explain liquidity, not definitive health.
+?Revenue 600,000, cost of revenue 360,000, operating expenses 90,000. Find gross profit and operating profit ratios.|GP 240,000/600,000 = 40%; operating profit 150,000/600,000 = 25%.
+#Cash Flow Statement
+Meaning|AS 3 statement classifies cash and cash-equivalent flows into operating, investing and financing. Cash equivalents are highly liquid short-term investments normally with original maturity three months or less.
+Operating indirect|Start from profit before tax; add noncash expenses and nonoperating losses, subtract nonoperating gains; adjust working capital (increase noncash current assets subtract, increase operating current liabilities add); subtract tax paid generally.
+Investing|Purchase/sale of long-term assets and investments. For non-financial enterprises interest and dividends received classified investing in textbook treatment.
+Financing|Issue/redemption shares and debt, borrowings and repayments, interest and dividends paid for non-financial enterprises. Noncash transactions excluded and separately disclosed where needed.
+Worked example|Profit before tax 100,000; depreciation 20,000; gain on sale 5,000; inventory rises 10,000; creditors rise 8,000; tax paid 18,000. CFO = 95,000.
+?Opening cash 30,000; CFO +70,000, CFI -50,000, CFF +20,000. Find closing cash.|Net change +40,000; closing cash 70,000.
+#Computerised Accounting (Optional Part B)
+Concept|Computerised accounting uses software and a data system to record, process and report transactions. A chart of accounts uses meaningful codes and classification.
+Data process|Source document -> voucher -> validation -> ledger/database -> reports. Master data (accounts/items) differs from transaction records. Access controls, backups and audit trails protect reliability.
+Spreadsheet concepts|Workbook contains sheets and cells; formulas start with =; relative references change when copied, absolute references use $. Functions such as SUM, IF and COUNTIF simplify accounting analysis. Use spreadsheets for BRS, asset schedules, loan repayment, ratios and charts.
+Reports|CAS packages may be generic, industry-specific or tailored. Install and configure, set account hierarchy, create accounts, enter/verify vouchers, process adjusting, closing and opening entries, generate statements. Sort/filter safely and reconcile control totals.
+Security and limitations|Role-based access, passwords, backups, versioning and audit logs reduce error/fraud. Incorrect data or formulas still produce incorrect reports.
+?B2:B6 contains sales amounts. Give a formula for total and explain absolute references.|=SUM(B2:B6) totals sales. $B$2 remains fixed when a formula is copied; relative B2 can change.
+@11|Accountancy|acc11
+#Introduction to Accounting
+Meaning|Accounting identifies, measures, records, classifies, summarises, analyses and communicates financial transactions. Bookkeeping is mainly recording.
+Users and qualities|Owners, managers, investors, lenders, employees and government use information. Useful accounting is relevant, reliable, understandable and comparable.
+Core terms|Assets controlled resources; liabilities obligations; capital owner's claim; drawings owner withdrawals; goods held for resale; debtor owes business, creditor is owed; voucher supports entries.
+Income and expenses|Revenue is ordinary operating inflow; expense consumes benefit; profit is excess income over expense; gain/loss may arise outside ordinary operations. Capital expenditure benefits future periods; revenue expenditure is current-period expense.
+Limitations|Money measurement excludes some qualitative factors; estimates, historical cost and policies affect results. Records aid decisions but do not guarantee future performance.
+?Owner invests 50,000 and withdraws 5,000 for personal use. What changes?|Initial cash and capital rise by 50,000. Drawings reduce cash and capital by 5,000; not a business expense.
+#Theory Base of Accounting
+Assumptions|Going concern, consistency and accrual underpin accounting standards. Entity separates business from owner; money measurement records monetary events; accounting period divides business life.
+Concepts|Cost records acquisition cost; dual aspect balances effects; revenue recognition records earned revenue; matching allocates related costs to same period; full disclosure, materiality, objectivity and prudence support reliable reporting.
+Bases|Cash basis records cash receipts/payments; accrual records income earned and expenses incurred, irrespective of payment.
+Standards|GAAP and AS/Ind AS as applicable promote consistency and comparability; estimates and judgement remain necessary. Double-entry records equal debit and credit. Computerised systems record coded vouchers and generate ledger and reports; validate entries and keep backups.
+GST|Destination-based tax, with input credit subject to eligibility. Intra-state CGST/SGST, inter-state IGST. Output tax payable is liability; eligible input tax credit is asset/offset.
+?Rent for March 8,000 is unpaid at year-end. Explain accrual treatment.|Debit Rent expense 8,000; credit Outstanding Rent liability 8,000. Expense belongs to March.
+#Accounting Equation and Journal
+Equation|Assets = liabilities + capital. Revenue increases capital; expenses/drawings decrease it. Every transaction keeps the equation balanced.
+Modern rules|Increase assets/expenses/drawings: debit; decrease: credit. Increase liabilities/capital/revenue: credit; decrease: debit.
+Documents|Invoices, receipts, debit/credit notes and vouchers support records. A journal records dates, accounts, debit/credit amounts and narration.
+Examples|Investment: Cash Dr To Capital. Credit purchase of goods: Purchases Dr To Supplier. Credit sale: Customer Dr To Sales. Payment of expense: Expense Dr To Cash/Bank.
+GST example|Local credit purchase goods 10,000 at 18% GST (9%+9%): Purchases Dr 10,000, Input CGST Dr 900, Input SGST Dr 900; To Supplier 11,800, assuming eligible credit.
+?Goods sold on credit 20,000 plus 18% intra-state GST. Journalise.|Customer Dr 23,600; To Sales 20,000; To Output CGST 1,800; To Output SGST 1,800.
+#Cash Book, Subsidiary Books and Ledger
+Cash book|Receipts debit; payments credit. Simple cash book has cash column; bank-column book records bank transactions. Cash deposited into bank or withdrawn for office is contra entry. Cash cannot have a credit balance.
+Petty cash|Imprest system restores a fixed float by reimbursing spending. Record small expenses in analytical columns.
+Special books|Purchases/sales books only credit goods transactions; returns books record credit returns of goods. Cash transactions go cash book; credit purchase of fixed asset goes journal proper.
+Discount and GST|Trade discount reduces invoice amount, not separately journalised; cash discount is recorded as discount received/allowed. Taxable invoice value follows problem assumptions.
+Ledger|Post each journal debit to account debit and credit to account credit with counterpart; balance accounts; nominal accounts transfer to income statements. Journal proper handles opening, closing, transfer, rectification etc.
+?Credit purchase of furniture Rs 12,000, cash sale goods 3,000 and credit purchase goods 8,000: identify books.|Journal proper; cash book; purchases book respectively.
+#Bank Reconciliation Statement
+Purpose|Reconciles balance in bank column of cash book with bank statement. Timing differences and recording errors cause mismatch.
+From favourable cash-book balance|Add cheques issued not yet presented; subtract cheques deposited not yet credited; subtract bank charges/direct debits not in cash book; add direct receipts/interest not recorded.
+Reverse logic|Starting from favourable bank statement balance reverses those effects. For overdraft use signed balance (negative) consistently and same adjustments.
+Adjusted cash book|First record bank charges, interest, direct credits/debits and cash-book errors; reconcile remaining timing items. Don't post timing differences as errors.
+Worked example|Cash book 12,000; issued not presented 4,000; deposited not credited 3,000; bank charges 200. Bank statement 12,800.
+?Cash-book overdraft 5,000; deposited cheque 2,000 not credited; issued 3,000 unpresented. Find statement balance.|Signed -5,000 -2,000 +3,000 = -4,000; overdraft Rs 4,000.
+#Depreciation, Provisions and Reserves
+Meaning|Depreciation systematically allocates depreciable asset cost over useful life due to wear, obsolescence and time. Depletion relates natural resources; amortisation intangible assets.
+Methods|SLM = (cost - residual value)/life; equal annual amount if unchanged. WDV = opening carrying amount x rate; declining charges. Pro-rate if time specified.
+Recording and disposal|Depreciation Dr To Asset or Accumulated Depreciation; transfer expense to P&L. On disposal remove cost and accumulated depreciation; difference between proceeds and carrying amount is gain/loss.
+Provision and reserve|Provision recognises expense/liability or asset value reduction as appropriate; reserve is appropriation of profit. Revenue reserve from revenue profit; capital reserve commonly from capital profits; general/specific reserves.
+Worked example|Machine 100,000, residual 10,000, life 5 years: SLM 18,000/year. WDV 20%: year 1 20,000, year 2 16,000.
+?Asset cost 80,000, accumulated depreciation 30,000; sold 45,000. Calculate disposal gain/loss.|Carrying value 50,000; loss 5,000.
+#Trial Balance and Rectification
+Meaning|Trial balance lists debit and credit ledger balances to check arithmetic equality and prepare statements. Equality does not prove absence of errors.
+Errors|Complete omission, principle, compensating errors and wrong account on correct side may not affect agreement. One-sided omission, wrong amount or wrong side may affect it.
+Rectification|Determine correct entry, identify wrong entry and make net correction. If the imbalance has been placed in suspense, use suspense for one-sided errors.
+Example 1|Furniture 10,000 wrongly debited to Purchases: Furniture Dr 10,000 To Purchases 10,000. Error of principle, no suspense.
+Example 2|Sales book undercast by 2,000, after suspense opened: Suspense Dr 2,000 To Sales 2,000 (assuming other postings correct).
+?Salary 3,000 wrongly debited to Rent. Does trial balance disagree and what entry corrects?|No, equal debit/credit remain. Salary Dr 3,000 To Rent 3,000.
+#Financial Statements of Sole Proprietor
+Trading account|Net sales = sales - returns; cost of goods sold = opening stock + net purchases + direct expenses - closing stock. Gross profit = net sales - COGS.
+Profit and loss|Gross profit plus other income less indirect expenses gives net profit. Operating profit excludes nonoperating items. Capital receipts/expenditure differ from revenue items.
+Balance sheet|Assets and liabilities/capital at a date; group current/non-current; marshal by liquidity or permanence. Closing capital = opening capital + additional capital + profit - drawings.
+Adjustments|Closing stock outside trial balance credits trading and shows asset; accrued outstanding expense increases expense/liability; prepaid reduces expense/asset; accrued income increases income/asset; advance income reduces income/liability.
+Worked example|Sales 120,000, returns 5,000, opening stock 20,000, purchases 70,000, wages 10,000, closing stock 25,000. COGS 75,000; GP 40,000. Indirect expense 15,000 -> net profit 25,000.
+?Net sales 200,000; cost of goods sold 130,000; indirect expense 30,000; other income 5,000. Find GP and NP.|GP 70,000; NP 45,000.
+#Adjustments in Final Accounts
+Doubtful debts|Write further bad debts from receivables first; calculate new provision on remaining receivables. P&L effect = new provision + bad debts - old provision as applicable. Deduct new provision in balance sheet.
+Other adjustments|Depreciation reduces assets and profits; discount on debtors calculated on good debtors after relevant provisions if asked. Abnormal loss removes cost from trading and charges uninsured part to P&L; insurer claim shown as asset.
+Goods for other use|Goods withdrawn by proprietor: Drawings Dr To Purchases; staff welfare goods: Staff Welfare Dr To Purchases (at cost in textbook exercises).
+Capital interest and commission|Interest on capital expense as prescribed and add to capital. Manager commission on profit before commission = profit x r/100; after commission = profit x r/(100+r).
+Worked example|Receivables 100,000, further bad debt 5,000, provision 5% = 4,750 on 95,000. Net receivables 90,250.
+?Profit before manager commission 66,000, rate 10% after commission. Calculate commission and adjusted profit.|Commission 66,000 x 10/110 = 6,000; profit after = 60,000.
+#Incomplete Records
+Meaning|Incomplete records lack full double-entry records; often track cash and personal accounts. Less expensive but less reliable and hard to verify.
+Statement of affairs|Estimate capital = assets - liabilities at start/end. Similar appearance to balance sheet but based on incomplete information.
+Profit formula|Profit = closing capital + drawings - additional capital - opening capital. Negative result is loss; adjust other items if problem requires.
+Worked example|Opening capital 100,000, closing 140,000, drawings 20,000, fresh capital 10,000. Profit 50,000.
+Scope|Statement of affairs method is prescribed; conversion method excluded. Verify values and classify liabilities separately from owner's capital.
+?Opening assets 120,000 liabilities 30,000; closing assets 160,000 liabilities 40,000; drawings 10,000, additional capital 5,000. Find profit.|Opening capital 90,000; closing 120,000; profit 120,000 +10,000 -5,000 -90,000 = 35,000.
+@11|Statistics for Economics|stats11
+#Introduction to Statistics
+Economics|Economics studies choices under scarcity, production, consumption and distribution. Statistical data help examine economic problems and test claims.
+Meaning|Statistics in plural means numerical facts; in singular it means methods of collecting, organising, presenting, analysing and interpreting data.
+Functions|Summarise complex facts, compare groups/time, study relationships, inform policy and support forecasts. Statistics can reveal patterns that individual observations miss.
+Limitations|Data quality matters; averages hide variation; results can be misused; correlation cannot prove causation. Quantitative methods do not replace contextual judgement.
+Example|The average monthly income in two villages may be equal, but inequality and living costs may differ. Compare distributions and prices too.
+?Two schools have equal average marks. Can you conclude every student performs equally? Why?|No. Averages hide individual variation. Compare distributions and ranges before making conclusions.
+#Collection of Data
+Sources|Primary data collected for a particular purpose; secondary data already collected by another source. Check definitions, dates, coverage and reliability before reuse.
+Census and sample|Census studies all population units; sample studies a subset. Sampling saves time/cost but needs representative selection. Random selection reduces systematic selection bias.
+Methods|Direct interview, indirect inquiry, questionnaires, enumerators, telephone/online methods. Pilot questions; avoid leading questions and confusing units.
+Errors|Sampling error arises from using a sample; non-sampling error includes nonresponse, incorrect measurement and processing mistakes. A census can have non-sampling errors.
+Official sources|Census of India covers population and related attributes. National Sample Survey (now surveys under NSO) provides sample-based socio-economic information.
+?Surveying 100 randomly chosen students of 1,000 is which method? Give one strength and risk.|Sample survey. Cheaper and quicker; results may have sampling error or nonresponse bias.
+#Organisation of Data
+Variables|Discrete variables take countable values; continuous variables vary over intervals. Qualitative attributes classify categories; quantitative variables measure numerical values.
+Frequency distribution|Frequency counts occurrences; relative frequency = frequency/total. Discrete series lists values; grouped series uses class intervals.
+Class intervals|Exclusive intervals such as 10–20 include 10 but not 20; inclusive classes can be converted to continuous boundaries for diagrams. Midpoint = (lower + upper)/2.
+Cumulative frequency|Less-than cumulative totals add frequencies upward; more-than totals begin at total and subtract preceding classes. They support median/ogive.
+Worked example|Data 2, 3, 3, 4, 4, 4. Frequencies 1,2,3; total 6; cumulative frequencies 1,3,6; relative frequency of 4 = 3/6 = 0.5.
+?Class frequencies 5, 8, 7 for 0–10, 10–20, 20–30. Find less-than cumulative frequency at 20 and 30.|13 and 20, respectively.
+#Presentation of Data
+Tables|Use informative title, units, row/column headings, totals, source and note. Tables organise exact values; chart choice depends on question.
+Bar and pie|Bar diagrams compare categories with equal-width bars and spaces. Pie angle = category value/total x 360 degrees. Use only mutually exclusive parts of a whole.
+Histogram and polygon|Histogram uses adjoining intervals; with unequal widths use frequency density = frequency/class width. Frequency polygon joins class midpoints with relevant frequencies or densities.
+Ogive and time series|Less-than ogive plots cumulative frequency at upper boundaries; more-than at lower boundaries. Intersection estimates median. Time-series line graph plots ordered time and value.
+Worked example|Expenditure 40 food, 30 rent, 30 other (total 100): pie angles 144,108,108 degrees. A line graph better compares monthly price changes.
+?Two categories have 30 and 90 observations. Calculate pie angles and say which diagram shows change across five months.|90 and 270 degrees. A time-series line graph shows monthly changes.
+#Measures of Central Tendency
+Arithmetic mean|Individual mean = sum x/n; frequency mean = sum fx/sum f; grouped data use midpoints. Weighted mean = sum wx/sum w. Assumed mean and step deviation simplify calculation.
+Median|Arrange individual data; middle value (average two middle values for even n). Discrete series uses cumulative frequency. Grouped median = L + [(N/2 - cf)/f] x h.
+Mode|Most frequent value. Grouped mode = L + [(f1-f0)/(2f1-f0-f2)] x h, where f1 modal class, f0 preceding and f2 following frequency.
+Selection|Mean uses every value but is sensitive to extremes; median is robust to extremes; mode describes most common size/category. Context matters.
+Worked example|Values 10, 20, 20, 30, 70: mean 30, median 20, mode 20. High value pulls mean above median.
+?Grouped classes 0–10,10–20,20–30 with frequencies 3,9,8. Find median.|N=20, median class 10–20, L=10, cf=3, f=9, h=10. Median=10+(7/9)x10=17.78 approximately.
+#Correlation
+Meaning|Correlation measures direction and strength of relationship. Positive moves together, negative opposite; zero linear correlation does not imply no relationship.
+Scatter diagram|Plot paired observations; upward pattern positive, downward negative, dispersed no clear linear pattern. Outliers can affect interpretation.
+Karl Pearson|r = sum[(x-mean x)(y-mean y)] / sqrt(sum(x-mean x)^2 x sum(y-mean y)^2). Range -1 to +1; unit-free; undefined if a variable is constant.
+Spearman rank|Assign ranks consistently; without ties r_s=1-6sum(d^2)/[n(n^2-1)]. With ties use average ranks and Pearson correlation of ranks; use prescribed textbook tie correction when required by the question.
+Worked example|X 1,2,3 and Y 2,4,6: Pearson r=+1, perfect positive linear relationship. Ranks 1,2,3 and 3,2,1 give r_s=-1.
+?For n=4, differences in ranks 1,-1,0,0, find Spearman correlation.|Sum d^2=2; r=1-12/(4x15)=0.8; strong positive rank association.
+#Index Numbers
+Meaning|Index numbers compare level of a variable/group against a base period (often base=100). Value above 100 shows increase from base, below 100 decrease.
+Simple aggregative price index|P01 = sum current prices / sum base prices x 100. It is sensitive to units and does not weight expenditure.
+CPI, WPI and IIP|CPI tracks consumer basket prices, WPI wholesale prices for specified goods, IIP volume of industrial output. Distinct scope, weights and base periods.
+Inflation|Percentage change in index = (new index - old index)/old index x 100. An index of 125 indicates level 25% above base, not necessarily 25% year-on-year inflation.
+Worked example|Base prices 20,30,50; current 24,36,60. Simple index 120. If prior-year index 110, inflation=(120-110)/110 x 100=9.09%.
+?Base prices 10,20,30 and current 12,24,36. Find simple aggregative index and increase over base.|Sum base 60, current 72. Index=120; 20% above base.

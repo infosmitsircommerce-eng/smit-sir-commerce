@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, BrainCircuit, Download, ExternalLink, FileWarning, GraduationCap } from 'lucide-react';
+import { commerceWorkbookPdfPaths } from '../data/commerceWorkbooks';
 import { getHubMaterials, seoMaterials } from '../data/seoMaterials';
 import { getGrowthPagesForMaterial } from '../data/contentGrowth';
 
@@ -12,7 +13,7 @@ export default function PdfViewer() {
 
   const fileUrl = useMemo(() => {
     const cleanPath = requestedFile.split('#')[0].split('?')[0];
-    return cleanPath.startsWith('/materials/') && cleanPath.toLowerCase().endsWith('.pdf') ? cleanPath : '';
+    return (cleanPath.startsWith('/materials/') && cleanPath.toLowerCase().endsWith('.pdf')) || commerceWorkbookPdfPaths.has(cleanPath) ? cleanPath : '';
   }, [requestedFile]);
 
   const material = useMemo(() => seoMaterials.find((item) => item.file_url === fileUrl) || null, [fileUrl]);
