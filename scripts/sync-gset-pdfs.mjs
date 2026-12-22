@@ -2,6 +2,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const SOURCE_ORIGIN = 'https://smit-sir-ccsp-assets.floot.app';
+// The production site serves the last successful static build during preview builds.
+// Recover the same public file if the original asset host is unavailable.
+const PUBLISHED_ORIGIN = 'https://www.smitsircommerce.in';
 
 const assets = [
   ['unit-2/chapter-1-accounting-foundations.pdf', '/_cdn/static/d39d08ef-667b-478a-a02f-fa02ff5c5ec1-gset-u2-c1-accounting-foundations.pdf'],
@@ -62,16 +65,19 @@ async function ensurePdf(destination, url, label) {
     return true;
   }
 
-  try {
-    const body = await fetchPdf(url);
-    await fs.mkdir(path.dirname(destination), { recursive: true });
-    await fs.writeFile(destination, body);
-    console.log(`[gset-pdf] synced ${label} (${body.length} bytes)`);
-    return true;
-  } catch (error) {
-    console.warn(`[gset-pdf] could not freeze ${label}: ${error?.message || error}`);
-    return false;
+  const publishedUrl = new URL('/net-gset-pdfs/' + label, PUBLISHED_ORIGIN).href;
+  for (const candidate of [url, publishedUrl]) {
+    try {
+      const body = await fetchPdf(candidate);
+      await fs.mkdir(path.dirname(destination), { recursive: true });
+      await fs.writeFile(destination, body);
+      console.log(`[gset-pdf] ${candidate === publishedUrl ? 'recovered published' : 'synced'} ${label} (${body.length} bytes)`);
+      return true;
+    } catch (error) {
+      console.warn(`[gset-pdf] could not retrieve ${label}: ${error?.message || error}`);
+    }
   }
+  return false;
 }
 
 async function readGsetCatalog() {
@@ -106,6 +112,10 @@ async function freezeGsetLibrary() {
   }
 
   await Promise.all(Array.from({ length: 4 }, () => worker()));
+  const missing = catalog.filter(item => !manifest[item.key]);
+  if (missing.length) {
+    throw new Error(`Cannot publish incomplete NET/GSET library: missing ${missing.map(item => item.key).join(', ')}`);
+  }
   await fs.mkdir(frozenRoot, { recursive: true });
   await fs.writeFile(
     frozenManifestPath,
