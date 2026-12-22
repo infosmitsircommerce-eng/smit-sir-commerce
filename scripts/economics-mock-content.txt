@@ -1,0 +1,62 @@
+@micro
+!What does opportunity cost mean?|Value of the next best alternative forgone.
+!An economy operates inside its PPF. What does that suggest?|Underutilisation or inefficient use of resources.
+!A statement about what ought to happen is positive or normative?|Normative.
+!What is marginal utility?|Additional utility from consuming one more unit.
+!What is the slope of a budget line with X horizontal and Y vertical?|-Px/Py.
+!What does a higher indifference curve represent under usual monotonic preferences?|A higher satisfaction level.
+!What type of demand change follows a change in own price, other things equal?|Movement along the demand curve.
+!For a normal good, income rises. What happens to demand?|Demand increases (curve shifts right), other things equal.
+!If price falls 10% and quantity demanded rises 20%, find absolute price elasticity.|2.
+!What is total product?|Total output produced with given inputs.
+!When marginal product is greater than average product, what happens to average product?|Average product rises.
+!At zero output, which cost may remain positive in the short run?|Total fixed cost.
+!TC=200 and TFC=80; find TVC.|120.
+!What is the relationship between MC and AC when AC is minimum (smooth curves)?|MC=AC.
+!What is marginal revenue?|Change in total revenue from one more unit sold.
+!Under perfect competition what is the firm's relation among price, AR and MR?|Price=AR=MR.
+!What is a firm-level profit-maximising condition in the usual interior case?|MR=MC with MC rising through MR.
+!What changes the quantity supplied along a given supply curve?|Change in the good's own price.
+!At market equilibrium how are quantity demanded and supplied related?|Equal.
+!What can a binding price ceiling below equilibrium create?|Excess demand (shortage).
+?A producer can make 20 pens or 10 notebooks on a straight-line PPF. Find opportunity cost of one notebook and interpret.|2 pens forgone; resources used for notebooks cannot simultaneously make those pens.
+?A consumer has Rs 120, Px=20, Py=30. Find both budget-line intercepts.|X intercept=120/20=6 units; Y intercept=120/30=4 units.
+?MU of last unit X is 24, price X=6; MU of last unit Y=15, price Y=5. Compare MU per rupee and predict adjustment.|X=4, Y=3. In standard divisible-goods interior model consume relatively more X and less Y until adjusted ratios equalise, subject to budget.
+?Price rises from 10 to 12 and quantity demanded falls from 50 to 40. Use initial-base percentage method for elasticity.|Quantity change -20%, price change +20%; signed elasticity -1, absolute value 1.
+?Output rises from 30 to 42 when labour rises from 3 to 4. Find MP and AP at 4 workers.|MP=12; AP=42/4=10.5.
+?At output 5, TFC=50, TVC=100. Find AC and AVC.|TC=150; AC=30; AVC=20.
+?A price-taking firm sells 8 units at 25 each. Find TR and MR.|TR=200; MR=25 (constant price).
+?Output 10, TR=500, TC=420. Find profit and AC.|Profit 80; AC=42.
+?Demand Qd=100-2P; supply Qs=20+2P. Find equilibrium price and quantity.|100-2P=20+2P; P=20 and Q=60.
+?Government imposes a price floor above equilibrium in a competitive market. Explain price and quantity effects.|The minimum permitted price is above market clearing; quantity supplied exceeds quantity demanded, creating excess supply.
+@macro
+!Is national income a stock or flow?|Flow.
+!What are intermediate goods?|Goods used up in further production during the accounting period.
+!GDP at current prices is nominal or real?|Nominal.
+!What is gross investment minus depreciation?|Net investment.
+!Write NFIA in terms of factor income received and paid abroad.|Received from abroad minus paid abroad.
+!What does money as unit of account enable?|Expressing and comparing prices.
+!What is the textbook simplified money multiplier if reserve ratio is 0.2?|5.
+!What does an RBI purchase of securities generally do to liquidity?|Injects liquidity.
+!MPC=0.75; calculate MPS.|0.25.
+!Write multiplier formula in terms of MPC.|1/(1-MPC).
+!When planned aggregate demand equals planned output, what condition exists?|Goods-market equilibrium.
+!What demand gap occurs when aggregate demand at full employment exceeds output?|Excess demand.
+!What type of receipt creates repayment liability?|Capital receipt (borrowing).
+!Is recovery of an old government loan revenue or capital receipt?|Capital receipt.
+!Revenue expenditure 110, revenue receipts 80. Find revenue deficit.|30.
+!Fiscal deficit 100, interest payments 25. Find primary deficit.|75.
+!What account includes trade in goods and services in BoP?|Current account.
+!Which exchange-rate system lets demand and supply determine exchange rates?|Flexible exchange rate.
+!What is depreciation of domestic currency?|A fall in its external value under a flexible exchange rate.
+!Is purchase of foreign shares a current-account item?|No; financial/capital account in textbook terminology.
+?Farmer sells for 100, mill for 160, baker for 250. Assuming no other inputs, find value added at each stage and total.|100,60,90; total 250. Avoid adding all sales.
+?GDP MP=900, depreciation=80, NIT=50, NFIA=-10. Find national income (NNP FC).|900-80-50-10=760.
+?Nominal GDP 600 and real GDP 500. Find GDP deflator and interpret.|600/500x100=120; implicit price level 20% above base.
+?Initial deposit 2,000, reserve ratio 25%. Find maximum total deposits and additional deposits in textbook model.|Multiplier 4; total 8,000, additional 6,000 assuming no cash leakages or excess reserves.
+?C=80+0.8Y and I=40. Find equilibrium income.|Y=120+0.8Y; 0.2Y=120; Y=600.
+?Investment rises by 30, MPC=.6. Find multiplier and income increase.|k=2.5; increase 75.
+?Economy has deficient demand. State one fiscal and one central-bank textbook measure.|Raise government expenditure or reduce taxes; lower repo rate or buy securities (credit easing), other things equal.
+?Total expenditure 500; revenue receipts 320; non-debt capital receipts 30. Find fiscal deficit.|500-320-30=150.
+?Goods exports 100, imports 130, net services +20 and net primary/secondary income together +15. Find current account balance.|100-130+20+15=+5 surplus.
+?Exchange rate moves from Rs 80 per dollar to Rs 84. Identify rupee change and possible import-price effect.|Rupee depreciates under flexible rate; dollar-priced imports generally cost more rupees, other things equal.

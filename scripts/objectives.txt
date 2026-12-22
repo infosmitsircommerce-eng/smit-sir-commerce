@@ -1,0 +1,107 @@
+@bst12
+Achieving the target while minimising waste combines which two managerial qualities?|Effectiveness and efficiency
+Which management level transforms corporate strategy into departmental plans?|Middle level
+Which Fayol principle requires a single superior for each employee?|Unity of command
+Which Taylor technique determines a standard time to complete a task?|Time study
+A new consumer safety law belongs to which environment dimension?|Legal
+What kind of plan specifies a compulsory prohibition?|Rule
+Name the first step of the planning process.|Set objectives
+What element of delegation means answerability for performance?|Accountability
+What structure groups activities into production, sales and finance?|Functional structure
+Is recruitment a positive or negative selection process?|Positive
+What training method recreates the work setting away from the actual workplace?|Vestibule training
+Recognition mainly addresses which Maslow need?|Esteem
+What control technique focuses on significant deviations?|Management by exception
+Which decision concerns retention versus distribution of profit?|Dividend decision
+In which market are new securities issued?|Primary market
+Which promotion tool offers temporary discounts or samples?|Sales promotion
+@bst11
+A person works for salary under an employment contract. Classify the economic activity.|Employment
+What industry extracts resources from nature?|Primary industry (extractive)
+What is the principle that lets one partner bind the firm through business acts?|Mutual agency
+Who manages a Hindu Undivided Family business?|Karta
+Which cooperative voting principle is typically used?|One member, one vote
+Which public enterprise is established under a special Act?|Statutory corporation
+What ownership threshold generally defines a government company?|At least 51% government-held paid-up share capital
+Which account usually allows frequent business payments and receipts?|Current account
+What insurance principle requires disclosure of material facts?|Utmost good faith
+Name the insurance principle limiting compensation to covered actual loss.|Indemnity
+Online transactions between firms are called what?|B2B
+What does e-business include beyond e-commerce?|Electronic internal and other business processes
+Name one stakeholder owed safe working conditions.|Employees
+What term describes a written statement of ethical rules?|Code of ethics
+What category of finance is retained earnings?|Owners' funds
+Name the supplier financing arrangement allowing later payment.|Trade credit
+Which agency assists small industries with marketing and support services?|NSIC
+What form of intellectual property protects a brand identifier?|Trademark
+Which retail format offers departments under one roof?|Departmental store
+Which international document is a bank undertaking subject to documentary terms?|Letter of credit
+@acc12
+Without a partnership deed, in what ratio are profits divided?|Equally
+Is interest on a partner's loan a charge or appropriation?|Charge against profit
+When capital is fixed, where is partner salary credited?|Current account
+Average profit 80,000; normal profit 50,000. Find super profit.|30,000
+Goodwill 90,000; 1/3 share sacrificed. Find compensation.|30,000
+Revaluation profit is shared in which ratio at admission?|Old profit-sharing ratio
+Old share 1/4; new share 3/8. Find gain.|1/8
+Where is an unpaid retiring partner balance transferred?|Retiring partner loan account
+Where is proceeds from an unrecorded asset credited at dissolution?|Realisation account
+Which is settled first in dissolution: external creditors or partner capital?|External creditors
+What is the uncalled portion of subscribed capital?|Subscribed capital minus called-up capital
+Is calls in advance an asset or liability?|Liability
+Maximum discount on reissue is limited by what?|Forfeited amount attributable to reissued shares
+Debenture face value 50,000 at 10%. Find yearly interest.|5,000
+A Rs 100 debenture issued for Rs 105 is issued at what?|5 premium
+Which statement presents assets and liabilities at a date?|Balance sheet
+Sales 240,000; base year sales 200,000. Calculate percentage increase.|20%
+Current assets 60,000, current liabilities 30,000. Find current ratio.|2:1
+Opening stock 10,000 and closing stock 14,000. Find average stock.|12,000
+Sale of a machine (non-financial company) is which cash flow activity?|Investing
+@acc11
+Which accounting concept separates owner and business?|Business entity
+Which accounting basis recognises earned income even if not received?|Accrual basis
+Is owner's withdrawal for personal use a business expense?|No; drawings
+Assets 70,000 and liabilities 25,000. Find capital.|45,000
+Is an increase in an asset a debit or credit?|Debit
+Which original book records credit sales of goods?|Sales book
+Which book records credit purchase of machinery?|Journal proper
+Cash deposited into bank from office cash is what entry?|Contra entry in cash book
+Goods 4,000 plus 18% tax. Find GST amount.|720
+From favourable cash-book balance, cheques issued not presented are added or deducted?|Added
+Book value 50,000 and WDV rate 10%. Calculate depreciation.|5,000
+SLM cost 60,000 residual 10,000 life 5 years. Find annual depreciation.|10,000
+Is general reserve an appropriation or charge against profit?|Appropriation
+Does a complete omission necessarily cause trial balance disagreement?|No
+Which temporary account may be opened to balance a trial balance difference?|Suspense account
+Net sales 70,000, COGS 45,000. Find gross profit.|25,000
+Outstanding salary is shown as what in balance sheet?|Liability
+Prepaid insurance is shown as what?|Asset
+Receivables 40,000 after bad debts, provision 5%. Find provision.|2,000
+Opening capital 50,000, closing capital 66,000, no drawings or additions. Find profit.|16,000
+@stats11
+What type of data is collected first-hand for a study?|Primary data
+What survey includes all members of the population?|Census
+What official source records population attributes?|Census of India
+Is number of children discrete or continuous?|Discrete
+What is the midpoint of 20–30?|25
+What is frequency divided by total frequency called?|Relative frequency
+What graph uses adjoining bars for grouped continuous frequencies?|Histogram
+What plot uses cumulative frequencies?|Ogive
+Pie share 25% corresponds to how many degrees?|90
+Which diagram best shows price changes over time?|Time-series line graph
+Mean of 5, 7, 9?|7
+Median of 2, 4, 8, 10?|6
+Mode of 1, 3, 3, 5?|3
+Which measure is least affected by very high extreme values: mean or median?|Median
+What is total frequency if classes contain 5, 9 and 6 observations?|20
+A perfectly positive Pearson correlation equals what?|+1
+Does correlation establish cause and effect?|No
+What plot displays paired observations?|Scatter diagram
+Which coefficient uses ranks?|Spearman rank correlation
+What is the lower limit of Pearson's correlation coefficient?|-1
+What is a price index of 110 relative to base 100?|10% above base
+Which index tracks retail consumer prices?|CPI
+Which index tracks industrial production volume?|IIP
+Simple price index: base sum 50, current sum 60?|120
+Index rises from 100 to 105. Calculate increase percentage.|5%
+When class intervals have unequal width, histogram heights should reflect what?|Frequency density

@@ -79,6 +79,7 @@ export default function StudyMaterial() {
               <p>Choose your board, class and subject. Only matching chapters appear, so your notes are always a few taps away.</p>
               <div className="ssc-library-hero-actions">
                 <a href="#chapter-finder" className="btn-primary"><Search className="w-4 h-4" /> Find my chapter</a>
+                <a href="/cbse-commerce-workbooks.html" className="btn-primary inline-flex items-center gap-2"><BookOpen className="w-4 h-4" /> CBSE workbooks &amp; practice papers</a>
                 <Link to="/cbse/class-12/macroeconomics-notes" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> CBSE 12 Macroeconomics</Link>
                 <Link to="/cbse/class-12/indian-economic-development-notes" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> CBSE 12 Indian Economic Development</Link>
                 <Link to="/cbse/class-11/microeconomics-notes" className="btn-outline-ink"><FileText className="w-4 h-4" /> CBSE 11 Microeconomics</Link>

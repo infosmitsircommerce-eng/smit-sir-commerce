@@ -1,3 +1,4 @@
+import { commerceWorkbooks } from './commerceWorkbooks.js';
 import { seoMaterials } from './seoMaterials.js';
 import { gsebMaterials, gsebPremiumEconomicsMaterials } from './gsebMaterials.js';
 import { ccspMaterials } from './ccspMaterials.js';
@@ -26,6 +27,12 @@ const publicNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials].map(it
 
 export const studyAccessItems = [
   ...publicNotes,
+  ...commerceWorkbooks.map(item => ({
+    id: `note:commerce-workbook-${item.key}`, kind: 'Notes', title: item.title,
+    board: 'CBSE', classLevel: item.classLevel, subject: item.subject,
+    path: `/pdf-viewer?file=${encodeURIComponent(item.file)}&title=${encodeURIComponent(item.title)}`,
+    pdf: item.file, access: 'free', edition: 'standard',
+  })),
   ...gsebPremiumEconomicsMaterials.map(item => ({
     id: `note:${item.id}`, kind: 'Notes', title: `${item.title} · Premium revision PDF`,
     board: item.board, classLevel: item.class_level, subject: item.subject,
