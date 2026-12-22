@@ -1,0 +1,918 @@
+[
+  {
+    "slug": "indian-economy-on-the-eve-of-independence",
+    "title": "Indian Economy on the Eve of Independence",
+    "unit": 6,
+    "quizIds": [
+      "cbse-12-ied-ch1"
+    ],
+    "pages": [
+      [
+        "The economy India inherited",
+        [
+          "Colonial purpose|British economic policy largely served the interests of the ruling power. India supplied raw materials and bought manufactured goods; the priority was not broad-based development of Indian people.",
+          "Low output and incomes|Growth in production and income per person was slow. Poverty and weak access to basic services were widespread. Exact historical estimates differ, so explain the pattern rather than memorising unsupported numbers.",
+          "Why it matters|An economy with low productivity, limited capital and weak health and education starts independence with fewer opportunities to invest and grow.",
+          "Everyday comparison|Imagine a farm producing crops for an outside buyer while the village receives few schools, roads or tools. Higher exports alone do not prove that villagers are better off."
+        ]
+      ],
+      [
+        "Agriculture and industry",
+        [
+          "Agriculture|Most livelihoods depended on farming. Output per worker was low because irrigation, technology, investment and institutional support were limited. Many cultivators had insecure rights.",
+          "Land systems|In the zamindari arrangement, intermediaries collected rent or revenue from cultivators. High extraction and weak incentives for improving land contributed to low productivity. Regional land systems varied.",
+          "Commercialisation|Farmers increasingly produced crops for sale, including export crops. This could create market opportunities but did not automatically improve food security or farmers' welfare.",
+          "Industry|Traditional handicrafts faced competition from imported factory goods and changes in demand. Modern cotton, jute and some other industries developed, but the industrial base and capital-goods capacity remained narrow."
+        ]
+      ],
+      [
+        "Trade, population and work",
+        [
+          "Foreign trade|India exported raw materials and some primary products while importing manufactured goods. Colonial trade patterns favoured Britain; export surplus did not necessarily benefit India because overseas payments absorbed resources.",
+          "Demographic conditions|High birth and death rates, disease, poor sanitation and low literacy limited living standards. Life expectancy was low. These conditions reflect poor access to public services, not a lack of ability among people.",
+          "Occupational structure|Agriculture dominated employment, while manufacturing and services absorbed smaller shares. Regional differences existed. A large agricultural workforce with low productivity suggests limited alternative employment.",
+          "Exam distinction|The occupational structure describes where people work; sectoral output describes what each sector produces. They are different indicators."
+        ]
+      ],
+      [
+        "Infrastructure and the development challenge",
+        [
+          "Railways and ports|Transport links expanded partly to move goods and serve administrative and military needs. They also lowered transport costs and connected regions, but benefits were uneven.",
+          "Communication and social services|Rail, roads, ports, postal and telegraph systems were developed unevenly. Health, education and sanitation received inadequate investment for broad human development.",
+          "Starting priorities|Independent India needed agricultural productivity, diversified industry, infrastructure, jobs, education, public health and greater economic autonomy.",
+          "Balanced answer|Avoid saying colonial rule produced no infrastructure at all. Explain both the motive and the limited developmental benefits for the population."
+        ]
+      ]
+    ],
+    "qa": [
+      [
+        "Why was agriculture stagnant?",
+        "Insecure tenure and extraction weakened investment incentives; limited irrigation, technology and credit restricted productivity. Commercial crops did not automatically improve food supply or farm incomes."
+      ],
+      [
+        "Explain two features of colonial trade.",
+        "Exports concentrated on raw materials and primary products, while imported manufactured goods competed with domestic producers. Export surplus could finance external colonial payments instead of domestic development."
+      ],
+      [
+        "Case: a railway takes cotton to a port but nearby villages lack health facilities. What does this show?",
+        "Transport investment could serve extraction and trade without broad investment in social infrastructure. Railways could still help later market integration; state both sides."
+      ]
+    ],
+    "mcq": [
+      [
+        "Which feature best explains low farm productivity?",
+        [
+          "Widespread modern irrigation",
+          "Secure tenure everywhere",
+          "Limited investment and technology",
+          "Universal mechanisation"
+        ],
+        2,
+        "Limited investment and technology reduced output per worker."
+      ],
+      [
+        "Occupational structure measures:",
+        [
+          "Distribution of workers across sectors",
+          "Only total exports",
+          "The price level",
+          "Government receipts"
+        ],
+        0,
+        "It shows the shares of people working in different sectors."
+      ],
+      [
+        "An export surplus under colonial rule necessarily raised Indian welfare.",
+        [
+          "Always true",
+          "True only for cotton",
+          "Cannot be judged from exports alone",
+          "True whenever imports fall"
+        ],
+        2,
+        "Trade revenue may not benefit domestic households."
+      ],
+      [
+        "A consequence of weak industrial capacity was:",
+        [
+          "More diverse factory jobs everywhere",
+          "Limited non-farm employment",
+          "Zero imports",
+          "Universal literacy"
+        ],
+        1,
+        "A narrow industrial base limited alternative livelihoods."
+      ]
+    ],
+    "recall": [
+      "Colonial priorities shaped production and trade.",
+      "Farming: low productivity and weak land incentives.",
+      "Industry: handicraft decline and narrow modern base.",
+      "Demography: poor health, education and sanitation.",
+      "Infrastructure existed but priorities and access were uneven."
+    ]
+  },
+  {
+    "slug": "indian-economy-1950-1990",
+    "title": "Indian Economy 1950-1990",
+    "unit": 6,
+    "quizIds": [
+      "cbse-12-ied-ch2",
+      "cbse-12-ied-ch3",
+      "cbse-12-ied-ch4",
+      "cbse-12-ied-ch5"
+    ],
+    "pages": [
+      [
+        "Planning and the mixed economy",
+        [
+          "Mixed economy|Public and private enterprises coexist. India chose planning with a large public role in strategic sectors while markets and private enterprise continued to operate.",
+          "Growth|Increase the capacity to produce goods and services. Example: better irrigation and factories raise available output.",
+          "Modernisation|Adopt improved technology and change outdated social arrangements. Example: skills, machinery and greater opportunities for women.",
+          "Self-reliance and equity|Self-reliance means reducing excessive dependence on foreign supplies; equity means spreading gains fairly, improving access and reducing poverty. A policy can advance growth without automatically achieving equity."
+        ]
+      ],
+      [
+        "Agriculture: institutional reform",
+        [
+          "Land reforms|Policies included removing intermediaries, regulating tenancy and placing ceilings on landholdings. The intended result was fairer access and stronger incentives to improve land.",
+          "Why results varied|Legal loopholes, uneven enforcement and regional differences limited redistribution. Abolition of intermediaries was important, but not every tenant gained secure ownership.",
+          "New agricultural strategy|The Green Revolution combined high-yield seeds, irrigation, fertiliser, pesticides, credit, extension and support arrangements. It initially concentrated on wheat and rice in favourable regions.",
+          "Marketable surplus|Marketable surplus is the portion of output available for sale after farmers meet necessary own-use and production needs. More productive farms can supply more food to markets."
+        ]
+      ],
+      [
+        "Green Revolution: results and limitations",
+        [
+          "Achievements|Higher yields improved foodgrain availability, reduced dependence on food imports and increased marketed supplies. Benefits supported national food security.",
+          "Uneven benefits|Farmers with irrigation, credit and land were better placed to adopt the package. Smallholders and regions with unreliable water could lag behind.",
+          "Environmental costs|Intensive water use and poorly managed chemical inputs can deplete groundwater and damage soils. Sustainable improvements need efficient irrigation and soil management.",
+          "Policy support|Minimum support prices, procurement and access to inputs aim to reduce risk. Subsidies can support small farmers but poorly targeted subsidies may strain budgets or encourage waste."
+        ]
+      ],
+      [
+        "Industry: IPR 1956 and small enterprises",
+        [
+          "Industrial Policy Resolution 1956|Schedule A placed specified industries under primary state responsibility; Schedule B included industries where the state would increasingly establish enterprises while private activity could continue; Schedule C covered remaining industries mainly open to private initiative under regulation.",
+          "Licensing|Industrial licences governed entry and expansion in many industries. They aimed to control resource allocation, location and concentration but could create delays and discourage efficiency.",
+          "Small-scale industry|Small enterprises can generate employment, use local skills and spread industry across regions. Historical protection included product reservations and support for credit and technology.",
+          "Appraisal|Public investment helped build heavy industry and infrastructure. Excessive licensing, weak competition and inefficient public enterprises could reduce productivity. Distinguish the historical policy from current rules."
+        ]
+      ],
+      [
+        "Trade policy and overall assessment",
+        [
+          "Import substitution|The strategy encouraged domestic production of goods that were previously imported. Tariffs made imports more expensive; quotas restricted their quantity.",
+          "Why protect new industries?|Young firms may need time to learn, achieve scale and compete. This protection can help local capacity grow and save foreign exchange.",
+          "Risks of prolonged protection|Protected firms may face less pressure to improve quality or reduce costs. High tariffs can raise prices for consumers and producers using imported inputs.",
+          "Overall assessment|Planning built a diversified industrial foundation and increased food security. Slow job creation, inefficiency, inequality and continuing external constraints motivated later reform."
+        ]
+      ]
+    ],
+    "qa": [
+      [
+        "State the four common goals of planning.",
+        "Growth: expand production; modernisation: improve technology and institutions; self-reliance: reduce excessive foreign dependence; equity: distribute opportunities and benefits more fairly."
+      ],
+      [
+        "Explain two successes and two limitations of the Green Revolution.",
+        "Higher yields and improved food security were successes. Unequal access to resources and environmental stress were limitations. Explain the mechanism for each."
+      ],
+      [
+        "Why was import substitution used, and what was its drawback?",
+        "Protection helped domestic infant industries build capacity and conserve foreign exchange. If protection continued too long, weak competition could reduce efficiency and raise costs."
+      ]
+    ],
+    "mcq": [
+      [
+        "Which goal addresses fair distribution?",
+        [
+          "Equity",
+          "Growth",
+          "Modernisation",
+          "Import substitution"
+        ],
+        0,
+        "Equity concerns distribution and opportunity."
+      ],
+      [
+        "The Green Revolution depended most directly on:",
+        [
+          "Seeds alone",
+          "A package of inputs and irrigation",
+          "Removing all farm credit",
+          "Import quotas alone"
+        ],
+        1,
+        "High-yield seeds need complementary inputs."
+      ],
+      [
+        "Which tool directly limits the quantity imported?",
+        [
+          "Subsidy",
+          "Income tax",
+          "Quota",
+          "Dividend"
+        ],
+        2,
+        "A quota restricts physical quantity."
+      ],
+      [
+        "Under IPR 1956, Schedule A primarily concerned:",
+        [
+          "Only household firms",
+          "No state role",
+          "All foreign trade",
+          "State responsibility"
+        ],
+        3,
+        "Schedule A assigned primary responsibility to the state."
+      ]
+    ],
+    "recall": [
+      "Mixed economy = state and private enterprise.",
+      "Four goals: growth, modernisation, self-reliance, equity.",
+      "Land reforms change rights; Green Revolution changes production methods.",
+      "IPR 1956 and SSI shaped industrial development.",
+      "Import substitution protects locally produced goods; long protection has costs."
+    ]
+  },
+  {
+    "slug": "liberalisation-privatisation-globalisation",
+    "title": "Liberalisation, Privatisation and Globalisation",
+    "unit": 6,
+    "quizIds": [
+      "cbse-12-ied-ch6"
+    ],
+    "pages": [
+      [
+        "Why reforms became necessary",
+        [
+          "The 1991 crisis|India faced severe pressure on foreign exchange reserves and the ability to pay for imports and external obligations. Fiscal deficits, external borrowing and rising import costs contributed to vulnerability.",
+          "Stabilisation versus structural reform|Stabilisation addresses immediate inflation, financial and balance-of-payments pressures. Structural reforms change long-term rules to improve productivity, competition and investment.",
+          "LPG in one sentence|Liberalisation reduces unnecessary restrictions; privatisation increases private ownership or management; globalisation connects domestic production and markets with the world economy.",
+          "Exam habit|Explain causes before measures. The reforms began in 1991, while demonetisation and GST are later policies studied in the same unit."
+        ]
+      ],
+      [
+        "Liberalisation",
+        [
+          "Industrial reforms|Many licensing requirements were removed and scope for private enterprise widened. Competition and investment could increase, while government retained regulation for public interest.",
+          "Financial reforms|Reforms encouraged greater competition, entry and operational flexibility in banking and financial markets alongside prudential supervision. Liberalisation does not mean no regulation.",
+          "Fiscal and tax reforms|Simplifying taxes and widening compliance aim to improve incentives and revenue. Reducing distortions can support investment, but effects depend on design.",
+          "External sector|Exchange-rate reforms, lower trade barriers and easier foreign investment rules gradually increased international integration. Devaluation in 1991 and later exchange-rate changes were distinct steps."
+        ]
+      ],
+      [
+        "Privatisation and globalisation",
+        [
+          "Privatisation|Transfer of government ownership or control to private parties. Disinvestment means selling government shares and does not necessarily transfer control. Both can raise revenue, but their impacts differ.",
+          "Possible benefits and risks|Private ownership can strengthen incentives and efficiency; selling a public enterprise without sufficient competition can create market power. Strategic or essential services need safeguards.",
+          "Globalisation|Trade, investment, technology and services connect countries. Outsourcing occurs when a firm contracts work to outside providers, often across borders. India developed strengths in software and business services.",
+          "WTO and trade|The World Trade Organization began in 1995 and provides a framework for international trade rules and disputes. Market access can grow, but developing countries also face adjustment and unequal bargaining challenges."
+        ]
+      ],
+      [
+        "Appraisal and later reforms",
+        [
+          "Achievements|Reforms supported foreign investment, services growth, export diversification, competition and access to technology. These are broad developments, not guaranteed effects of every policy.",
+          "Concerns|Agriculture and small firms can face stronger competition. Growth benefits may be uneven and job creation may not keep pace with output. Assess both output and livelihoods.",
+          "Demonetisation|In November 2016, specified old Rs 500 and Rs 1,000 notes ceased to be legal tender subject to notified arrangements. Goals included addressing counterfeit money and unaccounted cash and encouraging formal payments. Cash disruption was a major short-run cost; outcomes are debated.",
+          "GST|Goods and Services Tax was introduced on 1 July 2017. It is a destination-based indirect tax system on supplies, replacing many earlier indirect taxes. Input tax credit can reduce tax-on-tax effects subject to rules. GST has multiple rates and excludes certain items; it is not one uniform tax rate."
+        ]
+      ]
+    ],
+    "qa": [
+      [
+        "Differentiate liberalisation and privatisation.",
+        "Liberalisation changes restrictions on activity; privatisation changes ownership/control. Allowing new firms is liberalisation; transferring government control of an enterprise is privatisation."
+      ],
+      [
+        "Explain why GST can reduce cascading.",
+        "Eligible businesses offset input tax against output tax. Tax is therefore applied more closely to value added rather than repeatedly taxing earlier tax, subject to credit rules."
+      ],
+      [
+        "Evaluate LPG reforms with two benefits and two concerns.",
+        "Benefits: competition and investment can improve technology and output; international integration can expand export opportunities. Concerns: uneven sectoral gains and adjustment pressure on smaller firms and workers."
+      ]
+    ],
+    "mcq": [
+      [
+        "Selling a minority government shareholding is necessarily privatisation.",
+        [
+          "Yes",
+          "Only in banking",
+          "No, it may be disinvestment without control transfer",
+          "Only in agriculture"
+        ],
+        2,
+        "Disinvestment does not always transfer control."
+      ],
+      [
+        "Which was introduced on 1 July 2017?",
+        [
+          "GST",
+          "WTO",
+          "Green Revolution",
+          "IPR 1956"
+        ],
+        0,
+        "GST began in July 2017."
+      ],
+      [
+        "A firm contracts its customer support to another company. This is:",
+        [
+          "Import substitution",
+          "Outsourcing",
+          "Land reform",
+          "Demonetisation"
+        ],
+        1,
+        "Outsourcing contracts work to another provider."
+      ],
+      [
+        "A balanced appraisal of reforms considers:",
+        [
+          "Only stock market prices",
+          "Only imports",
+          "Only profits",
+          "Benefits and adjustment costs"
+        ],
+        3,
+        "Outcomes should be assessed across groups and sectors."
+      ]
+    ],
+    "recall": [
+      "1991: crisis and reform.",
+      "Liberalisation = less unnecessary control.",
+      "Privatisation = private ownership/control; disinvestment can be partial.",
+      "Globalisation = cross-border integration.",
+      "2016 demonetisation; 2017 GST; evaluate intentions and outcomes separately."
+    ]
+  },
+  {
+    "slug": "human-capital-formation-in-india",
+    "title": "Human Capital Formation in India",
+    "unit": 7,
+    "quizIds": [
+      "cbse-12-ied-ch8"
+    ],
+    "pages": [
+      [
+        "People become productive resources",
+        [
+          "Meaning|Human capital is knowledge, skills, health and experience embodied in people. Human capital formation is the process of improving them through investment.",
+          "Physical versus human capital|A machine is physical capital and can be sold separately from its owner. Skills belong to people and cannot be transferred in the same way. Both can raise productivity.",
+          "Example|A mechanic who learns to diagnose faults quickly produces better work with the same tools. Training raises human capital; the diagnostic machine is physical capital.",
+          "Human development|Human development is about people's capabilities, dignity and choices. Human capital treats education and health partly as productive investments. Human development values them even when they do not raise income."
+        ]
+      ],
+      [
+        "Sources of human capital",
+        [
+          "Education|Schooling, vocational learning and higher education improve knowledge, problem-solving and adaptability. Costs include fees, materials and earnings forgone while studying.",
+          "Health|Nutrition, preventive and curative care, sanitation and safe water improve capacity to learn and work. Better health can reduce absence and improve well-being.",
+          "On-the-job training|Firms train workers in specific skills and improved processes. Workers gain experience while firms may gain higher efficiency.",
+          "Migration and information|Moving to better opportunities can raise earnings after costs; information about courses and jobs helps people make better decisions. Migration and information spending can therefore contribute to human capital."
+        ]
+      ],
+      [
+        "Role in economic development",
+        [
+          "Productivity|Educated and healthy workers can produce more or better output and adapt to new technology. Productivity can raise income and resources for further investment.",
+          "Innovation and participation|Skills support research, entrepreneurship and informed participation. Education can improve social awareness and help people make better choices.",
+          "Feedback loop|Human capital can support economic growth, and higher income can finance more education and health. The relationship works both ways.",
+          "Limits|Qualifications alone do not ensure jobs or equal opportunities. Skills must match demand, and access must be fair. Quality matters as much as enrolment."
+        ]
+      ],
+      [
+        "Education in India: progress and gaps",
+        [
+          "Expansion|India expanded schooling, higher education, vocational training and institutional capacity over time. Public investment helps widen access when private markets leave people underserved.",
+          "Why government participates|Education produces benefits beyond the individual, and households may lack funds or reliable information. Public provision and support can reduce barriers.",
+          "Persistent challenges|Unequal access by income, gender, region and disability; gaps in learning quality; shortage of relevant skills; and affordability of higher education require attention.",
+          "Policy approach|Improve foundational learning, teacher support, accessible facilities, affordable education, health and vocational pathways. Assess outcomes, not only spending or enrolment."
+        ]
+      ]
+    ],
+    "qa": [
+      [
+        "Distinguish human capital from human development.",
+        "Human capital focuses on people's productive abilities; human development focuses on widening their choices and well-being. Education and health matter in both approaches but have intrinsic value in human development."
+      ],
+      [
+        "Explain three sources of human capital formation.",
+        "Education improves knowledge; health improves ability to work and learn; on-the-job training raises practical skills. Migration and information can also improve opportunities."
+      ],
+      [
+        "A region opens more schools but learning outcomes remain weak. Explain.",
+        "Enrolment is an input/access measure; skills depend on teaching quality, attendance, resources and inclusion. Policy should check actual learning and barriers."
+      ]
+    ],
+    "mcq": [
+      [
+        "Which is human capital?",
+        [
+          "A factory building",
+          "A worker's training",
+          "A machine",
+          "Inventory"
+        ],
+        1,
+        "Skills embodied in a person are human capital."
+      ],
+      [
+        "Human development considers education:",
+        [
+          "Only if it increases wages",
+          "Only for entrepreneurs",
+          "As intrinsically valuable",
+          "Only as a tax cost"
+        ],
+        2,
+        "Education widens people's capabilities."
+      ],
+      [
+        "A benefit beyond an educated person's private earnings is:",
+        [
+          "Social awareness",
+          "Less information",
+          "Guaranteed unemployment",
+          "Lower literacy"
+        ],
+        0,
+        "Education can have wider social benefits."
+      ],
+      [
+        "Which measure best checks education quality?",
+        [
+          "Number of buildings alone",
+          "Budget alone",
+          "Number enrolled alone",
+          "What students actually learn"
+        ],
+        3,
+        "Learning outcomes assess acquired knowledge and skills."
+      ]
+    ],
+    "recall": [
+      "People become resources through skills and health.",
+      "Education, health, training, migration, information.",
+      "Productivity and growth can reinforce investment.",
+      "Human development is broader than productivity.",
+      "Access, quality and equity all matter."
+    ]
+  },
+  {
+    "slug": "rural-development",
+    "title": "Rural Development",
+    "unit": 7,
+    "quizIds": [
+      "cbse-12-ied-ch9"
+    ],
+    "pages": [
+      [
+        "More than farming",
+        [
+          "Meaning|Rural development improves living conditions and economic opportunities in villages, including farm and non-farm sectors, education, health, sanitation, transport and credit.",
+          "Why it matters|Livelihoods may be seasonal or vulnerable to weather and prices. Better services, jobs and markets can reduce risk and improve incomes.",
+          "Credit need|Farmers need short-term funds for seeds and fertiliser, medium-term funds for animals or equipment, and longer-term funds for land improvements or machinery.",
+          "Formal and informal credit|Banks, cooperative institutions and regional rural banks are institutional sources. Moneylenders, traders and relatives are informal sources. Informal credit may be accessible but costly; conditions differ."
+        ]
+      ],
+      [
+        "Credit and cooperatives",
+        [
+          "NABARD|The National Bank for Agriculture and Rural Development was established in 1982. It supports rural finance and development, including refinancing and strengthening institutions; it is not simply a retail lender to every farmer.",
+          "Cooperatives|Members pool resources and obtain services jointly. Credit cooperatives can provide loans and savings services; marketing cooperatives may help members negotiate and sell together.",
+          "Self-help groups|Members make small regular savings, lend within the group and may link with banks. SHGs can expand access, especially for women; training and responsible lending are important.",
+          "Credit challenges|Collateral barriers, distant bank branches, delays and inadequate records can push borrowers toward costly loans. Timely affordable credit and transparency help."
+        ]
+      ],
+      [
+        "Agricultural marketing",
+        [
+          "Meaning|Marketing includes grading, storage, transport, processing and sales. A farmer's income depends on sale price minus costs, not production alone.",
+          "Problems|Lack of price information, storage or transport can force distress sales. Unfair weighing, weak bargaining power and costly intermediaries may reduce returns.",
+          "Solutions|Regulated markets, transparent price discovery, warehouses, cold chains, grading and cooperative marketing can improve access. Digital markets can help when farmers have connectivity and logistics.",
+          "Cooperative example|Milk producers can pool output, test quality, process and sell jointly. This may reduce individual transaction costs and increase bargaining power, but good governance is essential."
+        ]
+      ],
+      [
+        "Diversification and organic farming",
+        [
+          "Diversification|Shifting into multiple crops or allied/non-farm activities spreads risk and offers income across seasons. Examples: dairy, fisheries, poultry, horticulture, food processing and local services.",
+          "Why diversify?|A farm dependent on one crop faces a price or weather shock. Additional activities can create employment and stabilise income; they also need skills, markets and capital.",
+          "Organic farming|Uses practices such as crop rotation, compost, biological pest control and soil stewardship while limiting synthetic inputs under applicable standards. Certification may be required to market products as certified organic.",
+          "Benefits and limits|Organic practices may improve soil and reduce certain chemical exposures, with potential premiums. Transition yields, pest management, certification, marketing and labour costs can be challenging. It is not automatically higher-profit."
+        ]
+      ]
+    ],
+    "qa": [
+      [
+        "Why is rural credit necessary?",
+        "Farming expenses occur before harvest income. Affordable timely credit helps buy inputs and invest in assets; it can prevent distress borrowing when linked to viable repayment plans."
+      ],
+      [
+        "Explain two benefits of cooperative marketing.",
+        "Pooling output strengthens bargaining power and reduces per-unit transaction costs. Shared storage or processing can reduce post-harvest losses and improve quality."
+      ],
+      [
+        "A farmer adds dairy to seasonal wheat and sells through a cooperative. Identify two strategies.",
+        "Diversification creates an additional income source and spreads seasonal risk; cooperative marketing pools milk sales and may improve market access and price negotiation."
+      ]
+    ],
+    "mcq": [
+      [
+        "Which is an institutional credit source?",
+        [
+          "Moneylender",
+          "Trader's informal loan",
+          "Regional rural bank",
+          "Neighbour"
+        ],
+        2,
+        "Regional rural banks are formal institutions."
+      ],
+      [
+        "Distress sale is most likely when:",
+        [
+          "Storage and cash are limited",
+          "Farmers have ample storage",
+          "Prices are guaranteed in all markets",
+          "Transport is free"
+        ],
+        0,
+        "Immediate cash needs and lack of storage force early sales."
+      ],
+      [
+        "Dairy added to crop farming is:",
+        [
+          "Demonetisation",
+          "Diversification",
+          "Import substitution",
+          "Disinvestment"
+        ],
+        1,
+        "It creates another livelihood activity."
+      ],
+      [
+        "Organic farming always guarantees higher profit.",
+        [
+          "True",
+          "True in all seasons",
+          "True with no certification costs",
+          "False"
+        ],
+        3,
+        "Yields, prices and costs determine profit."
+      ]
+    ],
+    "recall": [
+      "Rural development includes non-farm livelihoods and basic services.",
+      "Credit: affordable, timely and responsible.",
+      "Cooperatives and SHGs pool resources.",
+      "Marketing: storage, transport, information, fair price discovery.",
+      "Diversification spreads risk; organic farming has trade-offs."
+    ]
+  },
+  {
+    "slug": "employment-growth-informalisation",
+    "title": "Employment: Growth and Informalisation",
+    "unit": 7,
+    "quizIds": [
+      "cbse-12-ied-ch10"
+    ],
+    "pages": [
+      [
+        "Who is a worker?",
+        [
+          "Economic activity|Work produces goods or services for economic gain or contributes to production, including unpaid family help in a household enterprise. Everyday unpaid domestic chores are generally outside the standard employment measure.",
+          "Workforce and labour force|Workforce = employed people. Labour force = employed plus unemployed people seeking or available for work under the survey definition. Not everyone outside work is unemployed.",
+          "Worker-population ratio (WPR)|WPR = workers / population x 100 for the stated age group and reference period. Labour force participation rate (LFPR) = labour force / population x 100.",
+          "Worked example|Of 200 people in a defined group, 100 work and 20 are unemployed in the labour force. WPR = 50%; LFPR = 60%; unemployment rate = 20/120 x 100 = 16.7%."
+        ]
+      ],
+      [
+        "Employment categories and sector changes",
+        [
+          "Self-employed|People operate their own enterprise or work in a household enterprise. Income and risk vary; some earn well while others face insecurity.",
+          "Regular wage/salaried|People receive wages or salary on a regular basis, though job benefits may vary. Regular does not automatically mean formal employment.",
+          "Casual wage labour|Workers are hired on an occasional, daily or short-term basis. Employment and income may be uncertain.",
+          "Structural shift|As an economy develops, workers may move from agriculture toward industry and services. Output can grow faster than jobs, so a lower agricultural output share does not prove the same decline in agricultural employment."
+        ]
+      ],
+      [
+        "Informalisation and jobless growth",
+        [
+          "Organised and unorganised sectors|Organised establishments generally operate within defined institutional rules. Unorganised units are often small and less formally regulated. Formal/informal employment refers to job protections and conditions; a worker in an organised firm may still lack benefits.",
+          "Informal employment|Jobs may lack secure contracts, paid leave, social insurance or reliable wage protection. Many self-employed and casual workers face vulnerability; not all informal work is identical.",
+          "Jobless growth|Output grows substantially without a corresponding increase in employment. Capital-intensive technology, changing sector composition or skill mismatch can contribute.",
+          "Exam comparison|Casualisation means a rising share of casual work; informalisation means work increasingly lacks formal protections. Neither is the same as unemployment."
+        ]
+      ],
+      [
+        "Unemployment and policy",
+        [
+          "Types|Open unemployment: willing and available people cannot find work. Seasonal unemployment: work disappears in part of the year. Disguised unemployment: some workers can be removed without a fall in output, often illustrated by family farms.",
+          "Example|Six people work on a farm but four could produce the same output with existing resources. The two additional workers illustrate disguised unemployment under the stated assumptions.",
+          "Public policy|Rural public works such as MGNREGA, skill training, infrastructure, labour-intensive enterprises, credit for viable small firms and better job matching can support employment.",
+          "Evaluate outcomes|Track jobs, wages, hours, security and inclusion, not GDP alone. Compare indicators only for the same survey method, age group and period; differing definitions change rates."
+        ]
+      ]
+    ],
+    "qa": [
+      [
+        "Calculate WPR and unemployment rate from population 500, employed 240, unemployed 60.",
+        "WPR = 240/500 x 100 = 48%. Labour force = 300. Unemployment rate = 60/300 x 100 = 20%."
+      ],
+      [
+        "Distinguish disguised and seasonal unemployment.",
+        "Disguised unemployment: some workers add no extra output in the stated situation. Seasonal unemployment: people cannot find work during certain months."
+      ],
+      [
+        "GDP rises quickly but jobs rise slowly. What does it show and suggest?",
+        "It illustrates jobless or employment-poor growth. Encourage labour-intensive activities, relevant training and conditions that support job creation and protection."
+      ]
+    ],
+    "mcq": [
+      [
+        "Unemployment rate uses which denominator?",
+        [
+          "Total population",
+          "Labour force",
+          "Employed workers only",
+          "GDP"
+        ],
+        1,
+        "The unemployed are measured as a share of the labour force."
+      ],
+      [
+        "Additional farm workers add no output. This illustrates:",
+        [
+          "Seasonal unemployment",
+          "Full employment",
+          "Disguised unemployment",
+          "Formal employment"
+        ],
+        2,
+        "Their marginal contribution is zero in the example."
+      ],
+      [
+        "A regular employee without protection may be:",
+        [
+          "Informally employed",
+          "Automatically formally employed",
+          "Not a worker",
+          "Always unemployed"
+        ],
+        0,
+        "Contract and social protection matter."
+      ],
+      [
+        "Jobless growth means:",
+        [
+          "Output falls always",
+          "Employment grows faster than output",
+          "No people work",
+          "Output grows without comparable job growth"
+        ],
+        3,
+        "Growth in production does not automatically produce equal employment gains."
+      ]
+    ],
+    "recall": [
+      "Workforce = employed; labour force = employed + unemployed.",
+      "WPR uses population; unemployment rate uses labour force.",
+      "Self-employed, regular salaried, casual.",
+      "Informal work can lack protection; jobless growth is about output versus jobs.",
+      "Policy should address quantity and quality of work."
+    ]
+  },
+  {
+    "slug": "environment-and-sustainable-development",
+    "title": "Environment and Sustainable Development",
+    "unit": 7,
+    "quizIds": [
+      "cbse-12-ied-ch12"
+    ],
+    "pages": [
+      [
+        "Environment and the economy",
+        [
+          "Functions|The environment supplies resources, supports life, absorbs waste within limits and provides recreation and aesthetic services. Economic activity depends on these functions.",
+          "Renewable and non-renewable resources|Forests and water can renew under suitable conditions but can be depleted by excessive use. Coal and petroleum form over geological time and are finite on human timescales.",
+          "Carrying capacity|Ecological systems have limits to resource use and waste absorption. If extraction exceeds regeneration or waste exceeds absorption, environmental damage can accumulate.",
+          "External costs|A polluting factory may impose health and clean-up costs on others that are not fully included in market prices. These external costs matter for development."
+        ]
+      ],
+      [
+        "Economic development and environmental pressure",
+        [
+          "Resource depletion|Growing production raises demand for energy, land, minerals and water. Efficient use and recycling can reduce pressure per unit of output.",
+          "Air and water pollution|Transport, industry, burning fuels, untreated waste and sewage can damage air and water. Health harm and lost productivity are economic costs as well as environmental concerns.",
+          "Land degradation|Soil erosion, deforestation and poorly managed irrigation reduce productive capacity. The loss can affect farmers and future food security.",
+          "Global warming|Human activities increase greenhouse gas concentrations, trapping additional heat. Warming changes climate risks, including heat extremes, sea-level rise and rainfall patterns. It is distinct from stratospheric ozone depletion."
+        ]
+      ],
+      [
+        "What sustainable development means",
+        [
+          "Definition|Development should improve present living conditions while preserving the resources and opportunities future generations need. It combines economic, social and environmental goals.",
+          "Intergenerational equity|Today's use of resources should not unfairly reduce future people's opportunities. For example, pumping groundwater faster than recharge transfers costs to future users.",
+          "Inclusive development|People need jobs, education, housing, energy and health. Sustainable transition should also protect low-income households and workers facing adjustment.",
+          "Growth versus sustainability|Growth measures output; sustainability asks whether improvements are durable and whether environmental costs are accounted for. Growth and conservation can complement each other with suitable technology and policy."
+        ]
+      ],
+      [
+        "Strategies and practical applications",
+        [
+          "Cleaner energy and transport|Solar and wind power can reduce reliance on fossil fuels; energy efficiency and public transport can lower emissions. Land, grid and storage impacts still need management.",
+          "Waste and water|Segregation, recycling, composting, wastewater treatment, rainwater harvesting and efficient irrigation reduce resource demand and pollution.",
+          "Sustainable farming|Crop rotation, composting, integrated pest management and soil conservation can maintain productivity and biodiversity. Outcomes depend on local conditions.",
+          "Policy instruments|Pollution standards, incentives for cleaner production, monitoring, public investment and awareness can change incentives. Effective enforcement and fair transition support are essential."
+        ]
+      ]
+    ],
+    "qa": [
+      [
+        "Explain carrying capacity using a village pond.",
+        "A pond can absorb only a limited amount of waste and regenerate water at a limited rate. If pollution or extraction exceeds these limits, its quality and availability decline."
+      ],
+      [
+        "Distinguish global warming and ozone depletion.",
+        "Warming results mainly from increased greenhouse gases and heat trapping. Ozone depletion reduces stratospheric protection from ultraviolet radiation; they are different processes."
+      ],
+      [
+        "A town replaces diesel buses with cleaner public transport and treats sewage. Explain two benefits.",
+        "Cleaner transport can reduce local air pollution and emissions. Sewage treatment reduces water pollution and associated health costs; both support sustainable development."
+      ]
+    ],
+    "mcq": [
+      [
+        "A renewable resource can be depleted if:",
+        [
+          "Use exceeds regeneration",
+          "It always renews instantly",
+          "It is never used",
+          "Prices fall only"
+        ],
+        0,
+        "Renewability depends on sustainable extraction."
+      ],
+      [
+        "Which is a negative externality?",
+        [
+          "A worker's salary",
+          "A factory's pollution harming neighbours",
+          "A student's exam result",
+          "A firm's purchase invoice"
+        ],
+        1,
+        "Others bear costs not fully reflected in the price."
+      ],
+      [
+        "Sustainability concerns:",
+        [
+          "Only current output",
+          "Only forests",
+          "Present and future needs",
+          "Only government revenue"
+        ],
+        2,
+        "Intergenerational well-being is central."
+      ],
+      [
+        "Which strategy directly reduces water extraction pressure?",
+        [
+          "More leakage",
+          "Untreated sewage",
+          "Wasteful irrigation",
+          "Efficient irrigation"
+        ],
+        3,
+        "Efficiency reduces water needed for output."
+      ]
+    ],
+    "recall": [
+      "Environment supplies, absorbs, supports and enriches life.",
+      "Resource use and waste must stay within ecological limits.",
+      "Global warming is caused by increased heat-trapping gases.",
+      "Sustainable development considers future generations.",
+      "Cleaner energy, conservation, waste treatment and fair policies."
+    ]
+  },
+  {
+    "slug": "comparative-development-india-china-pakistan",
+    "title": "Comparative Development: India, China and Pakistan",
+    "unit": 8,
+    "quizIds": [
+      "cbse-12-ied-ch13"
+    ],
+    "pages": [
+      [
+        "Different starting paths",
+        [
+          "India|After independence in 1947, India chose a mixed economy and national planning; the First Five Year Plan began in 1951. Major liberalising reforms began in 1991.",
+          "Pakistan|Pakistan became independent in 1947 and adopted planning in the 1950s. Its development combined private enterprise and changing public-sector roles; economic reforms accelerated in the late 1980s.",
+          "China|The People's Republic of China was founded in 1949. Early planning involved state-led industrialisation and collective agriculture. Market-oriented reforms began in 1978 and developed gradually.",
+          "Why compare?|Similar development challenges can lead to different policies, growth paths and social outcomes. Compare across time and avoid attributing all outcomes to one policy."
+        ]
+      ],
+      [
+        "China and Pakistan: policy experiences",
+        [
+          "China before reforms|The Great Leap Forward began in 1958, pursuing rapid industrialisation and collective production; severe disruption and famine followed. Later reforms changed agricultural incentives and opened selected areas to trade and investment.",
+          "China after 1978|Household-level agricultural incentives, special economic zones, export manufacturing and gradual market opening helped transform production. Social investments also mattered; environmental and demographic challenges remain.",
+          "Pakistan|Periods of growth benefited from agriculture, industry, remittances and external support. Political instability, fiscal and external pressures and uneven human development complicated sustained progress.",
+          "India|India's services sector expanded strongly, while industrial and agricultural employment transitions were uneven. Democratic institutions, public investment, reforms and private entrepreneurship shaped development."
+        ]
+      ],
+      [
+        "Compare population, growth and sectors",
+        [
+          "Population|Population size affects market scale and service needs; growth rate affects future demand for jobs and schools. Age structure and density matter separately. China had a one-child policy historically, later relaxed and replaced; do not describe it as current.",
+          "Economic growth|Compare real GDP growth over the same years. A country may grow rapidly from a small base yet have lower income per person. Per capita income divides income by population.",
+          "Sectoral development|Agriculture, industry and services contribute differently to GDP and employment. China's transformation relied strongly on manufacturing; India's growth has been strongly services-led; Pakistan also has substantial agricultural and service activity.",
+          "How to read data|Check whether the table shows output share or employment share, current or constant prices, and the reference year. Percentage points are not the same as percent changes."
+        ]
+      ],
+      [
+        "Human development and data interpretation",
+        [
+          "HDI|The Human Development Index combines measures of health (life expectancy), education (schooling) and living standards (GNI per person in purchasing-power terms). Higher values generally indicate stronger attainment across these dimensions.",
+          "Historical comparison|UNDP Human Development Report 2025, using 2023 data: China 0.797, India 0.685, Pakistan 0.544. These are dated observations from the same report, not current ranks or forecasts.",
+          "What the data mean|In that comparison, China had a higher aggregate HDI than India and Pakistan. The index is not a complete measure of inequality, freedoms, environmental sustainability or every person's situation.",
+          "Answer-writing approach|Choose a common indicator and year, state the comparison clearly, give a plausible explanation grounded in policy/context, and add a limitation. Avoid stereotypes and unsupported claims."
+        ]
+      ]
+    ],
+    "qa": [
+      [
+        "Why is GDP alone insufficient to compare countries?",
+        "Total GDP does not account for differences in population or distribution. Per capita measures and indicators of health, education and inequality give a fuller picture."
+      ],
+      [
+        "Compare the reform timelines of China and India.",
+        "China began gradual market-oriented reforms in 1978, including agricultural reforms and special economic zones. India undertook major liberalising reforms in 1991 after a macroeconomic crisis."
+      ],
+      [
+        "Using 2023 HDI values 0.797, 0.685 and 0.544, compare China, India and Pakistan.",
+        "China had the highest, India was next and Pakistan had the lowest among these three in UNDP's 2025 report. HDI combines health, education and income; it does not fully capture inequality or freedoms."
+      ]
+    ],
+    "mcq": [
+      [
+        "China's market-oriented reforms began in:",
+        [
+          "1947",
+          "1978",
+          "1991",
+          "2017"
+        ],
+        1,
+        "The reform period began in 1978."
+      ],
+      [
+        "Which is not a direct HDI dimension?",
+        [
+          "Health",
+          "Education",
+          "Military expenditure",
+          "Living standards"
+        ],
+        2,
+        "HDI uses health, education and income measures."
+      ],
+      [
+        "For a fair GDP growth comparison use:",
+        [
+          "Same period and real growth measure",
+          "Different periods at random",
+          "Only nominal GDP",
+          "Only population"
+        ],
+        0,
+        "Comparable periods and definitions matter."
+      ],
+      [
+        "A high services output share implies:",
+        [
+          "Every worker is in services",
+          "No agriculture",
+          "No manufacturing",
+          "Not necessarily an equally high services employment share"
+        ],
+        3,
+        "GDP and employment shares measure different things."
+      ]
+    ],
+    "recall": [
+      "India: planning from 1951; major reforms in 1991.",
+      "China: PRC 1949; reforms from 1978.",
+      "Pakistan: planning and changing public/private roles.",
+      "Compare growth, population, output and work by sector.",
+      "HDI measures health, education and income; cite year and source."
+    ]
+  }
+]
