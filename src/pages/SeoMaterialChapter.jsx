@@ -79,6 +79,7 @@ export default function SeoMaterialChapter() {
     material.class_level === 11 && material.hubId?.includes("micro")
       ? quizPageById[`cbse-11-micro-ch${material.chapterNumber}`]
       : null;
+  const relatedQuizPages = material.quizIds?.length ? material.quizIds.map(id => quizPageById[id]).filter(Boolean) : quizPage ? [quizPage] : [];
   const hub = hubByPath[material.hub_path];
   const siblings = getHubMaterials(material.hubId);
   const currentIndex = siblings.findIndex((item) => item.id === material.id);
@@ -423,12 +424,12 @@ export default function SeoMaterialChapter() {
               </ol>
             </section>
 
-            {quizPage && (
+            {relatedQuizPages.length > 0 && (
               <section className="card-paper p-6">
                 <h2 className="text-2xl mb-3">Practise this chapter</h2>
-                <Link to={quizPage.path} className="btn-primary inline-flex">
-                  {quizPage.title} — start free
-                </Link>
+                <div className="flex flex-wrap gap-3">
+                  {relatedQuizPages.map(page => <Link key={page.id} to={page.path} className="btn-primary inline-flex">{page.title} — start free</Link>)}
+                </div>
               </section>
             )}
             {chapterPractice.length > 0 && (

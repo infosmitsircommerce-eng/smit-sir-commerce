@@ -13,7 +13,7 @@ const publicNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials].map(it
   return {
     id: `note:${item.id}`,
     kind: 'Notes',
-    title: isCbse12BstQuick ? `${item.title} · FREE Quick Notes` : item.title,
+    title: isCbse12BstQuick ? `${item.title} · FREE Quick Notes` : item.hubId === 'class-12-indian-economic-development' ? `IED · ${item.title}` : item.hubId === 'class-12-macroeconomics' ? `Macroeconomics · ${item.title}` : item.title,
     board: item.board || 'CBSE',
     classLevel: Number(item.class ?? item.class_level),
     subject: item.subject,

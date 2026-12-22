@@ -33,7 +33,17 @@ export const seoHubs = [
     seoTitle: 'Free CBSE Class 12 Macroeconomics Notes PDF',
     description: 'View and download free CBSE Class 12 Macroeconomics chapter-wise notes PDFs prepared for concept clarity and board exam revision.',
     intro: 'Start CBSE Class 12 Macroeconomics with clear, exam-focused notes. Start with the introduction, then revise all five CBSE Macroeconomics syllabus units using compact, free notes with examples and practice.',
-  },
+  },  {
+  "id": "class-12-indian-economic-development",
+  "path": "/cbse/class-12/indian-economic-development-notes",
+  "classLevel": 12,
+  "subject": "Economics",
+  "subjectSlug": "indian-economic-development",
+  "label": "Class 12 Indian Economic Development",
+  "seoTitle": "Free CBSE Class 12 Indian Economic Development Notes PDF",
+  "description": "Free CBSE Class 12 Indian Economic Development chapter-wise PDF notes, aligned to the 2026-27 syllabus, with explanations, MCQs and written practice.",
+  "intro": "Revise all eight topic-based chapters in Part B of CBSE Class 12 Economics (2026-27): Units 6–8, worth 40 marks. These original, concise revision notes use simple English, examples, exam questions, answer explanations and quick checklists. Open or download every PDF free, without signing in."
+},
 ];
 
 const hubById = Object.fromEntries(seoHubs.map((hub) => [hub.id, hub]));
@@ -55,6 +65,7 @@ function makeMaterial({
   gscIntro,
   updated = '2026-08-31',
   quizId,
+  quizIds,
   unit,
   questions,
   mcqs,
@@ -64,7 +75,9 @@ function makeMaterial({
     ? 'Business Studies'
     : hub.subjectSlug === 'microeconomics'
       ? 'Microeconomics'
-      : 'Macroeconomics';
+      : hub.subjectSlug === 'indian-economic-development'
+        ? 'Indian Economic Development'
+        : 'Macroeconomics';
   const seoPath = `/cbse/class-${hub.classLevel}/${hub.subjectSlug}/${slug}-notes`;
   return {
     id: `${hubId}-chapter-${String(chapterNumber).padStart(2, '0')}`,
@@ -95,6 +108,7 @@ function makeMaterial({
     gscIntro,
     updated,
     quizId,
+    quizIds,
     unit,
     questions,
     mcqs,
@@ -625,6 +639,722 @@ export const seoMaterials = [
     keyTopics: ['Equilibrium price and quantity', 'Excess demand and excess supply', 'Effects of changes in demand', 'Effects of changes in supply', 'Price ceiling and price floor'],
     examFocus: ['Show adjustment from disequilibrium to equilibrium.', 'Use diagrams to analyse shifts one at a time.', 'Explain binding price controls and their likely market effects.'],
   }),
+  makeMaterial({
+  "hubId": "class-12-indian-economic-development",
+  "chapterNumber": 1,
+  "unit": 6,
+  "slug": "indian-economy-on-the-eve-of-independence",
+  "chapter": "Indian Economy on the Eve of Independence",
+  "pages": 6,
+  "fileUrl": "/materials/class-12/economics/ied-chapter-01-indian-economy-on-the-eve-of-independence.pdf",
+  "seoTitle": "Class 12 Indian Economy on the Eve of Independence Notes PDF",
+  "summary": "Learn how colonial priorities shaped Indian agriculture, industry, trade, demography and infrastructure before independence.",
+  "keyTopics": [
+    "The economy India inherited",
+    "Agriculture and industry",
+    "Trade, population and work",
+    "Infrastructure and the development challenge"
+  ],
+  "examFocus": [
+    "Colonial priorities shaped production and trade.",
+    "Farming: low productivity and weak land incentives.",
+    "Industry: handicraft decline and narrow modern base.",
+    "Demography: poor health, education and sanitation.",
+    "Infrastructure existed but priorities and access were uneven."
+  ],
+  "updated": "2026-12-22",
+  "quizId": "cbse-12-ied-ch1",
+  "quizIds": [
+    "cbse-12-ied-ch1"
+  ],
+  "questions": [
+    {
+      "question": "Why was agriculture stagnant?",
+      "answer": "Insecure tenure and extraction weakened investment incentives; limited irrigation, technology and credit restricted productivity. Commercial crops did not automatically improve food supply or farm incomes."
+    },
+    {
+      "question": "Explain two features of colonial trade.",
+      "answer": "Exports concentrated on raw materials and primary products, while imported manufactured goods competed with domestic producers. Export surplus could finance external colonial payments instead of domestic development."
+    },
+    {
+      "question": "Case: a railway takes cotton to a port but nearby villages lack health facilities. What does this show?",
+      "answer": "Transport investment could serve extraction and trade without broad investment in social infrastructure. Railways could still help later market integration; state both sides."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Which feature best explains low farm productivity?",
+      "options": [
+        "Widespread modern irrigation",
+        "Secure tenure everywhere",
+        "Limited investment and technology",
+        "Universal mechanisation"
+      ],
+      "answer": 2,
+      "explanation": "Limited investment and technology reduced output per worker."
+    },
+    {
+      "question": "Occupational structure measures:",
+      "options": [
+        "Distribution of workers across sectors",
+        "Only total exports",
+        "The price level",
+        "Government receipts"
+      ],
+      "answer": 0,
+      "explanation": "It shows the shares of people working in different sectors."
+    },
+    {
+      "question": "An export surplus under colonial rule necessarily raised Indian welfare.",
+      "options": [
+        "Always true",
+        "True only for cotton",
+        "Cannot be judged from exports alone",
+        "True whenever imports fall"
+      ],
+      "answer": 2,
+      "explanation": "Trade revenue may not benefit domestic households."
+    },
+    {
+      "question": "A consequence of weak industrial capacity was:",
+      "options": [
+        "More diverse factory jobs everywhere",
+        "Limited non-farm employment",
+        "Zero imports",
+        "Universal literacy"
+      ],
+      "answer": 1,
+      "explanation": "A narrow industrial base limited alternative livelihoods."
+    }
+  ]
+}),
+  makeMaterial({
+  "hubId": "class-12-indian-economic-development",
+  "chapterNumber": 2,
+  "unit": 6,
+  "slug": "indian-economy-1950-1990",
+  "chapter": "Indian Economy 1950-1990",
+  "pages": 7,
+  "fileUrl": "/materials/class-12/economics/ied-chapter-02-indian-economy-1950-1990.pdf",
+  "seoTitle": "Class 12 Indian Economy 1950-1990 Notes PDF",
+  "summary": "Understand the five-year plan goals, land reforms, Green Revolution, industrial policies and import substitution in India’s mixed economy.",
+  "keyTopics": [
+    "Planning and the mixed economy",
+    "Agriculture: institutional reform",
+    "Green Revolution: results and limitations",
+    "Industry: IPR 1956 and small enterprises",
+    "Trade policy and overall assessment"
+  ],
+  "examFocus": [
+    "Mixed economy = state and private enterprise.",
+    "Four goals: growth, modernisation, self-reliance, equity.",
+    "Land reforms change rights; Green Revolution changes production methods.",
+    "IPR 1956 and SSI shaped industrial development.",
+    "Import substitution protects locally produced goods; long protection has costs."
+  ],
+  "updated": "2026-12-22",
+  "quizId": "cbse-12-ied-ch2",
+  "quizIds": [
+    "cbse-12-ied-ch2",
+    "cbse-12-ied-ch3",
+    "cbse-12-ied-ch4",
+    "cbse-12-ied-ch5"
+  ],
+  "questions": [
+    {
+      "question": "State the four common goals of planning.",
+      "answer": "Growth: expand production; modernisation: improve technology and institutions; self-reliance: reduce excessive foreign dependence; equity: distribute opportunities and benefits more fairly."
+    },
+    {
+      "question": "Explain two successes and two limitations of the Green Revolution.",
+      "answer": "Higher yields and improved food security were successes. Unequal access to resources and environmental stress were limitations. Explain the mechanism for each."
+    },
+    {
+      "question": "Why was import substitution used, and what was its drawback?",
+      "answer": "Protection helped domestic infant industries build capacity and conserve foreign exchange. If protection continued too long, weak competition could reduce efficiency and raise costs."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Which goal addresses fair distribution?",
+      "options": [
+        "Equity",
+        "Growth",
+        "Modernisation",
+        "Import substitution"
+      ],
+      "answer": 0,
+      "explanation": "Equity concerns distribution and opportunity."
+    },
+    {
+      "question": "The Green Revolution depended most directly on:",
+      "options": [
+        "Seeds alone",
+        "A package of inputs and irrigation",
+        "Removing all farm credit",
+        "Import quotas alone"
+      ],
+      "answer": 1,
+      "explanation": "High-yield seeds need complementary inputs."
+    },
+    {
+      "question": "Which tool directly limits the quantity imported?",
+      "options": [
+        "Subsidy",
+        "Income tax",
+        "Quota",
+        "Dividend"
+      ],
+      "answer": 2,
+      "explanation": "A quota restricts physical quantity."
+    },
+    {
+      "question": "Under IPR 1956, Schedule A primarily concerned:",
+      "options": [
+        "Only household firms",
+        "No state role",
+        "All foreign trade",
+        "State responsibility"
+      ],
+      "answer": 3,
+      "explanation": "Schedule A assigned primary responsibility to the state."
+    }
+  ]
+}),
+  makeMaterial({
+  "hubId": "class-12-indian-economic-development",
+  "chapterNumber": 3,
+  "unit": 6,
+  "slug": "liberalisation-privatisation-globalisation",
+  "chapter": "Liberalisation, Privatisation and Globalisation",
+  "pages": 6,
+  "fileUrl": "/materials/class-12/economics/ied-chapter-03-liberalisation-privatisation-globalisation.pdf",
+  "seoTitle": "Class 12 Liberalisation, Privatisation and Globalisation Notes PDF",
+  "summary": "Understand the 1991 reforms, their achievements and limitations, and the aims and effects of demonetisation and GST.",
+  "keyTopics": [
+    "Why reforms became necessary",
+    "Liberalisation",
+    "Privatisation and globalisation",
+    "Appraisal and later reforms"
+  ],
+  "examFocus": [
+    "1991: crisis and reform.",
+    "Liberalisation = less unnecessary control.",
+    "Privatisation = private ownership/control; disinvestment can be partial.",
+    "Globalisation = cross-border integration.",
+    "2016 demonetisation; 2017 GST; evaluate intentions and outcomes separately."
+  ],
+  "updated": "2026-12-22",
+  "quizId": "cbse-12-ied-ch6",
+  "quizIds": [
+    "cbse-12-ied-ch6"
+  ],
+  "questions": [
+    {
+      "question": "Differentiate liberalisation and privatisation.",
+      "answer": "Liberalisation changes restrictions on activity; privatisation changes ownership/control. Allowing new firms is liberalisation; transferring government control of an enterprise is privatisation."
+    },
+    {
+      "question": "Explain why GST can reduce cascading.",
+      "answer": "Eligible businesses offset input tax against output tax. Tax is therefore applied more closely to value added rather than repeatedly taxing earlier tax, subject to credit rules."
+    },
+    {
+      "question": "Evaluate LPG reforms with two benefits and two concerns.",
+      "answer": "Benefits: competition and investment can improve technology and output; international integration can expand export opportunities. Concerns: uneven sectoral gains and adjustment pressure on smaller firms and workers."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Selling a minority government shareholding is necessarily privatisation.",
+      "options": [
+        "Yes",
+        "Only in banking",
+        "No, it may be disinvestment without control transfer",
+        "Only in agriculture"
+      ],
+      "answer": 2,
+      "explanation": "Disinvestment does not always transfer control."
+    },
+    {
+      "question": "Which was introduced on 1 July 2017?",
+      "options": [
+        "GST",
+        "WTO",
+        "Green Revolution",
+        "IPR 1956"
+      ],
+      "answer": 0,
+      "explanation": "GST began in July 2017."
+    },
+    {
+      "question": "A firm contracts its customer support to another company. This is:",
+      "options": [
+        "Import substitution",
+        "Outsourcing",
+        "Land reform",
+        "Demonetisation"
+      ],
+      "answer": 1,
+      "explanation": "Outsourcing contracts work to another provider."
+    },
+    {
+      "question": "A balanced appraisal of reforms considers:",
+      "options": [
+        "Only stock market prices",
+        "Only imports",
+        "Only profits",
+        "Benefits and adjustment costs"
+      ],
+      "answer": 3,
+      "explanation": "Outcomes should be assessed across groups and sectors."
+    }
+  ]
+}),
+  makeMaterial({
+  "hubId": "class-12-indian-economic-development",
+  "chapterNumber": 4,
+  "unit": 7,
+  "slug": "human-capital-formation-in-india",
+  "chapter": "Human Capital Formation in India",
+  "pages": 6,
+  "fileUrl": "/materials/class-12/economics/ied-chapter-04-human-capital-formation-in-india.pdf",
+  "seoTitle": "Class 12 Human Capital Formation in India Notes PDF",
+  "summary": "Connect education, health, training and human capital formation to productivity, economic growth and human development.",
+  "keyTopics": [
+    "People become productive resources",
+    "Sources of human capital",
+    "Role in economic development",
+    "Education in India: progress and gaps"
+  ],
+  "examFocus": [
+    "People become resources through skills and health.",
+    "Education, health, training, migration, information.",
+    "Productivity and growth can reinforce investment.",
+    "Human development is broader than productivity.",
+    "Access, quality and equity all matter."
+  ],
+  "updated": "2026-12-22",
+  "quizId": "cbse-12-ied-ch8",
+  "quizIds": [
+    "cbse-12-ied-ch8"
+  ],
+  "questions": [
+    {
+      "question": "Distinguish human capital from human development.",
+      "answer": "Human capital focuses on people's productive abilities; human development focuses on widening their choices and well-being. Education and health matter in both approaches but have intrinsic value in human development."
+    },
+    {
+      "question": "Explain three sources of human capital formation.",
+      "answer": "Education improves knowledge; health improves ability to work and learn; on-the-job training raises practical skills. Migration and information can also improve opportunities."
+    },
+    {
+      "question": "A region opens more schools but learning outcomes remain weak. Explain.",
+      "answer": "Enrolment is an input/access measure; skills depend on teaching quality, attendance, resources and inclusion. Policy should check actual learning and barriers."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Which is human capital?",
+      "options": [
+        "A factory building",
+        "A worker's training",
+        "A machine",
+        "Inventory"
+      ],
+      "answer": 1,
+      "explanation": "Skills embodied in a person are human capital."
+    },
+    {
+      "question": "Human development considers education:",
+      "options": [
+        "Only if it increases wages",
+        "Only for entrepreneurs",
+        "As intrinsically valuable",
+        "Only as a tax cost"
+      ],
+      "answer": 2,
+      "explanation": "Education widens people's capabilities."
+    },
+    {
+      "question": "A benefit beyond an educated person's private earnings is:",
+      "options": [
+        "Social awareness",
+        "Less information",
+        "Guaranteed unemployment",
+        "Lower literacy"
+      ],
+      "answer": 0,
+      "explanation": "Education can have wider social benefits."
+    },
+    {
+      "question": "Which measure best checks education quality?",
+      "options": [
+        "Number of buildings alone",
+        "Budget alone",
+        "Number enrolled alone",
+        "What students actually learn"
+      ],
+      "answer": 3,
+      "explanation": "Learning outcomes assess acquired knowledge and skills."
+    }
+  ]
+}),
+  makeMaterial({
+  "hubId": "class-12-indian-economic-development",
+  "chapterNumber": 5,
+  "unit": 7,
+  "slug": "rural-development",
+  "chapter": "Rural Development",
+  "pages": 6,
+  "fileUrl": "/materials/class-12/economics/ied-chapter-05-rural-development.pdf",
+  "seoTitle": "Class 12 Rural Development Notes PDF",
+  "summary": "Explore rural credit, cooperatives, agricultural marketing, diversification and organic farming with practical examples.",
+  "keyTopics": [
+    "More than farming",
+    "Credit and cooperatives",
+    "Agricultural marketing",
+    "Diversification and organic farming"
+  ],
+  "examFocus": [
+    "Rural development includes non-farm livelihoods and basic services.",
+    "Credit: affordable, timely and responsible.",
+    "Cooperatives and SHGs pool resources.",
+    "Marketing: storage, transport, information, fair price discovery.",
+    "Diversification spreads risk; organic farming has trade-offs."
+  ],
+  "updated": "2026-12-22",
+  "quizId": "cbse-12-ied-ch9",
+  "quizIds": [
+    "cbse-12-ied-ch9"
+  ],
+  "questions": [
+    {
+      "question": "Why is rural credit necessary?",
+      "answer": "Farming expenses occur before harvest income. Affordable timely credit helps buy inputs and invest in assets; it can prevent distress borrowing when linked to viable repayment plans."
+    },
+    {
+      "question": "Explain two benefits of cooperative marketing.",
+      "answer": "Pooling output strengthens bargaining power and reduces per-unit transaction costs. Shared storage or processing can reduce post-harvest losses and improve quality."
+    },
+    {
+      "question": "A farmer adds dairy to seasonal wheat and sells through a cooperative. Identify two strategies.",
+      "answer": "Diversification creates an additional income source and spreads seasonal risk; cooperative marketing pools milk sales and may improve market access and price negotiation."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Which is an institutional credit source?",
+      "options": [
+        "Moneylender",
+        "Trader's informal loan",
+        "Regional rural bank",
+        "Neighbour"
+      ],
+      "answer": 2,
+      "explanation": "Regional rural banks are formal institutions."
+    },
+    {
+      "question": "Distress sale is most likely when:",
+      "options": [
+        "Storage and cash are limited",
+        "Farmers have ample storage",
+        "Prices are guaranteed in all markets",
+        "Transport is free"
+      ],
+      "answer": 0,
+      "explanation": "Immediate cash needs and lack of storage force early sales."
+    },
+    {
+      "question": "Dairy added to crop farming is:",
+      "options": [
+        "Demonetisation",
+        "Diversification",
+        "Import substitution",
+        "Disinvestment"
+      ],
+      "answer": 1,
+      "explanation": "It creates another livelihood activity."
+    },
+    {
+      "question": "Organic farming always guarantees higher profit.",
+      "options": [
+        "True",
+        "True in all seasons",
+        "True with no certification costs",
+        "False"
+      ],
+      "answer": 3,
+      "explanation": "Yields, prices and costs determine profit."
+    }
+  ]
+}),
+  makeMaterial({
+  "hubId": "class-12-indian-economic-development",
+  "chapterNumber": 6,
+  "unit": 7,
+  "slug": "employment-growth-informalisation",
+  "chapter": "Employment: Growth and Informalisation",
+  "pages": 6,
+  "fileUrl": "/materials/class-12/economics/ied-chapter-06-employment-growth-informalisation.pdf",
+  "seoTitle": "Class 12 Employment: Growth and Informalisation Notes PDF",
+  "summary": "Understand the workforce, labour force, employment categories, jobless growth, informalisation, unemployment and policy.",
+  "keyTopics": [
+    "Who is a worker?",
+    "Employment categories and sector changes",
+    "Informalisation and jobless growth",
+    "Unemployment and policy"
+  ],
+  "examFocus": [
+    "Workforce = employed; labour force = employed + unemployed.",
+    "WPR uses population; unemployment rate uses labour force.",
+    "Self-employed, regular salaried, casual.",
+    "Informal work can lack protection; jobless growth is about output versus jobs.",
+    "Policy should address quantity and quality of work."
+  ],
+  "updated": "2026-12-22",
+  "quizId": "cbse-12-ied-ch10",
+  "quizIds": [
+    "cbse-12-ied-ch10"
+  ],
+  "questions": [
+    {
+      "question": "Calculate WPR and unemployment rate from population 500, employed 240, unemployed 60.",
+      "answer": "WPR = 240/500 x 100 = 48%. Labour force = 300. Unemployment rate = 60/300 x 100 = 20%."
+    },
+    {
+      "question": "Distinguish disguised and seasonal unemployment.",
+      "answer": "Disguised unemployment: some workers add no extra output in the stated situation. Seasonal unemployment: people cannot find work during certain months."
+    },
+    {
+      "question": "GDP rises quickly but jobs rise slowly. What does it show and suggest?",
+      "answer": "It illustrates jobless or employment-poor growth. Encourage labour-intensive activities, relevant training and conditions that support job creation and protection."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Unemployment rate uses which denominator?",
+      "options": [
+        "Total population",
+        "Labour force",
+        "Employed workers only",
+        "GDP"
+      ],
+      "answer": 1,
+      "explanation": "The unemployed are measured as a share of the labour force."
+    },
+    {
+      "question": "Additional farm workers add no output. This illustrates:",
+      "options": [
+        "Seasonal unemployment",
+        "Full employment",
+        "Disguised unemployment",
+        "Formal employment"
+      ],
+      "answer": 2,
+      "explanation": "Their marginal contribution is zero in the example."
+    },
+    {
+      "question": "A regular employee without protection may be:",
+      "options": [
+        "Informally employed",
+        "Automatically formally employed",
+        "Not a worker",
+        "Always unemployed"
+      ],
+      "answer": 0,
+      "explanation": "Contract and social protection matter."
+    },
+    {
+      "question": "Jobless growth means:",
+      "options": [
+        "Output falls always",
+        "Employment grows faster than output",
+        "No people work",
+        "Output grows without comparable job growth"
+      ],
+      "answer": 3,
+      "explanation": "Growth in production does not automatically produce equal employment gains."
+    }
+  ]
+}),
+  makeMaterial({
+  "hubId": "class-12-indian-economic-development",
+  "chapterNumber": 7,
+  "unit": 7,
+  "slug": "environment-and-sustainable-development",
+  "chapter": "Environment and Sustainable Development",
+  "pages": 6,
+  "fileUrl": "/materials/class-12/economics/ied-chapter-07-environment-and-sustainable-development.pdf",
+  "seoTitle": "Class 12 Environment and Sustainable Development Notes PDF",
+  "summary": "Connect economic activity to environmental pressure and learn practical strategies for sustainable development.",
+  "keyTopics": [
+    "Environment and the economy",
+    "Economic development and environmental pressure",
+    "What sustainable development means",
+    "Strategies and practical applications"
+  ],
+  "examFocus": [
+    "Environment supplies, absorbs, supports and enriches life.",
+    "Resource use and waste must stay within ecological limits.",
+    "Global warming is caused by increased heat-trapping gases.",
+    "Sustainable development considers future generations.",
+    "Cleaner energy, conservation, waste treatment and fair policies."
+  ],
+  "updated": "2026-12-22",
+  "quizId": "cbse-12-ied-ch12",
+  "quizIds": [
+    "cbse-12-ied-ch12"
+  ],
+  "questions": [
+    {
+      "question": "Explain carrying capacity using a village pond.",
+      "answer": "A pond can absorb only a limited amount of waste and regenerate water at a limited rate. If pollution or extraction exceeds these limits, its quality and availability decline."
+    },
+    {
+      "question": "Distinguish global warming and ozone depletion.",
+      "answer": "Warming results mainly from increased greenhouse gases and heat trapping. Ozone depletion reduces stratospheric protection from ultraviolet radiation; they are different processes."
+    },
+    {
+      "question": "A town replaces diesel buses with cleaner public transport and treats sewage. Explain two benefits.",
+      "answer": "Cleaner transport can reduce local air pollution and emissions. Sewage treatment reduces water pollution and associated health costs; both support sustainable development."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "A renewable resource can be depleted if:",
+      "options": [
+        "Use exceeds regeneration",
+        "It always renews instantly",
+        "It is never used",
+        "Prices fall only"
+      ],
+      "answer": 0,
+      "explanation": "Renewability depends on sustainable extraction."
+    },
+    {
+      "question": "Which is a negative externality?",
+      "options": [
+        "A worker's salary",
+        "A factory's pollution harming neighbours",
+        "A student's exam result",
+        "A firm's purchase invoice"
+      ],
+      "answer": 1,
+      "explanation": "Others bear costs not fully reflected in the price."
+    },
+    {
+      "question": "Sustainability concerns:",
+      "options": [
+        "Only current output",
+        "Only forests",
+        "Present and future needs",
+        "Only government revenue"
+      ],
+      "answer": 2,
+      "explanation": "Intergenerational well-being is central."
+    },
+    {
+      "question": "Which strategy directly reduces water extraction pressure?",
+      "options": [
+        "More leakage",
+        "Untreated sewage",
+        "Wasteful irrigation",
+        "Efficient irrigation"
+      ],
+      "answer": 3,
+      "explanation": "Efficiency reduces water needed for output."
+    }
+  ]
+}),
+  makeMaterial({
+  "hubId": "class-12-indian-economic-development",
+  "chapterNumber": 8,
+  "unit": 8,
+  "slug": "comparative-development-india-china-pakistan",
+  "chapter": "Comparative Development: India, China and Pakistan",
+  "pages": 6,
+  "fileUrl": "/materials/class-12/economics/ied-chapter-08-comparative-development-india-china-pakistan.pdf",
+  "seoTitle": "Class 12 Comparative Development: India, China and Pakistan Notes PDF",
+  "summary": "Compare development paths, demographic indicators, economic growth, sectoral changes and human development in India, China and Pakistan.",
+  "keyTopics": [
+    "Different starting paths",
+    "China and Pakistan: policy experiences",
+    "Compare population, growth and sectors",
+    "Human development and data interpretation"
+  ],
+  "examFocus": [
+    "India: planning from 1951; major reforms in 1991.",
+    "China: PRC 1949; reforms from 1978.",
+    "Pakistan: planning and changing public/private roles.",
+    "Compare growth, population, output and work by sector.",
+    "HDI measures health, education and income; cite year and source."
+  ],
+  "updated": "2026-12-22",
+  "quizId": "cbse-12-ied-ch13",
+  "quizIds": [
+    "cbse-12-ied-ch13"
+  ],
+  "questions": [
+    {
+      "question": "Why is GDP alone insufficient to compare countries?",
+      "answer": "Total GDP does not account for differences in population or distribution. Per capita measures and indicators of health, education and inequality give a fuller picture."
+    },
+    {
+      "question": "Compare the reform timelines of China and India.",
+      "answer": "China began gradual market-oriented reforms in 1978, including agricultural reforms and special economic zones. India undertook major liberalising reforms in 1991 after a macroeconomic crisis."
+    },
+    {
+      "question": "Using 2023 HDI values 0.797, 0.685 and 0.544, compare China, India and Pakistan.",
+      "answer": "China had the highest, India was next and Pakistan had the lowest among these three in UNDP's 2025 report. HDI combines health, education and income; it does not fully capture inequality or freedoms."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "China's market-oriented reforms began in:",
+      "options": [
+        "1947",
+        "1978",
+        "1991",
+        "2017"
+      ],
+      "answer": 1,
+      "explanation": "The reform period began in 1978."
+    },
+    {
+      "question": "Which is not a direct HDI dimension?",
+      "options": [
+        "Health",
+        "Education",
+        "Military expenditure",
+        "Living standards"
+      ],
+      "answer": 2,
+      "explanation": "HDI uses health, education and income measures."
+    },
+    {
+      "question": "For a fair GDP growth comparison use:",
+      "options": [
+        "Same period and real growth measure",
+        "Different periods at random",
+        "Only nominal GDP",
+        "Only population"
+      ],
+      "answer": 0,
+      "explanation": "Comparable periods and definitions matter."
+    },
+    {
+      "question": "A high services output share implies:",
+      "options": [
+        "Every worker is in services",
+        "No agriculture",
+        "No manufacturing",
+        "Not necessarily an equally high services employment share"
+      ],
+      "answer": 3,
+      "explanation": "GDP and employment shares measure different things."
+    }
+  ]
+}),
 ];
 
 export const materialByPath = Object.fromEntries(seoMaterials.map((material) => [material.seo_path, material]));

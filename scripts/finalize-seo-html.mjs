@@ -112,6 +112,7 @@ const AUTHORITY_CLUSTERS = [
     title: 'Continue your Class 12 Economics learning path',
     links: [
       ['/cbse/class-12/macroeconomics-notes', 'Class 12 Macroeconomics notes'],
+      ['/cbse/class-12/indian-economic-development-notes', 'Class 12 Indian Economic Development notes'],
       ['/cbse/class-12/economics-revision-guide', 'Class 12 Economics revision guide'],
       ['/tools/topics/national-income-gdp', 'National Income and GDP calculator toolkit'],
       ['/tools/topics/income-determination', 'Income Determination calculator toolkit'],
@@ -136,6 +137,7 @@ const AUTHORITY_CLUSTERS = [
       ['/cbse/class-12/business-studies-notes', 'Class 12 Business Studies notes'],
       ['/cbse/class-11/microeconomics-notes', 'Class 11 Microeconomics notes'],
       ['/cbse/class-12/macroeconomics-notes', 'Class 12 Macroeconomics notes'],
+      ['/cbse/class-12/indian-economic-development-notes', 'Class 12 Indian Economic Development notes'],
       ['/cbse-practice', 'Chapter-wise Commerce practice'],
       ['/tools', 'Free Commerce calculators'],
     ],

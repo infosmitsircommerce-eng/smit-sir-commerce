@@ -4,6 +4,7 @@ import SEO from '../components/ui/SEO';
 import { getHubMaterials, getHubStructuredData, hubByPath, seoHubs } from '../data/seoMaterials';
 
 const guideByHub = {
+  'class-12-indian-economic-development': ['/cbse/class-12/economics-revision-guide', 'Class 12 Economics Revision Guide'],
   'class-12-business-studies': ['/cbse/class-12/business-studies-important-questions', 'Class 12 BST Important Questions'],
   'class-11-microeconomics': ['/cbse/class-11/economics-numericals', 'Class 11 Economics Numericals'],
   'class-12-macroeconomics': ['/cbse/class-12/economics-revision-guide', 'Class 12 Economics Revision Guide'],

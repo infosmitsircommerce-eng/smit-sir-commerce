@@ -80,6 +80,7 @@ export default function StudyMaterial() {
               <div className="ssc-library-hero-actions">
                 <a href="#chapter-finder" className="btn-primary"><Search className="w-4 h-4" /> Find my chapter</a>
                 <Link to="/cbse/class-12/macroeconomics-notes" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> CBSE 12 Macroeconomics</Link>
+                <Link to="/cbse/class-12/indian-economic-development-notes" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> CBSE 12 Indian Economic Development</Link>
                 <Link to="/cbse/class-11/microeconomics-notes" className="btn-outline-ink"><FileText className="w-4 h-4" /> CBSE 11 Microeconomics</Link>
                 <Link to="/cbse/class-12/business-studies-notes" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> CBSE 12 Business Studies</Link>
                 <a href="/net-gset-commerce" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> NET/GSET {netGsetFreePdfCount} PDFs</a>

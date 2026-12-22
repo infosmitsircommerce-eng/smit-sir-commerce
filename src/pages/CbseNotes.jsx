@@ -25,7 +25,7 @@ const faqItems = [
   },
   {
     question: 'Which Class 12 Commerce notes are available?',
-    answer: 'The Class 12 collection includes Business Studies notes and Macroeconomics notes. The library is organised by subject and chapter so students can open the exact topic they need.',
+    answer: 'The Class 12 collection includes Business Studies, Macroeconomics and Indian Economic Development notes. The library is organised by subject and chapter so students can open the exact topic they need.',
   },
   {
     question: 'Can I download the CBSE notes PDF?',
@@ -55,6 +55,7 @@ const structuredData = {
         'Business Studies notes',
         'Microeconomics notes',
         'Macroeconomics notes',
+        'Indian Economic Development notes',
       ],
     },
     {
@@ -175,7 +176,7 @@ export default function CbseNotes() {
             <div>
               <h3 className="text-xl font-semibold" style={{ color: 'var(--ink)' }}>CBSE Class 12 Commerce notes</h3>
               <p className="mt-3 text-sm leading-7" style={{ color: 'var(--muted)' }}>
-                Class 12 students can revise Business Studies chapter by chapter and use the available Macroeconomics notes for concept clarity. The subject hubs keep every PDF connected to the exact chapter it belongs to.
+                Class 12 students can revise Business Studies chapter by chapter and use the Macroeconomics and Indian Economic Development notes for concept clarity. The subject hubs keep every PDF connected to the exact chapter it belongs to.
               </p>
               <div className="flex flex-wrap gap-4 mt-4">
                 <Link to="/cbse/class-12/business-studies-notes" className="font-semibold text-sm inline-flex items-center gap-1" style={{ color: 'var(--gold)' }}>
@@ -183,6 +184,9 @@ export default function CbseNotes() {
                 </Link>
                 <Link to="/cbse/class-12/macroeconomics-notes" className="font-semibold text-sm inline-flex items-center gap-1" style={{ color: 'var(--gold)' }}>
                   Macroeconomics notes <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link to="/cbse/class-12/indian-economic-development-notes" className="font-semibold text-sm inline-flex items-center gap-1" style={{ color: 'var(--gold)' }}>
+                  Indian Economic Development notes <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
