@@ -32,7 +32,7 @@ export const seoHubs = [
     label: 'Class 12 Macroeconomics',
     seoTitle: 'Free CBSE Class 12 Macroeconomics Notes PDF',
     description: 'View and download free CBSE Class 12 Macroeconomics chapter-wise notes PDFs prepared for concept clarity and board exam revision.',
-    intro: 'Start CBSE Class 12 Macroeconomics with clear, exam-focused notes. This collection will expand chapter by chapter as new material is published, while every available PDF remains free to view and download.',
+    intro: 'Start CBSE Class 12 Macroeconomics with clear, exam-focused notes. Start with the introduction, then revise all five CBSE Macroeconomics syllabus units using compact, free notes with examples and practice.',
   },
 ];
 
@@ -54,6 +54,10 @@ function makeMaterial({
   gscH1,
   gscIntro,
   updated = '2026-08-31',
+  quizId,
+  unit,
+  questions,
+  mcqs,
 }) {
   const hub = hubById[hubId];
   const subjectKeyword = hub.subjectSlug === 'business-studies'
@@ -90,6 +94,10 @@ function makeMaterial({
     gscH1,
     gscIntro,
     updated,
+    quizId,
+    unit,
+    questions,
+    mcqs,
   };
 }
 
@@ -103,6 +111,298 @@ export const seoMaterials = [
     keyTopics: ['Meaning and scope of macroeconomics', 'Difference between microeconomics and macroeconomics', 'Major sectors of an economy', 'Basic macroeconomic variables and aggregates'],
     examFocus: ['Use economy-wide examples when defining macroeconomics.', 'Learn the micro versus macro distinction with suitable examples.', 'Connect households, firms, government and the external sector through a circular-flow view.'],
   }),
+
+  makeMaterial({
+  "hubId": "class-12-macroeconomics",
+  "chapterNumber": 2,
+  "unit": 1,
+  "slug": "national-income-and-related-aggregates",
+  "chapter": "National Income and Related Aggregates",
+  "pages": 4,
+  "fileUrl": "/materials/class-12/economics/unit-01-national-income-and-related-aggregates.pdf",
+  "seoTitle": "Class 12 National Income and Related Aggregates Notes PDF",
+  "summary": "Understand final and intermediate goods, income flows, the three national income methods, GDP conversions and the GDP deflator through simple worked examples.",
+  "keyTopics": [
+    "Stocks, flows, goods and investment",
+    "Circular flow and three methods",
+    "GDP, GNP, NDP and NNP conversions",
+    "Real GDP, GDP deflator and welfare"
+  ],
+  "examFocus": [
+    "Avoid double counting intermediate goods.",
+    "Subtract depreciation and net indirect taxes; add NFIA with its sign.",
+    "Show each conversion step in numericals."
+  ],
+  "updated": "2026-12-22",
+  "quizId": "cbse-12-macro-national-income",
+  "questions": [
+    {
+      "question": "What is value added?",
+      "answer": "It is output value minus intermediate consumption. For sales/output of Rs 250 and intermediate inputs of Rs 180, value added is Rs 70."
+    },
+    {
+      "question": "How do you convert GDP at market price to national income?",
+      "answer": "Subtract depreciation and net indirect taxes, then add NFIA. A negative NFIA reduces the result."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Which is a stock?",
+      "options": [
+        "Annual income",
+        "Monthly spending",
+        "Bank balance on 31 March",
+        "Yearly investment"
+      ],
+      "answer": 2,
+      "explanation": "A bank balance on one date is a stock."
+    },
+    {
+      "question": "GDP MP = 1000, depreciation = 80, NIT = 100, NFIA = -20. Find NNP FC.",
+      "options": [
+        "800",
+        "840",
+        "1000",
+        "1200"
+      ],
+      "answer": 0,
+      "explanation": "1000 - 80 - 100 - 20 = 800."
+    }
+  ]
+}),
+  makeMaterial({
+  "hubId": "class-12-macroeconomics",
+  "chapterNumber": 3,
+  "unit": 2,
+  "slug": "money-and-banking",
+  "chapter": "Money and Banking",
+  "pages": 4,
+  "fileUrl": "/materials/class-12/economics/unit-02-money-and-banking.pdf",
+  "seoTitle": "Class 12 Money and Banking Notes PDF",
+  "summary": "Learn the functions of money, the money supply measure, deposit creation and the main central bank credit-control tools with classroom examples.",
+  "keyTopics": [
+    "Functions of money and money supply",
+    "Deposit multiplier",
+    "Central bank roles",
+    "CRR, SLR, repo, reverse repo and open market operations"
+  ],
+  "examFocus": [
+    "Distinguish the reserve ratio from the multiplier.",
+    "State the assumptions of the simple deposit model.",
+    "Explain how tighter or easier credit affects spending."
+  ],
+  "updated": "2026-12-22",
+  "quizId": "cbse-12-macro-money-banking",
+  "questions": [
+    {
+      "question": "Why is money useful in exchange?",
+      "answer": "Money removes the need for both traders to want what the other offers at the same time."
+    },
+    {
+      "question": "Find the maximum total deposits from Rs 1,000 with a 20% reserve ratio.",
+      "answer": "The simple multiplier is 1/0.20 = 5, so total deposits are Rs 5,000; additional deposits are Rs 4,000."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "How does an RBI purchase of securities generally affect liquidity?",
+      "options": [
+        "Absorbs it",
+        "Injects it",
+        "Has no effect by definition",
+        "Changes every banknote"
+      ],
+      "answer": 1,
+      "explanation": "An open market purchase pays money into the banking system."
+    },
+    {
+      "question": "If the reserve ratio is 25%, what is the simple multiplier?",
+      "options": [
+        "2",
+        "2.5",
+        "4",
+        "25"
+      ],
+      "answer": 2,
+      "explanation": "1 / 0.25 = 4 under the simplified assumptions."
+    }
+  ]
+}),
+  makeMaterial({
+  "hubId": "class-12-macroeconomics",
+  "chapterNumber": 4,
+  "unit": 3,
+  "slug": "determination-of-income-and-employment",
+  "chapter": "Determination of Income and Employment",
+  "pages": 4,
+  "fileUrl": "/materials/class-12/economics/unit-03-determination-of-income-and-employment.pdf",
+  "seoTitle": "Class 12 Determination of Income and Employment Notes PDF",
+  "summary": "Connect consumption, saving, planned aggregate demand and equilibrium output. Practise multiplier numericals and explain excess and deficient demand.",
+  "keyTopics": [
+    "AD, consumption and saving",
+    "APC, APS, MPC and MPS",
+    "Equilibrium output",
+    "Investment multiplier and demand gaps"
+  ],
+  "examFocus": [
+    "Use marginal rather than average propensity in the multiplier.",
+    "Solve Y = C + I step by step.",
+    "Match demand gaps with appropriate policy directions."
+  ],
+  "updated": "2026-12-22",
+  "quizId": "cbse-12-macro-income-employment",
+  "questions": [
+    {
+      "question": "How do you find equilibrium income if C = 100 + 0.8Y and I = 60?",
+      "answer": "Y = 160 + 0.8Y, hence 0.2Y = 160 and Y = 800."
+    },
+    {
+      "question": "What is deficient demand?",
+      "answer": "Planned demand at full-employment output falls short of that output; firms may cut production and employment."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "If MPC = 0.75, what is the multiplier?",
+      "options": [
+        "0.25",
+        "1.33",
+        "3",
+        "4"
+      ],
+      "answer": 3,
+      "explanation": "MPS = 0.25, so k = 1/0.25 = 4."
+    },
+    {
+      "question": "Which measure can correct deficient demand in the simple model?",
+      "options": [
+        "Reduce government spending",
+        "Increase government spending",
+        "Raise all taxes",
+        "Tighten credit"
+      ],
+      "answer": 1,
+      "explanation": "Higher government spending increases aggregate demand."
+    }
+  ]
+}),
+  makeMaterial({
+  "hubId": "class-12-macroeconomics",
+  "chapterNumber": 5,
+  "unit": 4,
+  "slug": "government-budget-and-the-economy",
+  "chapter": "Government Budget and the Economy",
+  "pages": 4,
+  "fileUrl": "/materials/class-12/economics/unit-04-government-budget-and-the-economy.pdf",
+  "seoTitle": "Class 12 Government Budget and the Economy Notes PDF",
+  "summary": "Classify receipts and expenditure by their effect on assets and liabilities. Understand budget objectives and calculate revenue, fiscal and primary deficits.",
+  "keyTopics": [
+    "Government budget objectives",
+    "Revenue and capital receipts",
+    "Revenue and capital expenditure",
+    "Revenue, fiscal and primary deficits"
+  ],
+  "examFocus": [
+    "Do not count borrowing as non-debt receipts.",
+    "Separate interest from principal repayment.",
+    "Write the formula before substituting figures."
+  ],
+  "updated": "2026-12-22",
+  "quizId": "cbse-12-macro-government-budget",
+  "questions": [
+    {
+      "question": "Why is loan recovery a capital receipt?",
+      "answer": "It reduces the government's financial assets, rather than creating revenue."
+    },
+    {
+      "question": "What is primary deficit if fiscal deficit is 200 and interest payments are 60?",
+      "answer": "Primary deficit = fiscal deficit minus interest payments = 140."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Which is capital expenditure?",
+      "options": [
+        "Teacher salary",
+        "Pension",
+        "Interest payment",
+        "Building a public road"
+      ],
+      "answer": 3,
+      "explanation": "A road creates a government asset."
+    },
+    {
+      "question": "Which receipt is excluded when calculating fiscal deficit?",
+      "options": [
+        "Tax",
+        "Fees",
+        "Borrowing",
+        "Loan recovery"
+      ],
+      "answer": 2,
+      "explanation": "Fiscal deficit measures financing requirements, so borrowings are excluded from receipts."
+    }
+  ]
+}),
+  makeMaterial({
+  "hubId": "class-12-macroeconomics",
+  "chapterNumber": 6,
+  "unit": 5,
+  "slug": "balance-of-payments",
+  "chapter": "Balance of Payments and Foreign Exchange",
+  "pages": 4,
+  "fileUrl": "/materials/class-12/economics/unit-05-balance-of-payments.pdf",
+  "seoTitle": "Class 12 Balance of Payments and Foreign Exchange Notes PDF",
+  "summary": "Learn current and capital account transactions, the difference between a trade balance and BoP, exchange rate determination, and fixed, flexible and managed floating rates.",
+  "keyTopics": [
+    "Current and capital accounts",
+    "Trade balance and BoP financing",
+    "Exchange rate demand and supply",
+    "Fixed, flexible and managed floating rates"
+  ],
+  "examFocus": [
+    "Distinguish the goods trade balance from current account balance.",
+    "State the currency quotation before interpreting appreciation.",
+    "Separate depreciation from official devaluation."
+  ],
+  "updated": "2026-12-22",
+  "quizId": "cbse-12-macro-bop",
+  "questions": [
+    {
+      "question": "What happens when the dollar rate rises from Rs 80 to Rs 84?",
+      "answer": "A dollar costs more rupees, so the rupee has depreciated in a flexible rate system."
+    },
+    {
+      "question": "Can a country have a trade deficit and a current account surplus?",
+      "answer": "Yes. Net services, income and transfers may more than offset the goods trade deficit."
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "Which is generally a current account credit?",
+      "options": [
+        "Goods imported",
+        "Foreign loan repayment",
+        "Goods exported",
+        "Purchase of foreign shares"
+      ],
+      "answer": 2,
+      "explanation": "Exports of goods are current account credits."
+    },
+    {
+      "question": "With supply unchanged, greater demand for dollars tends to do what?",
+      "options": [
+        "Lower rupees per dollar",
+        "Raise rupees per dollar",
+        "Fix the exchange rate",
+        "Remove all imports"
+      ],
+      "answer": 1,
+      "explanation": "Higher demand raises the price of dollars in the simple flexible market."
+    }
+  ]
+}),
+
 
   makeMaterial({
     hubId: 'class-12-business-studies', chapterNumber: 1,
@@ -337,6 +637,7 @@ export function getHubMaterials(hubId) {
 }
 
 export function getImportantQuestions(material) {
+  if (material.questions?.length) return material.questions;
   return material.keyTopics.slice(0, 4).map((topic, index) => ({
     question: `What should students explain about ${topic}?`,
     answer: `${topic} is an important part of ${material.chapter}. Begin with its meaning, explain the main elements or relationship clearly, and support the answer with an example, schedule or diagram wherever the chapter requires it. ${material.examFocus[index % material.examFocus.length]}`,
@@ -344,6 +645,7 @@ export function getImportantQuestions(material) {
 }
 
 export function getChapterMcqs(material) {
+  if (material.mcqs?.length) return material.mcqs;
   const sameSubjectSiblings = getHubMaterials(material.hubId).filter((item) => item.id !== material.id);
   const distractorPool = sameSubjectSiblings.length >= 3
     ? sameSubjectSiblings

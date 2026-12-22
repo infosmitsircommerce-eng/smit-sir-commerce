@@ -1,5 +1,6 @@
 import SEO from '../components/ui/SEO';
-import { Mail, MapPin, ArrowRight, ShieldCheck, CheckCircle2, BookOpenCheck } from 'lucide-react';
+import { whatsappEnquiryUrl, trackWhatsAppEnquiry } from '../components/ui/WhatsAppButton';
+import { MessageCircle, Mail, MapPin, ArrowRight, ShieldCheck, CheckCircle2, BookOpenCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import LeadCaptureForm from '../components/leads/LeadCaptureForm';
 import { localTuitionService } from '../data/localTuitionService';
@@ -94,6 +95,8 @@ export default function Contact() {
               <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'var(--gold-bg)' }}><Mail className="w-5 h-5" style={{ color: 'var(--gold)' }} /></div>
               <div><div className="font-semibold" style={{ color: 'var(--ink)' }}>Email</div><div className="text-sm break-all" style={{ color: 'var(--gold)' }}>infosmitsircommerce@gmail.com</div><div className="text-xs mt-0.5" style={{ color: 'var(--subtle)' }}>For written questions and support</div></div>
             </a>
+
+            <a href={whatsappEnquiryUrl} target="_blank" rel="noopener noreferrer" data-ssc-contact-tracked="true" onClick={() => trackWhatsAppEnquiry('contact-page', '/contact')} className="card-paper flex items-start gap-4 p-4"><div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: '#E5F4ED', color: '#087C49' }}><MessageCircle className="w-5 h-5" /></div><div><div className="font-semibold" style={{ color: 'var(--ink)' }}>Chat on WhatsApp</div><div className="text-sm" style={{ color: 'var(--muted)' }}>Ask about classes, notes or a demo</div></div></a>
 
             <Link to="/commerce-coaching-mehsana" className="card-paper flex items-start gap-4 p-4 group">
               <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'var(--bg-ivory)', border: '1px solid var(--border)' }}><MapPin className="w-5 h-5" style={{ color: 'var(--muted)' }} /></div>

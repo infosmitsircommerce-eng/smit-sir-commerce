@@ -6,7 +6,7 @@ export const quizDiscovery = verifiedQuizPacks.filter(p => ['CBSE', 'GSEB'].incl
   const gseb = pack.board === 'GSEB';
   const notes = gseb
     ? gsebMaterials.find(m => m.board === pack.board && m.class_level === pack.classLevel && m.subject === pack.subject && m.chapterNumber === pack.chapterNumber)
-    : pack.classLevel === 11 ? seoMaterials.find(m => m.hubId?.includes('micro') && m.chapterNumber === Number(pack.id.match(/ch(\d+)$/)?.[1])) : undefined;
+    : pack.classLevel === 11 ? seoMaterials.find(m => m.hubId?.includes('micro') && m.chapterNumber === Number(pack.id.match(/ch(\d+)$/)?.[1])) : seoMaterials.find(m => m.quizId === pack.id);
   const freeLevelLabel = gseb ? 'Medium' : 'Moderate';
   const params = new URLSearchParams({board: pack.board, class: String(pack.classLevel), subject: pack.subject, pack: pack.id});
   return {

@@ -79,9 +79,9 @@ export default function StudyMaterial() {
               <p>Choose your board, class and subject. Only matching chapters appear, so your notes are always a few taps away.</p>
               <div className="ssc-library-hero-actions">
                 <a href="#chapter-finder" className="btn-primary"><Search className="w-4 h-4" /> Find my chapter</a>
-                <Link to="/study-material?board=CBSE&class=12&subject=Accountancy#chapter-finder" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> CBSE 12 Accounts</Link>
-                <Link to="/study-material?board=GSEB&class=12&subject=CCSP#chapter-finder" className="btn-outline-ink"><FileText className="w-4 h-4" /> GSEB 12 CCSP</Link>
-                <Link to="/gseb-class-11-accountancy-notes" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> GSEB 11 Accounts</Link>
+                <Link to="/cbse/class-12/macroeconomics-notes" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> CBSE 12 Macroeconomics</Link>
+                <Link to="/cbse/class-11/microeconomics-notes" className="btn-outline-ink"><FileText className="w-4 h-4" /> CBSE 11 Microeconomics</Link>
+                <Link to="/cbse/class-12/business-studies-notes" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> CBSE 12 Business Studies</Link>
                 <a href="/net-gset-commerce" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> NET/GSET {netGsetFreePdfCount} PDFs</a>
               </div>
             </div>
@@ -106,9 +106,12 @@ export default function StudyMaterial() {
       </header>
 
       <main className="page-container ssc-library-main">
+        <section id="chapter-finder" className="ssc-library-finder-wrap">
+          <StudyAccessFinder defaultKind="Notes" pdfOnly={downloadsOnly} />
+        </section>
         <section className="ssc-free-catalog" aria-labelledby="free-library-heading">
           <div className="ssc-free-catalog-intro">
-            <div><span className="eyebrow">CLASS 11–12 FREE NOTES — OPEN ACCESS</span><h2 id="free-library-heading">See every school-level free resource before choosing.</h2><p>The {freeNotes.length} Class 11–12 resources below are listed by board, class and subject. For competitive exams, the separate NET/GSET Commerce library contains {netGsetFreePdfCount} free detailed PDFs across all 10 units.</p></div>
+            <div><span className="eyebrow">CLASS 11–12 FREE NOTES — OPEN ACCESS</span><h2 id="free-library-heading">Browse all free notes by subject.</h2><p>The {freeNotes.length} Class 11–12 resources below are listed by board, class and subject. For competitive exams, the separate NET/GSET Commerce library contains {netGsetFreePdfCount} free detailed PDFs across all 10 units.</p></div>
             <span className="ssc-free-total"><strong>{freeNotes.length}</strong> Class 11–12 free resources</span>
           </div>
           <div className="ssc-free-boards">
@@ -122,7 +125,7 @@ export default function StudyMaterial() {
                       {classGroup.subjects.map((subject) => (
                         <article key={subject.subject} className="ssc-free-subject">
                           <header><div><h5>{subject.subject}</h5><p>{subject.items.length} free chapter resource{subject.items.length === 1 ? '' : 's'}</p></div><span>FREE</span></header>
-                          <div>{subject.items.map((item, index) => <FreeNoteLink key={item.id} item={item} number={index + 1} />)}</div>
+                          <details className="mt-3"><summary className="cursor-pointer rounded-lg px-3 py-3 text-sm font-semibold" style={{ color: 'var(--ink)', background: 'var(--bg-ivory)' }}>Show {subject.items.length} chapters</summary><div>{subject.items.map((item, index) => <FreeNoteLink key={item.id} item={item} number={index + 1} />)}</div></details>
                         </article>
                       ))}
                     </div>
@@ -139,9 +142,7 @@ export default function StudyMaterial() {
           ))}
         </ol>
 
-        <section id="chapter-finder" className="ssc-library-finder-wrap">
-          <StudyAccessFinder defaultKind="Notes" pdfOnly={downloadsOnly} />
-        </section>
+
 
         <section className="ssc-library-next" aria-labelledby="after-notes-heading">
           <div><span className="eyebrow">AFTER YOUR NOTES</span><h2 id="after-notes-heading">Learn, practise, then test yourself.</h2></div>

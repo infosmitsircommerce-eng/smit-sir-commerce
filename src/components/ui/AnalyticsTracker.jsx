@@ -96,6 +96,7 @@ export default function AnalyticsTracker() {
       }
 
       if (href.includes('wa.me/')) {
+        if (link.dataset.sscContactTracked === 'true') return;
         emit('contact_click', { channel: 'whatsapp', from });
         if (isMehsanaLanding(from)) emit('local_contact_click', { channel: 'whatsapp', from });
         if (from === '/premium') emit('premium_help_click', { channel: 'whatsapp', from });

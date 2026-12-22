@@ -75,7 +75,7 @@ export default function SeoMaterialChapter() {
   const material = materialByPath[pathname.replace(/\/$/, "")];
   if (!material) return <ChapterNotFound pathname={pathname} />;
 
-  const quizPage =
+  const quizPage = material.quizId ? quizPageById[material.quizId] :
     material.class_level === 11 && material.hubId?.includes("micro")
       ? quizPageById[`cbse-11-micro-ch${material.chapterNumber}`]
       : null;
