@@ -21,7 +21,8 @@ export default function Admissions2027() {
   const source = touch?.source || "Direct";
   const event = (name) => { void trackEvent(name, {campaign:"admissions-2027-28",source,utmSource:touch?.utmSource || "",placement:"admissions-page"}); };
   useEffect(() => { if (!viewed.current) { viewed.current = true; event("admissions_campaign_view"); } }, []);
-  return <main style={{background:"#f7f6f1",color:"#193d36"}} className="min-h-screen">
+  return <main style={{background:"#f7f6f1",color:"#193d36"}} className="min-h-screen ssc-admissions">
+    <style>{`.ssc-admissions p { color: #49615a; } .ssc-admissions .input-field { background: #fff; color: #193d36; border: 1px solid #aabdb5; } .ssc-admissions .input-field::placeholder { color: #62756d; opacity: 1; } .ssc-admissions .input-field:focus { outline: 2px solid #13795b; outline-offset: 1px; }`}</style>
     <SEO title={TITLE} description={DESCRIPTION} path={PATH} structuredData={schema}/>
     <section className="page-container py-10 lg:py-16">
       <nav className="text-sm mb-6"><Link to="/">Home</Link> / <Link to="/commerce-coaching-mehsana">Mehsana tuition</Link> / Admissions</nav>
@@ -29,7 +30,7 @@ export default function Admissions2027() {
         <div>
           <p className="uppercase tracking-widest text-xs font-bold mb-4" style={{color:"#13795b"}}>2027–28 academic session · Mehsana</p>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight" style={{fontFamily:"var(--font-serif)",color:"#193d36"}}>Commerce made simple.</h1>
-          <p className="mt-5 text-xl leading-relaxed">Offline tuition enquiries for Class 11 &amp; 12 — Economics and Business Studies with Smit Sir.</p>
+          <p className="mt-5 text-xl leading-relaxed" style={{color:"#193d36"}}>Offline tuition enquiries for Class 11 &amp; 12 — Economics and Business Studies with Smit Sir.</p>
           <p className="mt-3 leading-7" style={{color:"#51655e"}}>Moving from Class 10 into Commerce, or preparing for Class 12? Start with a free demo and discuss your preferred batch, board and learning needs. No payment or commitment to enquire.</p>
           <div className="flex flex-wrap gap-3 mt-6">
             <a href="#admission-enquiry" className="btn-primary inline-flex gap-2 items-center" onClick={()=>event("admissions_demo_click")}>Request free demo <ArrowRight size={18}/></a>
@@ -38,7 +39,7 @@ export default function Admissions2027() {
           <div className="grid sm:grid-cols-2 gap-3 mt-8">
             {["Simple explanations", "Chapter-wise revision", "Exam-style practice", "Free study resources"].map(t=><div key={t} className="rounded-xl bg-white border border-[#d8e3dc] p-4 flex items-center gap-2"><CheckCircle2 size={18} className="text-[#13795b]"/><span className="font-semibold">{t}</span></div>)}
           </div>
-          <section className="mt-9"><h2 className="text-2xl font-bold">Try the learning approach first.</h2><p className="mt-3 leading-7">Explore our free Commerce notes before choosing a batch. Bring a recent test paper to your demo if you have one.</p><a href="/cbse-commerce-workbooks.html" className="inline-flex gap-2 items-center mt-3 font-semibold underline"><BookOpen size={18}/> Open free revision workbooks</a></section>
+          <section className="mt-9"><h2 className="text-2xl font-bold">Try the learning approach first.</h2><p className="mt-3 leading-7" style={{color:"#49615a"}}>Explore our free Commerce notes before choosing a batch. Bring a recent test paper to your demo if you have one.</p><a href="/cbse-commerce-workbooks.html" className="inline-flex gap-2 items-center mt-3 font-semibold underline"><BookOpen size={18}/> Open free revision workbooks</a></section>
         </div>
         <section id="admission-enquiry" className="card-paper p-5 sm:p-7 scroll-mt-28" aria-label="Admission enquiry">
           <LeadCaptureForm intent="Free Demo" heading="Request a 2027–28 demo" compact parentFirst defaults={{studyMode:"Offline",classLevel:11}} landingContextOverride="admissions-2027-28"/>
