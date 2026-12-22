@@ -2,6 +2,7 @@ import { Component, lazy, Suspense, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import WhatsAppButton from '../ui/WhatsAppButton';
 import TopicalAuthorityLinks from '../ui/TopicalAuthorityLinks';
 import MobileBottomBar from '../ui/MobileBottomBar';
 import MobileHeader from '../ui/MobileHeader';
@@ -156,6 +157,7 @@ export default function Layout({ children }) {
       <RouteRevenueBridge />
       <Footer />
       <MobileBottomBar />
+      <WhatsAppButton />
       <SearchOnDemand />
       {finderOpen && <Suspense fallback={<p role="status" className="fixed top-20 right-4 z-[180] card-paper p-4">Opening notes and tests…</p>}><StudyAccessDialog onClose={() => setFinderOpen(false)} /></Suspense>}
       <EnhancementBoundary>
