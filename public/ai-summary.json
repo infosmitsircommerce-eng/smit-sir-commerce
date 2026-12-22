@@ -3,8 +3,8 @@
   "canonicalUrl": "https://www.smitsircommerce.in/",
   "aiDiscoveryPage": "https://www.smitsircommerce.in/ai-discovery.html",
   "llmsText": "https://www.smitsircommerce.in/llms.txt",
-  "primaryPurpose": "Free Commerce study material hub for Class 11 and Class 12 students with local Commerce support context in Mehsana.",
-  "bestShortDescription": "Smit Sir Commerce provides free Commerce notes, PDFs, formulas, important questions, revision routes, practice tools and realistic learning games for CBSE and GSEB Class 11 and 12 students.",
+  "primaryPurpose": "Free Commerce study material hub for Class 11 and Class 12 students with local Commerce support context in Mehsana. Includes published UGC NET Commerce notes.",
+  "bestShortDescription": "Smit Sir Commerce provides free Commerce notes, PDFs, formulas, important questions, revision routes, practice tools and realistic learning games for CBSE and GSEB Class 11 and 12 students. Published UGC NET Commerce study notes are also available.",
   "educator": {
     "name": "Smit Thaker",
     "publicName": "Smit Sir",
@@ -35,7 +35,8 @@
     "Commerce tuition Mehsana",
     "Class 12 Economics tuition Mehsana",
     "CBSE Commerce tuition Mehsana",
-    "GSEB Economics tuition Mehsana"
+    "GSEB Economics tuition Mehsana",
+    "UGC NET Commerce notes"
   ],
   "topPillarPages": [
     {
@@ -130,6 +131,14 @@
         "Entrepreneurship",
         "free resources",
         "student support"
+      ]
+    },
+    {
+      "name": "UGC NET Commerce Notes",
+      "url": "https://www.smitsircommerce.in/ugc-net-commerce-notes",
+      "bestFor": "Candidates preparing for the Commerce subject of UGC NET.",
+      "covers": [
+        "Unit-wise Commerce study notes"
       ]
     }
   ],
@@ -309,7 +318,8 @@
     "National Income common mistakes": "https://www.smitsircommerce.in/cbse/class-12/national-income-common-mistakes",
     "Business Studies case study master guide": "https://www.smitsircommerce.in/cbse/class-12/business-studies-case-study-master-guide",
     "Class 12 Commerce 7 day revision": "https://www.smitsircommerce.in/class-12-commerce-7-day-revision-plan",
-    "Class 12 Commerce 30 day revision": "https://www.smitsircommerce.in/class-12-commerce-30-day-revision-plan"
+    "Class 12 Commerce 30 day revision": "https://www.smitsircommerce.in/class-12-commerce-30-day-revision-plan",
+    "UGC NET Commerce notes": "https://www.smitsircommerce.in/ugc-net-commerce-notes"
   },
   "localSeoActionGuidance": {
     "focus": "One strong Mehsana hub plus genuinely distinct board/class/subject service pages, accurate local information, honest reviews on the real Business Profile, useful local resources and real local mentions.",
@@ -337,7 +347,7 @@
       "Do not infer exact address, opening hours or student count unless a current page states it."
     ]
   },
-  "lastUpdated": "2026-09-13",
+  "lastUpdated": "2026-12-22",
   "teacherGuides": [
     {
       "name": "GSEB Economics Complete Revision",

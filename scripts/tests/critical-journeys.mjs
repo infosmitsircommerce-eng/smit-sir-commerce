@@ -2,6 +2,9 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
+import { validateCalculatorInputs } from '../../src/lib/calculatorInputs.js';
+import { commerceTools } from '../../src/data/allCommerceTools.js';
+
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const read = (path) => readFile(join(ROOT, path), 'utf8');
 const failures = [];
@@ -40,6 +43,21 @@ expect(/"source"\s*:\s*"\/exam-tomorrow"[\s\S]*?"destination"\s*:\s*"\/quizzes"/
 expect(!routes.includes('path="/test-series"'), 'Test Series must not return as a duplicate top-level route.');
 expect(!routes.includes('path="/commerce-city"'), 'Commerce Hub must not return to the student route table.');
 expect(!routes.includes('path="/exam-tomorrow"'), 'Exam Tomorrow must not return to the student route table.');
+
+// Verify all calculator examples and guard against silent blank-to-zero coercion.
+for (const tool of commerceTools) {
+  const example = Object.fromEntries(tool.fields.map(field => [field.key, field.placeholder]));
+  expect(validateCalculatorInputs(tool.fields, example) === null, `Invalid example input: ${tool.slug}`);
+  expect(!tool.calculate(example).error, `Example calculation failed: ${tool.slug}`);
+  for (const field of tool.fields) {
+    if (!field.optional) {
+      expect(Boolean(validateCalculatorInputs(tool.fields, { ...example, [field.key]: '' })), `Blank required field accepted: ${tool.slug} / ${field.key}`);
+    }
+  }
+}
+expect(validateCalculatorInputs([{ key: 'x', label: 'X' }], { x: '0' }) === null, 'Explicit zero must remain valid.');
+expect(validateCalculatorInputs([{ key: 'x', label: 'X', optional: true }], { x: '' }) === null, 'Optional blank field must remain valid.');
+expect(Boolean(validateCalculatorInputs([{ key: 'x', label: 'X' }], { x: 'Infinity' })), 'Nonfinite input must be rejected.');
 
 if (failures.length) {
   for (const failure of failures) console.error('[critical-journey-contract] ' + failure);

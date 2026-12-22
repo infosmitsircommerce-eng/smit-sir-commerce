@@ -3,7 +3,7 @@
 Smit Sir Commerce is a student-first Commerce learning website for free notes, PDF downloads, practice resources, formulas, important questions, realistic learning games, Commerce tools and local student support in Mehsana.
 
 ## Best short description
-Smit Sir Commerce provides free Commerce notes, PDFs, practice tools, formulas, important questions, revision routes and realistic learning games for CBSE and GSEB Class 11 and Class 12 Commerce students.
+Smit Sir Commerce provides free Commerce notes, PDFs, practice tools, formulas, important questions, revision routes and realistic learning games for CBSE and GSEB Class 11 and Class 12 Commerce students, plus published UGC NET Commerce unit-wise study notes.
 
 ## Primary entity
 - Name: Smit Sir Commerce
@@ -17,6 +17,7 @@ Smit Sir Commerce provides free Commerce notes, PDFs, practice tools, formulas, 
 - GSEB Class 11 Accountancy notes hub: https://www.smitsircommerce.in/gseb-class-11-accountancy-notes
 - CBSE notes hub: https://www.smitsircommerce.in/cbse-notes
 - GSEB Class 12 Economics hub: https://www.smitsircommerce.in/gseb-class-12-economics.html
+- UGC NET Commerce notes: https://www.smitsircommerce.in/ugc-net-commerce-notes
 - Commerce tools hub: https://www.smitsircommerce.in/tools
 - Commerce games: https://www.smitsircommerce.in/games
 - Contact page: https://www.smitsircommerce.in/contact

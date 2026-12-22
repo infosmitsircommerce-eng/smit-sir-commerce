@@ -248,7 +248,7 @@ export default function SeoMaterialChapter() {
         </div>
       </section>
 
-      <main className="page-container section-padding">
+      <div className="page-container section-padding">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-8 items-start">
           <div className="space-y-7">
             <SearchTeachingGuide path={material.seo_path} />
@@ -284,15 +284,17 @@ export default function SeoMaterialChapter() {
                 </div>
               </section>
             )}
-            <BoosterInlineCTA
-              placement={`notes:${material.chapter}`}
-              compact
-              targetPath={
-                material.subject === "Business Studies"
-                  ? "/cbse/class-12/business-studies-diagnostic-test"
-                  : "/cbse/class-12/economics-diagnostic-test"
-              }
-            />
+            {Number(material.class_level) === 12 && ['Economics', 'Business Studies'].includes(material.subject) && (
+              <BoosterInlineCTA
+                placement={`notes:${material.chapter}`}
+                compact
+                targetPath={
+                  material.subject === "Business Studies"
+                    ? "/cbse/class-12/business-studies-diagnostic-test"
+                    : "/cbse/class-12/economics-diagnostic-test"
+                }
+              />
+            )}
             <section id="chapter-overview" className="card-paper p-5 sm:p-7 md:p-9">
               <h2
                 className="text-3xl mb-5"
@@ -755,7 +757,7 @@ export default function SeoMaterialChapter() {
             </div>
           </aside>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

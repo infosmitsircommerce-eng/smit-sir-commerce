@@ -5,10 +5,17 @@ import SEO from '../components/ui/SEO';
 import { commerceToolBySlug, commerceTools } from '../data/allCommerceTools';
 
 import SearchPractice from '../components/growth/SearchPractice';
+import { validateCalculatorInputs } from '../lib/calculatorInputs';
 
 const BASE = 'https://www.smitsircommerce.in';
 
 const searchBoostBySlug = {
+  'proprietary-ratio-calculator': {
+    title: 'Proprietary Ratio Formula & Calculator — Class 12 Accountancy',
+    answer: 'Proprietary Ratio = Shareholders’ Funds ÷ Total Assets.',
+    detail: 'For shareholders’ funds of ₹6,00,000 and total assets of ₹10,00,000, the ratio is 0.6:1 (60%). Use the calculator to see each step.',
+    examTip: 'Use total assets as the denominator and express the ratio according to the question.',
+  },
   'nfia-calculator': {
     title: 'NFIA Formula & Calculator — Class 12 Economics',
     answer: 'NFIA = Factor income earned from abroad − Factor income paid abroad.',
@@ -56,6 +63,10 @@ const getSearchBoost = (slug, tool) => searchBoostBySlug[slug] || {
 
 export default function CommerceToolPage() {
   const { toolSlug } = useParams();
+  return <CalculatorDetails key={toolSlug} toolSlug={toolSlug} />;
+}
+
+function CalculatorDetails({ toolSlug }) {
   const tool = commerceToolBySlug[toolSlug];
   const initialValues = useMemo(() => Object.fromEntries((tool?.fields || []).map((f) => [f.key, ''])), [tool]);
   const [values, setValues] = useState(initialValues);
@@ -122,7 +133,8 @@ export default function CommerceToolPage() {
 
   function onSubmit(event) {
     event.preventDefault();
-    setResult(tool.calculate(values));
+    const error = validateCalculatorInputs(tool.fields, values);
+    setResult(error ? { error } : tool.calculate(values));
   }
 
   function loadExample() {
@@ -172,19 +184,23 @@ export default function CommerceToolPage() {
           <form onSubmit={onSubmit} className="card-paper p-5 sm:p-7">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ background: 'var(--gold-bg)' }}><Calculator className="w-5 h-5" style={{ color: 'var(--gold)' }} /></div>
-              <div><h2 className="text-2xl" style={{ fontFamily: 'var(--font-serif)', color: 'var(--ink)' }}>Enter the question values</h2><p className="text-xs mt-1" style={{ color: 'var(--muted)' }}>Use the same unit throughout monetary calculations.</p></div>
+              <div><h2 className="text-2xl" style={{ fontFamily: 'var(--font-serif)', color: 'var(--ink)' }}>Enter the question values</h2><p className="text-xs mt-1" style={{ color: 'var(--muted)' }}>Enter 0 for a zero component. Use the same unit throughout monetary calculations.</p></div>
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
               {tool.fields.map((f) => (
                 <label key={f.key} className="block">
-                  <span className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>{f.label}</span>
+                  <span className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>{f.label}{f.optional ? ' (optional)' : ''}</span>
                   <input
                     type="number"
                     step="any"
+                    required={!f.optional}
                     inputMode="decimal"
                     value={values[f.key] ?? ''}
-                    onChange={(e) => setValues((prev) => ({ ...prev, [f.key]: e.target.value }))}
+                    onChange={(e) => {
+                      setValues((prev) => ({ ...prev, [f.key]: e.target.value }));
+                      setResult(null);
+                    }}
                     placeholder={f.placeholder}
                     className="mt-2 w-full rounded-xl border px-4 py-3 outline-none"
                     style={{ borderColor: 'var(--border)', background: 'var(--bg-white)', color: 'var(--ink)' }}
@@ -201,7 +217,7 @@ export default function CommerceToolPage() {
             </div>
           </form>
 
-          <aside className="card-paper p-5 sm:p-7 lg:sticky lg:top-28">
+          <aside className="card-paper p-5 sm:p-7 lg:sticky lg:top-28" aria-live="polite">
             <span className="eyebrow">Formula</span>
             <div className="mt-4 rounded-2xl p-5 text-lg leading-8 font-semibold" style={{ background: 'var(--gold-bg)', color: 'var(--ink)' }}>{tool.formula}</div>
 
