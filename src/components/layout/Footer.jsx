@@ -13,7 +13,6 @@ const quickLinks = [
   { label: "Home", path: "/" },
   { label: "Study Material", path: "/study-material" },
   { label: "Quizzes", path: "/quizzes" },
-  { label: "Test Series", path: "/test-series" },
   { label: "Premium", path: "/premium" },
   { label: "Study Tools", path: "/tools" },
   { label: "Board Boosters", path: "/board-booster-packs" },

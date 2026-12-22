@@ -71,8 +71,8 @@ export default function CommerceToolsHub() {
       </section>
 
       <section className="page-container section-padding pt-8" aria-labelledby="topic-toolkits-heading">
-        <div className="max-w-3xl mb-7"><span className="eyebrow">Study by topic</span><h2 id="topic-toolkits-heading" className="headline mt-4">Three high-value Commerce toolkits</h2><p className="mt-3 text-sm leading-7" style={{ color: 'var(--muted)' }}>Instead of searching one formula at a time, open a complete topic cluster and move between related calculators.</p></div>
-        <div className="grid md:grid-cols-3 gap-4">
+        <div className="max-w-3xl mb-7"><span className="eyebrow">Study by topic</span><h2 id="topic-toolkits-heading" className="headline mt-4">Commerce toolkits by topic</h2><p className="mt-3 text-sm leading-7" style={{ color: 'var(--muted)' }}>Instead of searching one formula at a time, open a complete topic cluster and move between related calculators.</p></div>
+        <div className="grid md:grid-cols-2 gap-4">
           {toolClusters.map((cluster) => <Link key={cluster.slug} to={`/tools/topics/${cluster.slug}`} className="card-paper p-6 group"><Layers3 className="w-6 h-6" style={{ color: 'var(--gold)' }} /><h3 className="text-2xl mt-4 leading-snug" style={{ fontFamily: 'var(--font-serif)', color: 'var(--ink)' }}>{cluster.title}</h3><p className="text-sm leading-6 mt-3" style={{ color: 'var(--muted)' }}>{cluster.description}</p><span className="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold" style={{ color: 'var(--gold)' }}>Open toolkit <ArrowRight className="w-4 h-4" /></span></Link>)}
         </div>
       </section>
