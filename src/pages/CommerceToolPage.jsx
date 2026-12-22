@@ -19,8 +19,14 @@ const searchBoostBySlug = {
   'nfia-calculator': {
     title: 'NFIA Formula & Calculator — Class 12 Economics',
     answer: 'NFIA = Factor income earned from abroad − Factor income paid abroad.',
-    detail: 'Enter both values below to calculate Net Factor Income from Abroad. A positive answer raises national income above domestic income; a negative answer lowers it.',
+    detail: 'If factor income received is 120 and income paid is 90, NFIA is +30. If received is 90 and paid is 120, NFIA is −30. Enter your own values below.',
     examTip: 'In national-income conversions, add NFIA when moving from domestic to national aggregates and subtract it when moving back.',
+  },
+  'apc-aps-calculator': {
+    title: 'APC & APS Formula Calculator | Class 12',
+    answer: 'APC = Consumption ÷ Income; APS = Saving ÷ Income.',
+    detail: 'When income is 1,000 and consumption is 800, saving is 200. APC = 800 ÷ 1,000 = 0.8 and APS = 200 ÷ 1,000 = 0.2. APC + APS = 1.',
+    examTip: 'APC uses total income and consumption; MPC uses changes in income and consumption.',
   },
   'mpc-mps-calculator': {
     title: 'MPC & MPS Calculator with Formula — Class 12 Economics',
@@ -31,7 +37,7 @@ const searchBoostBySlug = {
   'net-indirect-tax-calculator': {
     title: 'Net Indirect Tax Formula & Calculator — Class 12',
     answer: 'Net Indirect Tax (NIT) = Indirect taxes − Subsidies.',
-    detail: 'Use NIT to convert values between market price and factor cost. Enter indirect taxes and subsidies below for a step-by-step answer.',
+    detail: 'If indirect taxes are 100 and subsidies are 20, NIT is 80. If taxes are 30 and subsidies are 50, NIT is −20. A negative NIT means subsidies exceed indirect taxes.',
     examTip: 'Subtract NIT when converting market price to factor cost; add NIT when converting factor cost to market price.',
   },
   'factor-cost-from-market-price-calculator': {
@@ -267,8 +273,9 @@ function CalculatorDetails({ toolSlug }) {
             <h2 className="text-2xl mt-4" style={{ fontFamily: 'var(--font-serif)', color: 'var(--ink)' }}>Don’t stop at the calculator</h2>
             <p className="text-sm leading-7 mt-3" style={{ color: 'var(--muted)' }}>The calculator checks a numerical. Your exam still rewards concept clarity, correct formula selection and written working.</p>
             <div className="mt-5 flex flex-col gap-2 items-start">
+              {tool.category === 'Accountancy' && <a href="/accountancy-ratio-formulas-class-12.html" className="inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: 'var(--gold)' }}>Class 12 accounting ratio formula sheet <ArrowRight className="w-4 h-4" /></a>}
               <Link to="/cbse-notes" className="inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: 'var(--gold)' }}>Free CBSE notes <ArrowRight className="w-4 h-4" /></Link>
-              <Link to="/test-series" className="inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: 'var(--gold)' }}>Practice test series <ArrowRight className="w-4 h-4" /></Link>
+              <Link to="/quizzes" className="inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: 'var(--gold)' }}>Practice quizzes <ArrowRight className="w-4 h-4" /></Link>
               <Link to="/book-demo" className="inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: 'var(--gold)' }}>Free paper analysis / demo <ArrowRight className="w-4 h-4" /></Link>
             </div>
           </div>

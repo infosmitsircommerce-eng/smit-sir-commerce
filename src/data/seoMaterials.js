@@ -289,7 +289,7 @@ export const seoMaterials = [
     hubId: 'class-11-microeconomics', chapterNumber: 9,
     slug: 'concept-of-revenue', chapter: 'Concept of Revenue', pages: 11,
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-09-concept-of-revenue.pdf',
-    summary: 'Concept of Revenue explains a firm’s receipts from selling output. The chapter develops total, average and marginal revenue schedules and compares their behaviour under perfect competition and imperfect competition.',
+    summary: 'Concept of Revenue explains receipts from selling output. Total Revenue (TR) = price × quantity; Average Revenue (AR) = TR ÷ quantity; Marginal Revenue (MR) = change in TR ÷ change in quantity. At a price of ₹10, selling 4 units gives TR ₹40 and AR ₹10. If 5 units sell at the same price, TR becomes ₹50 and MR is ₹10. Revise schedules and compare revenue curves under perfect and imperfect competition.',
     keyTopics: ['Total, average and marginal revenue', 'Revenue schedules and calculations', 'AR as the firm’s demand curve', 'Revenue under perfect competition', 'Revenue under imperfect competition'],
     examFocus: ['Calculate TR, AR and MR from incomplete schedules.', 'Explain why AR equals MR under a constant price.', 'Connect the slope of AR with the position of MR.'],
   }),

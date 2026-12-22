@@ -84,7 +84,7 @@ export const commerceToolsPhase2 = [
     keywords: ['NFIA formula', 'NFIA calculator', 'net factor income from abroad formula', 'net factor income from abroad calculator', 'NFIA formula class 12', 'Class 12 national income NFIA'],
     formula: 'NFIA = Factor Income from Abroad − Factor Income to Abroad',
     fields: [field('fromAbroad', 'Factor Income from Abroad', '120'), field('toAbroad', 'Factor Income to Abroad', '90')],
-    example: 'Factor income from abroad of 120 and factor income paid abroad of 90 gives NFIA of 30.',
+    example: 'Factor income received from abroad of 120 and income paid abroad of 90 gives NFIA = 120 − 90 = 30. Reversing the amounts gives −30. Add NFIA to domestic income to find the corresponding national aggregate.',
     calculate(v) { if (!finite(v.fromAbroad, v.toAbroad)) return { error: 'Enter valid numbers.' }; const a=num(v.fromAbroad), b=num(v.toAbroad), nfia=a-b; return { primary:`NFIA = ${fmt(nfia)}`, steps:[`NFIA = Factor Income from Abroad − Factor Income to Abroad`,`= ${fmt(a)} − ${fmt(b)} = ${fmt(nfia)}`], note:'Add NFIA when converting a domestic aggregate into the corresponding national aggregate.' }; }
   },
   {
@@ -93,7 +93,7 @@ export const commerceToolsPhase2 = [
     keywords: ['net indirect tax calculator', 'NIT calculator economics', 'indirect tax subsidy calculator'],
     formula: 'NIT = Indirect Taxes − Subsidies',
     fields: [field('taxes', 'Indirect Taxes', '100'), field('subsidies', 'Subsidies', '20')],
-    example: 'Indirect taxes of 100 and subsidies of 20 gives NIT of 80.',
+    example: 'Indirect taxes of 100 and subsidies of 20 give NIT = 80. If taxes are 30 and subsidies are 50, NIT = −20. Market price = factor cost + NIT; factor cost = market price − NIT.',
     calculate(v) { if (!finite(v.taxes, v.subsidies)) return { error: 'Enter valid numbers.' }; const t=num(v.taxes), s=num(v.subsidies), nit=t-s; return { primary:`Net Indirect Taxes = ${fmt(nit)}`, steps:[`NIT = Indirect Taxes − Subsidies`,`= ${fmt(t)} − ${fmt(s)} = ${fmt(nit)}`], note:'Subtract NIT to move from market price to factor cost; add NIT for the reverse conversion.' }; }
   },
   {

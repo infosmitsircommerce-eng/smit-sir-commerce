@@ -28,7 +28,7 @@ export const commerceTools = [
     slug: 'apc-aps-calculator', category: 'Economics', classLevel: 'Class 12', title: 'APC & APS Calculator', h1: 'APC and APS Calculator for Class 12 Economics',
     description: 'Calculate Average Propensity to Consume (APC) and Average Propensity to Save (APS) from income and consumption, with saving and step-by-step working.',
     keywords: ['APC calculator', 'APS calculator', 'average propensity to consume calculator'], formula: 'APC = C ÷ Y; APS = S ÷ Y = 1 − APC',
-    fields: [field('income', 'Income (Y)', '1000'), field('consumption', 'Consumption (C)', '800')], example: 'At income 1,000 and consumption 800, saving is 200, APC is 0.8 and APS is 0.2.',
+    fields: [field('income', 'Income (Y)', '1000'), field('consumption', 'Consumption (C)', '800')], example: 'At income 1,000 and consumption 800, saving = 1,000 − 800 = 200. APC = 800 ÷ 1,000 = 0.8 and APS = 200 ÷ 1,000 = 0.2. APC uses total values; MPC uses changes in consumption and income.',
     calculate(values) { if (!finite(values.income, values.consumption) || num(values.income) === 0) return { error: 'Enter valid values. Income cannot be zero.' }; const y=num(values.income), c=num(values.consumption), s=y-c, apc=c/y, aps=s/y; return { primary:`APC = ${fmt(apc)}`, secondary:`APS = ${fmt(aps)} • Saving = ${fmt(s)}`, steps:[`Saving (S) = Y − C = ${fmt(y)} − ${fmt(c)} = ${fmt(s)}`,`APC = C ÷ Y = ${fmt(c)} ÷ ${fmt(y)} = ${fmt(apc)}`,`APS = S ÷ Y = ${fmt(s)} ÷ ${fmt(y)} = ${fmt(aps)}`], note:'APC + APS = 1 when income is divided between consumption and saving.' }; },
   },
   {

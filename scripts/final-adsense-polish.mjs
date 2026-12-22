@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { prioritySearchSnippets } from '../src/data/prioritySearchSnippets.js';
 
 const BASE = 'https://www.smitsircommerce.in';
 
@@ -183,3 +184,30 @@ for (const target of targets) {
 }
 
 console.log('[adsense-final] Polished ' + filesPatched + ' high-value HTML files for trust, depth and structured data.');
+
+/* Match final static metadata to hydrated React metadata after older SEO overrides. */
+function escapeAttribute(value) {
+  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+function setSocialMeta(html, attr, key, value) {
+  const pattern = new RegExp("<meta\\s+" + attr + "=[\"']" + key + "[\"'][^>]*>", "i");
+  const tag = '<meta ' + attr + '="' + key + '" content="' + escapeAttribute(value) + '">';
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', tag + '\n</head>');
+}
+let priorityCount = 0;
+for (const [path, snippet] of Object.entries(prioritySearchSnippets)) {
+  const fullTitle = snippet.title + ' | Smit Sir Commerce';
+  for (const suffix of ['.html', '/index.html']) {
+    const file = new URL('../dist' + path + suffix, import.meta.url);
+    let html = await readFile(file, 'utf8');
+    html = setTitle(html, escapeAttribute(fullTitle));
+    html = setDescription(html, snippet.description);
+    html = setSocialMeta(html, 'property', 'og:title', fullTitle);
+    html = setSocialMeta(html, 'property', 'og:description', snippet.description);
+    html = setSocialMeta(html, 'name', 'twitter:title', fullTitle);
+    html = setSocialMeta(html, 'name', 'twitter:description', snippet.description);
+    await writeFile(file, html, 'utf8');
+    priorityCount++;
+  }
+}
+console.log('[priority-search] Consistent title, description and social metadata on ' + priorityCount + ' HTML variants.');

@@ -4,6 +4,7 @@ import { join } from 'node:path';
 
 import { validateCalculatorInputs } from '../../src/lib/calculatorInputs.js';
 import { commerceTools } from '../../src/data/allCommerceTools.js';
+import { prioritySearchSnippets, getPrioritySearchSnippet } from '../../src/data/prioritySearchSnippets.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const read = (path) => readFile(join(ROOT, path), 'utf8');
@@ -59,6 +60,12 @@ expect(validateCalculatorInputs([{ key: 'x', label: 'X' }], { x: '0' }) === null
 expect(validateCalculatorInputs([{ key: 'x', label: 'X', optional: true }], { x: '' }) === null, 'Optional blank field must remain valid.');
 expect(Boolean(validateCalculatorInputs([{ key: 'x', label: 'X' }], { x: 'Infinity' })), 'Nonfinite input must be rejected.');
 
+for (const [path, snippet] of Object.entries(prioritySearchSnippets)) {
+  expect((snippet.title + ' | Smit Sir Commerce').length <= 64, `Search title too long: ${path}`);
+  expect(snippet.description.length <= 160, `Search description too long: ${path}`);
+  expect(getPrioritySearchSnippet(path + '.html') === snippet, `Static HTML mismatch: ${path}`);
+  expect(getPrioritySearchSnippet(path) === snippet, `Client route mismatch: ${path}`);
+}
 if (failures.length) {
   for (const failure of failures) console.error('[critical-journey-contract] ' + failure);
   process.exitCode = 1;
