@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { hubByPath, materialByPath } from "../../data/seoMaterials";
 import { gsebMaterials } from "../../data/gsebMaterials";
 import { localTuitionService } from "../../data/localTuitionService";
+import { getPrioritySearchSnippet } from "../../data/prioritySearchSnippets";
 
 const BASE = "https://www.smitsircommerce.in";
 const DEFAULT_IMG = BASE + "/og-image.jpg";
@@ -77,7 +78,7 @@ export default function SEO({
   const gsebMeta = getGsebChapterSearchMeta(normalizedPath);
   const chapterMeta = getChapterSearchMeta(normalizedPath);
   const localMeta = getLocalSearchMeta(normalizedPath);
-  const searchMeta = gsebMeta || chapterMeta || localMeta;
+  const searchMeta = getPrioritySearchSnippet(normalizedPath) || gsebMeta || chapterMeta || localMeta;
   const effectiveTitle = normalizePageTitle(searchMeta?.title || title);
   const effectiveDescription = searchMeta?.description || description;
   const titleAlreadyNamesSite = effectiveTitle.toLowerCase().includes(SITE.toLowerCase());
