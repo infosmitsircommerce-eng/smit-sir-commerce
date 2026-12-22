@@ -54,6 +54,7 @@ const AdminStudio = lazy(() => import("../pages/AdminStudio"));
 const LeadCRM = lazy(() => import("../pages/LeadCRM"));
 const DemoScheduler = lazy(() => import("../pages/DemoScheduler"));
 const GrowthLaunchKit = lazy(() => import("../pages/GrowthLaunchKit"));
+const Admissions2027 = lazy(() => import("../pages/Admissions2027"));
 const BookDemo = lazy(() => import("../pages/BookDemo"));
 const FreeStudyPack = lazy(() => import("../pages/FreeStudyPack"));
 const DemoSuccess = lazy(() => import("../pages/DemoSuccess"));
@@ -452,6 +453,7 @@ function AnimatedRoutes() {
           <Route path="/dashboard" element={withPage(<StudentDashboard />)} />
           <Route path="/my-purchases" element={withPage(<MyPurchases />)} />
           <Route path="/purchase-status" element={withPage(<PurchaseStatus />)} />
+          <Route path="/admissions-2027-28" element={withPage(<Admissions2027 />)} />
           <Route path="/book-demo" element={withPage(<BookDemo />)} />
           <Route
             path="/free-commerce-study-pack"

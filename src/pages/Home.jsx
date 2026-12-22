@@ -81,6 +81,7 @@ export default function Home() {
         path="/"
         structuredData={structuredData}
       />
+      <a href="/admissions-2027-28" className="block px-4 py-3 text-center text-sm font-semibold text-white bg-[#193d36]">Mehsana offline tuition · 2027–28 enquiries · Request a free demo →</a>
       <MobileLearningHome />
       <StableHomeBelowFold />
     </>

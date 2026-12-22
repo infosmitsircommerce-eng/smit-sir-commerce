@@ -17,6 +17,9 @@ async function walk(dir) {
 }
 
 function classify(path) {
+  if (["admissions-assets/commerce-admissions-parent-poster.pdf", "admissions-assets/commerce-admissions-student-poster.pdf"].includes(path)) {
+    return {collection:"2027–28 admissions outreach posters", provenance:"creator_resource", basis:"Original Smit Sir Commerce admissions artwork with campaign QR links; no third-party content."};
+  }
   if (path.startsWith("downloads/")) {
     return {
       collection: "Smit Sir Commerce revision downloads",

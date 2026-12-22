@@ -188,6 +188,7 @@ export default function CommerceCoachingMehsana() {
               </p>
 
               <div className="flex flex-wrap gap-3 mt-7">
+                <Link to="/admissions-2027-28" className="btn-primary inline-flex items-center gap-2">2027–28 admissions enquiries</Link>
                 <Link
                   to={DEMO_PATH}
                   className="btn-primary inline-flex items-center gap-2"

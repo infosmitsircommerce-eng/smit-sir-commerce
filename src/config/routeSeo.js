@@ -282,6 +282,7 @@ export function routeUsesOwnSeo(pathname) {
     pathname.startsWith("/competitive/") ||
     pathname.startsWith("/school-resource/") ||
     pathname === "/gseb-class-11-accountancy-notes" ||
+    pathname === "/admissions-2027-28" ||
     pathname === "/commerce-coaching-mehsana" ||
     pathname === "/cbse-commerce-classes-mehsana" ||
     pathname.endsWith("-tuition-mehsana") ||

@@ -48,11 +48,13 @@ function formatDate(value) {
   });
 }
 function csvCell(value) {
-  const text = Array.isArray(value) ? value.join(" | ") : String(value ?? "");
+  const raw = Array.isArray(value) ? value.join(" | ") : String(value ?? "");
+  const text = /^[\s]*[=+\-@]/.test(raw) ? "\'" + raw : raw;
   return `"${text.replace(/"/g, '""')}"`;
 }
 function whatsappLink(lead) {
-  const digits = String(lead.mobile || "").replace(/\D/g, "");
+  const raw = String(lead.mobile_normalized || lead.mobile || "").replace(/\D/g, "");
+  const digits = raw.length === 10 ? "91" + raw : raw;
   const teacherProject = String(lead.landing_context || "").startsWith(
     "teacher-service:",
   );
@@ -1163,6 +1165,7 @@ export default function LeadCRM() {
                       />
                     </label>
                     <div className="flex flex-wrap gap-2 mt-4">
+                      {lead.consent ? <>
                       <a
                         href={whatsappLink(lead)}
                         target="_blank"
@@ -1174,6 +1177,9 @@ export default function LeadCRM() {
                       <a href={`tel:${lead.mobile}`} className="btn-secondary">
                         Call
                       </a>
+                      <button type="button" disabled={actionId === lead.id} className="btn-secondary" onClick={() => patchLead(lead.id, {last_contacted_at: new Date().toISOString(), ...(lead.status === "New" ? {status:"Contacted"} : {})}, "Contact recorded.")}>Mark contacted</button>
+                      {!["Joined","Lost"].includes(lead.status) && <button type="button" disabled={actionId === lead.id} className="btn-secondary" onClick={() => patchLead(lead.id, {next_follow_up: new Date(Date.now()+2*24*60*60*1000).toISOString()}, "Follow-up set in two days.")}>Follow up in 2 days</button>}
+                      </> : <span className="text-xs">No recorded contact consent — do not contact.</span>}
                       {lead.next_follow_up && (
                         <span
                           className="text-xs self-center"
