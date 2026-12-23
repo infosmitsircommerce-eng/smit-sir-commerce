@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Instagram,
   Clapperboard,
+  Play,
   BarChart3,
   BookOpen,
   FileQuestion,
@@ -85,6 +86,7 @@ export default function MobileLearningHome() {
   const { user, profile, displayName, initials } = useAuth();
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
+  const [reelOpen, setReelOpen] = useState(false);
   const [recent, setRecent] = useState(readContinueLearning);
   const [preferences, setPreferences] = useState(() => readStudentPreferences(profile));
   useEffect(() => {
@@ -158,6 +160,68 @@ export default function MobileLearningHome() {
           <button type="submit" aria-label="Search chapters"><SlidersHorizontal aria-hidden="true" /></button>
         </form>
 
+        <section aria-labelledby="instagram-reels-title" className="my-5 overflow-hidden rounded-2xl border border-[#dfd9c7] bg-[#fdf8e9] text-[#211e36]">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 sm:p-5">
+            <div aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#ffcf40] text-[#211e36]">
+              <Clapperboard size={28} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <span className="text-xs font-bold tracking-widest text-[#68542d]">NEW REEL · EPISODE 01 · 87 SEC</span>
+              <h2 id="instagram-reels-title" className="mt-1 text-xl font-bold" style={{ color: "#211e36" }}>Did Thanos understand Economics?</h2>
+              <p className="mt-1 text-sm leading-relaxed" style={{ color: "#514a60" }}>Commerce, But Make It Interesting. Discover scarcity, choices and equilibrium through Marvel.</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 sm:flex-col sm:items-stretch">
+              <button
+                type="button"
+                aria-expanded={reelOpen}
+                aria-controls="instagram-reel-player"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#211e36] px-4 py-2.5 text-sm font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                style={{ color: "#fff" }}
+                onClick={() => {
+                  setReelOpen(open => !open);
+                  if (!reelOpen) void trackEvent("home_reel_embed_open", { episode: "01" });
+                }}
+              >
+                <Play size={17} aria-hidden="true" /> {reelOpen ? "Close player" : "Watch here"}
+              </button>
+              <a
+                href="https://www.instagram.com/reel/DhSweCgS2KI/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#211e36] px-4 py-2.5 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                style={{ color: "#211e36" }}
+                onClick={() => void trackEvent("home_instagram_click", { placement: "featured_reel", episode: "01" })}
+              >
+                <Instagram size={17} aria-hidden="true" /> Open Reel <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          <div id="instagram-reel-player" hidden={!reelOpen}>
+            {reelOpen && (
+              <div className="border-t border-[#dfd9c7] px-3 py-4 sm:px-5">
+                <iframe
+                  src="https://www.instagram.com/reel/DhSweCgS2KI/embed/"
+                  title="Instagram Reel: Thanos × Economics by Smit Sir Commerce"
+                  className="mx-auto block w-full max-w-[400px] rounded-xl bg-white border-0"
+                  style={{ height: "720px" }}
+                  allow="encrypted-media; fullscreen; picture-in-picture"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+                <p className="mt-3 text-center text-xs" style={{ color: "#514a60" }}>
+                  Player provided by Instagram. If it cannot load, use <a href="https://www.instagram.com/reel/DhSweCgS2KI/" target="_blank" rel="noopener noreferrer" className="font-bold underline" style={{ color: "#211e36" }}>Open Reel</a>.
+                </p>
+              </div>
+            )}
+          </div>
+          <div className="border-t border-[#dfd9c7] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-medium" style={{ color: "#68542d" }}>
+            <span>Learn with movies &amp; real life</span>
+            <a href="https://www.instagram.com/smit.sircommerce/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-bold underline" style={{ color: "#211e36" }} onClick={() => void trackEvent("home_instagram_click", { placement: "follow_link" })}>
+              <Instagram size={14} aria-hidden="true" /> Follow @smit.sircommerce
+            </a>
+          </div>
+        </section>
+
         <a
           href="/net-gset-commerce"
           className="mobile-resume-card"
@@ -219,30 +283,6 @@ export default function MobileLearningHome() {
             </div>
           </section>
         </div>
-
-        <section aria-labelledby="instagram-reels-title" className="my-5 overflow-hidden rounded-2xl border border-[#dfd9c7] bg-[#fdf8e9] text-[#211e36]">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 sm:p-6">
-            <div aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-[#ffcf40] text-[#211e36]">
-              <Clapperboard size={30} />
-            </div>
-            <div className="flex-1 min-w-0">
-              <span className="text-xs font-bold tracking-widest text-[#68542d]">ON INSTAGRAM · EPISODE 01</span>
-              <h2 id="instagram-reels-title" className="mt-1 text-xl font-bold" style={{ color: "#211e36" }}>Commerce, But Make It Interesting.</h2>
-              <p className="mt-1 text-sm leading-relaxed" style={{ color: "#514a60" }}>Thanos × Economics — what Marvel can teach us about scarcity, choices and market equilibrium. Watch our first 87-second lesson.</p>
-            </div>
-            <a
-              href="https://www.instagram.com/smit.sircommerce/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#211e36] px-4 py-3 text-sm font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-              style={{ color: "#fff" }}
-              onClick={() => void trackEvent("home_instagram_click", { placement: "featured_reel", episode: "01" })}
-            >
-              <Instagram size={18} aria-hidden="true" /> Watch &amp; follow <ArrowRight size={16} aria-hidden="true" />
-            </a>
-          </div>
-          <div className="border-t border-[#dfd9c7] px-5 py-2 text-xs font-medium" style={{ color: "#68542d" }}>@smit.sircommerce · Opens Instagram</div>
-        </section>
 
         <AccountancyPremiumPreview variant="compact" />
 
