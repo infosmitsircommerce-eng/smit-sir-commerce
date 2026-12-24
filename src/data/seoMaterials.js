@@ -21,7 +21,7 @@ export const seoHubs = [
     label: 'Class 11 Microeconomics',
     seoTitle: 'Free CBSE Class 11 Microeconomics Notes PDF',
     description: 'View and download free chapter-wise CBSE Class 11 Microeconomics notes PDFs with concepts, diagrams, numericals and exam-focused revision.',
-    intro: 'Build a clear foundation in CBSE Class 11 Microeconomics with 13 chapter-wise resources. The collection moves from basic economic problems to demand, production, cost, revenue, markets and equilibrium.',
+    intro: 'Start from the basics with 13 newly updated notebook-style chapters. Read simple explanations, clearly labelled diagrams and worked examples, then practise the questions. Open or download each chapter free — no sign-in or payment required.',
   },
   {
     id: 'class-12-macroeconomics',
@@ -528,20 +528,21 @@ export const seoMaterials = [
 
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 1,
-    slug: 'economics-and-economy', chapter: 'Economics and Economy', pages: 15,
+    slug: 'economics-and-economy', chapter: 'Economics and Economy', pages: 17,
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-01-economics-and-economy.pdf',
     gscTitle: 'Economics and Economy Class 11 Notes PDF — Economics Chapter 1',
     gscDescription: 'Free Economics and Economy Class 11 notes PDF for CBSE Economics Chapter 1. Revise scarcity, choice, opportunity cost, economic activities, micro vs macro and types of economy.',
     gscH1: 'Economics and Economy Class 11 Notes PDF — Chapter 1',
     gscIntro: 'This Economics and Economy Class 11 notes page is built for CBSE Economics Chapter 1 revision. Start with scarcity, choice and opportunity cost, then revise economic activities, microeconomics versus macroeconomics and market, planned and mixed economies.',
-    updated: '2026-09-04',
+    updated: '2026-12-24',
     summary: 'Economics and Economy introduces scarcity, choice and the allocation of limited resources. These notes establish the basic language of microeconomics and explain how economic activities and different types of economies are organised.',
     keyTopics: ['Meaning and scope of economics', 'Scarcity, choice and opportunity cost', 'Economic and non-economic activities', 'Microeconomics and macroeconomics', 'Market, planned and mixed economies'],
     examFocus: ['Use scarcity and alternative uses when explaining an economic problem.', 'Differentiate positive and normative ideas where applicable.', 'Support types of economies with simple examples.'],
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 2,
-    slug: 'central-problems-of-economy', chapter: 'Central Problems of an Economy', pages: 13,
+    slug: 'central-problems-of-economy', chapter: 'Central Problems of an Economy', pages: 27,
+    updated: '2026-12-24',
     seoTitle: 'Central Problems Notes — Class 11 Economics',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-02-central-problems-of-economy.pdf',
     summary: 'The Central Problems of an Economy arise because resources are scarce while wants are unlimited. This chapter explains what, how and for whom to produce and uses the production possibility curve to show choice, efficiency and opportunity cost.',
@@ -550,7 +551,8 @@ export const seoMaterials = [
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 3,
-    slug: 'consumers-equilibrium-utility-analysis', chapter: "Consumer's Equilibrium — Utility Analysis", pages: 11,
+    slug: 'consumers-equilibrium-utility-analysis', chapter: "Consumer's Equilibrium — Utility Analysis", pages: 30,
+    updated: '2026-12-24',
     seoTitle: 'Consumer Equilibrium Utility Notes — Class 11',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-03-consumers-equilibrium-utility.pdf',
     summary: 'Utility Analysis explains how a consumer allocates limited income to obtain maximum satisfaction. The notes cover total and marginal utility, the law of diminishing marginal utility and equilibrium conditions for one and two commodities.',
@@ -559,7 +561,8 @@ export const seoMaterials = [
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 4,
-    slug: 'indifference-curve-analysis', chapter: "Consumer's Equilibrium — Indifference Curve Analysis", pages: 10,
+    slug: 'indifference-curve-analysis', chapter: "Consumer's Equilibrium — Indifference Curve Analysis", pages: 38,
+    updated: '2026-12-24',
     seoTitle: 'Indifference Curve Notes — Class 11 Economics',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-04-indifference-curve-analysis.pdf',
     summary: 'Indifference Curve Analysis studies consumer choice without measuring satisfaction in numerical units. These notes explain preferences, indifference curves, marginal rate of substitution, the budget line and equilibrium through tangency.',
@@ -568,7 +571,8 @@ export const seoMaterials = [
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 5,
-    slug: 'theory-of-demand', chapter: 'Theory of Demand', pages: 10,
+    slug: 'theory-of-demand', chapter: 'Theory of Demand', pages: 37,
+    updated: '2026-12-24',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-05-theory-of-demand.pdf',
     summary: 'Theory of Demand explains how quantity demanded responds to price and other determinants. The notes distinguish individual and market demand, movement and shift, normal and inferior goods, substitutes and complements.',
     keyTopics: ['Meaning and determinants of demand', 'Individual and market demand schedules', 'Law of demand and its assumptions', 'Movement along and shift of the demand curve', 'Normal, inferior, substitute and complementary goods'],
@@ -576,7 +580,8 @@ export const seoMaterials = [
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 6,
-    slug: 'price-elasticity-of-demand', chapter: 'Price Elasticity of Demand', pages: 7,
+    slug: 'price-elasticity-of-demand', chapter: 'Price Elasticity of Demand', pages: 36,
+    updated: '2026-12-24',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-06-price-elasticity-of-demand.pdf',
     summary: 'Price Elasticity of Demand measures the responsiveness of quantity demanded to a price change. These notes cover degrees of elasticity, percentage and expenditure methods, geometric measurement and major determinants.',
     keyTopics: ['Meaning and degrees of price elasticity', 'Percentage method', 'Total expenditure method', 'Geometric or point method', 'Factors affecting elasticity of demand'],
@@ -584,7 +589,8 @@ export const seoMaterials = [
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 7,
-    slug: 'production-function-and-returns-to-a-factor', chapter: 'Production Function and Returns to a Factor', pages: 8,
+    slug: 'production-function-and-returns-to-a-factor', chapter: 'Production Function and Returns to a Factor', pages: 35,
+    updated: '2026-12-24',
     seoTitle: 'Production Function Notes — Class 11 Economics',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-07-production-function.pdf',
     summary: 'Production Function explains the technical relationship between inputs and output. The chapter studies short-run production through total, average and marginal product and the three stages of the law of variable proportions.',
@@ -593,7 +599,8 @@ export const seoMaterials = [
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 8,
-    slug: 'concepts-of-cost', chapter: 'Concepts of Cost', pages: 14,
+    slug: 'concepts-of-cost', chapter: 'Concepts of Cost', pages: 37,
+    updated: '2026-12-24',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-08-concepts-of-cost.pdf',
     summary: 'Concepts of Cost examines the expenses a producer incurs at different output levels. These notes connect fixed, variable, total, average and marginal costs and explain the shapes and relationships of short-run cost curves.',
     keyTopics: ['Fixed, variable and total cost', 'Average fixed, average variable and average total cost', 'Marginal cost', 'Cost schedules and curves', 'Relationship between marginal and average cost'],
@@ -601,7 +608,8 @@ export const seoMaterials = [
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 9,
-    slug: 'concept-of-revenue', chapter: 'Concept of Revenue', pages: 11,
+    slug: 'concept-of-revenue', chapter: 'Concept of Revenue', pages: 33,
+    updated: '2026-12-24',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-09-concept-of-revenue.pdf',
     summary: 'Concept of Revenue explains receipts from selling output. Total Revenue (TR) = price × quantity; Average Revenue (AR) = TR ÷ quantity; Marginal Revenue (MR) = change in TR ÷ change in quantity. At a price of ₹10, selling 4 units gives TR ₹40 and AR ₹10. If 5 units sell at the same price, TR becomes ₹50 and MR is ₹10. Revise schedules and compare revenue curves under perfect and imperfect competition.',
     keyTopics: ['Total, average and marginal revenue', 'Revenue schedules and calculations', 'AR as the firm’s demand curve', 'Revenue under perfect competition', 'Revenue under imperfect competition'],
@@ -609,7 +617,8 @@ export const seoMaterials = [
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 10,
-    slug: 'producers-equilibrium', chapter: "Producer's Equilibrium", pages: 11,
+    slug: 'producers-equilibrium', chapter: "Producer's Equilibrium", pages: 35,
+    updated: '2026-12-24',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-10-producers-equilibrium.pdf',
     summary: 'Producer’s Equilibrium identifies the output level that maximises profit. These notes present the total revenue-total cost approach and the marginal revenue-marginal cost approach with schedules, diagrams and equilibrium conditions.',
     keyTopics: ['Meaning of profit and producer equilibrium', 'TR-TC approach', 'MR-MC approach', 'Equilibrium conditions', 'Numerical schedules and diagrams'],
@@ -617,7 +626,8 @@ export const seoMaterials = [
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 11,
-    slug: 'supply', chapter: 'Supply', pages: 12,
+    slug: 'supply', chapter: 'Supply', pages: 38,
+    updated: '2026-12-24',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-11-supply.pdf',
     summary: 'Supply explains the quantity a producer is willing to sell at different prices during a period. The notes cover the law of supply, determinants, movement and shift, market supply and price elasticity of supply.',
     keyTopics: ['Meaning and determinants of supply', 'Individual and market supply schedules', 'Law of supply', 'Movement along and shift of the supply curve', 'Price elasticity of supply'],
@@ -625,7 +635,8 @@ export const seoMaterials = [
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 12,
-    slug: 'forms-of-market', chapter: 'Forms of Market', pages: 11,
+    slug: 'forms-of-market', chapter: 'Forms of Market', pages: 31,
+    updated: '2026-12-24',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-12-forms-of-market.pdf',
     summary: 'Forms of Market compares market structures according to number of firms, product nature, entry conditions and price control. These notes focus on perfect competition and the distinguishing features of monopoly, monopolistic competition and oligopoly.',
     keyTopics: ['Meaning and classification of markets', 'Features of perfect competition', 'Monopoly', 'Monopolistic competition', 'Oligopoly and market comparison'],
@@ -633,7 +644,8 @@ export const seoMaterials = [
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 13,
-    slug: 'market-equilibrium', chapter: 'Market Equilibrium', pages: 11,
+    slug: 'market-equilibrium', chapter: 'Market Equilibrium', pages: 49,
+    updated: '2026-12-24',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-13-market-equilibrium.pdf',
     summary: 'Market Equilibrium brings demand and supply together to determine equilibrium price and quantity. The chapter analyses excess demand, excess supply and the effects of shifts in demand and supply, including price ceilings and price floors.',
     keyTopics: ['Equilibrium price and quantity', 'Excess demand and excess supply', 'Effects of changes in demand', 'Effects of changes in supply', 'Price ceiling and price floor'],

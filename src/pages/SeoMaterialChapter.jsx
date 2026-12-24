@@ -86,7 +86,8 @@ export default function SeoMaterialChapter() {
   const previous = currentIndex > 0 ? siblings[currentIndex - 1] : null;
   const next =
     currentIndex < siblings.length - 1 ? siblings[currentIndex + 1] : null;
-  const viewerUrl = `/pdf-viewer?file=${encodeURIComponent(material.file_url)}&title=${encodeURIComponent(material.title)}`;
+  const downloadUrl = material.hubId === 'class-11-microeconomics' ? `${material.file_url}?v=20261224` : material.file_url;
+  const viewerUrl = material.hubId === 'class-11-microeconomics' ? downloadUrl : `/pdf-viewer?file=${encodeURIComponent(material.file_url)}&title=${encodeURIComponent(material.title)}`;
   const importantQuestions = getImportantQuestions(material);
   const chapterMcqs = getChapterMcqs(material);
   const faqs = getMaterialFaqs(material);
@@ -162,7 +163,7 @@ export default function SeoMaterialChapter() {
                   <Eye className="w-4 h-4" /> View PDF online
                 </Link>
                 <a
-                  href={material.file_url}
+                  href={downloadUrl}
                   download
                   target="_blank"
                   rel="noopener noreferrer"

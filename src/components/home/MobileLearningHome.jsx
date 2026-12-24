@@ -20,7 +20,6 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import teacherPhoto from "../../assets/teacher-photo-opt.jpg";
 import MobileStudySetup from "./MobileStudySetup";
-import AccountancyPremiumPreview from "../premium/AccountancyPremiumPreview";
 import { readStudentPreferences, studyPath } from "../../lib/studentPreferences";
 import { trackEvent } from "../../lib/analytics";
 import LanguageSwitcher from "../ui/LanguageSwitcher";
@@ -284,7 +283,21 @@ export default function MobileLearningHome() {
           </section>
         </div>
 
-        <AccountancyPremiumPreview variant="compact" />
+        <section className="card-paper w-full p-5 sm:p-7" style={{ gridColumn: "1 / -1", border: "1px solid var(--border)", background: "var(--bg-ivory)" }} aria-labelledby="home-micro-notes-title">
+          <div className="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+            <div className="rounded-2xl p-4 flex-shrink-0" style={{ background: "var(--gold-bg)", color: "var(--gold)" }}><BookOpen className="w-10 h-10" aria-hidden="true" /></div>
+            <div className="flex-1 min-w-0">
+              <span className="eyebrow">NEW NOTEBOOK NOTES · CBSE CLASS 11</span>
+              <h2 id="home-micro-notes-title" className="text-xl sm:text-2xl font-bold mt-2" style={{ color: "var(--ink)" }}>Chapter 1 — Economics and Economy</h2>
+              <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>17 pages of beginner-friendly notes. All 13 Microeconomics chapters are now available individually, free to open and download.</p>
+              <div className="flex flex-wrap gap-2 mt-4">
+                <a className="btn-primary inline-flex items-center gap-2" href="/materials/cbse/class-11/microeconomics/chapter-01-economics-and-economy.pdf?v=20261224" target="_blank" rel="noopener noreferrer">Open free PDF <ArrowRight className="w-4 h-4" /></a>
+                <a className="btn-outline-ink inline-flex items-center gap-2" href="/materials/cbse/class-11/microeconomics/chapter-01-economics-and-economy.pdf?v=20261224" download>Download PDF</a>
+                <Link className="btn-outline-ink inline-flex items-center gap-2" to="/cbse/class-11/microeconomics-notes">All 13 chapters</Link>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <div className="learning-home-progress-grid">
           <section className="learning-home-continue-panel" aria-labelledby="continue-learning-title">

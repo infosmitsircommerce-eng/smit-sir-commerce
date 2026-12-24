@@ -82,7 +82,7 @@ export default function StudyMaterial() {
                 <a href="/cbse-commerce-workbooks.html" className="btn-primary inline-flex items-center gap-2"><BookOpen className="w-4 h-4" /> CBSE workbooks &amp; practice papers</a>
                 <Link to="/cbse/class-12/macroeconomics-notes" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> CBSE 12 Macroeconomics</Link>
                 <Link to="/cbse/class-12/indian-economic-development-notes" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> CBSE 12 Indian Economic Development</Link>
-                <Link to="/cbse/class-11/microeconomics-notes" className="btn-outline-ink"><FileText className="w-4 h-4" /> CBSE 11 Microeconomics</Link>
+                <Link to="/cbse/class-11/microeconomics-notes" className="btn-outline-ink"><FileText className="w-4 h-4" /> CBSE Class 11 Microeconomics · 13 new PDFs</Link>
                 <Link to="/cbse/class-12/business-studies-notes" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> CBSE 12 Business Studies</Link>
                 <a href="/net-gset-commerce" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> NET/GSET {netGsetFreePdfCount} PDFs</a>
               </div>
@@ -127,7 +127,7 @@ export default function StudyMaterial() {
                       {classGroup.subjects.map((subject) => (
                         <article key={subject.subject} className="ssc-free-subject">
                           <header><div><h5>{subject.subject}</h5><p>{subject.items.length} free chapter resource{subject.items.length === 1 ? '' : 's'}</p></div><span>FREE</span></header>
-                          <details className="mt-3"><summary className="cursor-pointer rounded-lg px-3 py-3 text-sm font-semibold" style={{ color: 'var(--ink)', background: 'var(--bg-ivory)' }}>Show {subject.items.length} chapters</summary><div>{subject.items.map((item, index) => <FreeNoteLink key={item.id} item={item} number={index + 1} />)}</div></details>
+                          {board.board === "CBSE" && classGroup.classLevel === 11 && subject.subject === "Economics" && <Link to="/cbse/class-11/microeconomics-notes" className="btn-primary inline-flex items-center gap-2 mt-3"><FileText className="w-4 h-4" /> Microeconomics — all 13 PDFs <ArrowRight className="w-4 h-4" /></Link>}<details className="mt-3"><summary className="cursor-pointer rounded-lg px-3 py-3 text-sm font-semibold" style={{ color: 'var(--ink)', background: 'var(--bg-ivory)' }}>Show {subject.items.length} chapters</summary><div>{subject.items.map((item, index) => <FreeNoteLink key={item.id} item={item} number={index + 1} />)}</div></details>
                         </article>
                       ))}
                     </div>
