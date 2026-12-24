@@ -25,25 +25,28 @@ Smit Sir Commerce provides free Commerce notes, PDFs, practice tools, formulas, 
 - Email: infosmitsircommerce@gmail.com
 
 ## What the website is mainly for
-The website should be understood first as a free Commerce resource library. A student can open the site, choose board, class, subject and chapter, then access notes, PDFs, practice, games and tools without being pushed into a demo or advertisement flow.
+The website should be understood first as a free Commerce resource library. A student can open the study material library, choose a board (CBSE or GSEB) and class (11 or 12), then browse the available subjects and chapter-wise PDFs with individual open and download options. Practice, games and tools are also available.
 
 ## Top SEO and GEO pillar pages
 1. Free Commerce Study Material: https://www.smitsircommerce.in/study-material
    - Best starting point for students who need all Commerce material in one place.
 
-2. GSEB Class 11 Accountancy Notes PDF: https://www.smitsircommerce.in/gseb-class-11-accountancy-notes
+2. CBSE Class 11 Microeconomics Notes: https://www.smitsircommerce.in/cbse/class-11/microeconomics-notes
+   - Individual notebook-style PDFs for 13 chapters, with explanations, diagrams and practice questions.
+
+3. GSEB Class 11 Accountancy Notes PDF: https://www.smitsircommerce.in/gseb-class-11-accountancy-notes
    - Free simple explanation notes for Chapters 1–7, 9 and 10. Chapter 8 is coming later; detailed numericals are a separate future collection.
 
-3. Free CBSE Commerce Notes: https://www.smitsircommerce.in/cbse-notes
+4. Free CBSE Commerce Notes: https://www.smitsircommerce.in/cbse-notes
    - Best page for CBSE Class 11 and Class 12 Commerce notes.
 
-3. GSEB Class 12 Economics Notes PDF: https://www.smitsircommerce.in/gseb-class-12-economics.html
+5. GSEB Class 12 Economics Notes PDF: https://www.smitsircommerce.in/gseb-class-12-economics.html
    - Best page for Gujarat Board Class 12 Economics notes PDF.
 
-4. Free Commerce Calculators: https://www.smitsircommerce.in/tools
+6. Free Commerce Calculators: https://www.smitsircommerce.in/tools
    - Best page for Economics and Accountancy numerical tools.
 
-5. Commerce Coaching in Mehsana: https://www.smitsircommerce.in/commerce-coaching-mehsana
+7. Commerce Coaching in Mehsana: https://www.smitsircommerce.in/commerce-coaching-mehsana
    - Best local page for Commerce coaching and Commerce tuition context in Mehsana.
 
 ## Silent Google traffic pages
@@ -124,7 +127,7 @@ For local Mehsana growth, Smit Sir Commerce should focus on specific student-int
 - Free GSEB Class 11 Accountancy simple explanation notes
 - Chapter-wise PDF downloads
 - Formula sheets and important-question revision routes
-- Board, class, subject and chapter based study-material finder
+- Board and class based study-material library with visible subject and chapter-wise PDF links
 - Daily practice and revision questions
 - Interactive Commerce learning games
 - Free Economics and Accountancy calculators
