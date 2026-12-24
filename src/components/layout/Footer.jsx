@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import {
-  GraduationCap,
   Instagram,
   Mail,
   MapPin,
@@ -82,18 +81,15 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
             <Link to="/" className="flex items-center gap-3 mb-5">
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center"
-                style={{
-                  background: "linear-gradient(135deg, #C9A050, #B8872F)",
-                  boxShadow: "0 4px 18px rgba(184,135,47,0.3)",
-                }}
-              >
-                <GraduationCap
-                  className="w-6 h-6"
-                  style={{ color: "#1E1812" }}
-                />
-              </div>
+              <img
+                src="/brand-logo.webp"
+                alt=""
+                aria-hidden="true"
+                width="48"
+                height="48"
+                className="w-12 h-12 rounded-xl object-contain shrink-0"
+                style={{ boxShadow: "0 4px 18px rgba(184,135,47,0.3)" }}
+              />
               <div>
                 <div className="text-lg leading-tight" style={headingStyle}>
                   Smit Sir

@@ -114,12 +114,12 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 lg:h-20 gap-4">
           <Link to="/" className="flex items-center gap-3 group shrink-0">
             <img
-              src="/favicon.svg"
+              src="/brand-logo.webp"
               alt=""
               aria-hidden="true"
-              width="40"
-              height="40"
-              className="w-10 h-10 rounded-xl shrink-0 group-hover:scale-105 transition-transform"
+              width="48"
+              height="48"
+              className="w-12 h-12 object-contain rounded-xl shrink-0 group-hover:scale-105 transition-transform"
               style={{ boxShadow: "0 4px 12px rgba(184,135,47,0.18)" }}
             />
             <div>

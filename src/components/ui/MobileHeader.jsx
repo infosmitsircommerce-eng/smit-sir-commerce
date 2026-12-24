@@ -76,12 +76,12 @@ export default function MobileHeader() {
           aria-label="Smit Sir Commerce home"
         >
           <img
-            src="/favicon.svg"
+            src="/brand-logo.webp"
             alt=""
             aria-hidden="true"
-            width="36"
-            height="36"
-            className="w-9 h-9 rounded-xl flex-shrink-0"
+            width="40"
+            height="40"
+            className="w-10 h-10 object-contain rounded-xl flex-shrink-0"
           />
           <div className="min-w-0">
             <span
