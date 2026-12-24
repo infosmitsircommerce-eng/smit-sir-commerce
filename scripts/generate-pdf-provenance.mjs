@@ -41,6 +41,9 @@ function classify(path) {
       basis: "Smit Sir-branded chapter notes derived from the CBSE/NCERT syllabus with original explanation, examples and revision structure."
     };
   }
+  if (/^materials\/cbse\/class-11\/business-studies\/\d{2}-[a-z-]+\.pdf$/.test(path)) {
+    return { collection: "CBSE Class 11 Business Studies notebook notes", provenance: "creator_resource", basis: "Original Smit Sir Commerce notebook-style explanations, examples, concept maps and practice, developed with NCERT and reference books as private study sources; no textbook scans published." };
+  }
   if (path.includes("cbse/class-12/business-studies/")) {
     return {
       collection: "CBSE Class 12 Business Studies notes",
@@ -99,7 +102,7 @@ const reviewRequired = items.filter((item) => item.provenance === "review_requir
 
 const manifest = {
   site: "https://www.smitsircommerce.in",
-  lastReviewed: "2026-09-25",
+  lastReviewed: "2026-12-24",
   publicPdfCount: items.length,
   reviewRequiredCount: reviewRequired.length,
   policyUrl: "https://www.smitsircommerce.in/content-provenance",
@@ -113,7 +116,7 @@ await writeFile(
   join(publicRoot, "content-provenance.txt"),
   [
     "Smit Sir Commerce - Public PDF Provenance",
-    "Last reviewed: 2026-09-25",
+    "Last reviewed: 2026-12-24",
     "",
     manifest.statement,
     "",

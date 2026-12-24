@@ -21,7 +21,7 @@ const faqItems = [
   },
   {
     question: 'Which Class 11 Commerce notes are available?',
-    answer: 'Class 11 includes Microeconomics chapter notes and free Business Studies, Accountancy and Statistics for Economics revision workbooks.',
+    answer: 'Class 11 includes detailed Microeconomics and Business Studies chapter notes, plus free Accountancy and Statistics for Economics revision workbooks.',
   },
   {
     question: 'Which Class 12 Commerce notes are available?',
@@ -125,7 +125,7 @@ export default function CbseNotes() {
       <main className="page-container section-padding">
         <section className="card-paper p-6 mb-8">
           <h2 className="text-2xl font-semibold" style={{ color: 'var(--ink)' }}>Free revision workbooks and practice papers</h2>
-          <p className="mt-2" style={{color:'var(--muted)'}}>Class 11 and 12 Accountancy, Business Studies and Statistics for Economics — 50 topic maps, solved applications and 40-mark practice papers.</p>
+          <p className="mt-2" style={{color:'var(--muted)'}}>Class 11 and 12 Accountancy, Business Studies and Statistics for Economics — 40 topic maps, solved applications and 40-mark practice papers.</p>
           <a href="/cbse-commerce-workbooks.html" className="btn-primary inline-flex mt-4 gap-2">Open the free workbooks <ArrowRight className="w-4 h-4" /></a>
         </section>
         <section>

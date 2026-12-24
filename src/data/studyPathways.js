@@ -123,6 +123,7 @@ function getCluster(path) {
     if (path.includes('economics')) return {...CLUSTERS.macroeconomics, links: [CLUSTERS.microeconomics.links[0], ...CLUSTERS.macroeconomics.links]};
     return {...CLUSTERS.mehsana, links: [CLUSTERS.mehsana.links[1], [gsebEconomicsHub.path, 'GSEB Class 12 Economics notes'], ...CLUSTERS.mehsana.links]};
   }
+  if (path.startsWith('/cbse/class-11/business-studies')) return { eyebrow: 'Class 11 Business Studies learning path', title: 'Continue studying Class 11 Business Studies', description: 'Open the detailed chapter PDFs and practise the examples and questions.', links: [['/cbse/class-11/business-studies-notes','Class 11 Business Studies chapter notes'],['/study-material','All free study material'],['/cbse-notes','CBSE Commerce notes'],['/business-studies-tuition-mehsana','Business Studies tuition in Mehsana']] };
   if (/(business-studies|bst-)/.test(path)) return CLUSTERS.businessStudies;
   if (path.startsWith('/economics-quizzes/class-11/') || /(microeconomics|price-elasticity|theory-of-demand|production-function|concepts-of-cost|concept-of-revenue|market-equilibrium|producers-equilibrium|economics-numericals)/.test(path)) return CLUSTERS.microeconomics;
   if (path.startsWith('/economics-quizzes/class-12/') || /(macroeconomics|national-income|gdp|income-determination|investment-multiplier|money-multiplier|consumption-function|saving-function|equilibrium-income|nfia|net-indirect-tax)/.test(path)) return CLUSTERS.macroeconomics;
