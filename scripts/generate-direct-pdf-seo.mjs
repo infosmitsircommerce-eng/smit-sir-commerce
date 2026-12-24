@@ -9,6 +9,7 @@ const publicDir = new URL('../public/', import.meta.url);
 // Do not add official NCERT/GSEB/third-party textbooks without permission.
 const ORIGINAL_FREE_PDF_ROOTS = [
   'materials/cbse/class-11/microeconomics',
+  'materials/cbse/class-11/business-studies',
   'materials/cbse/class-12/business-studies',
   'materials/class-12/economics',
   'materials/gseb/class-11/accountancy/free',
@@ -20,6 +21,7 @@ const ORIGINAL_FREE_PDF_ROOTS = [
 
 const LABELS = {
   'materials/cbse/class-11/microeconomics': 'CBSE Class 11 Microeconomics',
+  'materials/cbse/class-11/business-studies': 'CBSE Class 11 Business Studies',
   'materials/cbse/class-12/business-studies': 'CBSE Class 12 Business Studies',
   'materials/class-12/economics': 'CBSE Class 12 Economics',
   'materials/gseb/class-11/accountancy/free': 'GSEB Class 11 Accountancy',

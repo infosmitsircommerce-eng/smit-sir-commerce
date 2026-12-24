@@ -329,6 +329,16 @@
       "source": "/gseb-class-12-economics-chapter-11-emerging-issues-notes",
       "destination": "/gseb/class-12/economics/emerging-issues-in-indian-economy-notes",
       "permanent": true
+    },
+    {
+      "source": "/downloads/commerce-workbooks/cbse-bst11-revision-workbook-2026-27.pdf",
+      "destination": "/cbse/class-11/business-studies-notes",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/commerce-workbooks/cbse-bst11-practice-mock-2026-27.pdf",
+      "destination": "/cbse/class-11/business-studies-notes",
+      "permanent": true
     }
   ],
   "headers": [
@@ -390,7 +400,10 @@
     {
       "source": "/materials/cbse/class-11/microeconomics/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
       ]
     },
     {

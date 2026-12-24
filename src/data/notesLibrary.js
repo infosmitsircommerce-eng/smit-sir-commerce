@@ -8,6 +8,7 @@ const groupNames = {
   'class-12-macroeconomics': 'Macroeconomics',
   'class-12-indian-economic-development': 'Indian Economic Development',
   'class-12-business-studies': 'Business Studies',
+  'class-11-business-studies': 'Business Studies',
 };
 const groupOrder = ['Microeconomics', 'Macroeconomics', 'Indian Economic Development', 'Statistics for Economics', 'Economics', 'Business Studies', 'Business Administration', 'Accountancy', 'Commercial Correspondence', 'Secretarial Practice'];
 const chapterNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials]
@@ -23,7 +24,7 @@ const chapterNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials]
     pages: Number(item.pages) || null,
     pdf: item.file_url,
     path: item.seo_path || item.file_url,
-    isNew: item.hubId === 'class-11-microeconomics',
+    isNew: ['class-11-microeconomics','class-11-business-studies'].includes(item.hubId),
     label: item.collectionLabel || '',
   }));
 const workbookNotes = commerceWorkbooks.map(item => ({

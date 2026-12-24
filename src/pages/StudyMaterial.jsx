@@ -92,7 +92,7 @@ export default function StudyMaterial() {
         <span>No login required</span>
       </div>
       {groups.length ? groups.map(group => <section className="nl-subject" key={group.name} aria-label={group.name}>
-        <header className="nl-subject-heading"><div><h2>{group.name}</h2><p>{group.items.length} {group.items.length === 1 ? 'PDF' : 'PDFs'} available</p></div>{group.name === 'Microeconomics' && <span className="nl-new">New notebook notes</span>}</header>
+        <header className="nl-subject-heading"><div><h2>{group.name}</h2><p>{group.items.length} {group.items.length === 1 ? 'PDF' : 'PDFs'} available</p></div>{group.items.some(item => item.isNew) && <span className="nl-new">New notebook notes</span>}</header>
         <div className="nl-grid">{group.items.map(item => <PdfCard key={item.id} item={item} />)}</div>
       </section>) : <p role="status" className="nl-empty">No free PDFs have been published for this selection yet. Please choose the other board or class.</p>}
       <aside className="nl-more"><div><h2>More study resources</h2><p>Practice questions, premium material and exam resources are available separately.</p></div><div><Link to="/quizzes">Practice <ArrowRight size={15} /></Link><Link to="/premium">Premium <ArrowRight size={15} /></Link><a href="/cbse-commerce-workbooks.html">Workbooks &amp; practice papers <ArrowRight size={15} /></a><a href="/net-gset-commerce">NET/GSET <ArrowRight size={15} /></a></div></aside>

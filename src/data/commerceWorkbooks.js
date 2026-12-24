@@ -11,16 +11,6 @@ export const commerceWorkbooks = [
     "topics": 12
   },
   {
-    "key": "bst11",
-    "classLevel": 11,
-    "subject": "Business Studies",
-    "title": "Business Studies · Free revision workbook",
-    "file": "/downloads/commerce-workbooks/cbse-bst11-revision-workbook-2026-27.pdf",
-    "mock": "/downloads/commerce-workbooks/cbse-bst11-practice-mock-2026-27.pdf",
-    "pages": 21,
-    "topics": 10
-  },
-  {
     "key": "acc12",
     "classLevel": 12,
     "subject": "Accountancy",

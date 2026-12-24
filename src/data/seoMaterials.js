@@ -44,6 +44,17 @@ export const seoHubs = [
   "description": "Free CBSE Class 12 Indian Economic Development chapter-wise PDF notes, aligned to the 2026-27 syllabus, with explanations, MCQs and written practice.",
   "intro": "Revise all eight topic-based chapters in Part B of CBSE Class 12 Economics (2026-27): Units 6–8, worth 40 marks. These original, concise revision notes use simple English, examples, exam questions, answer explanations and quick checklists. Open or download every PDF free, without signing in."
 },
+{
+  "id": "class-11-business-studies",
+  "path": "/cbse/class-11/business-studies-notes",
+  "classLevel": 11,
+  "subject": "Business Studies",
+  "subjectSlug": "business-studies",
+  "label": "Class 11 Business Studies",
+  "seoTitle": "Free CBSE Class 11 Business Studies Notes PDF",
+  "description": "Download 11 free detailed CBSE Class 11 Business Studies notebook-style chapter PDFs, with simple explanations, examples, concept maps and exam practice.",
+  "intro": "Study all 11 NCERT chapters in the detailed notebook edition, with simple English, practical examples, concept maps and exam questions. The 11 chapters cover the 10 CBSE theory units, including Formation of a Company separately. Open or download each PDF free without signing in."
+},
 ];
 
 const hubById = Object.fromEntries(seoHubs.map((hub) => [hub.id, hub]));
@@ -116,6 +127,238 @@ function makeMaterial({
 }
 
 export const seoMaterials = [
+  makeMaterial({
+  "hubId": "class-11-business-studies",
+  "chapterNumber": 1,
+  "slug": "business-trade-and-commerce",
+  "chapter": "Business, Trade and Commerce",
+  "pages": 32,
+  "fileUrl": "/materials/cbse/class-11/business-studies/01-business-trade-and-commerce.pdf",
+  "summary": "Study Business, Trade and Commerce from the basics with simple explanations, practical examples, visual concept maps and exam practice.",
+  "keyTopics": [
+    "History of Indian trade and commerce",
+    "Economic and non-economic activities",
+    "Business, profession and employment",
+    "Objectives, industry and commerce",
+    "Business risk"
+  ],
+  "examFocus": [
+    "Explain history of indian trade and commerce using a practical business example.",
+    "Revise economic and non-economic activities and practise the chapter questions."
+  ],
+  "updated": "2026-12-24",
+  "unit": 1
+}),
+  makeMaterial({
+  "hubId": "class-11-business-studies",
+  "chapterNumber": 2,
+  "slug": "forms-of-business-organisation",
+  "chapter": "Forms of Business Organisation",
+  "pages": 28,
+  "fileUrl": "/materials/cbse/class-11/business-studies/02-forms-of-business-organisation.pdf",
+  "summary": "Study Forms of Business Organisation from the basics with simple explanations, practical examples, visual concept maps and exam practice.",
+  "keyTopics": [
+    "Sole proprietorship and joint Hindu family business",
+    "Partnership and types of partners",
+    "Cooperative societies",
+    "Joint stock companies and choice of organisation"
+  ],
+  "examFocus": [
+    "Explain sole proprietorship and joint hindu family business using a practical business example.",
+    "Revise partnership and types of partners and practise the chapter questions."
+  ],
+  "updated": "2026-12-24",
+  "unit": 2
+}),
+  makeMaterial({
+  "hubId": "class-11-business-studies",
+  "chapterNumber": 3,
+  "slug": "private-public-and-global-enterprises",
+  "chapter": "Private, Public and Global Enterprises",
+  "pages": 21,
+  "fileUrl": "/materials/cbse/class-11/business-studies/03-private-public-and-global-enterprises.pdf",
+  "summary": "Study Private, Public and Global Enterprises from the basics with simple explanations, practical examples, visual concept maps and exam practice.",
+  "keyTopics": [
+    "Private and public sectors",
+    "Departmental undertakings",
+    "Statutory corporations and government companies",
+    "Global enterprises, joint ventures and PPP"
+  ],
+  "examFocus": [
+    "Explain private and public sectors using a practical business example.",
+    "Revise departmental undertakings and practise the chapter questions."
+  ],
+  "updated": "2026-12-24",
+  "unit": 3
+}),
+  makeMaterial({
+  "hubId": "class-11-business-studies",
+  "chapterNumber": 4,
+  "slug": "business-services",
+  "chapter": "Business Services",
+  "pages": 27,
+  "fileUrl": "/materials/cbse/class-11/business-studies/04-business-services.pdf",
+  "summary": "Study Business Services from the basics with simple explanations, practical examples, visual concept maps and exam practice.",
+  "keyTopics": [
+    "Nature and types of services",
+    "Banking and digital payments",
+    "Principles and types of insurance",
+    "Postal and communication services"
+  ],
+  "examFocus": [
+    "Explain nature and types of services using a practical business example.",
+    "Revise banking and digital payments and practise the chapter questions."
+  ],
+  "updated": "2026-12-24",
+  "unit": 4
+}),
+  makeMaterial({
+  "hubId": "class-11-business-studies",
+  "chapterNumber": 5,
+  "slug": "emerging-modes-of-business",
+  "chapter": "Emerging Modes of Business",
+  "pages": 18,
+  "fileUrl": "/materials/cbse/class-11/business-studies/05-emerging-modes-of-business.pdf",
+  "summary": "Study Emerging Modes of Business from the basics with simple explanations, practical examples, visual concept maps and exam practice.",
+  "keyTopics": [
+    "E-business and its scope",
+    "Traditional business versus e-business",
+    "Online transactions, benefits and limitations",
+    "Outsourcing"
+  ],
+  "examFocus": [
+    "Explain e-business and its scope using a practical business example.",
+    "Revise traditional business versus e-business and practise the chapter questions."
+  ],
+  "updated": "2026-12-24",
+  "unit": 5
+}),
+  makeMaterial({
+  "hubId": "class-11-business-studies",
+  "chapterNumber": 6,
+  "slug": "social-responsibilities-and-business-ethics",
+  "chapter": "Social Responsibilities and Business Ethics",
+  "pages": 23,
+  "fileUrl": "/materials/cbse/class-11/business-studies/06-social-responsibilities-and-business-ethics.pdf",
+  "summary": "Study Social Responsibilities and Business Ethics from the basics with simple explanations, practical examples, visual concept maps and exam practice.",
+  "keyTopics": [
+    "Social responsibility of business",
+    "Stakeholders and their interests",
+    "Environmental protection",
+    "Business ethics"
+  ],
+  "examFocus": [
+    "Explain social responsibility of business using a practical business example.",
+    "Revise stakeholders and their interests and practise the chapter questions."
+  ],
+  "updated": "2026-12-24",
+  "unit": 6
+}),
+  makeMaterial({
+  "hubId": "class-11-business-studies",
+  "chapterNumber": 7,
+  "slug": "formation-of-a-company",
+  "chapter": "Formation of a Company",
+  "pages": 19,
+  "fileUrl": "/materials/cbse/class-11/business-studies/07-formation-of-a-company.pdf",
+  "summary": "Study Formation of a Company from the basics with simple explanations, practical examples, visual concept maps and exam practice.",
+  "keyTopics": [
+    "Promotion and feasibility",
+    "Incorporation",
+    "Memorandum and articles of association",
+    "Capital subscription and commencement"
+  ],
+  "examFocus": [
+    "Explain promotion and feasibility using a practical business example.",
+    "Revise incorporation and practise the chapter questions."
+  ],
+  "updated": "2026-12-24",
+  "unit": 2
+}),
+  makeMaterial({
+  "hubId": "class-11-business-studies",
+  "chapterNumber": 8,
+  "slug": "sources-of-business-finance",
+  "chapter": "Sources of Business Finance",
+  "pages": 27,
+  "fileUrl": "/materials/cbse/class-11/business-studies/08-sources-of-business-finance.pdf",
+  "summary": "Study Sources of Business Finance from the basics with simple explanations, practical examples, visual concept maps and exam practice.",
+  "keyTopics": [
+    "Need and types of finance",
+    "Owners' funds and borrowed funds",
+    "Shares, debentures and retained earnings",
+    "Factors affecting choice of finance"
+  ],
+  "examFocus": [
+    "Explain need and types of finance using a practical business example.",
+    "Revise owners' funds and borrowed funds and practise the chapter questions."
+  ],
+  "updated": "2026-12-24",
+  "unit": 7
+}),
+  makeMaterial({
+  "hubId": "class-11-business-studies",
+  "chapterNumber": 9,
+  "slug": "msme-and-business-entrepreneurship",
+  "chapter": "MSME and Business Entrepreneurship",
+  "pages": 24,
+  "fileUrl": "/materials/cbse/class-11/business-studies/09-msme-and-business-entrepreneurship.pdf",
+  "summary": "Study MSME and Business Entrepreneurship from the basics with simple explanations, practical examples, visual concept maps and exam practice.",
+  "keyTopics": [
+    "Entrepreneurship development",
+    "MSME classification and role",
+    "Intellectual property rights",
+    "Institutional support for small business"
+  ],
+  "examFocus": [
+    "Explain entrepreneurship development using a practical business example.",
+    "Revise msme classification and role and practise the chapter questions."
+  ],
+  "updated": "2026-12-24",
+  "unit": 8
+}),
+  makeMaterial({
+  "hubId": "class-11-business-studies",
+  "chapterNumber": 10,
+  "slug": "internal-trade",
+  "chapter": "Internal Trade",
+  "pages": 26,
+  "fileUrl": "/materials/cbse/class-11/business-studies/10-internal-trade.pdf",
+  "summary": "Study Internal Trade from the basics with simple explanations, practical examples, visual concept maps and exam practice.",
+  "keyTopics": [
+    "Wholesale and retail trade",
+    "Itinerant and fixed-shop retailers",
+    "Large-scale retail formats",
+    "Goods and Services Tax"
+  ],
+  "examFocus": [
+    "Explain wholesale and retail trade using a practical business example.",
+    "Revise itinerant and fixed-shop retailers and practise the chapter questions."
+  ],
+  "updated": "2026-12-24",
+  "unit": 9
+}),
+  makeMaterial({
+  "hubId": "class-11-business-studies",
+  "chapterNumber": 11,
+  "slug": "international-business",
+  "chapter": "International Business",
+  "pages": 29,
+  "fileUrl": "/materials/cbse/class-11/business-studies/11-international-business.pdf",
+  "summary": "Study International Business from the basics with simple explanations, practical examples, visual concept maps and exam practice.",
+  "keyTopics": [
+    "Domestic and international business",
+    "Modes of entry and benefits",
+    "Export and import procedures",
+    "Trade documents and WTO"
+  ],
+  "examFocus": [
+    "Explain domestic and international business using a practical business example.",
+    "Revise modes of entry and benefits and practise the chapter questions."
+  ],
+  "updated": "2026-12-24",
+  "unit": 10
+}),
   makeMaterial({
     hubId: 'class-12-macroeconomics', chapterNumber: 1,
     slug: 'introduction-to-macroeconomics', chapter: 'Introduction to Macroeconomics', pages: 20,
