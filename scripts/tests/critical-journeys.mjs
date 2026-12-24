@@ -1,4 +1,5 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, access } from 'node:fs/promises';
+import { freeNotesLibrary, libraryGroups } from '../../src/data/notesLibrary.js';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
@@ -66,6 +67,19 @@ for (const [path, snippet] of Object.entries(prioritySearchSnippets)) {
   expect(getPrioritySearchSnippet(path + '.html') === snippet, `Static HTML mismatch: ${path}`);
   expect(getPrioritySearchSnippet(path) === snippet, `Client route mismatch: ${path}`);
 }
+for (const board of ['CBSE','GSEB']) {
+  for (const classLevel of [11,12]) {
+    expect(libraryGroups(board,classLevel).length > 0, 'Notes library must show published subject groups for ' + board + ' ' + classLevel);
+  }
+}
+expect(libraryGroups('CBSE',11).find(group => group.name === 'Microeconomics')?.items.length === 13, 'All 13 CBSE Class 11 Microeconomics chapters must remain visible.');
+for (const item of freeNotesLibrary) {
+  expect(!item.pdf.startsWith('/premium'), 'Premium file must not appear in free notes library: ' + item.id);
+  if (item.pdf.startsWith('/')) {
+    try { await access(join(ROOT, 'public', item.pdf)); } catch { expect(false, 'Public notes PDF missing: ' + item.pdf); }
+  }
+}
+
 if (failures.length) {
   for (const failure of failures) console.error('[critical-journey-contract] ' + failure);
   process.exitCode = 1;

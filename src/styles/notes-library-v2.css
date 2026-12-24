@@ -1,0 +1,51 @@
+/* Scoped, responsive PDF Library. No changes to the quiz finder or Premium pages. */
+.nl-library { background:#f7f8f4; color:#173632; min-height:75vh; }
+.nl-library * { box-sizing:border-box; }
+.nl-main { padding-top:clamp(24px,4vw,48px); padding-bottom:clamp(42px,6vw,76px); }
+.nl-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:22px; }
+.nl-heading h1 { color:#172c29; font:800 clamp(29px,4vw,49px)/1.12 var(--font-sans,system-ui,sans-serif); letter-spacing:-.045em; margin:0; }
+.nl-heading p { margin:9px 0 0; color:#526561; font-size:clamp(14px,1.6vw,17px); line-height:1.5; }
+.nl-total { display:flex; align-items:center; gap:8px; white-space:nowrap; color:#12685a; border:1px solid #cce3da; background:#eaf5ee; padding:12px 16px; border-radius:14px; font-size:13px; font-weight:600; }
+.nl-total svg { width:19px; height:19px; }
+.nl-total strong { font-size:19px; }
+.nl-filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; background:#fff; border:1px solid #dbe6df; border-radius:18px; padding:18px 22px; box-shadow:0 5px 22px #17363207; }
+.nl-choice { border:0; margin:0; padding:0; min-width:0; }
+.nl-choice legend { color:#405b55; font-size:13px; font-weight:750; margin-bottom:8px; }
+.nl-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; padding:4px; border-radius:12px; background:#eff3f0; }
+.nl-options button { appearance:none; border:0; border-radius:9px; background:transparent; color:#395c55; font:750 15px/1.3 var(--font-sans,system-ui,sans-serif); min-height:45px; cursor:pointer; padding:8px; }
+.nl-options button[aria-pressed=true] { background:#12685d; color:white; box-shadow:0 2px 6px #124b3f26; }
+.nl-options button:focus-visible,.nl-library a:focus-visible { outline:3px solid #bc812a; outline-offset:3px; }
+.nl-results { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:28px 0 16px; scroll-margin-top:110px; }
+.nl-results h2 { margin:0; font:800 clamp(22px,2.7vw,29px)/1.2 var(--font-sans,system-ui,sans-serif); color:#183c34; letter-spacing:-.03em; }
+.nl-results p { margin:5px 0 0; font-size:14px; color:#566f66; }
+.nl-results>span { font-size:12px; font-weight:700; color:#326a56; white-space:nowrap; }
+.nl-subject { margin-bottom:24px; border:1px solid #dbe5dd; background:#fff; border-radius:18px; padding:18px; box-shadow:0 4px 16px #17363206; }
+.nl-subject-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 14px; padding:0 1px; }
+.nl-subject-heading h2 { color:#193b35; margin:0; font:800 clamp(19px,2.3vw,25px)/1.2 var(--font-sans,system-ui,sans-serif); letter-spacing:-.025em; }
+.nl-subject-heading p { color:#657a71; font-size:13px; margin:4px 0 0; }
+.nl-new { display:inline-block; border:1px solid #e7d197; border-radius:8px; padding:6px 9px; font-size:11px; font-weight:750; line-height:1.3; color:#755015; background:#fff5d6; white-space:nowrap; }
+.nl-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.nl-pdf { display:flex; gap:13px; min-width:0; padding:14px; border:1px solid #dde6df; background:#fbfcfa; border-radius:13px; }
+.nl-document { flex:none; width:49px; height:62px; border-radius:9px; display:flex; flex-direction:column; justify-content:center; align-items:center; background:#f7e9e4; color:#a4473b; border:1px solid #efdbd4; }
+.nl-document svg { width:23px; height:23px; }
+.nl-document span { font-size:11px; font-weight:850; margin-top:3px; }
+.nl-pdf-content { min-width:0; flex:1; display:flex; flex-direction:column; }
+.nl-chapter { color:#526e64; font-size:12px; font-weight:700; margin-bottom:4px; }
+.nl-pdf h3 { color:#233c35; margin:0; font:750 16px/1.4 var(--font-sans,system-ui,sans-serif); overflow-wrap:anywhere; }
+.nl-pdf h3 a { color:inherit; text-decoration:none; }
+.nl-pdf h3 a:hover { text-decoration:underline; }
+.nl-pdf p { margin:4px 0 0; color:#61736f; font-size:12px; line-height:1.4; }
+.nl-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:12px; }
+.nl-actions a { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:38px; padding:8px 11px; border-radius:8px; text-decoration:none; font-size:12px; font-weight:750; line-height:1.2; }
+.nl-open { color:#12685d; border:1px solid #adcbbf; background:white; }
+.nl-download { color:white!important; background:#12685d; border:1px solid #12685d; }
+.nl-open:hover { background:#e8f4ed; }
+.nl-download:hover { background:#0d5149; }
+.nl-empty { padding:25px; border:1px solid #dbe5dd; border-radius:14px; background:#fff; }
+.nl-more { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:20px 0 0; }
+.nl-more h2 { font-size:19px; font-weight:800; margin:0; }
+.nl-more p { font-size:13px; color:#54695e; margin:5px 0; }
+.nl-more>div:last-child { display:flex; flex-wrap:wrap; gap:12px; }
+.nl-more a { display:inline-flex; gap:5px; align-items:center; font-size:13px; font-weight:700; color:#12685d; text-decoration:none; }
+@media(max-width:760px) { .nl-grid { grid-template-columns:1fr; } .nl-heading { align-items:flex-start; } .nl-total { padding:9px; gap:5px; flex-wrap:wrap; justify-content:center; max-width:92px; white-space:normal; font-size:11px; } .nl-total strong { font-size:16px; } .nl-total svg { width:16px; height:16px; } .nl-filters { gap:10px; padding:12px; } .nl-options button { font-size:13px; } .nl-subject { padding:12px; } .nl-pdf { padding:12px; } .nl-results>span { font-size:11px; } }
+@media(max-width:380px) { .nl-total { display:none; } .nl-results>span { display:none; } .nl-document { width:39px; height:51px; } .nl-pdf { gap:9px; } .nl-actions a { padding:8px; font-size:11px; } .nl-new { white-space:normal; } }

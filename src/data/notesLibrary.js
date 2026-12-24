@@ -1,0 +1,59 @@
+import { seoMaterials } from './seoMaterials.js';
+import { gsebMaterials } from './gsebMaterials.js';
+import { ccspMaterials } from './ccspMaterials.js';
+import { commerceWorkbooks } from './commerceWorkbooks.js';
+
+const groupNames = {
+  'class-11-microeconomics': 'Microeconomics',
+  'class-12-macroeconomics': 'Macroeconomics',
+  'class-12-indian-economic-development': 'Indian Economic Development',
+  'class-12-business-studies': 'Business Studies',
+};
+const groupOrder = ['Microeconomics', 'Macroeconomics', 'Indian Economic Development', 'Statistics for Economics', 'Economics', 'Business Studies', 'Business Administration', 'Accountancy', 'Commercial Correspondence', 'Secretarial Practice'];
+const chapterNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials]
+  .filter(item => item.is_free === true && item.file_url)
+  .map(item => ({
+    id: 'note:' + item.id,
+    board: item.board || 'CBSE',
+    classLevel: Number(item.class_level ?? item.class),
+    subject: item.subject,
+    group: groupNames[item.hubId] || item.section || item.subject,
+    chapterNumber: item.chapterNumber || null,
+    title: item.chapter || item.title,
+    pages: Number(item.pages) || null,
+    pdf: item.file_url,
+    path: item.seo_path || item.file_url,
+    isNew: item.hubId === 'class-11-microeconomics',
+    label: item.collectionLabel || '',
+  }));
+const workbookNotes = commerceWorkbooks.map(item => ({
+  id: 'note:commerce-workbook-' + item.key,
+  board: 'CBSE',
+  classLevel: item.classLevel,
+  subject: item.subject,
+  group: item.key === 'stats11' ? 'Statistics for Economics' : item.subject,
+  chapterNumber: null,
+  title: 'Free revision workbook',
+  pages: Number(item.pages) || null,
+  pdf: item.file,
+  path: '/cbse-commerce-workbooks.html#' + item.key,
+  label: 'Complete workbook',
+}));
+export const freeNotesLibrary = [...chapterNotes, ...workbookNotes].filter((item, index, all) =>
+  ['CBSE','GSEB'].includes(item.board) && [11,12].includes(item.classLevel) &&
+  all.findIndex(other => other.board === item.board && other.classLevel === item.classLevel && other.pdf === item.pdf) === index
+);
+export function libraryGroups(board, classLevel) {
+  const groups = new Map();
+  for (const item of freeNotesLibrary) {
+    if (item.board !== board || item.classLevel !== Number(classLevel)) continue;
+    if (!groups.has(item.group)) groups.set(item.group, []);
+    groups.get(item.group).push(item);
+  }
+  const rank = name => groupOrder.includes(name) ? groupOrder.indexOf(name) : groupOrder.length;
+  return [...groups.entries()].sort(([a],[b]) => rank(a)-rank(b) || a.localeCompare(b))
+    .map(([name, items]) => ({ name, items: items.sort((a,b) => (a.chapterNumber ?? 999)-(b.chapterNumber ?? 999) || a.title.localeCompare(b.title)) }));
+}
+export function libraryPdfUrl(item) {
+  return item.isNew ? item.pdf + '?v=20261224' : item.pdf;
+}

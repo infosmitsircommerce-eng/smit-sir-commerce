@@ -4,6 +4,7 @@ import { examTests } from "../src/data/examBank.js";
 import { authorityGuides } from "../src/data/authorityGuides.js";
 import { conceptLabMeta, inflationCases } from "../src/data/conceptLab.js";
 import { gsebFreeAccountancyMaterials } from "../src/data/gsebMaterials.js";
+import { libraryGroups, libraryPdfUrl } from "../src/data/notesLibrary.js";
 import { PREMIUM_MEGA_PACK } from "../src/data/premiumMegaPack.js";
 import {
   DIAGNOSTIC_ROUTES,
@@ -28,6 +29,16 @@ function esc(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
+}
+
+function notesLibraryHtml() {
+  return ['CBSE', 'GSEB'].flatMap(board => [11,12].map(classLevel =>
+    `<section data-notes-library-board="${board}-${classLevel}"><h2>${board} Class ${classLevel} — free PDFs</h2>${libraryGroups(board, classLevel).map(group =>
+      `<section><h3>${esc(group.name)}</h3><ul>${group.items.map(item => {
+        const href = esc(libraryPdfUrl(item));
+        const remote = /^https?:/.test(item.pdf);
+        return `<li>${item.chapterNumber ? 'Chapter ' + item.chapterNumber + ': ' : ''}${esc(item.title)}${item.pages ? ' — ' + item.pages + ' pages' : ''} · <a href="${href}" target="_blank" rel="noopener noreferrer">Open PDF</a> · <a href="${href}" ${remote ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>${remote ? 'Save PDF' : 'Download PDF'}</a></li>`;
+      }).join('')}</ul></section>`).join('')}</section>`)).join('');
 }
 
 function coreNav() {
@@ -436,12 +447,12 @@ const pages = [
     path: "/study-material",
     title: "Free CBSE & GSEB Commerce Study Material",
     description:
-      "Browse free CBSE and GSEB Commerce study material with chapter-wise notes, practice resources and connected calculators for Class 11 and 12.",
+      "Browse all free chapter-wise CBSE and GSEB Commerce PDFs. Choose Class 11 or 12, then open or download each available chapter.",
     collection: true,
     body:
-      '<main class="page-container section-padding" data-prerendered="core-page"><article><h1>Free Commerce study material</h1><p>Choose the correct board, class, subject and chapter instead of searching through disconnected files. Published public resources are organised into searchable CBSE and GSEB collections.</p><h2>Study by board</h2><ul><li><a href="/gseb-class-11-accountancy-notes">GSEB Class 11 Accountancy notes PDF</a></li><li><a href="/cbse-notes">CBSE Class 11 & 12 Commerce notes</a></li><li><a href="/cbse-commerce-workbooks.html">Free CBSE Accountancy, Business Studies and Statistics workbooks and practice papers</a></li><li><a href="/gseb-class-12-economics">GSEB Class 12 Economics notes</a></li><li><a href="/cbse-practice">CBSE chapter practice</a></li><li><a href="/tools">Free Commerce calculators</a></li></ul><h2>Exam-focused guides</h2><ul>' +
-      guideList +
-      "</ul>" +
+      '<main class="page-container section-padding" data-prerendered="core-page"><article><h1>Notes &amp; PDF Library</h1><p>Choose your board and class. Every available chapter is listed by subject and ready to open or download.</p>' +
+      notesLibraryHtml() +
+      '<h2>More resources</h2><p><a href="/cbse-commerce-workbooks.html">Workbooks and practice papers</a> · <a href="/quizzes">Practice</a> · <a href="/premium">Premium resources</a></p>' +
       coreNav() +
       "</article></main>",
   },

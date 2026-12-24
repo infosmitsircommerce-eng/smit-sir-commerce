@@ -1,160 +1,101 @@
-import { ArrowRight, BookOpen, CheckCircle2, Crown, ExternalLink, FileText, ListChecks, Search } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { BookOpen, Download, Eye, FileText, ArrowRight } from 'lucide-react';
 import SEO from '../components/ui/SEO';
-import StudyAccessFinder from '../components/ui/StudyAccessFinder';
-import { studyAccessItems } from '../data/studyAccess';
-import { netGsetFreePdfCount } from '../data/netGsetStats.js';
+import { freeNotesLibrary, libraryGroups, libraryPdfUrl } from '../data/notesLibrary.js';
+import { trackEvent } from '../lib/analytics';
+import '../styles/notes-library-v2.css';
 
 const PATH = '/study-material';
 const TITLE = 'Free Commerce Notes PDF — CBSE & GSEB Class 11 and 12 | Smit Sir Commerce';
-const DESCRIPTION = 'Find free CBSE and GSEB Class 11 and 12 Commerce notes by board, class, subject and chapter. Open chapter notes, download available PDFs and continue learning.';
-
+const DESCRIPTION = 'Browse all free chapter-wise CBSE and GSEB Commerce PDFs. Choose your board and class, then open or download any published chapter directly.';
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: TITLE,
   description: DESCRIPTION,
-  url: `https://www.smitsircommerce.in${PATH}`,
+  url: 'https://www.smitsircommerce.in' + PATH,
   isAccessibleForFree: true,
-  about: ['Commerce notes', 'CBSE Commerce', 'GSEB Commerce', 'Class 11 Commerce', 'Class 12 Commerce', 'Economics', 'Business Studies', 'Accountancy', 'CCSP', 'Commercial Correspondence', 'Secretarial Practice'],
 };
 
-const steps = [
-  ['1', 'Board', 'CBSE or GSEB'],
-  ['2', 'Class', 'Class 11 or 12'],
-  ['3', 'Subject', 'Pick one subject'],
-  ['4', 'Chapter', 'Open notes or PDF'],
-];
-
-const nextActions = [
-  { title: 'Chapter quizzes', text: 'Check what you understood.', to: '/quizzes', icon: ListChecks, tone: 'violet' },
-  { title: 'Test series', text: 'Practise in exam format.', to: '/test-series', icon: CheckCircle2, tone: 'blue' },
-  { title: 'Premium learning', text: 'Hard practice and deep revision.', to: '/premium', icon: Crown, tone: 'gold' },
-];
-
-const freeNotes = studyAccessItems.filter((item) => item.kind === 'Notes' && !item.path.startsWith('/premium'));
-const freeCatalog = ['CBSE', 'GSEB'].map((board) => ({
-  board,
-  classes: [11, 12].map((classLevel) => ({
-    classLevel,
-    subjects: [...new Set(freeNotes.filter((item) => item.board === board && item.classLevel === classLevel).map((item) => item.subject))]
-      .sort()
-      .map((subject) => ({
-        subject,
-        items: freeNotes.filter((item) => item.board === board && item.classLevel === classLevel && item.subject === subject),
-      })),
-  })).filter((group) => group.subjects.length),
-})).filter((group) => group.classes.length);
-
-function FreeNoteLink({ item, number }) {
-  const content = <><span className="ssc-free-note-number">{String(number).padStart(2, '0')}</span><span className="ssc-free-note-copy"><strong>{item.title}</strong><small>{item.pdf ? 'Free PDF · open or download' : 'Free chapter notes · read online'}</small></span><ExternalLink aria-hidden="true" /></>;
-  return item.path.startsWith('/') ? <Link to={item.path} className="ssc-free-note-row">{content}</Link> : <a href={item.path} className="ssc-free-note-row">{content}</a>;
+function readPreference() {
+  try { return JSON.parse(localStorage.getItem('ssc-resource-finder-v1') || '{}') || {}; }
+  catch { return {}; }
 }
-
-function readLatestResource() {
-  if (typeof window === 'undefined') return null;
+function remember(item, action) {
   try {
-    const items = JSON.parse(window.localStorage.getItem('ssc-resource-recents-v1') || '[]');
-    return Array.isArray(items) && items.length ? items[0] : null;
-  } catch {
-    return null;
-  }
+    const recent = JSON.parse(localStorage.getItem('ssc-resource-recents-v1') || '[]');
+    const entry = { id: item.id, title: item.chapterNumber ? 'Chapter ' + item.chapterNumber + ' - ' + item.title : item.title, path: item.path,
+      board: item.board, classLevel: item.classLevel, subject: item.subject, kind: 'Notes', viewedAt: new Date().toISOString() };
+    localStorage.setItem('ssc-resource-recents-v1', JSON.stringify([entry, ...(Array.isArray(recent) ? recent : []).filter(old => old.id !== item.id)].slice(0, 5)));
+    window.dispatchEvent(new CustomEvent('ssc-study-state-changed'));
+  } catch { /* Links remain available without local storage. */ }
+  void trackEvent('resource_open', { resourceId: item.id, resourceType: 'Notes', action, board: item.board, classLevel: item.classLevel, subject: item.subject, hasPdf: true });
+}
+function Choice({ legend, values, value, onChange }) {
+  return <fieldset className="nl-choice"><legend>{legend}</legend><div className="nl-options">
+    {values.map(([key, label]) => <button key={key} type="button" aria-pressed={value === key} onClick={() => onChange(key)}>{label}</button>)}
+  </div></fieldset>;
+}
+function PdfCard({ item }) {
+  const href = libraryPdfUrl(item);
+  const remote = /^https?:/.test(href);
+  const chapter = item.chapterNumber ? 'Chapter ' + item.chapterNumber : 'Workbook';
+  return <article className="nl-pdf">
+    <div className="nl-document" aria-hidden="true"><FileText strokeWidth={1.7} /><span>PDF</span></div>
+    <div className="nl-pdf-content">
+      <div className="nl-chapter">{chapter}{item.pages ? ' · ' + item.pages + ' pages' : ''}</div>
+      <h3><a href={href} target="_blank" rel="noopener noreferrer" onClick={() => remember(item, 'pdf_open')}>{item.title}</a></h3>
+      {item.label && item.label !== 'Complete workbook' && <p>{item.label}</p>}
+      <div className="nl-actions">
+        <a className="nl-open" href={href} target="_blank" rel="noopener noreferrer" aria-label={'Open ' + chapter + ': ' + item.title} onClick={() => remember(item, 'pdf_open')}><Eye size={16} aria-hidden="true" /> Open PDF</a>
+        <a className="nl-download" href={href} download={!remote ? true : undefined} target={remote ? '_blank' : undefined} rel={remote ? 'noopener noreferrer' : undefined} title={remote ? 'Open hosted PDF and use its download button' : 'Download PDF'} aria-label={remote ? 'Open and save ' + item.title : 'Download ' + item.title} onClick={() => remember(item, 'pdf_download')}><Download size={16} aria-hidden="true" /> {remote ? 'Save PDF' : 'Download PDF'}</a>
+      </div>
+    </div>
+  </article>;
 }
 
 export default function StudyMaterial() {
-  const { search } = useLocation();
-  const downloadsOnly = new URLSearchParams(search).get('view') === 'downloads';
-  const recent = readLatestResource();
+  const [params, setParams] = useSearchParams();
+  const initialPreference = useMemo(readPreference, []);
+  const board = params.has('board') ? (params.get('board')?.toUpperCase() === 'GSEB' ? 'GSEB' : 'CBSE') : initialPreference.board === 'GSEB' ? 'GSEB' : 'CBSE';
+  const classLevel = ['11','12'].includes(params.get('class')) ? params.get('class') : String(initialPreference.classLevel) === '12' ? '12' : '11';
+  const groups = useMemo(() => libraryGroups(board, classLevel), [board, classLevel]);
+  const pdfCount = groups.reduce((total, group) => total + group.items.length, 0);
 
-  return (
-    <div className="ssc-resource-library">
-      <SEO title={downloadsOnly ? 'Download Commerce Chapter PDFs — CBSE & GSEB' : TITLE} description={DESCRIPTION} path={PATH} structuredData={structuredData} />
+  function select(nextBoard, nextClass) {
+    const next = new URLSearchParams(params);
+    next.set('board', nextBoard);
+    next.set('class', nextClass);
+    next.delete('subject');
+    next.delete('search');
+    next.delete('pack');
+    setParams(next, { replace: true, preventScrollReset: true });
+    try { localStorage.setItem('ssc-resource-finder-v1', JSON.stringify({ ...readPreference(), board: nextBoard, classLevel: nextClass })); } catch {}
+  }
 
-      <header className="ssc-library-hero">
-        <div className="page-container">
-          <div className="ssc-library-hero-grid">
-            <div>
-              <span className="eyebrow">YOUR COMMERCE LIBRARY</span>
-              <h1>{downloadsOnly ? 'Choose and download your chapter PDF.' : 'Find the right chapter without the searching.'}</h1>
-              <p>Choose your board, class and subject. Only matching chapters appear, so your notes are always a few taps away.</p>
-              <div className="ssc-library-hero-actions">
-                <a href="#chapter-finder" className="btn-primary"><Search className="w-4 h-4" /> Find my chapter</a>
-                <a href="/cbse-commerce-workbooks.html" className="btn-primary inline-flex items-center gap-2"><BookOpen className="w-4 h-4" /> CBSE workbooks &amp; practice papers</a>
-                <Link to="/cbse/class-12/macroeconomics-notes" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> CBSE 12 Macroeconomics</Link>
-                <Link to="/cbse/class-12/indian-economic-development-notes" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> CBSE 12 Indian Economic Development</Link>
-                <Link to="/cbse/class-11/microeconomics-notes" className="btn-outline-ink"><FileText className="w-4 h-4" /> CBSE Class 11 Microeconomics · 13 new PDFs</Link>
-                <Link to="/cbse/class-12/business-studies-notes" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> CBSE 12 Business Studies</Link>
-                <a href="/net-gset-commerce" className="btn-outline-ink"><BookOpen className="w-4 h-4" /> NET/GSET {netGsetFreePdfCount} PDFs</a>
-              </div>
-            </div>
-            {recent ? (
-              <Link to={recent.path} className="ssc-library-continue" aria-label={`Continue ${recent.title}`}>
-                <span>CONTINUE LEARNING</span>
-                <FileText aria-hidden="true" />
-                <strong>{recent.title}</strong>
-                <small>{recent.board} · Class {recent.classLevel} · {recent.subject}</small>
-                <b>Open again <ArrowRight aria-hidden="true" /></b>
-              </Link>
-            ) : (
-              <div className="ssc-library-continue" aria-label="Simple four-step study path">
-                <span>ONE SIMPLE PATH</span>
-                <FileText aria-hidden="true" />
-                <strong>Board → Class → Subject → Chapter</strong>
-                <small>Your selection is remembered on this device.</small>
-              </div>
-            )}
-          </div>
-        </div>
+  return <div className="nl-library">
+    <SEO title={TITLE} description={DESCRIPTION} path={PATH} structuredData={structuredData} />
+    <main className="page-container nl-main">
+      <header className="nl-heading">
+        <div><h1>Notes &amp; PDF Library</h1><p>Choose your board and class. Every available chapter is right here, ready to open or download.</p></div>
+        <div className="nl-total"><BookOpen aria-hidden="true" /><strong>{freeNotesLibrary.length}</strong><span>Free PDFs</span></div>
       </header>
 
-      <main className="page-container ssc-library-main">
-        <section id="chapter-finder" className="ssc-library-finder-wrap">
-          <StudyAccessFinder defaultKind="Notes" pdfOnly={downloadsOnly} />
-        </section>
-        <section className="ssc-free-catalog" aria-labelledby="free-library-heading">
-          <div className="ssc-free-catalog-intro">
-            <div><span className="eyebrow">CLASS 11–12 FREE NOTES — OPEN ACCESS</span><h2 id="free-library-heading">Browse all free notes by subject.</h2><p>The {freeNotes.length} Class 11–12 resources below are listed by board, class and subject. For competitive exams, the separate NET/GSET Commerce library contains {netGsetFreePdfCount} free detailed PDFs across all 10 units.</p></div>
-            <span className="ssc-free-total"><strong>{freeNotes.length}</strong> Class 11–12 free resources</span>
-          </div>
-          <div className="ssc-free-boards">
-            {freeCatalog.map((board) => (
-              <section key={board.board} className="ssc-free-board" aria-label={`${board.board} free notes`}>
-                <div className="ssc-free-board-heading"><span>BOARD</span><h3>{board.board}</h3><b>{board.classes.reduce((sum, item) => sum + item.subjects.reduce((count, subject) => count + subject.items.length, 0), 0)} resources</b></div>
-                {board.classes.map((classGroup) => (
-                  <div key={classGroup.classLevel} className="ssc-free-class">
-                    <div className="ssc-free-class-heading"><span>{classGroup.classLevel}</span><h4>Class {classGroup.classLevel}</h4></div>
-                    <div className="ssc-free-subjects">
-                      {classGroup.subjects.map((subject) => (
-                        <article key={subject.subject} className="ssc-free-subject">
-                          <header><div><h5>{subject.subject}</h5><p>{subject.items.length} free chapter resource{subject.items.length === 1 ? '' : 's'}</p></div><span>FREE</span></header>
-                          {board.board === "CBSE" && classGroup.classLevel === 11 && subject.subject === "Economics" && <Link to="/cbse/class-11/microeconomics-notes" className="btn-primary inline-flex items-center gap-2 mt-3"><FileText className="w-4 h-4" /> Microeconomics — all 13 PDFs <ArrowRight className="w-4 h-4" /></Link>}<details className="mt-3"><summary className="cursor-pointer rounded-lg px-3 py-3 text-sm font-semibold" style={{ color: 'var(--ink)', background: 'var(--bg-ivory)' }}>Show {subject.items.length} chapters</summary><div>{subject.items.map((item, index) => <FreeNoteLink key={item.id} item={item} number={index + 1} />)}</div></details>
-                        </article>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </section>
-            ))}
-          </div>
-        </section>
+      <section className="nl-filters" aria-label="Choose board and class">
+        <Choice legend="Board" values={ [['CBSE','CBSE'],['GSEB','GSEB']] } value={board} onChange={next => select(next, classLevel)} />
+        <Choice legend="Class" values={ [['11','Class 11'],['12','Class 12']] } value={classLevel} onChange={next => select(board, next)} />
+      </section>
 
-        <ol className="ssc-library-steps" aria-label="How to find study material">
-          {steps.map(([number, title, detail]) => (
-            <li key={title}><span>{number}</span><div><strong>{title}</strong><small>{detail}</small></div></li>
-          ))}
-        </ol>
-
-
-
-        <section className="ssc-library-next" aria-labelledby="after-notes-heading">
-          <div><span className="eyebrow">AFTER YOUR NOTES</span><h2 id="after-notes-heading">Learn, practise, then test yourself.</h2></div>
-          <div className="ssc-library-next-grid">
-            {nextActions.map(({ title, text, to, icon: Icon, tone }) => (
-              <Link key={title} to={to} data-tone={tone}><span><Icon aria-hidden="true" /></span><div><strong>{title}</strong><small>{text}</small></div><ArrowRight aria-hidden="true" /></Link>
-            ))}
-          </div>
-        </section>
-      </main>
-    </div>
-  );
+      <div className="nl-results" id="chapter-finder">
+        <div><h2>{board} · Class {classLevel}</h2><p aria-live="polite">{pdfCount} free PDFs across {groups.length} subject collections</p></div>
+        <span>No login required</span>
+      </div>
+      {groups.length ? groups.map(group => <section className="nl-subject" key={group.name} aria-label={group.name}>
+        <header className="nl-subject-heading"><div><h2>{group.name}</h2><p>{group.items.length} {group.items.length === 1 ? 'PDF' : 'PDFs'} available</p></div>{group.name === 'Microeconomics' && <span className="nl-new">New notebook notes</span>}</header>
+        <div className="nl-grid">{group.items.map(item => <PdfCard key={item.id} item={item} />)}</div>
+      </section>) : <p role="status" className="nl-empty">No free PDFs have been published for this selection yet. Please choose the other board or class.</p>}
+      <aside className="nl-more"><div><h2>More study resources</h2><p>Practice questions, premium material and exam resources are available separately.</p></div><div><Link to="/quizzes">Practice <ArrowRight size={15} /></Link><Link to="/premium">Premium <ArrowRight size={15} /></Link><a href="/cbse-commerce-workbooks.html">Workbooks &amp; practice papers <ArrowRight size={15} /></a><a href="/net-gset-commerce">NET/GSET <ArrowRight size={15} /></a></div></aside>
+    </main>
+  </div>;
 }
