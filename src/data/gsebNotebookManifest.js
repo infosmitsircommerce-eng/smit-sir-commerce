@@ -265,6 +265,102 @@ export const gsebNotebookManifest = [
     "numericalsIncluded": true
   },
   {
+    "notebookId": "acc11p2-01",
+    "classLevel": 11,
+    "subject": "Accountancy",
+    "part": 2,
+    "chapterNumber": 1,
+    "title": "Rectification of Errors",
+    "fileUrl": "/materials/gseb/class-11/accountancy/part-2/chapter-01-rectification-of-errors-notes.pdf",
+    "pages": 60,
+    "sha256": "6718956c01186082ae611030f5c3fff81778c7e86ab5dcae5e9aa6d09c114fe6",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Rectification of errors",
+      "Objectives of rectification",
+      "Classification of errors",
+      "The universal correction method",
+      "Complete omission",
+      "Posting omitted in both accounts",
+      "Error of principle",
+      "Error of principle: journal corrections"
+    ],
+    "description": "Free original GSEB Class 11 Accountancy Part 2 Chapter 1: Rectification of Errors. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
+    "numericalsIncluded": true
+  },
+  {
+    "notebookId": "acc11p2-02",
+    "classLevel": 11,
+    "subject": "Accountancy",
+    "part": 2,
+    "chapterNumber": 2,
+    "title": "Depreciation Accounts",
+    "fileUrl": "/materials/gseb/class-11/accountancy/part-2/chapter-02-depreciation-accounts-notes.pdf",
+    "pages": 92,
+    "sha256": "8664496906a5f7bf484626089859f12bf3457f085bcf934055202a1132ef7da7",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Depreciation: meaning",
+      "Characteristics",
+      "Why charge depreciation?",
+      "Causes of declining usefulness",
+      "Depreciable assets",
+      "Factors determining amount and rate",
+      "Cost price of an asset",
+      "Useful life and scrap value"
+    ],
+    "description": "Free original GSEB Class 11 Accountancy Part 2 Chapter 2: Depreciation Accounts. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
+    "numericalsIncluded": true
+  },
+  {
+    "notebookId": "acc11p2-03",
+    "classLevel": 11,
+    "subject": "Accountancy",
+    "part": 2,
+    "chapterNumber": 3,
+    "title": "Provisions and Reserves",
+    "fileUrl": "/materials/gseb/class-11/accountancy/part-2/chapter-03-provisions-and-reserves-notes.pdf",
+    "pages": 42,
+    "sha256": "c67a6ba6760fca5b65be62acf57978b9155f90f4b3496d3c08a08156d6a9d5c8",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Provisions and reserves",
+      "Meaning of provision",
+      "Characteristics of provision",
+      "Examples of provision",
+      "Creating a provision",
+      "Importance of provisions",
+      "Meaning of reserve",
+      "Characteristics of reserve"
+    ],
+    "description": "Free original GSEB Class 11 Accountancy Part 2 Chapter 3: Provisions and Reserves. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
+    "numericalsIncluded": true
+  },
+  {
+    "notebookId": "acc11p2-04",
+    "classLevel": 11,
+    "subject": "Accountancy",
+    "part": 2,
+    "chapterNumber": 4,
+    "title": "Bills of Exchange",
+    "fileUrl": "/materials/gseb/class-11/accountancy/part-2/chapter-04-bills-of-exchange-notes.pdf",
+    "pages": 66,
+    "sha256": "f35fc2f3e5353c6141e1333f85bfce22cab72ff778c57785db36dfb842ec927a",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Bills of Exchange: why used",
+      "Meaning of Bill of Exchange",
+      "Characteristics of a bill",
+      "Parties to a bill",
+      "Specimen of bill of exchange",
+      "Promissory Note: meaning",
+      "Characteristics of a promissory note",
+      "Specimen of promissory note"
+    ],
+    "description": "Free original GSEB Class 11 Accountancy Part 2 Chapter 4: Bills of Exchange. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
+    "numericalsIncluded": true
+  },
+  {
     "notebookId": "acc12p1-01",
     "classLevel": 12,
     "subject": "Accountancy",
@@ -529,6 +625,54 @@ export const gsebNotebookManifest = [
     "numericalsIncluded": true
   },
   {
+    "notebookId": "acc12p2-05",
+    "classLevel": 12,
+    "subject": "Accountancy",
+    "part": 2,
+    "chapterNumber": 5,
+    "title": "Accounting Ratios and Analysis",
+    "fileUrl": "/materials/gseb/class-12/accountancy/part-2/chapter-05-accounting-ratios-and-analysis-notes.pdf",
+    "pages": 62,
+    "sha256": "fe3bd997e5c48cce6815e008e5c488996691c709aed64af362244c202434117d",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Meaning of accounting ratio",
+      "Characteristics and objectives",
+      "Limitations",
+      "Ratio presentation",
+      "Classification",
+      "Profitability ratios | four measures",
+      "Net sales and cost of goods sold",
+      "Gross profit | from sales and direct cost"
+    ],
+    "description": "Free original GSEB Class 12 Accountancy Part 2 Chapter 5: Accounting Ratios and Analysis. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
+    "numericalsIncluded": true
+  },
+  {
+    "notebookId": "acc12p2-06",
+    "classLevel": 12,
+    "subject": "Accountancy",
+    "part": 2,
+    "chapterNumber": 6,
+    "title": "Cash Flow Statement",
+    "fileUrl": "/materials/gseb/class-12/accountancy/part-2/chapter-06-cash-flow-statement-notes.pdf",
+    "pages": 64,
+    "sha256": "b3ed62e268f1a2a5bcf47fafc584993439cc71bcb80f7cdfae45c2772712589d",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Profit and cash are different",
+      "Cash, cash equivalents and cash flow",
+      "Cash flow statement | purpose and law",
+      "Three activity categories",
+      "Operating activities | non-finance companies",
+      "Financial enterprise classification",
+      "Investing cash flows",
+      "Financing cash flows"
+    ],
+    "description": "Free original GSEB Class 12 Accountancy Part 2 Chapter 6: Cash Flow Statement. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
+    "numericalsIncluded": true
+  },
+  {
     "notebookId": "ba11-01",
     "classLevel": 11,
     "subject": "Business Administration",
@@ -596,6 +740,29 @@ export const gsebNotebookManifest = [
       "Main function 4: inter-bank transactions"
     ],
     "description": "Free original GSEB Class 11 Business Administration Chapter 3: Business Services-2. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
+  },
+  {
+    "notebookId": "ba11-04",
+    "classLevel": 11,
+    "subject": "Business Administration",
+    "part": null,
+    "chapterNumber": 4,
+    "title": "Communication, E-Commerce and Outsourcing",
+    "fileUrl": "/materials/gseb/class-11/business-administration/chapter-4-communication-e-commerce-and-outsourcing-notes.pdf",
+    "pages": 76,
+    "sha256": "ccb53987b9b83be2220489e20bb16aff573d962a746cde82ffb192d12c7864c0",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Communication, e-commerce and outsourcing",
+      "Meaning of communication",
+      "Definitions in simple language",
+      "Verbal and non-verbal communication",
+      "Data versus information",
+      "Six stages of communication process",
+      "Communication stages explained",
+      "Communication stages explained — 1–2"
+    ],
+    "description": "Free original GSEB Class 11 Business Administration Chapter 4: Communication, E-Commerce and Outsourcing. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
   },
   {
     "notebookId": "ba12-01",
@@ -849,6 +1016,167 @@ export const gsebNotebookManifest = [
       "Six business-viewpoint importance points — 3–4"
     ],
     "description": "Free original GSEB Class 12 Business Administration Chapter 11: Consumer Protection. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
+  },
+  {
+    "notebookId": "ba12-12",
+    "classLevel": 12,
+    "subject": "Business Administration",
+    "part": null,
+    "chapterNumber": 12,
+    "title": "Business Environment",
+    "fileUrl": "/materials/gseb/class-12/business-administration/chapter-12-business-environment-notes.pdf",
+    "pages": 95,
+    "sha256": "6abef89eacf610c799349174ff7a33f597865350aebdfb343b6942d99fb5a6b6",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Business environment: no enterprise operates alone",
+      "Meaning and features of business environment",
+      "Three types of businesses responding to environment",
+      "Six importance points of business environment",
+      "Six importance points of business environment — 1–2",
+      "Six importance points of business environment — 3–4",
+      "Six importance points of business environment — 5–6",
+      "Internal and external factors"
+    ],
+    "description": "Free original GSEB Class 12 Business Administration Chapter 12: Business Environment. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
+  },
+  {
+    "notebookId": "eco11-01",
+    "classLevel": 11,
+    "subject": "Economics",
+    "part": null,
+    "chapterNumber": 1,
+    "title": "Economics: An Introduction",
+    "fileUrl": "/materials/gseb/class-11/economics/chapter-01-economics-an-introduction-notes.pdf",
+    "pages": 42,
+    "sha256": "a85a3fd0a52602bbf5c7ead226725101cd86385adc63323cb7b7367198ca867a",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Economics begins with choices",
+      "Meaning and origin of economics",
+      "Economics in Indian thought",
+      "Kautilya's economic thought",
+      "Economics as a separate science",
+      "Adam Smith: wealth approach",
+      "Alfred Marshall: welfare approach",
+      "Lionel Robbins: scarcity approach"
+    ],
+    "description": "Free original GSEB Class 11 Economics Chapter 1: Economics: An Introduction. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
+  },
+  {
+    "notebookId": "eco11-02",
+    "classLevel": 11,
+    "subject": "Economics",
+    "part": null,
+    "chapterNumber": 2,
+    "title": "Fundamental Concepts and Terminologies",
+    "fileUrl": "/materials/gseb/class-11/economics/chapter-02-fundamental-concepts-and-terminologies-notes.pdf",
+    "pages": 51,
+    "sha256": "94b110b8f949a09484f496b53895cf00f4c30982a45e0905354ac9a04995079b",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Basic concepts of economics",
+      "Use value",
+      "Exchange value",
+      "Use value vs exchange value: water and diamonds",
+      "Price vs value",
+      "Goods and services",
+      "Physical and intangible goods",
+      "Economic and non-economic goods"
+    ],
+    "description": "Free original GSEB Class 11 Economics Chapter 2: Fundamental Concepts and Terminologies. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
+  },
+  {
+    "notebookId": "eco11-03",
+    "classLevel": 11,
+    "subject": "Economics",
+    "part": null,
+    "chapterNumber": 3,
+    "title": "Demand",
+    "fileUrl": "/materials/gseb/class-11/economics/chapter-03-demand-notes.pdf",
+    "pages": 60,
+    "sha256": "3cf8ce0afc114ca2c1364e7f7996c4127cabbcd39a4e3dbe27b2a47e93e1be98",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Demand is more than a wish",
+      "Two categories of demand determinants",
+      "Own-price determinant",
+      "Tastes and preferences",
+      "Consumer income",
+      "Substitute goods",
+      "Complementary goods",
+      "Expectations of future prices"
+    ],
+    "description": "Free original GSEB Class 11 Economics Chapter 3: Demand. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
+  },
+  {
+    "notebookId": "eco11-04",
+    "classLevel": 11,
+    "subject": "Economics",
+    "part": null,
+    "chapterNumber": 4,
+    "title": "Supply",
+    "fileUrl": "/materials/gseb/class-11/economics/chapter-04-supply-notes.pdf",
+    "pages": 43,
+    "sha256": "c39ba9b7b4ce9f2643cabfe0851536f901dc1b6d78c22a89a99abc335cad7de1",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Production, stock and supply",
+      "Supply: readiness, ability and willingness",
+      "Stock vs supply",
+      "Two kinds of determinants",
+      "Price of the product",
+      "Cost of factors of production",
+      "Technology",
+      "Expected future prices"
+    ],
+    "description": "Free original GSEB Class 11 Economics Chapter 4: Supply. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
+  },
+  {
+    "notebookId": "eco11-05",
+    "classLevel": 11,
+    "subject": "Economics",
+    "part": null,
+    "chapterNumber": 5,
+    "title": "Cost of Production and Concepts of Revenue",
+    "fileUrl": "/materials/gseb/class-11/economics/chapter-05-cost-of-production-and-concepts-of-revenue-notes.pdf",
+    "pages": 53,
+    "sha256": "51a03844eb7590919d6958378f4cd0e2fb4070d058a9c4ae376cc8003b7f556a",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Why firms study costs and revenue",
+      "Real cost",
+      "Opportunity cost",
+      "Limitations of opportunity cost",
+      "Monetary cost",
+      "Three concepts of cost",
+      "Short run",
+      "Long run"
+    ],
+    "description": "Free original GSEB Class 11 Economics Chapter 5: Cost of Production and Concepts of Revenue. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
+  },
+  {
+    "notebookId": "eco11-06",
+    "classLevel": 11,
+    "subject": "Economics",
+    "part": null,
+    "chapterNumber": 6,
+    "title": "Market",
+    "fileUrl": "/materials/gseb/class-11/economics/chapter-06-market-notes.pdf",
+    "pages": 47,
+    "sha256": "80843c07be4bc63696b747bd89cf0f4f58d2fc8f93ffb20914f1e463bdf86706",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Meaning of a market",
+      "Characteristics of a market",
+      "Characteristics: contact, price, information",
+      "Classification of markets",
+      "Local and regional markets",
+      "National and international markets",
+      "Wholesale and retail markets",
+      "Markets by competition"
+    ],
+    "description": "Free original GSEB Class 11 Economics Chapter 6: Market. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
   },
   {
     "notebookId": "eco12-01",
@@ -1175,6 +1503,30 @@ export const gsebNotebookManifest = [
     "numericalsIncluded": true
   },
   {
+    "notebookId": "stat11-03",
+    "classLevel": 11,
+    "subject": "Statistics",
+    "part": null,
+    "chapterNumber": 3,
+    "title": "Measures of Central Tendency",
+    "fileUrl": "/materials/gseb/class-11/statistics/chapter-03-measures-of-central-tendency-notes.pdf",
+    "pages": 58,
+    "sha256": "763305a844fdc74b5913845028b3d782d76357d0df547864750c074aec043f58",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Meaning of central tendency",
+      "Ideal average | six qualities",
+      "Types of averages",
+      "Arithmetic mean of raw data",
+      "Raw mean | daily deliveries",
+      "Raw mean | large numbers",
+      "Correcting a mistaken observation",
+      "Mean | discrete frequency distribution"
+    ],
+    "description": "Free original GSEB Class 11 Statistics Chapter 3: Measures of Central Tendency. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
+    "numericalsIncluded": true
+  },
+  {
     "notebookId": "stat12p1-01",
     "classLevel": 12,
     "subject": "Statistics",
@@ -1196,6 +1548,54 @@ export const gsebNotebookManifest = [
       "Uses of index numbers: production, trade and investment"
     ],
     "description": "Free original GSEB Class 12 Statistics Part 1 Chapter 1: Index Number. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
+    "numericalsIncluded": true
+  },
+  {
+    "notebookId": "stat12p1-02",
+    "classLevel": 12,
+    "subject": "Statistics",
+    "part": 1,
+    "chapterNumber": 2,
+    "title": "Linear Correlation",
+    "fileUrl": "/materials/gseb/class-12/statistics/part-1/chapter-02-linear-correlation-notes.pdf",
+    "pages": 59,
+    "sha256": "001bf3fe2a4a0ca07ee2751d19f59fcef7acedc280bce4c2732004c2e29312d8",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Linear Correlation: explore how paired values move",
+      "Univariate and bivariate data",
+      "Correlation versus cause and effect",
+      "Exact line versus approximate line",
+      "Direction of association",
+      "Draw a scatter diagram step by step",
+      "Perfect positive",
+      "Perfect negative"
+    ],
+    "description": "Free original GSEB Class 12 Statistics Part 1 Chapter 2: Linear Correlation. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
+    "numericalsIncluded": true
+  },
+  {
+    "notebookId": "stat12p1-03",
+    "classLevel": 12,
+    "subject": "Statistics",
+    "part": 1,
+    "chapterNumber": 3,
+    "title": "Linear Regression",
+    "fileUrl": "/materials/gseb/class-12/statistics/part-1/chapter-03-linear-regression-notes.pdf",
+    "pages": 48,
+    "sha256": "6a5155c620923c24f4194bd410921c9816990bb14743048fa3ebf742be25b98f",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Linear Regression: predict from a known value",
+      "Why regression is needed",
+      "Linear regression model",
+      "Method of fitting regression line by scatter",
+      "Residual: observed minus estimated",
+      "Why minimize the sum of squared errors?",
+      "Normal equations and formulas",
+      "Understand intercept and slope"
+    ],
+    "description": "Free original GSEB Class 12 Statistics Part 1 Chapter 3: Linear Regression. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
     "numericalsIncluded": true
   }
 ];
