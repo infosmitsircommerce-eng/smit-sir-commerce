@@ -137,6 +137,7 @@ export const POSTBUILD_STAGES = [
       "scripts/normalize-clean-url-canonicals.mjs",
       "scripts/generate-gseb-notebook-discovery.mjs",
       "scripts/tests/gseb-notebook-contracts.mjs",
+      "scripts/tests/seo-aeo-contracts.mjs",
       "scripts/audit-adsense-content.mjs",
       "scripts/audit-seo-integrity.mjs",
       "scripts/tests/architecture-contracts.mjs",
