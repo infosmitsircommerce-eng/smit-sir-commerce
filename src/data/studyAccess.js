@@ -18,7 +18,9 @@ const publicNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials].filter
     board: item.board || 'CBSE',
     classLevel: Number(item.class ?? item.class_level),
     subject: item.subject,
-    path: item.seo_path || item.file_url,
+    path: item.seo_path || (item.subject === 'CCSP' && item.file_url
+      ? `/pdf-viewer?file=${encodeURIComponent(item.file_url)}&title=${encodeURIComponent(item.title)}`
+      : item.file_url),
     pdf: item.file_url || '',
     access: 'free',
     edition: isCbse12BstQuick ? 'quick' : 'standard',
