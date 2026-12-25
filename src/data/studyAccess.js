@@ -6,7 +6,7 @@ import { verifiedQuizPacks } from './quizCatalog.js';
 import { cbse12AccountancyPremiumMaterials } from './cbse12AccountancyPremium.js';
 import { cbse12BusinessStudiesPremiumMaterials } from './cbse12BusinessStudiesPremium.js';
 
-const publicNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials].map(item => {
+const publicNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials].filter(item => item.available !== false).map(item => {
   const isCbse12BstQuick = (item.board || 'CBSE') === 'CBSE'
     && Number(item.class ?? item.class_level) === 12
     && item.subject === 'Business Studies';

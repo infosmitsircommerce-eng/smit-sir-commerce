@@ -1,5 +1,7 @@
 import { readFile, access } from 'node:fs/promises';
-import { freeNotesLibrary, libraryGroups } from '../../src/data/notesLibrary.js';
+import { freeNotesLibrary, libraryGroups, libraryPdfUrl } from '../../src/data/notesLibrary.js';
+import { ccspMaterials } from '../../src/data/ccspMaterials.js';
+import { studyAccessItems } from '../../src/data/studyAccess.js';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
@@ -73,6 +75,14 @@ for (const board of ['CBSE','GSEB']) {
   }
 }
 expect(libraryGroups('CBSE',11).find(group => group.name === 'Microeconomics')?.items.length === 13, 'All 13 CBSE Class 11 Microeconomics chapters must remain visible.');
+for (const material of ccspMaterials) {
+  const id = 'note:' + material.id;
+  const item = freeNotesLibrary.find(note => note.id === id);
+  const available = material.available !== false;
+  expect(item && item.available === available, 'CCSP availability must be preserved in the library: ' + id);
+  expect(item && Boolean(libraryPdfUrl(item)) === available, 'Only available CCSP files may have open/download links: ' + id);
+  expect(studyAccessItems.some(note => note.id === id) === available, 'Study finder must only offer available CCSP PDFs: ' + id);
+}
 for (const item of freeNotesLibrary) {
   expect(!item.pdf.startsWith('/premium'), 'Premium file must not appear in free notes library: ' + item.id);
   if (item.pdf.startsWith('/')) {

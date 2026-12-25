@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useId, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, Bookmark, BookmarkCheck, BookOpen, ListChecks, Search } from 'lucide-react';
 import { studyAccessItems, filterStudyAccess } from '../../data/studyAccess';
+import { ccspMaterialForResource } from '../../data/ccspMaterials.js';
 import '../../styles/studyAccess.css';
 import { trackEvent } from '../../lib/analytics';
 
@@ -15,6 +16,14 @@ const RECENTS = 'ssc-resource-recents-v1';
 const SAVED = 'ssc-resource-saved-v1';
 function read(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } }
 function write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Finder works without storage. */ } }
+
+function HistoryResource({ item, onOpen }) {
+  const ccsp = ccspMaterialForResource(item.id);
+  const label = <><span>{item.title}</span><small>{item.board} · Class {item.classLevel} · {item.kind}</small></>;
+  if (ccsp?.available === false) return <div>{label}<small>PDF temporarily unavailable.</small></div>;
+  if (ccsp) return <a href={ccsp.file_url} target="_blank" rel="noopener noreferrer" onClick={() => onOpen({ ...item, path: ccsp.file_url })}>{label}</a>;
+  return <Link to={item.path} onClick={() => onOpen(item)}>{label}</Link>;
+}
 
 export default function StudyAccessFinder({ defaultKind = 'Notes', inlineTests = false, pdfOnly = false, onNavigate }) {
   const { search: routeSearch } = useLocation();
@@ -85,6 +94,6 @@ export default function StudyAccessFinder({ defaultKind = 'Notes', inlineTests =
         : chosen.kind === 'Tests' && inlineTests ? <Suspense fallback={<p role="status" className="ssc-study-empty">Loading test levels…</p>}><QuizLevels key={chosen.id} pack={chosen.pack} appearance="study" onAttempt={() => remember(chosen, 'test_start')} /></Suspense>
         : <div className="ssc-study-actions"><Link className="ssc-study-open" to={chosen.path} onClick={() => remember(chosen, chosen.kind === 'Notes' ? 'chapter_open' : 'test_choose')}>{premiumChosen ? 'View Premium details' : chosen.kind === 'Notes' ? 'Open notes' : 'Choose test level'}<ArrowUpRight size={18} /></Link>{chosen.pdf && <a className="ssc-study-pdf" href={chosen.pdf} target="_blank" rel="noopener noreferrer" onClick={() => remember(chosen, 'pdf_open')}>Open PDF<ArrowUpRight size={16} /></a>}</div>}
     </div>}
-    {!pdfOnly && (saved.length > 0 || recents.length > 0) && <details className="ssc-study-history"><summary>Recent & saved chapters</summary>{[['Saved', saved], ['Recent', recents]].map(([label, entries]) => entries.length > 0 && <div key={label}><h3>{label}</h3><ul>{entries.slice(0, 5).map(item => <li key={item.id}><Link to={item.path} onClick={() => remember(item)}><span>{item.title}</span><small>{item.board} · Class {item.classLevel} · {item.kind}</small></Link></li>)}</ul></div>)}</details>}
+    {!pdfOnly && (saved.length > 0 || recents.length > 0) && <details className="ssc-study-history"><summary>Recent & saved chapters</summary>{[['Saved', saved], ['Recent', recents]].map(([label, entries]) => entries.length > 0 && <div key={label}><h3>{label}</h3><ul>{entries.slice(0, 5).map(item => <li key={item.id}><HistoryResource item={item} onOpen={remember} /></li>)}</ul></div>)}</details>}
   </section>;
 }

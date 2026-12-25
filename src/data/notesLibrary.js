@@ -23,6 +23,7 @@ const chapterNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials]
     title: item.chapter || item.title,
     pages: Number(item.pages) || null,
     pdf: item.file_url,
+    available: item.available !== false,
     path: item.seo_path || item.file_url,
     isNew: ['class-11-microeconomics','class-11-business-studies'].includes(item.hubId),
     label: item.collectionLabel || '',
@@ -37,6 +38,7 @@ const workbookNotes = commerceWorkbooks.map(item => ({
   title: 'Free revision workbook',
   pages: Number(item.pages) || null,
   pdf: item.file,
+  available: true,
   path: '/cbse-commerce-workbooks.html#' + item.key,
   label: 'Complete workbook',
 }));
@@ -56,5 +58,6 @@ export function libraryGroups(board, classLevel) {
     .map(([name, items]) => ({ name, items: items.sort((a,b) => (a.chapterNumber ?? 999)-(b.chapterNumber ?? 999) || a.title.localeCompare(b.title)) }));
 }
 export function libraryPdfUrl(item) {
+  if (item.available === false) return null;
   return item.isNew ? item.pdf + '?v=20261224' : item.pdf;
 }

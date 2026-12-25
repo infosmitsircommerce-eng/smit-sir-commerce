@@ -97,7 +97,7 @@ const ALL_BOARDS = {
     ['/commerce-coaching-mehsana', 'Commerce tuition in Mehsana'],
   ],
 };
-const normalizePath = path => path.split(/[?#]/)[0].replace(/\/$/, '') || '/';
+const normalizePath = path => path.split(/[?#]/)[0].replace(/\/$/, '').replace(/\.html$/, '') || '/';
 
 function getCluster(path) {
   // Match board before subject: GSEB OCM and Economics must not lead to CBSE notes.
