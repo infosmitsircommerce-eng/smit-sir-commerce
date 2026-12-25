@@ -1,9 +1,11 @@
 
+import { overlayGsebNotebooks, notebookGroup } from './gsebNotebookOverlay.js';
+
 const OCM_ROOT = '/materials/gseb/class-12/business-administration';
 const OCM_11_ROOT = '/materials/gseb/class-11/business-administration';
 const ACCOUNTANCY_11_FREE_ROOT = '/materials/gseb/class-11/accountancy/free';
 
-export const gsebFreeAccountancyMaterials = [
+const legacyFreeAccountancyMaterials = [
   {
     id: 'gseb-11-accountancy-ch01-free',
     title: 'Chapter 1 - Accounting and Its Terminology',
@@ -329,7 +331,7 @@ export const gsebPremiumEconomicsMaterials = [
   }
 ];
 
-export const gsebFreeEconomicsMaterials = [
+const legacyFreeEconomicsMaterials = [
   {
     "id": "gseb-12-economics-ch02",
     "title": "Chapter 2 - Indicators of Growth and Development",
@@ -460,9 +462,7 @@ export const gsebFreeEconomicsMaterials = [
   }
 ];
 
-export const gsebMaterials = [
-  ...gsebFreeEconomicsMaterials,
-  ...gsebFreeAccountancyMaterials,
+const legacyOcmMaterials = [
   { id:'gseb-11-ocm-ch01', title:'Chapter 1 - Nature, Purpose and Scope of Business', subject:'Business Administration', board:'GSEB', class_level:11, chapter:'Nature, Purpose and Scope of Business', chapterNumber:1, type:'Complete Concept Notes', pages:31, is_free:true, file_url:`${OCM_11_ROOT}/chapter-1-nature-purpose-and-scope-of-business-notes.pdf`, seo_path:'/school-resource/gseb/class-11/business-administration/gseb-class-11-ocm-chapter-1-nature-purpose-and-scope-of-business-notes', updated:'2026-09-10' },
   { id:'gseb-11-ocm-ch02', title:'Chapter 2 - Business Services-1', subject:'Business Administration', board:'GSEB', class_level:11, chapter:'Business Services-1', chapterNumber:2, type:'Complete Concept Notes', pages:23, is_free:true, file_url:`${OCM_11_ROOT}/chapter-2-business-services-1-notes.pdf`, seo_path:'/school-resource/gseb/class-11/business-administration/gseb-class-11-ocm-chapter-2-business-services-1-notes', updated:'2026-09-10' },
   { id:'gseb-11-ocm-ch03', title:'Chapter 3 - Business Services-2', subject:'Business Administration', board:'GSEB', class_level:11, chapter:'Business Services-2', chapterNumber:3, type:'Complete Concept Notes', pages:33, is_free:true, file_url:`${OCM_11_ROOT}/chapter-3-business-services-2-notes.pdf`, seo_path:'/school-resource/gseb/class-11/business-administration/gseb-class-11-ocm-chapter-3-business-services-2-notes', updated:'2026-09-10' },
@@ -478,6 +478,27 @@ export const gsebMaterials = [
   { id:'gseb-12-ocm-ch09', title:'Chapter 9 - Financial Market', subject:'Business Administration', board:'GSEB', class_level:12, chapter:'Financial Market', chapterNumber:9, type:'Complete Concept Notes', pages:45, is_free:true, file_url:`${OCM_ROOT}/chapter-9-financial-market-notes.pdf`, seo_path:'/school-resource/gseb/class-12/business-administration/gseb-class-12-ocm-chapter-9-financial-market-notes', updated:'2026-09-09' },
   { id:'gseb-12-ocm-ch10', title:'Chapter 10 - Marketing Management', subject:'Business Administration', board:'GSEB', class_level:12, chapter:'Marketing Management', chapterNumber:10, type:'Complete Concept Notes', pages:47, is_free:true, file_url:`${OCM_ROOT}/chapter-10-marketing-management-notes.pdf`, seo_path:'/school-resource/gseb/class-12/business-administration/gseb-class-12-ocm-chapter-10-marketing-management-notes', updated:'2026-09-09' },
   { id:'gseb-12-ocm-ch11', title:'Chapter 11 - Consumer Protection', subject:'Business Administration', board:'GSEB', class_level:12, chapter:'Consumer Protection', chapterNumber:11, type:'Complete Concept Notes', pages:43, is_free:true, file_url:`${OCM_ROOT}/chapter-11-consumer-protection-notes.pdf`, seo_path:'/school-resource/gseb/class-12/business-administration/gseb-class-12-ocm-chapter-11-consumer-protection-notes', updated:'2026-09-09' },
+];
+
+const accountancy11p1 = row => row.classLevel === 11 && row.subject === 'Accountancy' && row.part === 1;
+const economics12 = row => row.classLevel === 12 && row.subject === 'Economics';
+const ocm = row => row.subject === 'Business Administration';
+export const gsebFreeAccountancyMaterials = overlayGsebNotebooks(
+  legacyFreeAccountancyMaterials.map(item => ({ ...item, title: `Part 1 · ${item.title}`, part: 1, section: notebookGroup(item.subject, 1) })),
+  accountancy11p1,
+).sort((a, b) => a.chapterNumber - b.chapterNumber);
+export const accountancy11Part1Available = gsebFreeAccountancyMaterials.map(item => item.chapterNumber);
+export const accountancy11Part1Missing = Array.from({length: 11}, (_, i) => i + 1).filter(n => !accountancy11Part1Available.includes(n));
+export const accountancy11Part1Coverage = `Available Chapters: ${accountancy11Part1Available.join(', ')}.`;
+export const accountancy11Part1Status = accountancy11Part1Missing.length ? `Free PDFs for Chapters ${accountancy11Part1Missing.join(', ')} are not yet published.` : 'All Part 1 chapter PDFs are published.';
+export const accountancy11Part1Numericals = 'Rebuilt notebook chapters include worked examples where applicable. Earlier concept-only PDFs remain labelled separately.';
+export const gsebFreeEconomicsMaterials = overlayGsebNotebooks(legacyFreeEconomicsMaterials, economics12, gsebPremiumEconomicsMaterials)
+  .sort((a, b) => a.chapterNumber - b.chapterNumber);
+export const gsebMaterials = [
+  ...gsebFreeEconomicsMaterials,
+  ...gsebFreeAccountancyMaterials,
+  ...overlayGsebNotebooks(legacyOcmMaterials, ocm),
+  ...overlayGsebNotebooks([], row => !accountancy11p1(row) && !economics12(row) && !ocm(row)),
 ];
 
 export const gsebEconomicsHub = {

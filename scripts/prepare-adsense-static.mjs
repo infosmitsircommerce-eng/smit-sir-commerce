@@ -49,7 +49,7 @@ for (const material of gsebMaterials) {
     const isAccountancyConceptEdition = material.subject === 'Accountancy' && material.numericalsIncluded === false;
     const subjectLabel = material.subject === 'Business Administration' ? 'Business Administration (OCM)' : material.subject;
     const guidance = isEconomics
-      ? chapterGuidance[material.chapterNumber]
+      ? (chapterGuidance[material.chapterNumber] || material.description || material.chapter)
       : material.description || `Revise the key definitions, relationships and examples from ${material.chapter}, then explain each point in your own words before beginning written practice.`;
     const pdfPath = join(distRoot, material.file_url.replace(/^\//, ''));
     const hasPdf = await fileExists(pdfPath);

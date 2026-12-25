@@ -19,7 +19,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import SEO from '../components/ui/SEO';
-import { gsebFreeAccountancyMaterials } from '../data/gsebMaterials';
+import { gsebFreeAccountancyMaterials, accountancy11Part1Available, accountancy11Part1Status, accountancy11Part1Coverage, accountancy11Part1Numericals } from '../data/gsebMaterials';
 import { trackEvent } from '../lib/analytics';
 import '../styles/gsebAccountancyHub.css';
 
@@ -27,22 +27,22 @@ const BASE = 'https://www.smitsircommerce.in';
 const PATH = '/gseb-class-11-accountancy-notes';
 const PAGE_URL = `${BASE}${PATH}`;
 const TITLE = 'GSEB Class 11 Accountancy Notes PDF — Free Chapters';
-const DESCRIPTION = 'Download free GSEB Class 11 Accountancy notes PDF for Chapters 1–7, 9 and 10. Simple English explanations without numericals, organised chapter-wise by Smit Sir Commerce.';
+const DESCRIPTION = `Download free GSEB Class 11 Accountancy Part 1 notes PDF. ${accountancy11Part1Coverage} ${accountancy11Part1Numericals}`;
 
-const chapters = Array.from({ length: 10 }, (_, index) => {
+const chapters = Array.from({ length: 11 }, (_, index) => {
   const chapterNumber = index + 1;
   return gsebFreeAccountancyMaterials.find((item) => item.chapterNumber === chapterNumber) || {
     chapterNumber,
-    title: 'Chapter 8 — Notes uploading soon',
-    chapter: 'Chapter 8',
+    title: `Chapter ${chapterNumber} — Notes not yet published`,
+    chapter: `Chapter ${chapterNumber}`,
     available: false,
   };
 });
 
 const faqs = [
   ['Are these GSEB Class 11 Accountancy notes free?', 'Yes. Every currently available chapter in this collection can be opened or downloaded without payment or registration.'],
-  ['Do these PDFs contain Accountancy numericals?', 'This free collection focuses on simple explanations, concepts and chapter formats. The separate Part 1 Premium Book contains the deeper accounting tables, worked numericals and exam practice.'],
-  ['Which chapter is currently missing from the free collection?', 'Chapter 8 is not yet part of this free concept collection. Chapters 1–7, 9 and 10 are available free.'],
+  ['Do these PDFs contain Accountancy numericals?', accountancy11Part1Numericals],
+  ['Which chapter is currently missing from the free collection?', accountancy11Part1Status],
   ['Is the detailed Premium Part 1 collection ready?', 'Yes. The Premium Part 1 library covers Chapters 1–10 and shows every chapter, page count and included feature before access is unlocked.'],
 ];
 
@@ -108,7 +108,7 @@ const PROGRESS_KEY = 'ssc:gseb11-accountancy-quest:v1';
 function readSavedProgress() {
   try {
     const saved = JSON.parse(window.localStorage.getItem(PROGRESS_KEY) || '[]');
-    return Array.isArray(saved) ? saved.filter((value) => Number.isInteger(value) && value >= 1 && value <= 10 && value !== 8) : [];
+    return Array.isArray(saved) ? saved.filter((value) => Number.isInteger(value) && accountancy11Part1Available.includes(value)) : [];
   } catch {
     return [];
   }
@@ -195,13 +195,13 @@ export default function GsebClass11AccountancyNotes() {
             <div>
               <span className="g11-eyebrow"><GraduationCap aria-hidden="true" /> GSEB · CLASS 11 · ACCOUNTANCY</span>
               <h1>Free Accountancy Notes, <em>Chapter by Chapter.</em></h1>
-              <p>Clear English-medium explanations for Gujarat Board students. Start with concepts and formats here; use the separate Premium Part 1 Book when you need detailed numericals and practical accounting work.</p>
+              <p>Clear English-medium explanations for Gujarat Board students. Choose the topic below. Rebuilt notebooks and earlier concept-only editions are clearly labelled.</p>
               <div className="g11-hero-actions">
                 <a href="#free-chapters" className="g11-btn g11-btn-primary"><BookOpen aria-hidden="true" /> Open free chapters</a>
                 <a href="/gseb-class-11-accountancy-premium.html" className="g11-btn g11-btn-light" onClick={() => void trackEvent('gseb_11_accountancy_premium_preview', { placement: 'hero' })}><LockKeyhole aria-hidden="true" /> See Premium Part 1</a>
               </div>
               <div className="g11-proof-row" aria-label="Collection highlights">
-                <span><Check aria-hidden="true" /> 9 PDFs available</span>
+                <span><Check aria-hidden="true" /> {gsebFreeAccountancyMaterials.length} PDFs available</span>
                 <span><Check aria-hidden="true" /> No registration</span>
                 <span><Check aria-hidden="true" /> Mobile friendly</span>
               </div>
@@ -209,11 +209,11 @@ export default function GsebClass11AccountancyNotes() {
 
             <aside className="g11-hero-card" aria-label="Collection status">
               <div className="g11-book-mark"><FileText aria-hidden="true" /></div>
-              <span>FREE CONCEPT EDITION</span>
-              <strong>Chapters 1–7, 9 & 10</strong>
-              <p>Simple explanations without a separate numerical practice set.</p>
-              <div className="g11-progress"><i /><i /><i /><i /><i /><i /><i /><i className="missing" /><i /><i /></div>
-              <small>Chapter 8 is available inside the separate Premium Part 1 collection.</small>
+              <span>FREE PART 1 NOTES</span>
+              <strong>{accountancy11Part1Coverage}</strong>
+              <p>{accountancy11Part1Numericals}</p>
+              <div className="g11-progress">{chapters.map(chapter => <i key={chapter.chapterNumber} className={chapter.available === false ? "missing" : ""} />)}</div>
+              <small>{accountancy11Part1Status}</small>
             </aside>
           </div>
         </div>
@@ -247,7 +247,7 @@ export default function GsebClass11AccountancyNotes() {
                       key={chapter.chapterNumber}
                       className={complete ? 'is-complete' : ''}
                       disabled={!available}
-                      aria-label={available ? `${complete ? 'Unmark' : 'Mark'} Chapter ${chapter.chapterNumber} as studied` : 'Chapter 8 is Premium-only in this collection'}
+                      aria-label={available ? `${complete ? 'Unmark' : 'Mark'} Chapter ${chapter.chapterNumber} as studied` : `Chapter ${chapter.chapterNumber} free PDF not yet published`}
                       aria-pressed={available ? complete : undefined}
                       onClick={() => available && toggleChapter(chapter.chapterNumber)}
                     >
@@ -274,10 +274,10 @@ export default function GsebClass11AccountancyNotes() {
                 <article key={chapter.chapterNumber} className={`g11-chapter-card tone-${index % 6}${available ? '' : ' is-missing'}${completedSet.has(chapter.chapterNumber) ? ' is-complete' : ''}`}>
                   <div className="g11-chapter-top">
                     <span className="g11-chapter-number">{String(chapter.chapterNumber).padStart(2, '0')}</span>
-                    <span className={`g11-status ${available ? 'available' : ''}`}>{available ? 'FREE' : 'PREMIUM'}</span>
+                    <span className={`g11-status ${available ? 'available' : ''}`}>{available ? 'FREE' : 'NOT YET PUBLISHED'}</span>
                   </div>
-                  <h3>{available ? chapter.chapter : 'Chapter 8'}</h3>
-                  <p>{available ? `${chapter.pages} pages · Simple explanation notes` : 'Detailed Chapter 8 is included in the Premium Part 1 Book.'}</p>
+                  <h3>{chapter.chapter}</h3>
+                  <p>{available ? `${chapter.pages} pages · ${chapter.collectionLabel}` : 'Free notes are not yet published.'}</p>
                   {available ? (
                     <>
                       <div className="g11-chapter-actions">
@@ -289,7 +289,7 @@ export default function GsebClass11AccountancyNotes() {
                       </button>
                     </>
                   ) : (
-                    <a className="g11-coming-row" href="/gseb-class-11-accountancy-premium.html" onClick={() => void trackEvent('gseb_11_accountancy_premium_preview', { placement: 'chapter_8' })}><LockKeyhole aria-hidden="true" /> See Premium Chapter 8</a>
+                    <span className="g11-coming-row"><Clock3 aria-hidden="true" /> Not yet available</span>
                   )}
                 </article>
               );

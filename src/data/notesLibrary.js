@@ -10,7 +10,7 @@ const groupNames = {
   'class-12-business-studies': 'Business Studies',
   'class-11-business-studies': 'Business Studies',
 };
-const groupOrder = ['Microeconomics', 'Macroeconomics', 'Indian Economic Development', 'Statistics for Economics', 'Economics', 'Business Studies', 'Business Administration', 'Accountancy', 'Commercial Correspondence', 'Secretarial Practice'];
+const groupOrder = ['Microeconomics', 'Macroeconomics', 'Indian Economic Development', 'Statistics for Economics', 'Economics', 'Business Studies', 'Business Administration', 'Accountancy', 'Accountancy — Part 1', 'Accountancy — Part 2', 'Statistics', 'Statistics — Part 1', 'Statistics — Part 2', 'Commercial Correspondence', 'Secretarial Practice'];
 const chapterNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials]
   .filter(item => item.is_free === true && item.file_url)
   .map(item => ({
@@ -25,6 +25,7 @@ const chapterNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials]
     pdf: item.file_url,
     available: item.available !== false,
     path: item.seo_path || item.file_url,
+    cacheVersion: item.cacheVersion,
     isNew: ['class-11-microeconomics','class-11-business-studies'].includes(item.hubId),
     label: item.collectionLabel || '',
   }));
@@ -59,5 +60,6 @@ export function libraryGroups(board, classLevel) {
 }
 export function libraryPdfUrl(item) {
   if (item.available === false) return null;
+  if (item.cacheVersion) return item.pdf + '?v=' + item.cacheVersion;
   return item.isNew ? item.pdf + '?v=20261224' : item.pdf;
 }

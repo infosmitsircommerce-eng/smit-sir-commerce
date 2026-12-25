@@ -133,28 +133,29 @@ const gsebChapterDetails = {
 };
 
 function gsebSubjectName(material) {
-  return material.subject === 'Business Administration' ? 'Business Administration (OCM)' : material.subject;
+  const subject = material.subject === 'Business Administration' ? 'Business Administration (OCM)' : material.subject;
+  return subject + (material.part ? ` Part ${material.part}` : '');
 }
 
 function renderGsebMaterial(material) {
-  const details = gsebChapterDetails[material.id] || {
+  const details = (!material.notebookId && gsebChapterDetails[material.id]) || {
     summary: material.description || `Revise ${material.chapter} with organised explanations, examples and exam-focused notes prepared for GSEB Commerce students.`,
     topics: material.keyTopics || [material.chapter, 'Important definitions', 'Concept explanations', 'Examples and applications', 'Exam-focused revision'],
   };
   const siblings = gsebMaterials
-    .filter((item) => item.class_level === material.class_level && item.subject === material.subject)
+    .filter((item) => item.class_level === material.class_level && item.subject === material.subject && item.part === material.part)
     .sort((a, b) => a.chapterNumber - b.chapterNumber);
   const currentIndex = siblings.findIndex((item) => item.id === material.id);
   const previous = currentIndex > 0 ? siblings[currentIndex - 1] : null;
   const next = currentIndex < siblings.length - 1 ? siblings[currentIndex + 1] : null;
   const subject = gsebSubjectName(material);
-  const accountancyGuide = material.subject === 'Accountancy'
+  const accountancyGuide = material.subject === 'Accountancy' && !material.notebookId
     ? '<ol><li>Read the concept and understand why each account or book is used.</li><li>Revise the format, rules and key terminology before written practice.</li><li>Close the PDF and recall the main headings in your own words.</li><li>Use this free concept edition first; keep detailed numerical practice for the separate Premium edition.</li><li>Return to weak sections, then continue to the next available chapter.</li></ol>'
     : '<ol><li>Read the concept explanation and connect every definition with its example.</li><li>Underline the exact headings required for short and long board answers.</li><li>Revise comparisons in a basis-wise format so the differences remain clear.</li><li>Close the PDF and recall the main headings before beginning written practice.</li><li>Return to weak sections and then continue to the next chapter.</li></ol>';
   const editionNote = material.numericalsIncluded === false
     ? '<p><strong>Edition:</strong> Free Simple Explanation Notes - without a separate numerical practice set. Detailed numericals will be published later as a separate Premium collection, with Chapters 1 and 2 available as free demos.</p>'
     : '';
-  const collectionPath = material.subject === 'Accountancy' && material.class_level === 11
+  const collectionPath = material.subject === 'Accountancy' && material.class_level === 11 && material.part === 1
     ? '/gseb-class-11-accountancy-notes'
     : `/study-material?board=GSEB&class=${material.class_level}&subject=${encodeURIComponent(material.subject)}`;
 
@@ -162,7 +163,7 @@ function renderGsebMaterial(material) {
 }
 
 function getGsebMaterialStructuredData(material) {
-  const details = gsebChapterDetails[material.id];
+  const details = material.notebookId ? {summary: material.description} : gsebChapterDetails[material.id];
   const subject = gsebSubjectName(material);
   return {
     '@context': 'https://schema.org',
@@ -171,7 +172,8 @@ function getGsebMaterialStructuredData(material) {
     description: details?.summary || `Free GSEB Class ${material.class_level} ${subject} chapter notes PDF.`,
     url: `${BASE}${material.seo_path}`,
     educationalLevel: `Class ${material.class_level}`,
-    learningResourceType: 'Chapter notes',
+    learningResourceType: material.notebookId ? 'Original notebook notes PDF' : 'Chapter notes',
+    ...(material.notebookId ? {contentUrl: BASE + material.file_url, dateModified: material.updated, copyrightNotice: material.provenance} : {}),
     teaches: material.chapter,
     isAccessibleForFree: true,
     inLanguage: 'en-IN',
@@ -221,7 +223,7 @@ async function writeRoute(path, html) {
 await writeRoute(cbseNotesPath, buildHtml({ path: cbseNotesPath, title: cbseNotesTitle, description: cbseNotesDescription, body: renderCbseNotes(), schema: getCbseNotesStructuredData() }));
 for (const hub of seoHubs) await writeRoute(hub.path, buildHtml({ path: hub.path, title: hub.seoTitle, description: hub.description, body: renderHub(hub), schema: getHubStructuredData(hub) }));
 for (const material of seoMaterials) await writeRoute(material.seo_path, buildHtml({ path: material.seo_path, title: material.seoTitle, description: material.description, body: renderMaterial(material), schema: getMaterialStructuredData(material), type: 'article', modifiedTime: material.updated }));
-for (const material of gsebMaterials.filter((item) => item.class_level === 11)) {
+for (const material of gsebMaterials.filter((item) => item.class_level === 11 || (item.notebookId && item.seo_path.startsWith('/school-resource/')))) {
   const subject = gsebSubjectName(material);
   const title = `${material.chapter} Notes PDF - GSEB Class ${material.class_level} ${subject}`;
   const description = `Download free GSEB Class ${material.class_level} ${subject} Chapter ${material.chapterNumber} ${material.chapter} notes PDF with simple explanations, examples and exam-focused revision.`;
@@ -232,4 +234,4 @@ for (const test of examTests) {
   await writeRoute(path, buildHtml({ path, title: `${test.name} — CBSE Class ${test.classLevel} ${test.subject}`, description: `Take a ${test.minutes}-minute CBSE Class ${test.classLevel} ${test.subject} practice exam on ${test.chapter} with answers, explanations and weak-topic analysis.`, body: renderExam(test), schema: getExamStructuredData(test) }));
 }
 
-console.log(`Pre-rendered ${1 + seoHubs.length + seoMaterials.length + gsebMaterials.filter((item) => item.class_level === 11).length + examTests.length} SEO landing pages.`);
+console.log(`Pre-rendered ${1 + seoHubs.length + seoMaterials.length + gsebMaterials.filter((item) => item.class_level === 11 || (item.notebookId && item.seo_path.startsWith('/school-resource/'))).length + examTests.length} SEO landing pages.`);
