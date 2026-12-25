@@ -73,6 +73,78 @@ export const gsebNotebookManifest = [
     "numericalsIncluded": true
   },
   {
+    "notebookId": "acc11p1-04",
+    "classLevel": 11,
+    "subject": "Accountancy",
+    "part": 1,
+    "chapterNumber": 4,
+    "title": "Journal",
+    "fileUrl": "/materials/gseb/class-11/accountancy/free/chapter-04-journal.pdf",
+    "pages": 80,
+    "sha256": "889422b4e62a0060adb7092dce03626ba368b765fdef1a03f8d67f8375718655",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Journal: the book of original entry",
+      "Characteristics and significance",
+      "Specimen journal format",
+      "Narration and the final checks",
+      "Simple journal entries",
+      "Simple vs combined entry",
+      "Combined opening capital entry",
+      "Opening capital with liabilities"
+    ],
+    "description": "Free original GSEB Class 11 Accountancy Part 1 Chapter 4: Journal. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
+    "numericalsIncluded": true
+  },
+  {
+    "notebookId": "acc11p1-05",
+    "classLevel": 11,
+    "subject": "Accountancy",
+    "part": 1,
+    "chapterNumber": 5,
+    "title": "Accounting Equation and Business Transactions",
+    "fileUrl": "/materials/gseb/class-11/accountancy/free/chapter-05-accounting-equation.pdf",
+    "pages": 55,
+    "sha256": "a5c8848ab25b01d8416ad83e896897e4b34b88dac2b8e86432b6a8a73cf6076a",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "The accounting equation",
+      "Equation approach vs traditional journal",
+      "Four fundamental patterns",
+      "Assets-only transactions",
+      "Effects on capital",
+      "Assets and liabilities",
+      "Sale of goods at profit and loss",
+      "Sales return reverses earlier profit"
+    ],
+    "description": "Free original GSEB Class 11 Accountancy Part 1 Chapter 5: Accounting Equation and Business Transactions. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
+    "numericalsIncluded": true
+  },
+  {
+    "notebookId": "acc11p1-06",
+    "classLevel": 11,
+    "subject": "Accountancy",
+    "part": 1,
+    "chapterNumber": 6,
+    "title": "Subsidiary Books",
+    "fileUrl": "/materials/gseb/class-11/accountancy/free/chapter-06-subsidiary-books.pdf",
+    "pages": 56,
+    "sha256": "bf7b7fcb5393d1b21bffa5d1fbd331f9bf6472fd40aacfe88ad60409645095d2",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Why divide the journal?",
+      "Classification of subsidiary books",
+      "Advantages and controls",
+      "What counts as goods?",
+      "Decision rule for four goods books",
+      "Simple purchase book",
+      "What purchase book excludes",
+      "Purchase book: mixed transactions"
+    ],
+    "description": "Free original GSEB Class 11 Accountancy Part 1 Chapter 6: Subsidiary Books. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
+    "numericalsIncluded": true
+  },
+  {
     "notebookId": "acc12p1-01",
     "classLevel": 12,
     "subject": "Accountancy",
@@ -142,6 +214,54 @@ export const gsebNotebookManifest = [
       "Adjusting profits before valuation"
     ],
     "description": "Free original GSEB Class 12 Accountancy Part 1 Chapter 3: Valuation of Goodwill. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
+    "numericalsIncluded": true
+  },
+  {
+    "notebookId": "acc12p1-04",
+    "classLevel": 12,
+    "subject": "Accountancy",
+    "part": 1,
+    "chapterNumber": 4,
+    "title": "Reconstruction of Partnership",
+    "fileUrl": "/materials/gseb/class-12/accountancy/part-1/chapter-04-reconstruction-of-partnership-notes.pdf",
+    "pages": 52,
+    "sha256": "29e334a07aaae53757cfd1cfb0aa63c2a85e36f869f88c6fe9e1b7be2e11446c",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "What changes when partners reconstruct?",
+      "The old ratio and the new ratio",
+      "Sacrificing ratio",
+      "Gaining ratio",
+      "One partner sacrifices; one gains",
+      "Two partners sacrifice",
+      "One partner sacrifices to two partners",
+      "Different denominator totals"
+    ],
+    "description": "Free original GSEB Class 12 Accountancy Part 1 Chapter 4: Reconstruction of Partnership. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
+    "numericalsIncluded": true
+  },
+  {
+    "notebookId": "acc12p1-05",
+    "classLevel": 12,
+    "subject": "Accountancy",
+    "part": 1,
+    "chapterNumber": 5,
+    "title": "Admission of a Partner",
+    "fileUrl": "/materials/gseb/class-12/accountancy/part-1/chapter-05-admission-of-a-partner-notes.pdf",
+    "pages": 82,
+    "sha256": "e4de8b387e4d9257e1ff940a7011a9bb89b9721f508db7b4f7176391a6671876",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Admission changes a continuing firm",
+      "Rights, effects and accounting checklist",
+      "Three ratios, three purposes",
+      "Case 1: new share only is given",
+      "Case 1 | worked ratio",
+      "Case 2 | new relative old-partner ratio",
+      "Case 3 | specified absolute shares",
+      "Case 4 | sacrifice ratio provided"
+    ],
+    "description": "Free original GSEB Class 12 Accountancy Part 1 Chapter 5: Admission of a Partner. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
     "numericalsIncluded": true
   },
   {
@@ -238,6 +358,52 @@ export const gsebNotebookManifest = [
     "description": "Free original GSEB Class 12 Business Administration Chapter 3: Planning. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
   },
   {
+    "notebookId": "ba12-04",
+    "classLevel": 12,
+    "subject": "Business Administration",
+    "part": null,
+    "chapterNumber": 4,
+    "title": "Organizing",
+    "fileUrl": "/materials/gseb/class-12/business-administration/chapter-4-organizing-notes.pdf",
+    "pages": 70,
+    "sha256": "0e4d4ce10d3dd0f02e08e68e247dc40772d7113eba73341ec4f199b1155a4de1",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Organizing: give the plan a working structure",
+      "Meaning, definitions and concept",
+      "Nine characteristics of organizing",
+      "Characteristics: goals and a planning base",
+      "Characteristics: authority and human element",
+      "Characteristics: flexibility and relationships",
+      "Characteristics: control, group activity and structure",
+      "Process of organizing — seven steps"
+    ],
+    "description": "Free original GSEB Class 12 Business Administration Chapter 4: Organizing. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
+  },
+  {
+    "notebookId": "ba12-05",
+    "classLevel": 12,
+    "subject": "Business Administration",
+    "part": null,
+    "chapterNumber": 5,
+    "title": "Staffing",
+    "fileUrl": "/materials/gseb/class-12/business-administration/chapter-5-staffing-notes.pdf",
+    "pages": 77,
+    "sha256": "a601ccd3e60eb6491843c1920eddfe94670d9eaccd2d1bee16beb48318999dee",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Staffing: the living element of management",
+      "Concept and scope",
+      "Seven characteristics of staffing",
+      "Characteristics: managerial function and continuous process",
+      "Characteristics: human relations and dynamism",
+      "Characteristics: links, wide scope and investment",
+      "Importance: eight textbook headings",
+      "Importance: driving force and dynamic activity"
+    ],
+    "description": "Free original GSEB Class 12 Business Administration Chapter 5: Staffing. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
+  },
+  {
     "notebookId": "eco12-01",
     "classLevel": 12,
     "subject": "Economics",
@@ -305,6 +471,146 @@ export const gsebNotebookManifest = [
       "Meaning of money"
     ],
     "description": "Free original GSEB Class 12 Economics Chapter 3: Money and Inflation. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
+  },
+  {
+    "notebookId": "eco12-04",
+    "classLevel": 12,
+    "subject": "Economics",
+    "part": null,
+    "chapterNumber": 4,
+    "title": "Banking and Monetary Policy",
+    "fileUrl": "/materials/gseb/class-12/economics/free/chapter-04-notes.pdf",
+    "pages": 49,
+    "sha256": "046a3a42c1eff3f0d29bf58eb61a004ed8c945be65a83a27a80e6bf0ff8ad6d1",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Why banks matter",
+      "Evolution and meaning of bank",
+      "Commercial and central banks",
+      "Commercial bank: meaning and business logic",
+      "Functions of commercial banks",
+      "Deposit accounts",
+      "Current account and overdraft",
+      "Savings and recurring deposits"
+    ],
+    "description": "Free original GSEB Class 12 Economics Chapter 4: Banking and Monetary Policy. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
+  },
+  {
+    "notebookId": "eco12-05",
+    "classLevel": 12,
+    "subject": "Economics",
+    "part": null,
+    "chapterNumber": 5,
+    "title": "Poverty",
+    "fileUrl": "/materials/gseb/class-12/economics/free/chapter-05-notes.pdf",
+    "pages": 55,
+    "sha256": "545776a07b14d365063b9ef42aa6566de1a7fe30a4a7062554b9f0abbd2db43b",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Poverty is more than hunger",
+      "Traditional meaning: income poverty",
+      "Modern meaning: non-income poverty",
+      "Absolute poverty",
+      "How historical poverty lines evolved",
+      "Limitations of the poverty line",
+      "International poverty lines: historical and current",
+      "Indian absolute poverty estimates"
+    ],
+    "description": "Free original GSEB Class 12 Economics Chapter 5: Poverty. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
+  },
+  {
+    "notebookId": "eco12-06",
+    "classLevel": 12,
+    "subject": "Economics",
+    "part": null,
+    "chapterNumber": 6,
+    "title": "Unemployment",
+    "fileUrl": "/materials/gseb/class-12/economics/free/chapter-06-notes.pdf",
+    "pages": 51,
+    "sha256": "5fa208506d7cbcac79fa1772097fdbc111de444a1e33f98baa0da66ae5463249",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Why unemployment matters",
+      "Meaning of unemployment",
+      "Voluntary and involuntary unemployment",
+      "Working age and active labour force",
+      "Calculate an unemployment rate",
+      "Raj Krishna measures: an overview",
+      "Measuring rods: time and income",
+      "Measuring rods: suitability and productivity"
+    ],
+    "description": "Free original GSEB Class 12 Economics Chapter 6: Unemployment. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
+  },
+  {
+    "notebookId": "eco12-09",
+    "classLevel": 12,
+    "subject": "Economics",
+    "part": null,
+    "chapterNumber": 9,
+    "title": "Foreign Trade",
+    "fileUrl": "/materials/gseb/class-12/economics/free/chapter-09-notes.pdf",
+    "pages": 43,
+    "sha256": "467fa08e1e6e85762fbb443e8164601f164901b82dff50952cee1228066baf7e",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Trade beyond borders",
+      "Reasons for trade: resources and cost",
+      "Reasons for trade: technology and specialisation",
+      "Nature of trade: mobility, variety, challenge",
+      "Nature of trade: diplomacy, currency, cooperation",
+      "Nature of trade: politics, size, permissions",
+      "Nature of trade: competition",
+      "Domestic vs international trade"
+    ],
+    "description": "Free original GSEB Class 12 Economics Chapter 9: Foreign Trade. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus."
+  },
+  {
+    "notebookId": "stat11-01",
+    "classLevel": 11,
+    "subject": "Statistics",
+    "part": null,
+    "chapterNumber": 1,
+    "title": "Collection of Data",
+    "fileUrl": "/materials/gseb/class-11/statistics/chapter-01-collection-of-data-notes.pdf",
+    "pages": 34,
+    "sha256": "3ed3e426e971274551205d7be94075adc5f2022c3db4845f497a2c2039425bdf",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Statistics starts with a question",
+      "Early origins of statistics",
+      "Modern statistical thought",
+      "P. C. Mahalanobis and India",
+      "Where statistics is used",
+      "Population and sample",
+      "Population versus sample: mini example",
+      "Variable characteristics and data"
+    ],
+    "description": "Free original GSEB Class 11 Statistics Chapter 1: Collection of Data. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
+    "numericalsIncluded": true
+  },
+  {
+    "notebookId": "stat11-02",
+    "classLevel": 11,
+    "subject": "Statistics",
+    "part": null,
+    "chapterNumber": 2,
+    "title": "Presentation of Data",
+    "fileUrl": "/materials/gseb/class-11/statistics/chapter-02-presentation-of-data-notes.pdf",
+    "pages": 51,
+    "sha256": "74a8a92adc4cf7a77d5de7308221666f944c857cc697d4d8c0288ebc87c756ac",
+    "updated": "2026-12-25",
+    "keyTopics": [
+      "Why classify data?",
+      "Discrete and continuous variables",
+      "Two main classification routes",
+      "Discrete frequency distribution",
+      "Read a discrete table correctly",
+      "Grouped continuous frequency distribution",
+      "Find a useful class width",
+      "Exclusive class intervals"
+    ],
+    "description": "Free original GSEB Class 11 Statistics Chapter 2: Presentation of Data. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
+    "numericalsIncluded": true
   },
   {
     "notebookId": "stat12p1-01",
