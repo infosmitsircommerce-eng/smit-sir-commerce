@@ -141,8 +141,8 @@ const libraryHtml = `<!doctype html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Free Commerce PDF Notes | CBSE & GSEB Class 11–12 | Smit Sir Commerce</title>
-  <meta name="description" content="Open free original Commerce PDF notes from Smit Sir Commerce for CBSE and GSEB Class 11 and 12: Economics, Business Studies, Accountancy, Business Administration, Statistics, Commercial Correspondence and Secretarial Practice." />
+  <title>Free Commerce PDFs | CBSE & GSEB | Smit Sir Commerce</title>
+  <meta name="description" content="Open free original Class 11 and 12 Commerce PDFs: CBSE and GSEB Economics, Business Studies, Accountancy, Statistics and more. No login needed." />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
   <link rel="canonical" href="${SITE}/free-pdf-library" />
   <script type="application/ld+json">${JSON.stringify({

@@ -3,7 +3,7 @@ import { MapPin, Phone } from 'lucide-react';
 import { localTuitionService } from '../../data/localTuitionService';
 import { trackEvent } from '../../lib/analytics';
 
-export default function LocalTuitionDetails({ demoHref }) {
+export default function LocalTuitionDetails({ demoHref, showFaqs = true }) {
   return (
     <section className="card-paper p-5 sm:p-7" aria-labelledby="local-lesson-options">
       <span className="eyebrow inline-flex items-center gap-2"><MapPin className="w-4 h-4" /> Mehsana, Gujarat</span>
@@ -17,9 +17,9 @@ export default function LocalTuitionDetails({ demoHref }) {
         <a href={`tel:${localTuitionService.phone}`} className="btn-secondary inline-flex items-center justify-center gap-2" onClick={() => trackEvent('local_tuition_contact_click', { action: 'call', placement: 'lesson-options' })}><Phone className="w-4 h-4" /> {localTuitionService.phoneLabel}</a>
         <a href={localTuitionService.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary inline-flex items-center justify-center gap-2" onClick={() => trackEvent('local_tuition_contact_click', { action: 'maps', placement: 'lesson-options' })}><MapPin className="w-4 h-4" /> View location on Google Maps</a>
       </div>
-      <div className="space-y-3 mt-5">
+      {showFaqs && <div className="space-y-3 mt-5">
         {localTuitionService.faqs.map(([question, answer]) => <details key={question} className="tile-paper p-4"><summary className="font-semibold cursor-pointer">{question}</summary><p className="text-sm leading-7 mt-3" style={{ color: 'var(--muted)' }}>{answer}</p></details>)}
-      </div>
+      </div>}
     </section>
   );
 }

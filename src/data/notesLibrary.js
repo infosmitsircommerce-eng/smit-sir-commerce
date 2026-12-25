@@ -63,3 +63,9 @@ export function libraryPdfUrl(item) {
   if (item.cacheVersion) return item.pdf + '?v=' + item.cacheVersion;
   return item.isNew ? item.pdf + '?v=20261224' : item.pdf;
 }
+
+export function selectLibrarySubject(groups, value) {
+  const requested = String(value || "").trim();
+  const matched = requested ? groups.filter(group => group.name === requested || group.name.startsWith(requested + " — Part ")) : groups;
+  return requested && matched.length ? { subject: requested, groups: matched } : { subject: "", groups };
+}

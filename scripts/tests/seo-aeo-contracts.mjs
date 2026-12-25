@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { libraryGroups, freeNotesLibrary, selectLibrarySubject } from '../../src/data/notesLibrary.js';
+import { gsebNotebookManifest } from '../../src/data/gsebNotebookManifest.js';
+import { calculatorStudyLinks } from '../../src/data/toolLearningLinks.js';
+import { commerceTools } from '../../src/data/allCommerceTools.js';
+import { validateCalculatorInputs } from '../../src/lib/calculatorInputs.js';
+const dist = new URL('../../dist/', import.meta.url);
+const pub = new URL('../../public/', import.meta.url);
+const load = name => readFile(new URL(name,dist),'utf8');
+const visibleLength = value => value.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#039;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>').length;
+const gseb12 = libraryGroups('GSEB',12), available=freeNotesLibrary.filter(item=>item.available!==false);
+const allStats=selectLibrarySubject(gseb12,'Statistics');
+assert.deepEqual(allStats.groups.map(group=>group.name),['Statistics — Part 1','Statistics — Part 2']);
+assert.equal(selectLibrarySubject(gseb12,'Accountancy — Part 2').groups[0].items.length,6);
+assert.equal(selectLibrarySubject(libraryGroups('GSEB',11),'Economics').groups[0].items.length,12);
+assert.equal(selectLibrarySubject(gseb12,'invalid').subject,'');
+assert.equal(selectLibrarySubject(gseb12,'invalid').groups.length,gseb12.length);
+for(const value of ['Statistics','Statistics — Part 2','Accountancy — Part 1']) {
+  const url = new URL('/study-material?'+new URLSearchParams({board:'GSEB',class:'12',subject:value}),'https://www.smitsircommerce.in');
+  assert.equal(selectLibrarySubject(gseb12,url.searchParams.get('subject')).subject,value);
+}
+for(const tool of commerceTools.filter(tool=>calculatorStudyLinks(tool.slug).length)) {
+  const values=Object.fromEntries(tool.fields.map(field=>[field.key,field.placeholder]));
+  assert.equal(validateCalculatorInputs(tool.fields,values),null,tool.slug);
+  assert(!tool.calculate(values).error,tool.slug);
+  for(const link of calculatorStudyLinks(tool.slug)) {
+    const url=new URL(link.href,'https://www.smitsircommerce.in');
+    if(url.pathname==='/study-material') {
+      const selected=selectLibrarySubject(libraryGroups(url.searchParams.get('board'),Number(url.searchParams.get('class'))),url.searchParams.get('subject'));
+      assert.equal(selected.subject,url.searchParams.get('subject'));
+      assert(selected.groups.length);
+    }
+  }
+}
+
+const ai=JSON.parse(await load('ai-summary.json'));
+assert.equal(ai.freePdfInventory.total,available.length);
+assert.equal(ai.freePdfInventory.originalGsebNotebookChapters,gsebNotebookManifest.length);
+assert.equal(ai.publishedGsebEconomicsChapters.length,12);
+assert.equal(ai.publishedGsebNotebookChapters.length,gsebNotebookManifest.length);
+const llms=await load('llms.txt'),html=await load('ai-discovery.html');
+assert(llms.includes('The free study library has '+available.length+' available PDFs'));
+assert(html.includes('data-verified-pdf-inventory="true"'));
+assert(!/Chapter 8 is coming later|Covers all 10 Part 1 chapters in a protected 720-page/i.test(llms));
+assert(!/Chapters 1–7, 9 and 10|Chapter 8 clearly marked as coming soon/i.test(html));
+for(const file of ['gseb-class-12-economics-chapter-wise-pdf-notes.html','free-class-12-commerce-study-pack.html']) assert(!/eight free complete|new free PDF coming later|Free complete notes cover Chapters 2, 3, 4, 5, 6, 9, 10 and 11/i.test(await load(file)),file);
+const direct=await load('free-pdf-library.html');
+assert(visibleLength(direct.match(/<title>(.*?)<\/title>/)?.[1]||'')<=64);
+assert(visibleLength(direct.match(/<meta name="description" content="([^"]*)"/)?.[1]||'')<=160);
+const local=await load('commerce-coaching-mehsana.html');
+for(const question of ['Are Commerce classes available near me in Mehsana?','How much does Commerce tuition cost?']) assert.equal(local.split('<h3>'+question+'</h3>').length-1,1,question);
+assert(local.includes('WhatsApp tuition enquiry'));
+assert(visibleLength(local.match(/<title>(.*?)<\/title>/)?.[1]||'')<=64);
+assert(visibleLength(local.match(/<meta name="description" content="([^"]*)"/)?.[1]||'')<=160);
+assert(local.includes('/study-material?board=GSEB'));
+for(const slug of ['proprietary-ratio-calculator','nfia-calculator','net-indirect-tax-calculator','cost-curves-calculator','factor-cost-from-market-price-calculator']) {
+  const content=await load('tools/'+slug+'.html');
+  for(const link of calculatorStudyLinks(slug)) assert(content.includes(link.href.replaceAll('&','&amp;'))||content.includes(link.href),`Missing guide ${slug}: ${link.href}`);
+}
+for (const item of available) {
+  if (!item.pdf.startsWith('/')) continue;
+  const src=await readFile(new URL('.'+item.pdf,pub)),output=await readFile(new URL('.'+item.pdf,dist));
+  assert.equal(createHash('sha256').update(src).digest('hex'),createHash('sha256').update(output).digest('hex'),`PDF bytes changed during build: ${item.pdf}`);
+}
+console.log(`SEO/AEO contracts PASS — subject/part deep links, verified catalogue, truthful AI summary, concise snippets, visible local FAQ/enquiry, calculator guide paths, ${available.length} unchanged public/build PDF bytes.`);

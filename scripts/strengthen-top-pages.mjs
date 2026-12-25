@@ -38,14 +38,14 @@ const topPages = [
   {
     path: '/gseb-class-12-economics',
     title: 'GSEB Class 12 Economics Notes PDF',
-    description: 'Free GSEB Class 12 Economics complete notes for eight chapters, Premium revision PDFs for Chapters 2–11 and linked free practice.',
+    description: 'Free original GSEB Class 12 Economics notebook PDFs for all 12 textbook chapters and linked practice where published.',
     intent: 'For Gujarat Board Class 12 Economics students who need chapter-wise notes, PDFs and connected revision practice.',
     heading: 'GSEB Class 12 Economics free and Premium notes PDF',
     intro: 'Use this Gujarat Board Economics hub to open the available chapter notes, download free complete PDFs and move into revision practice without hunting through unrelated pages.',
-    bullets: ['Eight free complete notes PDFs are listed chapter by chapter.', 'Each chapter connects to its own notes page and revision-practice section.', 'New free PDFs for Chapters 1, 7 and 8 will be added later.', 'Useful when you want Gujarat Board Economics notes arranged in chapter order.'],
+    bullets: ['All 12 free original chapter notebooks are listed chapter by chapter.', 'Each chapter connects to its own notes page and revision-practice section.', 'Chapters 1, 7, 8 and 12 are available as free original notebooks.', 'Useful when you want Gujarat Board Economics notes arranged in chapter order.'],
     faqs: [
-      ['Which GSEB Economics chapters are available?', 'Free complete notes cover Chapters 2, 3, 4, 5, 6, 9, 10 and 11. Premium contains the earlier revision PDFs for Chapters 2–11.'],
-      ['Why is GSEB Economics Chapter 1 not shown?', 'Chapter 1 is not shown because it was not part of the uploaded published material set.'],
+      ['Which GSEB Economics chapters are available?', 'Free original notes cover all 12 textbook chapters. The earlier Premium revision edition is separate.'],
+      ['Is GSEB Economics Chapter 1 available?', 'Yes. Graphs in Economics is available as a free original chapter notebook.'],
       ['Can students practise after reading GSEB Economics notes?', 'Yes. The GSEB Economics hub links each chapter to a practice step so students can revise after reading.']
     ]
   },

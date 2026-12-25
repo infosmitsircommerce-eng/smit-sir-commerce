@@ -42,7 +42,7 @@ const resources = [
   },
   {
     title: 'GSEB Class 12 Economics',
-    text: 'Published Gujarat Board Economics notes for Chapters 2–11 with practice support.',
+    text: 'Free original Gujarat Board Class 12 Economics chapter notebooks, all 12 chapters, with practice where published.',
     to: '/gseb-class-12-economics.html',
     tag: 'GSEB · Class 12',
     icon: GraduationCap,

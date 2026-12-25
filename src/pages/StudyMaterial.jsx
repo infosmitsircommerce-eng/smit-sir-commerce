@@ -2,13 +2,13 @@ import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BookOpen, Download, Eye, FileText, ArrowRight } from 'lucide-react';
 import SEO from '../components/ui/SEO';
-import { freeNotesLibrary, libraryGroups, libraryPdfUrl } from '../data/notesLibrary.js';
+import { freeNotesLibrary, libraryGroups, libraryPdfUrl, selectLibrarySubject } from '../data/notesLibrary.js';
 import { trackEvent } from '../lib/analytics';
 import '../styles/notes-library-v2.css';
 
 const PATH = '/study-material';
 const TITLE = 'Free Commerce Notes PDF — CBSE & GSEB Class 11 and 12 | Smit Sir Commerce';
-const DESCRIPTION = 'Browse all free chapter-wise CBSE and GSEB Commerce PDFs. Choose your board and class, then open or download any published chapter directly.';
+const DESCRIPTION = 'Free CBSE and GSEB Class 11–12 Commerce notes by subject and chapter. Open the original notebook PDFs and study guides directly, without login.';
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -50,6 +50,7 @@ function PdfCard({ item }) {
       {href ? <div className="nl-actions">
         <a className="nl-open" href={href} target="_blank" rel="noopener noreferrer" aria-label={'Open ' + chapter + ': ' + item.title} onClick={() => remember(item, 'pdf_open')}><Eye size={16} aria-hidden="true" /> Open PDF</a>
         <a className="nl-download" href={href} download={!remote ? true : undefined} target={remote ? '_blank' : undefined} rel={remote ? 'noopener noreferrer' : undefined} title={remote ? 'Open hosted PDF and use its download button' : 'Download PDF'} aria-label={remote ? 'Open and save ' + item.title : 'Download ' + item.title} onClick={() => remember(item, 'pdf_download')}><Download size={16} aria-hidden="true" /> {remote ? 'Save PDF' : 'Download PDF'}</a>
+      {item.cacheVersion && item.path !== item.pdf && <Link to={item.path} className="nl-guide" onClick={() => remember(item, 'guide_open')}><BookOpen size={16} aria-hidden="true" /> Study guide</Link>}
       </div> : <p className="nl-unavailable"><strong>PDF temporarily unavailable.</strong> This chapter is retained in the library while its file is restored.</p>}
     </div>
   </article>;
@@ -60,9 +61,17 @@ export default function StudyMaterial() {
   const initialPreference = useMemo(readPreference, []);
   const board = params.has('board') ? (params.get('board')?.toUpperCase() === 'GSEB' ? 'GSEB' : 'CBSE') : initialPreference.board === 'GSEB' ? 'GSEB' : 'CBSE';
   const classLevel = ['11','12'].includes(params.get('class')) ? params.get('class') : String(initialPreference.classLevel) === '12' ? '12' : '11';
-  const groups = useMemo(() => libraryGroups(board, classLevel), [board, classLevel]);
+  const allGroups = useMemo(() => libraryGroups(board, classLevel), [board, classLevel]);
+  const {subject, groups} = selectLibrarySubject(allGroups, params.get('subject'));
   const pdfCount = groups.reduce((total, group) => total + group.items.filter(item => item.available).length, 0);
   const unavailableCount = groups.reduce((total, group) => total + group.items.filter(item => !item.available).length, 0);
+
+  function selectSubject(nextSubject) {
+    const next = new URLSearchParams(params);
+    next.set('board', board); next.set('class', classLevel);
+    if (nextSubject) next.set('subject', nextSubject); else next.delete('subject');
+    setParams(next, { replace: true, preventScrollReset: true });
+  }
 
   function select(nextBoard, nextClass) {
     const next = new URLSearchParams(params);
@@ -79,17 +88,22 @@ export default function StudyMaterial() {
     <SEO title={TITLE} description={DESCRIPTION} path={PATH} structuredData={structuredData} />
     <main className="page-container nl-main">
       <header className="nl-heading">
-        <div><h1>Notes &amp; PDF Library</h1><p>Choose your board and class. Every available chapter is right here, ready to open or download.</p></div>
+        <div><h1>Notes &amp; PDF Library</h1><p>Choose your board, class and subject. Original chapter notes are ready to open, download or study through their guides.</p></div>
         <div className="nl-total"><BookOpen aria-hidden="true" /><strong>{freeNotesLibrary.filter(item => item.available).length}</strong><span>Free PDFs</span></div>
       </header>
 
       <section className="nl-filters" aria-label="Choose board and class">
         <Choice legend="Board" values={ [['CBSE','CBSE'],['GSEB','GSEB']] } value={board} onChange={next => select(next, classLevel)} />
         <Choice legend="Class" values={ [['11','Class 11'],['12','Class 12']] } value={classLevel} onChange={next => select(board, next)} />
+        <label className="nl-subject-select"><span>Subject</span><select value={subject} onChange={event => selectSubject(event.target.value)}>
+          <option value="">All subjects</option>
+          {subject && !allGroups.some(group => group.name === subject) && <option value={subject}>{subject} — all parts</option>}
+          {allGroups.map(group => <option key={group.name} value={group.name}>{group.name} ({group.items.filter(item => item.available).length})</option>)}
+        </select></label>
       </section>
 
       <div className="nl-results" id="chapter-finder">
-        <div><h2>{board} · Class {classLevel}</h2><p aria-live="polite">{pdfCount} free PDFs available{unavailableCount > 0 && ` · ${unavailableCount} temporarily unavailable`}</p></div>
+        <div><h2>{board} · Class {classLevel}{subject ? " · " + subject : ""}</h2><p aria-live="polite">{pdfCount} free PDFs available{unavailableCount > 0 && ` · ${unavailableCount} temporarily unavailable`}</p></div>
         <span>No login required</span>
       </div>
       {groups.length ? groups.map(group => <section className="nl-subject" key={group.name} aria-label={group.name}>
@@ -97,6 +111,7 @@ export default function StudyMaterial() {
         <div className="nl-grid">{group.items.map(item => <PdfCard key={item.id} item={item} />)}</div>
       </section>) : <p role="status" className="nl-empty">No free PDFs have been published for this selection yet. Please choose the other board or class.</p>}
       <aside className="nl-more"><div><h2>More study resources</h2><p>Practice questions, premium material and exam resources are available separately.</p></div><div><Link to="/quizzes">Practice <ArrowRight size={15} /></Link><Link to="/premium">Premium <ArrowRight size={15} /></Link><a href="/cbse-commerce-workbooks.html">Workbooks &amp; practice papers <ArrowRight size={15} /></a><a href="/net-gset-commerce">NET/GSET <ArrowRight size={15} /></a></div></aside>
+    <aside className="nl-local"><div><h2>Need a teacher’s help in Mehsana?</h2><p>Free notes stay free. For personal Economics, Business Studies or Entrepreneurship tuition, ask about a demo and batch availability.</p></div><Link to="/commerce-coaching-mehsana">Commerce tuition in Mehsana <ArrowRight size={15} aria-hidden="true" /></Link></aside>
     </main>
   </div>;
 }

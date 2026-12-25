@@ -49,3 +49,14 @@
 .nl-more a { display:inline-flex; gap:5px; align-items:center; font-size:13px; font-weight:700; color:#12685d; text-decoration:none; }
 @media(max-width:760px) { .nl-grid { grid-template-columns:1fr; } .nl-heading { align-items:flex-start; } .nl-total { padding:9px; gap:5px; flex-wrap:wrap; justify-content:center; max-width:92px; white-space:normal; font-size:11px; } .nl-total strong { font-size:16px; } .nl-total svg { width:16px; height:16px; } .nl-filters { gap:10px; padding:12px; } .nl-options button { font-size:13px; } .nl-subject { padding:12px; } .nl-pdf { padding:12px; } .nl-results>span { font-size:11px; } }
 @media(max-width:380px) { .nl-total { display:none; } .nl-results>span { display:none; } .nl-document { width:39px; height:51px; } .nl-pdf { gap:9px; } .nl-actions a { padding:8px; font-size:11px; } .nl-new { white-space:normal; } }
+
+/* Subject filtering and guide access keep the expanded catalogue navigable on mobile. */
+.nl-subject-select { grid-column:1/-1; display:flex; gap:12px; align-items:center; font-weight:750; font-size:13px; color:#405b55; }
+.nl-subject-select select { flex:1; min-width:0; min-height:44px; padding:8px 12px; border:1px solid #a8c2b6; border-radius:10px; background:#fff; color:#193b35; font:inherit; font-size:15px; }
+.nl-subject-select select:focus-visible { outline:3px solid #bc812a; outline-offset:3px; }
+.nl-actions a { min-height:44px; }
+.nl-guide { color:#12685d; border:1px solid #adcbbf; background:#f5faf7; }
+.nl-local { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; border-top:1px solid #dbe6df; margin-top:24px; padding-top:18px; }
+.nl-local h2 { font-size:18px; font-weight:800; margin:0; }
+.nl-local p { font-size:13px; color:#54695e; margin:5px 0; }
+.nl-local a { color:#12685d; display:inline-flex; align-items:center; gap:6px; font-weight:750; font-size:14px; min-height:44px; text-decoration:underline; }

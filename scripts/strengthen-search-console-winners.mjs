@@ -199,7 +199,7 @@ try {
     'https://www.smitsircommerce.in/cbse/class-12/business-studies-case-study-questions',
   );
   if (!llms.includes('GSEB Class 11 Accountancy Premium Part 1')) {
-    llms += `\n\n## Current Premium Accountancy resource\n- GSEB Class 11 Accountancy Premium Part 1: ${SITE}/gseb-class-11-accountancy-premium.html\n- Covers all 10 Part 1 chapters in a protected 720-page complete-book system with detailed explanations, accounting formats, worked numericals and revision practice.\n- The free Accountancy hub remains available separately at ${SITE}/gseb-class-11-accountancy-notes.\n`;
+    llms += `\n\n## Separate Premium Accountancy offering\n- GSEB Class 11 Accountancy Premium Part 1: ${SITE}/gseb-class-11-accountancy-premium.html\n- Separate Premium offering. Check its current access status on the linked page; do not infer paid PDF availability from the free study library.\n- The free Accountancy hub remains available separately at ${SITE}/gseb-class-11-accountancy-notes.\n`;
   }
   if (!llms.includes('## Search Console priority learning pages')) {
     llms += `\n## Search Console priority learning pages\n- CBSE Class 12 Business Studies Case Study Questions: ${SITE}/cbse/class-12/business-studies-case-study-questions\n- Nature and Significance of Management case studies: ${SITE}${winners[0].path}\n- Business Environment case studies: ${SITE}${winners[1].path}\n- Planning case studies: ${SITE}${winners[2].path}\n- Controlling case studies: ${SITE}${winners[3].path}\n`;

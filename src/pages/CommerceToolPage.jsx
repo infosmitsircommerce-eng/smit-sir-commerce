@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Calculator, ArrowLeft, ArrowRight, BookOpen, RotateCcw, Lightbulb, CheckCircle2 } from 'lucide-react';
 import SEO from '../components/ui/SEO';
@@ -6,6 +6,7 @@ import { commerceToolBySlug, commerceTools } from '../data/allCommerceTools';
 
 import SearchPractice from '../components/growth/SearchPractice';
 import { validateCalculatorInputs } from '../lib/calculatorInputs';
+import { calculatorStudyLinks } from '../data/toolLearningLinks.js';
 
 const BASE = 'https://www.smitsircommerce.in';
 
@@ -77,6 +78,12 @@ function CalculatorDetails({ toolSlug }) {
   const initialValues = useMemo(() => Object.fromEntries((tool?.fields || []).map((f) => [f.key, ''])), [tool]);
   const [values, setValues] = useState(initialValues);
   const [result, setResult] = useState(null);
+  const resultRef = useRef(null);
+  useEffect(() => {
+    if (!result || !resultRef.current) return;
+    resultRef.current.focus({preventScroll:true});
+    if (window.matchMedia('(max-width: 1023px)').matches) resultRef.current.scrollIntoView({block:'start',behavior:'auto'});
+  }, [result]);
 
   if (!tool) {
     return (
@@ -146,7 +153,8 @@ function CalculatorDetails({ toolSlug }) {
   function loadExample() {
     const next = Object.fromEntries(tool.fields.map((f) => [f.key, f.placeholder]));
     setValues(next);
-    setResult(tool.calculate(next));
+    const error = validateCalculatorInputs(tool.fields, next);
+    setResult(error ? { error } : tool.calculate(next));
   }
 
   function reset() {
@@ -182,12 +190,13 @@ function CalculatorDetails({ toolSlug }) {
           <h2 id="quick-answer-heading" className="text-2xl sm:text-3xl mt-3" style={{ fontFamily: 'var(--font-serif)', color: 'var(--ink)' }}>{searchBoost.answer}</h2>
           <p className="mt-3 text-sm sm:text-base leading-7" style={{ color: 'var(--muted)' }}>{searchBoost.detail}</p>
           <div className="mt-4 rounded-xl p-4 text-sm leading-6" style={{ background: 'var(--gold-bg)', color: 'var(--ink)' }}><strong>Exam tip:</strong> {searchBoost.examTip}</div>
+          {calculatorStudyLinks(tool.slug).length > 0 && <div className="mt-4 flex flex-wrap gap-3"><a href="#calculator-inputs" className="btn-primary inline-flex items-center gap-2">Enter your own values <ArrowRight size={16} aria-hidden="true" /></a><button type="button" onClick={loadExample} className="btn-outline-ink">Try a worked example</button></div>}
         </div>
       </section>
 
       <section className="page-container pb-10">
         <div className="grid lg:grid-cols-[1.03fr_.97fr] gap-6 items-start">
-          <form onSubmit={onSubmit} className="card-paper p-5 sm:p-7">
+          <form id="calculator-inputs" onSubmit={onSubmit} className="card-paper p-5 sm:p-7 scroll-mt-28">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ background: 'var(--gold-bg)' }}><Calculator className="w-5 h-5" style={{ color: 'var(--gold)' }} /></div>
               <div><h2 className="text-2xl" style={{ fontFamily: 'var(--font-serif)', color: 'var(--ink)' }}>Enter the question values</h2><p className="text-xs mt-1" style={{ color: 'var(--muted)' }}>Enter 0 for a zero component. Use the same unit throughout monetary calculations.</p></div>
@@ -208,7 +217,7 @@ function CalculatorDetails({ toolSlug }) {
                       setResult(null);
                     }}
                     placeholder={f.placeholder}
-                    className="mt-2 w-full rounded-xl border px-4 py-3 outline-none"
+                    className="mt-2 w-full rounded-xl border px-4 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                     style={{ borderColor: 'var(--border)', background: 'var(--bg-white)', color: 'var(--ink)' }}
                   />
                   {f.helper && <span className="text-xs mt-1.5 block leading-5" style={{ color: 'var(--subtle)' }}>{f.helper}</span>}
@@ -223,13 +232,13 @@ function CalculatorDetails({ toolSlug }) {
             </div>
           </form>
 
-          <aside className="card-paper p-5 sm:p-7 lg:sticky lg:top-28" aria-live="polite">
+          <aside ref={resultRef} tabIndex={-1} className="card-paper p-5 sm:p-7 lg:sticky lg:top-28 scroll-mt-28" aria-live="polite" aria-label="Calculator formula and result">
             <span className="eyebrow">Formula</span>
             <div className="mt-4 rounded-2xl p-5 text-lg leading-8 font-semibold" style={{ background: 'var(--gold-bg)', color: 'var(--ink)' }}>{tool.formula}</div>
 
             {!result && <div className="mt-6 text-sm leading-7" style={{ color: 'var(--muted)' }}><Lightbulb className="w-5 h-5 mb-2" style={{ color: 'var(--gold)' }} />Enter your figures and press Calculate. The full working will appear here — not just the final answer.</div>}
 
-            {result?.error && <div className="mt-6 rounded-xl p-4 text-sm" style={{ background: 'rgba(185,28,28,0.08)', color: '#991b1b' }}>{result.error}</div>}
+            {result?.error && <div role="alert" className="mt-6 rounded-xl p-4 text-sm" style={{ background: 'rgba(185,28,28,0.08)', color: '#991b1b' }}>{result.error}</div>}
 
             {result && !result.error && (
               <div className="mt-6">
@@ -249,6 +258,7 @@ function CalculatorDetails({ toolSlug }) {
         </div>
       </section>
 
+      {calculatorStudyLinks(tool.slug).length > 0 && <section className="page-container pb-8"><div className="card-paper p-5 sm:p-7"><h2 className="text-xl font-semibold" style={{color:'var(--ink)'}}>Study the full chapter</h2><p className="text-sm mt-2" style={{color:'var(--muted)'}}>Free notes and examples to understand why the formula works.</p><ul className="mt-3 space-y-2">{calculatorStudyLinks(tool.slug).map(link=><li key={link.href}><Link to={link.href} className="underline font-semibold" style={{color:'var(--ink)'}}>{link.label}</Link></li>)}</ul></div></section>}
       <div className="page-container"><SearchPractice path={`/tools/${tool.slug}`} /></div>
 
       <section className="page-container pb-10">

@@ -450,12 +450,12 @@ const pages = [
     path: "/study-material",
     title: "Free CBSE & GSEB Commerce Study Material",
     description:
-      "Browse all free chapter-wise CBSE and GSEB Commerce PDFs. Choose Class 11 or 12, then open or download each available chapter.",
+      "Free CBSE and GSEB Class 11–12 Commerce notes by subject and chapter. Open the original notebook PDFs and study guides directly, without login.",
     collection: true,
     body:
-      '<main class="page-container section-padding" data-prerendered="core-page"><article><h1>Notes &amp; PDF Library</h1><p>Choose your board and class. Every available chapter is listed by subject and ready to open or download.</p>' +
+      '<main class="page-container section-padding" data-prerendered="core-page"><article><h1>Notes &amp; PDF Library</h1><p>Choose your board, class and subject. Every available chapter is listed and ready to open or download.</p>' +
       notesLibraryHtml() +
-      '<h2>More resources</h2><p><a href="/cbse-commerce-workbooks.html">Workbooks and practice papers</a> · <a href="/quizzes">Practice</a> · <a href="/premium">Premium resources</a></p>' +
+      '<h2>More resources</h2><p><a href="/cbse-commerce-workbooks.html">Workbooks and practice papers</a> · <a href="/quizzes">Practice</a> · <a href="/premium">Premium resources</a></p><h2>Need a teacher’s help in Mehsana?</h2><p>Free notes stay free. For personal Economics, Business Studies or Entrepreneurship tuition, <a href="/commerce-coaching-mehsana">ask about a demo and batch availability</a>.</p>' +
       coreNav() +
       "</article></main>",
   },

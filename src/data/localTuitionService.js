@@ -1,6 +1,6 @@
 export const localTuitionService = {
-  title: 'Classes in Mehsana for Class 11 & 12 Commerce | Coaching & Tuition',
-  description: 'Looking for classes in Mehsana for Class 11 or 12? Smit Sir Commerce offers Commerce learning support for Economics, Business Studies and Entrepreneurship, with demo, home-tuition and online options subject to availability.',
+  title: 'Commerce Tuition in Mehsana | Class 11 & 12',
+  description: 'Class 11–12 Commerce tuition in Mehsana: Economics, Business Studies and Entrepreneurship. Request a free demo; home or online options subject to availability.',
   phone: '+916353709585',
   phoneLabel: '+91 63537 09585',
   mapsUrl: 'https://maps.app.goo.gl/T5t5Mw2jKiqbozgi8?g_st=ac',

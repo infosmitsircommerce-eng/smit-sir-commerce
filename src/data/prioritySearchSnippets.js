@@ -2,15 +2,15 @@
 export const prioritySearchSnippets = {
   "/tools/proprietary-ratio-calculator": {
     "title": "Proprietary Ratio Formula & Calculator",
-    "description": "Proprietary ratio = shareholders’ funds ÷ total assets. ₹6 lakh ÷ ₹10 lakh = 0.6:1 (60%). Free Class 12 calculator with five practice MCQs."
+    "description": "Proprietary ratio = shareholders’ funds ÷ total assets. Enter your figures for the ratio, percentage and step-by-step working; practise five questions."
   },
   "/tools/nfia-calculator": {
     "title": "NFIA Formula & Calculator | Class 12",
-    "description": "NFIA = factor income received from abroad − factor income paid abroad. See positive and negative examples and use the free Class 12 Economics calculator."
+    "description": "NFIA = factor income received from abroad − factor income paid abroad. Enter both figures to see positive or negative NFIA and step-by-step working."
   },
   "/tools/net-indirect-tax-calculator": {
     "title": "Net Indirect Tax Formula & Calculator",
-    "description": "NIT = indirect taxes − subsidies. Calculate Net Indirect Tax for Class 12 with positive and negative examples and market price to factor cost conversions."
+    "description": "NIT = indirect taxes − subsidies. Enter your own values to calculate signed NIT; see the working and how to convert market price to factor cost."
   },
   "/accountancy-ratio-formulas-class-12": {
     "title": "Accounting Ratios Class 12: Formula Sheet",
