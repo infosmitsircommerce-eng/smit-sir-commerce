@@ -25,7 +25,7 @@ const coreItems = [
   { title: 'GSET Commerce', subtitle: 'Subject Code 17 — syllabus, units, MCQs, PYQs and mocks', path: '/gset-commerce', type: 'GSET', keywords: 'gset gujarat set commerce code 17 syllabus mcq pyq' },
   { title: 'Free CBSE Notes', subtitle: 'Class 11 & 12 Commerce', path: '/cbse-notes', type: 'Notes' },
   { title: 'Free CBSE Practice', subtitle: 'MCQs, important questions, case studies, numericals and revision', path: '/cbse-practice', type: 'Practice Library' },
-  { title: 'GSEB Class 12 Economics', subtitle: 'Chapters 2–11 notes PDFs and practice', path: '/gseb-class-12-economics.html', type: 'GSEB Notes' },
+  { title: 'GSEB Class 12 Economics', subtitle: 'All 12 free chapter notebooks and linked practice', path: '/gseb-class-12-economics.html', type: 'GSEB Notes' },
   { title: 'Study Material', subtitle: 'CBSE + GSEB chapter-wise PDFs', path: '/study-material', type: 'Resource' },
   { title: 'Daily 10', subtitle: 'Daily Commerce practice', path: '/daily-practice', type: 'Practice' },
   { title: 'Test Series', subtitle: 'Chapter and full syllabus tests', path: '/test-series', type: 'Tests' },

@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   GraduationCap,
   MapPin,
+  MessageCircle,
   Monitor,
   School,
   Sparkles,
@@ -15,6 +16,7 @@ import LeadCaptureForm from "../components/leads/LeadCaptureForm";
 import LocalRevenueActions from "../components/leads/LocalRevenueActions";
 import BoosterInlineCTA from "../components/growth/BoosterInlineCTA";
 import LocalTuitionDetails from "../components/leads/LocalTuitionDetails";
+import { whatsappEnquiryUrl, trackWhatsAppEnquiry } from "../components/ui/WhatsAppButton";
 import { localTuitionService, localTuitionChannels } from "../data/localTuitionService";
 
 const BASE = "https://www.smitsircommerce.in";
@@ -201,10 +203,11 @@ export default function CommerceCoachingMehsana() {
                 >
                   <BookOpen className="w-4 h-4" /> Free CBSE notes
                 </Link>
-                <a href="/gseb-class-12-economics.html" className="btn-outline-ink inline-flex items-center gap-2"><BookOpen className="w-4 h-4" /> Free GSEB Economics notes</a>
+                <Link to="/study-material?board=GSEB&class=11" className="btn-outline-ink inline-flex items-center gap-2"><BookOpen className="w-4 h-4" /> Free GSEB notes (Class 11 & 12)</Link>
+                <a href={whatsappEnquiryUrl} target="_blank" rel="noopener noreferrer" data-ssc-contact-tracked="true" onClick={() => trackWhatsAppEnquiry("mehsana-local-hero", PATH)} className="btn-outline-ink inline-flex items-center gap-2"><MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp tuition enquiry</a>
               </div>
 
-              <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>Free notes are available without joining tuition. For classes at Smit Sir’s location or home tuition in Mehsana, send an enquiry or request a free demo.</p>
+              <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>The separate free GSEB library includes Economics, Business Administration, Accountancy, Statistics, CC and SP. No tuition enrolment is required to download notes. For personally taught subjects, request a demo and confirm venue, fees and availability.</p>
 
               <div
                 className="flex flex-wrap gap-2 mt-6 text-sm"
@@ -277,7 +280,7 @@ export default function CommerceCoachingMehsana() {
       </section>
 
       <main className="page-container section-padding space-y-8">
-        <LocalTuitionDetails demoHref={DEMO_PATH} />
+        <LocalTuitionDetails demoHref={DEMO_PATH} showFaqs={false} />
         <LocalRevenueActions demoHref={DEMO_PATH} />
 
         <section
