@@ -9,7 +9,7 @@ import { netGsetFreePdfCount } from './netGsetStats.js';
 
 export const freeNoteCount = seoMaterials.length
   + gsebMaterials.length
-  + ccspMaterials.length
+  + ccspMaterials.filter(item => item.available !== false).length
   + netGsetFreePdfCount;
 
 const cbseEconomicsGuideCount = verifiedQuizPacks.filter(

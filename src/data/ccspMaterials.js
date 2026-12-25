@@ -1,4 +1,6 @@
 const CCSP_ASSET_ROOT = 'https://smit-sir-ccsp-assets.floot.app';
+// The old host returned 404 for all 13 files on 2026-12-25.
+// Set available: true only after the replacement PDF has been verified.
 
 export const ccspMaterials = [
   {
@@ -13,6 +15,7 @@ export const ccspMaterials = [
     type: 'Complete Detailed Notes',
     pages: 23,
     is_free: true,
+    available: false,
     file_url: `${CCSP_ASSET_ROOT}/_cdn/static/ecf3f237-f6b8-4093-ae65-401e1807f6b6-cc-ch01-bank-correspondence.pdf`,
     updated: '2026-09-14',
   },
@@ -28,6 +31,7 @@ export const ccspMaterials = [
     type: 'Complete Detailed Notes',
     pages: 16,
     is_free: true,
+    available: false,
     file_url: `${CCSP_ASSET_ROOT}/_cdn/static/3209cba5-cc2c-4b5d-8037-93190c564e04-cc-ch02-government-public-local.pdf`,
     updated: '2026-09-14',
   },
@@ -43,6 +47,7 @@ export const ccspMaterials = [
     type: 'Complete Detailed Notes',
     pages: 18,
     is_free: true,
+    available: false,
     file_url: `${CCSP_ASSET_ROOT}/_cdn/static/bb2e1407-a1ec-48b7-a720-a91f132fbefd-cc-ch03-inter-departmental-employee.pdf`,
     updated: '2026-09-14',
   },
@@ -58,6 +63,7 @@ export const ccspMaterials = [
     type: 'Complete Detailed Notes',
     pages: 12,
     is_free: true,
+    available: false,
     file_url: `${CCSP_ASSET_ROOT}/_cdn/static/c284a0f5-c50f-42d4-8d11-f1e1472e4b25-cc-ch04-insurance-letters.pdf`,
     updated: '2026-09-14',
   },
@@ -73,6 +79,7 @@ export const ccspMaterials = [
     type: 'Complete Detailed Notes',
     pages: 14,
     is_free: true,
+    available: false,
     file_url: `${CCSP_ASSET_ROOT}/_cdn/static/c2d77be6-5742-4512-b591-9cf72e9e5aeb-cc-ch05-e-communication.pdf`,
     updated: '2026-09-14',
   },
@@ -88,6 +95,7 @@ export const ccspMaterials = [
     type: 'Complete Detailed Notes',
     pages: 11,
     is_free: true,
+    available: false,
     file_url: `${CCSP_ASSET_ROOT}/_cdn/static/4a8313a8-6dad-43b9-9383-23591cb44eb2-cc-ch06-presentation-skills.pdf`,
     updated: '2026-09-14',
   },
@@ -103,6 +111,7 @@ export const ccspMaterials = [
     type: 'Complete Detailed Notes',
     pages: 16,
     is_free: true,
+    available: false,
     file_url: `${CCSP_ASSET_ROOT}/_cdn/static/789f9ae3-7e82-4641-b727-bcf562b8e462-sp-ch01-issue-of-shares.pdf`,
     updated: '2026-09-14',
   },
@@ -118,6 +127,7 @@ export const ccspMaterials = [
     type: 'Complete Detailed Notes',
     pages: 10,
     is_free: true,
+    available: false,
     file_url: `${CCSP_ASSET_ROOT}/_cdn/static/b47434a7-7a74-4a95-8942-4a7ef889f807-sp-ch02-transfer-transmission-share.pdf`,
     updated: '2026-09-14',
   },
@@ -133,6 +143,7 @@ export const ccspMaterials = [
     type: 'Complete Detailed Notes',
     pages: 11,
     is_free: true,
+    available: false,
     file_url: `${CCSP_ASSET_ROOT}/_cdn/static/56bd2bfe-6cec-4fb0-93de-8529e0c091fb-sp-ch03-debenture.pdf`,
     updated: '2026-09-14',
   },
@@ -148,6 +159,7 @@ export const ccspMaterials = [
     type: 'Complete Detailed Notes',
     pages: 13,
     is_free: true,
+    available: false,
     file_url: `${CCSP_ASSET_ROOT}/_cdn/static/96a0133d-9c37-4e1f-ae3b-3d876fe0c76d-sp-ch04-membership.pdf`,
     updated: '2026-09-14',
   },
@@ -163,6 +175,7 @@ export const ccspMaterials = [
     type: 'Complete Detailed Notes',
     pages: 15,
     is_free: true,
+    available: false,
     file_url: `${CCSP_ASSET_ROOT}/_cdn/static/c4e8b321-7dd5-4ef4-a67b-da02b79ccae1-sp-ch05-directors-of-company.pdf`,
     updated: '2026-09-14',
   },
@@ -178,6 +191,7 @@ export const ccspMaterials = [
     type: 'Complete Detailed Notes',
     pages: 13,
     is_free: true,
+    available: false,
     file_url: `${CCSP_ASSET_ROOT}/_cdn/static/3a70f620-05a3-4962-ab23-db6b81fb2394-sp-ch06-meetings-of-company.pdf`,
     updated: '2026-09-14',
   },
@@ -193,7 +207,13 @@ export const ccspMaterials = [
     type: 'Complete Detailed Notes',
     pages: 11,
     is_free: true,
+    available: false,
     file_url: `${CCSP_ASSET_ROOT}/_cdn/static/353e1631-5440-47a8-864b-56ab8795c8be-sp-ch07-dissolution-of-company.pdf`,
     updated: '2026-09-14',
   },
 ];
+
+// Resolve saved resources against the current catalog instead of stale stored URLs.
+export function ccspMaterialForResource(resourceId) {
+  return ccspMaterials.find(item => 'note:' + item.id === resourceId);
+}

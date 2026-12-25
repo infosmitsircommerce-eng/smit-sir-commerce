@@ -186,6 +186,9 @@ const descriptionOwners = new Map();
 const clientRenderedOnly = [];
 
 for (const pathname of sitemapSet) {
+  if (vercel.cleanUrls && pathname.endsWith('.html')) {
+    issue(critical, 'SITEMAP_CLEAN_URL_REDIRECT', 'Vercel cleanUrls redirects this sitemap URL: ' + pathname, { path: pathname });
+  }
   if (exactRedirects.has(pathname)) {
     issue(critical, 'SITEMAP_REDIRECT', 'Sitemap URL redirects: ' + pathname + ' -> ' + exactRedirects.get(pathname), { path: pathname });
   }
@@ -216,7 +219,11 @@ for (const pathname of sitemapSet) {
       issue(critical, 'MISSING_STUDY_PATHWAY', 'Expected one related-study section on ' + pathname, { path: pathname });
     } else {
       const actual = hrefsFromHtml(blocks[0]);
-      const expected = pathway.links.map(([to]) => to);
+      // The final build removes the .html suffix from links to indexed static pages.
+      const expected = pathway.links.map(([to]) => vercel.cleanUrls
+        ? to.replace(/^([^?#]+)\.html(?=[?#]|$)/, (match, clean) =>
+            sitemapSet.has(clean) && !exactRedirects.has(match) ? clean : match)
+        : to);
       if (JSON.stringify(actual) !== JSON.stringify(expected)) {
         issue(critical, 'INCORRECT_STUDY_PATHWAY', 'Related-study links differ from the board and subject pathway on ' + pathname, { path: pathname });
       }

@@ -35,9 +35,12 @@ function notesLibraryHtml() {
   return ['CBSE', 'GSEB'].flatMap(board => [11,12].map(classLevel =>
     `<section data-notes-library-board="${board}-${classLevel}"><h2>${board} Class ${classLevel} — free PDFs</h2>${libraryGroups(board, classLevel).map(group =>
       `<section><h3>${esc(group.name)}</h3><ul>${group.items.map(item => {
-        const href = esc(libraryPdfUrl(item));
-        const remote = /^https?:/.test(item.pdf);
-        return `<li>${item.chapterNumber ? 'Chapter ' + item.chapterNumber + ': ' : ''}${esc(item.title)}${item.pages ? ' — ' + item.pages + ' pages' : ''} · <a href="${href}" target="_blank" rel="noopener noreferrer">Open PDF</a> · <a href="${href}" ${remote ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>${remote ? 'Save PDF' : 'Download PDF'}</a></li>`;
+        const pdfUrl = libraryPdfUrl(item);
+        const label = `${item.chapterNumber ? 'Chapter ' + item.chapterNumber + ': ' : ''}${esc(item.title)}${item.pages ? ' — ' + item.pages + ' pages' : ''}`;
+        if (!pdfUrl) return `<li>${label} · <strong>PDF temporarily unavailable.</strong></li>`;
+        const href = esc(pdfUrl);
+        const remote = /^https?:/.test(pdfUrl);
+        return `<li>${label} · <a href="${href}" target="_blank" rel="noopener noreferrer">Open PDF</a> · <a href="${href}" ${remote ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>${remote ? 'Save PDF' : 'Download PDF'}</a></li>`;
       }).join('')}</ul></section>`).join('')}</section>`)).join('');
 }
 
