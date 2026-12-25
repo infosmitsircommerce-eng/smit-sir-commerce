@@ -2,6 +2,8 @@ import { readdir, stat, writeFile, readFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { ccspMaterials } from '../src/data/ccspMaterials.js';
 
+import { gsebNotebookManifest } from '../src/data/gsebNotebookManifest.js';
+
 const SITE = 'https://www.smitsircommerce.in';
 const publicDir = new URL('../public/', import.meta.url);
 const ccspTitles = new Map(ccspMaterials.filter(item => item.available !== false).map(item => [item.file_url, item.title]));
@@ -98,6 +100,17 @@ for (const root of ORIGINAL_FREE_PDF_ROOTS) {
   if (files.length) groups.push({ root, label: LABELS[root] || root, files });
 }
 
+// Add only checked manuscript paths, never broad new roots that could contain protected material.
+for (const row of gsebNotebookManifest) {
+  const oldGroup = groups.find(group => group.files.some(item => item.path === row.fileUrl));
+  if (oldGroup) oldGroup.files = oldGroup.files.filter(item => item.path !== row.fileUrl);
+  const label = `GSEB Class ${row.classLevel} ${row.subject}${row.part ? ` Part ${row.part}` : ''}`;
+  let group = groups.find(item => item.label === label);
+  if (!group) { group = {root: 'published-gseb-notebooks', label, files: []}; groups.push(group); }
+  const info = await stat(join(publicDir.pathname, row.fileUrl));
+  group.files.push({root: group.root, path: row.fileUrl, title: `Chapter ${row.chapterNumber} - ${row.title}`, size: info.size, lastmod: row.updated});
+}
+for (let index = groups.length - 1; index >= 0; index--) if (!groups[index].files.length) groups.splice(index, 1);
 const all = groups.flatMap((group) => group.files);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${SITE}/free-pdf-library</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.92</priority>\n  </url>\n${all.map((item) => `  <url>\n    <loc>${escapeXml(`${SITE}${item.path}`)}</loc>\n    <lastmod>${item.lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.78</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
 
@@ -129,7 +142,7 @@ const libraryHtml = `<!doctype html>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Free Commerce PDF Notes | CBSE & GSEB Class 11–12 | Smit Sir Commerce</title>
-  <meta name="description" content="Open free original Commerce PDF notes from Smit Sir Commerce for CBSE and GSEB Class 11 and 12: Economics, Business Studies, Accountancy, Business Administration, Commercial Correspondence and Secretarial Practice." />
+  <meta name="description" content="Open free original Commerce PDF notes from Smit Sir Commerce for CBSE and GSEB Class 11 and 12: Economics, Business Studies, Accountancy, Business Administration, Statistics, Commercial Correspondence and Secretarial Practice." />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
   <link rel="canonical" href="${SITE}/free-pdf-library" />
   <script type="application/ld+json">${JSON.stringify({

@@ -77,7 +77,7 @@ export default function GlobalStudySearch({ initialOpen = false, initialQuery = 
     ...authorityGuides.map((guide) => ({ title: guide.shortTitle, subtitle: guide.description, path: guide.path, type: 'Revision Guide', keywords: `${guide.title} ${guide.eyebrow}` })),
     ...seoHubs.map((hub) => ({ title: hub.label, subtitle: hub.description, path: hub.path, type: 'Subject', keywords: `${hub.subject} class ${hub.classLevel}` })),
     ...seoMaterials.map((m) => ({ title: m.chapter, subtitle: `CBSE Class ${m.class_level} · ${m.subjectLabel}`, path: m.seo_path, type: 'Chapter', board: 'CBSE', classLevel: String(m.class_level), subject: m.subject, keywords: `${m.subject} ${m.keyTopics?.join(' ') || ''}` })),
-    ...gsebMaterials.map((m) => ({ title: m.chapter, subtitle: `GSEB Class ${m.class_level} · ${m.subject} · ${m.pages} pages`, path: m.seo_path, type: 'GSEB Chapter', board: 'GSEB', classLevel: String(m.class_level), subject: m.subject, keywords: `gseb gujarat board ${m.subject} class ${m.class_level} chapter ${m.chapterNumber} ${m.chapter}` })),
+    ...gsebMaterials.map((m) => ({ title: m.chapter, subtitle: `GSEB Class ${m.class_level} · ${m.subject}${m.part ? ` Part ${m.part}` : ""} · ${m.pages} pages`, path: m.seo_path, type: 'GSEB Chapter', board: 'GSEB', classLevel: String(m.class_level), subject: m.subject, keywords: `gseb gujarat board ${m.subject} class ${m.class_level} ${m.part ? `part ${m.part} ` : ""}chapter ${m.chapterNumber} ${m.chapter}` })),
     ...cbse12AccountancyPremiumMaterials.map(item => ({
       title: `Part ${item.part} · Chapter ${item.chapterNumber} · ${item.title}`,
       subtitle: `CBSE Class 12 · Accountancy · Premium · ${item.pages} pages`,

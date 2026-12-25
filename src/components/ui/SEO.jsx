@@ -41,9 +41,10 @@ function getGsebChapterSearchMeta(path) {
 
   const accessLabel = material.is_free === false ? "Explore" : "Download free";
   const resourceLabel = material.type || "Notes PDF";
+  const subject = material.subject + (material.part ? ` Part ${material.part}` : "");
   return {
-    title: `GSEB Class ${material.class_level} ${material.subject} Chapter ${material.chapterNumber} ${material.chapter} Notes PDF`,
-    description: `${accessLabel} GSEB Class ${material.class_level} ${material.subject} Chapter ${material.chapterNumber} ${material.chapter} ${resourceLabel.toLowerCase()} from Smit Sir Commerce. ${material.description || "View the chapter resource online with clear subject-specific details."}`,
+    title: `GSEB Class ${material.class_level} ${subject} Chapter ${material.chapterNumber} ${material.chapter} Notes PDF`,
+    description: `${accessLabel} GSEB Class ${material.class_level} ${subject} Chapter ${material.chapterNumber} ${material.chapter} ${resourceLabel.toLowerCase()} from Smit Sir Commerce. ${material.description || "View the chapter resource online with clear subject-specific details."}`,
   };
 }
 

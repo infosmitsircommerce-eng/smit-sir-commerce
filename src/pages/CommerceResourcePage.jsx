@@ -21,11 +21,11 @@ function localGsebResource(pathname) {
     resourceType: material.type || 'Notes & PDF',
     description: material.description || `Free ${material.board} Class ${material.class_level} ${material.subject} notes for ${material.chapter}.`,
     keyTopics: material.keyTopics || [],
-    notes: material.numericalsIncluded === false
+    notes: material.notebookId ? material.provenance : material.numericalsIncluded === false
       ? 'This free edition focuses on simple explanations and chapter formats. The detailed numerical practice edition will be kept in a separate Premium collection.'
       : '',
     isFree: material.is_free,
-    fileUrl: material.file_url,
+    fileUrl: material.file_url + (material.cacheVersion ? `?v=${material.cacheVersion}` : ""),
     pages: material.pages,
     path: material.seo_path,
     sourceLabel: 'Smit Sir Commerce',

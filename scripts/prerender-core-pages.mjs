@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { examTests } from "../src/data/examBank.js";
 import { authorityGuides } from "../src/data/authorityGuides.js";
 import { conceptLabMeta, inflationCases } from "../src/data/conceptLab.js";
-import { gsebFreeAccountancyMaterials } from "../src/data/gsebMaterials.js";
+import { gsebFreeAccountancyMaterials, accountancy11Part1Coverage, accountancy11Part1Status, accountancy11Part1Numericals } from "../src/data/gsebMaterials.js";
 import { libraryGroups, libraryPdfUrl } from "../src/data/notesLibrary.js";
 import { PREMIUM_MEGA_PACK } from "../src/data/premiumMegaPack.js";
 import {
@@ -40,7 +40,7 @@ function notesLibraryHtml() {
         if (!pdfUrl) return `<li>${label} · <strong>PDF temporarily unavailable.</strong></li>`;
         const href = esc(pdfUrl);
         const remote = /^https?:/.test(pdfUrl);
-        return `<li>${label} · <a href="${href}" target="_blank" rel="noopener noreferrer">Open PDF</a> · <a href="${href}" ${remote ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>${remote ? 'Save PDF' : 'Download PDF'}</a></li>`;
+        return `<li>${item.cacheVersion ? `<a href="${esc(item.path)}">${label}</a>` : label} · <a href="${href}" target="_blank" rel="noopener noreferrer">Open PDF</a> · <a href="${href}" ${remote ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>${remote ? 'Save PDF' : 'Download PDF'}</a></li>`;
       }).join('')}</ul></section>`).join('')}</section>`)).join('');
 }
 
@@ -463,19 +463,19 @@ const pages = [
     path: "/gseb-class-11-accountancy-notes",
     title: "GSEB Class 11 Accountancy Notes PDF — Free Chapters",
     description:
-      "Download free GSEB Class 11 Accountancy notes PDF for Chapters 1–7, 9 and 10. Simple English explanations without numericals, organised chapter-wise by Smit Sir Commerce.",
+      `Download free GSEB Class 11 Accountancy Part 1 notes PDF. ${accountancy11Part1Coverage} ${accountancy11Part1Numericals}`,
     collection: true,
     learningResources: gsebFreeAccountancyMaterials,
     faqs: [
       ["Are these GSEB Class 11 Accountancy notes free?", "Yes. Every currently available chapter can be opened or downloaded without payment or registration."],
-      ["Do these PDFs contain Accountancy numericals?", "This free collection focuses on simple explanations, concepts and chapter formats. Detailed numerical practice will be published separately."],
-      ["Which chapter is currently missing?", "Chapter 8 is still being prepared. Chapters 1–7, 9 and 10 are available now."],
+      ["Do these PDFs contain Accountancy numericals?", accountancy11Part1Numericals],
+      ["Which chapter is currently missing?", accountancy11Part1Status],
       ["Which Premium chapters will be free demos?", "When the detailed numerical collection is published, Chapters 1 and 2 are planned as free demos. Chapters 3–10 will form the Premium numerical collection."],
     ],
     body:
-      '<main class="page-container section-padding" data-prerendered="gseb-accountancy-hub"><article><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/study-material">Study Material</a> / GSEB Class 11 Accountancy</nav><p><strong>GSEB · Class 11 · Accountancy</strong></p><h1>Free GSEB Class 11 Accountancy Notes PDF</h1><p>Study Gujarat Board Accountancy chapter by chapter with simple English-medium concept explanations. These free notes cover Chapters 1–7, 9 and 10 without a separate numerical practice set.</p><h2>Free chapter-wise Accountancy notes</h2><ol>' +
+      '<main class="page-container section-padding" data-prerendered="gseb-accountancy-hub"><article><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/study-material">Study Material</a> / GSEB Class 11 Accountancy</nav><p><strong>GSEB · Class 11 · Accountancy</strong></p><h1>Free GSEB Class 11 Accountancy Notes PDF</h1><p>Study Gujarat Board Accountancy chapter by chapter with simple English-medium concept explanations. ' + accountancy11Part1Coverage + ' ' + accountancy11Part1Numericals + '</p><h2>Free chapter-wise Accountancy notes</h2><ol>' +
       accountancyChapterLinks +
-      '</ol><p><strong>Chapter 8:</strong> Uploading later. It will only be linked after the checked PDF is ready.</p><h2>Your Accountancy Quest</h2><p>Students can mark each available chapter as studied, see their progress and continue automatically from the next unfinished chapter. Progress is saved on the student’s device without requiring an account.</p><h2>Free concept notes and future numerical practice</h2><p>This page contains the Free Simple Explanation collection. Detailed Accountancy numericals will remain clearly separated: Chapters 1 and 2 are planned as free numerical demos, while Chapters 3–10 are planned for the future Premium numerical collection. No unavailable PDF is presented as ready.</p><h2>How to study these chapters</h2><ol><li>Read one concept or format at a time.</li><li>Close the notes and recall the main idea in your own words.</li><li>Match the concept with your current GSEB textbook and school work.</li><li>Attempt written sums separately when numerical practice is available.</li></ol><h2>Frequently asked questions</h2><h3>Are these notes free?</h3><p>Yes. All nine available chapter PDFs can be opened or downloaded without registration.</p><h3>Which chapter is missing?</h3><p>Chapter 8 is still being prepared; every other chapter from 1 to 10 is available.</p><p><a href="/study-material">Browse all study material</a> · <a href="/quizzes">Practise Commerce quizzes</a></p>' +
+      '</ol><p>' + accountancy11Part1Status + '</p><h2>Your Accountancy Quest</h2><p>Students can mark each available chapter as studied, see their progress and continue automatically from the next unfinished chapter. Progress is saved on the student’s device without requiring an account.</p><h2>Free concept notes and future numerical practice</h2><p>' + accountancy11Part1Numericals + ' No unavailable PDF is presented as ready.</p><h2>How to study these chapters</h2><ol><li>Read one concept or format at a time.</li><li>Close the notes and recall the main idea in your own words.</li><li>Match the concept with your current GSEB textbook and school work.</li><li>Attempt written sums separately when numerical practice is available.</li></ol><h2>Frequently asked questions</h2><h3>Are these notes free?</h3><p>Yes. All available chapter PDFs can be opened or downloaded without registration.</p><h3>Which chapter is missing?</h3><p>' + accountancy11Part1Status + '</p><p><a href="/study-material">Browse all study material</a> · <a href="/quizzes">Practise Commerce quizzes</a></p>' +
       coreNav() +
       "</article></main>",
   },
