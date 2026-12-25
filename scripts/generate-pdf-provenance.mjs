@@ -79,6 +79,13 @@ function classify(path) {
       basis: "Smit Sir Commerce-branded notes prepared from the GSEB syllabus/textbook context with original explanation and practice."
     };
   }
+  if (/^materials\/gseb\/class-12\/ccsp\/(?:commercial-correspondence\/cc-ch0[1-6]|secretarial-practice\/sp-ch0[1-7])-[a-z-]+\.pdf$/.test(path)) {
+    return {
+      collection: "GSEB Class 12 CCSP English-medium notebook notes",
+      provenance: "creator_resource",
+      basis: "Original Smit Sir Commerce notebook-style study notes, explanations, examples and revision practice based on the prescribed GSSTB English-medium textbook as a private reference; no official textbook scans or textbook PDF are published."
+    };
+  }
   if (path.includes("gseb/class-12/economics/")) {
     return {
       collection: "GSEB Class 12 Economics notes",
@@ -102,7 +109,7 @@ const reviewRequired = items.filter((item) => item.provenance === "review_requir
 
 const manifest = {
   site: "https://www.smitsircommerce.in",
-  lastReviewed: "2026-12-24",
+  lastReviewed: "2026-12-25",
   publicPdfCount: items.length,
   reviewRequiredCount: reviewRequired.length,
   policyUrl: "https://www.smitsircommerce.in/content-provenance",
@@ -116,7 +123,7 @@ await writeFile(
   join(publicRoot, "content-provenance.txt"),
   [
     "Smit Sir Commerce - Public PDF Provenance",
-    "Last reviewed: 2026-12-24",
+    "Last reviewed: 2026-12-25",
     "",
     manifest.statement,
     "",

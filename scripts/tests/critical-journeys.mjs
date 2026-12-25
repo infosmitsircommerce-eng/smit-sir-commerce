@@ -4,6 +4,7 @@ import { ccspMaterials } from '../../src/data/ccspMaterials.js';
 import { studyAccessItems } from '../../src/data/studyAccess.js';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 
 import { validateCalculatorInputs } from '../../src/lib/calculatorInputs.js';
 import { commerceTools } from '../../src/data/allCommerceTools.js';
@@ -82,6 +83,20 @@ for (const material of ccspMaterials) {
   expect(item && item.available === available, 'CCSP availability must be preserved in the library: ' + id);
   expect(item && Boolean(libraryPdfUrl(item)) === available, 'Only available CCSP files may have open/download links: ' + id);
   expect(studyAccessItems.some(note => note.id === id) === available, 'Study finder must only offer available CCSP PDFs: ' + id);
+  if (available) {
+    expect(material.file_url.startsWith('/materials/gseb/class-12/ccsp/'), 'Restored CCSP files must be hosted by the site: ' + id);
+    expect(Number.isInteger(material.pages) && material.pages > 0, 'Restored CCSP file must have a verified page count: ' + id);
+    const finder = studyAccessItems.find(note => note.id === id);
+    const reader = finder ? new URL(finder.path, 'https://www.smitsircommerce.in') : null;
+    expect(reader?.pathname === '/pdf-viewer' && reader.searchParams.get('file') === material.file_url, 'Study finder reader must open the restored CCSP PDF: ' + id);
+    try {
+      const content = await readFile(join(ROOT, 'public', material.file_url));
+      expect(content.subarray(0, 5).toString() === '%PDF-', 'Restored CCSP file must be a valid PDF: ' + id);
+      expect(createHash('sha256').update(content).digest('hex') === material.sha256, 'Restored CCSP PDF must match verified bytes: ' + id);
+    } catch {
+      expect(false, 'Restored CCSP file must be readable: ' + id);
+    }
+  }
 }
 for (const item of freeNotesLibrary) {
   expect(!item.pdf.startsWith('/premium'), 'Premium file must not appear in free notes library: ' + item.id);

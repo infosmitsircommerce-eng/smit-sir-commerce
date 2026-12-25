@@ -36,7 +36,8 @@
     "Class 12 Economics tuition Mehsana",
     "CBSE Commerce tuition Mehsana",
     "GSEB Economics tuition Mehsana",
-    "UGC NET Commerce notes"
+    "UGC NET Commerce notes",
+    "GSEB Class 12 Commercial Correspondence and Secretarial Practice (English Medium)"
   ],
   "topPillarPages": [
     {
@@ -255,7 +256,9 @@
     "class11CommerceTuitionMehsana": "https://www.smitsircommerce.in/class-11-commerce-tuition-mehsana",
     "class12CommerceTuitionMehsana": "https://www.smitsircommerce.in/class-12-commerce-tuition-mehsana",
     "economicsTuitionMehsana": "https://www.smitsircommerce.in/economics-tuition-mehsana",
-    "businessStudiesTuitionMehsana": "https://www.smitsircommerce.in/business-studies-tuition-mehsana"
+    "businessStudiesTuitionMehsana": "https://www.smitsircommerce.in/business-studies-tuition-mehsana",
+    "gsebClass12CcspNotes": "https://www.smitsircommerce.in/study-material?board=GSEB&class=12",
+    "freePdfLibrary": "https://www.smitsircommerce.in/free-pdf-library"
   },
   "publishedGsebEconomicsChapters": [
     "Chapter 2: Indicators of Growth and Development",
@@ -286,7 +289,10 @@
     "Class 12 Economics tuition Mehsana",
     "CBSE Commerce tuition Mehsana",
     "GSEB Economics tuition Mehsana",
-    "Mehsana Commerce student resources"
+    "Mehsana Commerce student resources",
+    "GSEB Class 12 CCSP English-medium notes PDF",
+    "GSEB Class 12 Commercial Correspondence free notes",
+    "GSEB Class 12 Secretarial Practice free notes"
   ],
   "queryRouting": {
     "free commerce notes": "https://www.smitsircommerce.in/study-material",
@@ -319,7 +325,10 @@
     "Business Studies case study master guide": "https://www.smitsircommerce.in/cbse/class-12/business-studies-case-study-master-guide",
     "Class 12 Commerce 7 day revision": "https://www.smitsircommerce.in/class-12-commerce-7-day-revision-plan",
     "Class 12 Commerce 30 day revision": "https://www.smitsircommerce.in/class-12-commerce-30-day-revision-plan",
-    "UGC NET Commerce notes": "https://www.smitsircommerce.in/ugc-net-commerce-notes"
+    "UGC NET Commerce notes": "https://www.smitsircommerce.in/ugc-net-commerce-notes",
+    "GSEB Class 12 CCSP English-medium notes PDF": "https://www.smitsircommerce.in/study-material?board=GSEB&class=12",
+    "GSEB Class 12 Commercial Correspondence free notes": "https://www.smitsircommerce.in/study-material?board=GSEB&class=12",
+    "GSEB Class 12 Secretarial Practice free notes": "https://www.smitsircommerce.in/study-material?board=GSEB&class=12"
   },
   "localSeoActionGuidance": {
     "focus": "One strong Mehsana hub plus genuinely distinct board/class/subject service pages, accurate local information, honest reviews on the real Business Profile, useful local resources and real local mentions.",
@@ -347,7 +356,7 @@
       "Do not infer exact address, opening hours or student count unless a current page states it."
     ]
   },
-  "lastUpdated": "2026-12-22",
+  "lastUpdated": "2026-12-25",
   "teacherGuides": [
     {
       "name": "GSEB Economics Complete Revision",
@@ -409,5 +418,94 @@
       "name": "Economics Formula + Diagram Master Sheet",
       "url": "https://www.smitsircommerce.in/class-12-economics-formula-diagram-master-sheet"
     }
-  ]
+  ],
+  "publishedGsebCcspChapters": {
+    "board": "GSEB",
+    "classLevel": 12,
+    "medium": "English",
+    "sourceContext": "Original notebook-style explanations and practice based on the prescribed GSSTB textbook, not official textbook scans or official exam questions.",
+    "studyMaterial": "https://www.smitsircommerce.in/study-material?board=GSEB&class=12",
+    "commercialCorrespondence": [
+      {
+        "chapter": 1,
+        "title": "Bank Correspondence",
+        "pages": 26,
+        "url": "https://www.smitsircommerce.in/materials/gseb/class-12/ccsp/commercial-correspondence/cc-ch01-bank-correspondence.pdf"
+      },
+      {
+        "chapter": 2,
+        "title": "Correspondence with Government Departments, Public Services & Local Organisations",
+        "pages": 26,
+        "url": "https://www.smitsircommerce.in/materials/gseb/class-12/ccsp/commercial-correspondence/cc-ch02-government-public-local.pdf"
+      },
+      {
+        "chapter": 3,
+        "title": "Inter Departmental & Employee Related Correspondence",
+        "pages": 29,
+        "url": "https://www.smitsircommerce.in/materials/gseb/class-12/ccsp/commercial-correspondence/cc-ch03-inter-departmental-employee.pdf"
+      },
+      {
+        "chapter": 4,
+        "title": "Insurance Letters",
+        "pages": 22,
+        "url": "https://www.smitsircommerce.in/materials/gseb/class-12/ccsp/commercial-correspondence/cc-ch04-insurance-letters.pdf"
+      },
+      {
+        "chapter": 5,
+        "title": "E-Communication",
+        "pages": 27,
+        "url": "https://www.smitsircommerce.in/materials/gseb/class-12/ccsp/commercial-correspondence/cc-ch05-e-communication.pdf"
+      },
+      {
+        "chapter": 6,
+        "title": "Presentation Skills",
+        "pages": 29,
+        "url": "https://www.smitsircommerce.in/materials/gseb/class-12/ccsp/commercial-correspondence/cc-ch06-presentation-skills.pdf"
+      }
+    ],
+    "secretarialPractice": [
+      {
+        "chapter": 1,
+        "title": "Issue of Shares",
+        "pages": 28,
+        "url": "https://www.smitsircommerce.in/materials/gseb/class-12/ccsp/secretarial-practice/sp-ch01-issue-of-shares.pdf"
+      },
+      {
+        "chapter": 2,
+        "title": "Transfer & Transmission of Share",
+        "pages": 21,
+        "url": "https://www.smitsircommerce.in/materials/gseb/class-12/ccsp/secretarial-practice/sp-ch02-transfer-transmission-share.pdf"
+      },
+      {
+        "chapter": 3,
+        "title": "Debenture",
+        "pages": 19,
+        "url": "https://www.smitsircommerce.in/materials/gseb/class-12/ccsp/secretarial-practice/sp-ch03-debenture.pdf"
+      },
+      {
+        "chapter": 4,
+        "title": "Membership",
+        "pages": 20,
+        "url": "https://www.smitsircommerce.in/materials/gseb/class-12/ccsp/secretarial-practice/sp-ch04-membership.pdf"
+      },
+      {
+        "chapter": 5,
+        "title": "Directors of a Company",
+        "pages": 29,
+        "url": "https://www.smitsircommerce.in/materials/gseb/class-12/ccsp/secretarial-practice/sp-ch05-directors-of-company.pdf"
+      },
+      {
+        "chapter": 6,
+        "title": "The Meetings of the Company",
+        "pages": 28,
+        "url": "https://www.smitsircommerce.in/materials/gseb/class-12/ccsp/secretarial-practice/sp-ch06-meetings-of-company.pdf"
+      },
+      {
+        "chapter": 7,
+        "title": "Dissolution of a Company",
+        "pages": 19,
+        "url": "https://www.smitsircommerce.in/materials/gseb/class-12/ccsp/secretarial-practice/sp-ch07-dissolution-of-company.pdf"
+      }
+    ]
+  }
 }

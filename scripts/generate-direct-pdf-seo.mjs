@@ -1,8 +1,10 @@
 import { readdir, stat, writeFile, readFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
+import { ccspMaterials } from '../src/data/ccspMaterials.js';
 
 const SITE = 'https://www.smitsircommerce.in';
 const publicDir = new URL('../public/', import.meta.url);
+const ccspTitles = new Map(ccspMaterials.filter(item => item.available !== false).map(item => [item.file_url, item.title]));
 
 // IMPORTANT: Only directories containing Smit Sir Commerce original material
 // (or material for which redistribution rights are held) belong here.
@@ -16,6 +18,8 @@ const ORIGINAL_FREE_PDF_ROOTS = [
   'materials/gseb/class-11/business-administration',
   'materials/gseb/class-12/business-administration',
   'materials/gseb/class-12/economics/free',
+  'materials/gseb/class-12/ccsp/commercial-correspondence',
+  'materials/gseb/class-12/ccsp/secretarial-practice',
   'downloads',
 ];
 
@@ -28,6 +32,8 @@ const LABELS = {
   'materials/gseb/class-11/business-administration': 'GSEB Class 11 Business Administration',
   'materials/gseb/class-12/business-administration': 'GSEB Class 12 Business Administration',
   'materials/gseb/class-12/economics/free': 'GSEB Class 12 Economics',
+  'materials/gseb/class-12/ccsp/commercial-correspondence': 'GSEB Class 12 Commercial Correspondence (English Medium)',
+  'materials/gseb/class-12/ccsp/secretarial-practice': 'GSEB Class 12 Secretarial Practice (English Medium)',
   downloads: 'Free Commerce Revision Downloads',
 };
 
@@ -41,6 +47,7 @@ function escapeHtml(value) {
 
 function titleFromFile(filename) {
   return filename
+    .replace(/^(?:cc|sp)-ch0*(\d+)-/i, 'chapter-$1-')
     .replace(/\.pdf$/i, '')
     .replace(/chapter[-_ ]?(\d+)/i, 'Chapter $1')
     .replace(/[-_]+/g, ' ')
@@ -73,7 +80,7 @@ async function collectPdfs(root) {
         items.push({
           root,
           path: `/${rel}`,
-          title: titleFromFile(entry.name),
+          title: ccspTitles.get(`/${rel}`) || titleFromFile(entry.name),
           lastmod: info.mtime.toISOString().slice(0, 10),
           size: info.size,
         });
@@ -92,7 +99,7 @@ for (const root of ORIGINAL_FREE_PDF_ROOTS) {
 }
 
 const all = groups.flatMap((group) => group.files);
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${SITE}/free-pdf-library.html</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.92</priority>\n  </url>\n${all.map((item) => `  <url>\n    <loc>${escapeXml(`${SITE}${item.path}`)}</loc>\n    <lastmod>${item.lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.78</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${SITE}/free-pdf-library</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.92</priority>\n  </url>\n${all.map((item) => `  <url>\n    <loc>${escapeXml(`${SITE}${item.path}`)}</loc>\n    <lastmod>${item.lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.78</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
 
 await writeFile(join(publicDir.pathname, 'pdf-sitemap.xml'), sitemap, 'utf8');
 
@@ -122,14 +129,14 @@ const libraryHtml = `<!doctype html>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Free Commerce PDF Notes | CBSE & GSEB Class 11–12 | Smit Sir Commerce</title>
-  <meta name="description" content="Open free original Commerce PDF notes from Smit Sir Commerce for CBSE and GSEB Class 11 and 12: Economics, Business Studies, Accountancy and Business Administration." />
+  <meta name="description" content="Open free original Commerce PDF notes from Smit Sir Commerce for CBSE and GSEB Class 11 and 12: Economics, Business Studies, Accountancy, Business Administration, Commercial Correspondence and Secretarial Practice." />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
-  <link rel="canonical" href="${SITE}/free-pdf-library.html" />
+  <link rel="canonical" href="${SITE}/free-pdf-library" />
   <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Free Commerce PDF Notes',
-    url: `${SITE}/free-pdf-library.html`,
+    url: `${SITE}/free-pdf-library`,
     description: 'Original free Commerce study PDFs from Smit Sir Commerce for CBSE and GSEB students.',
     mainEntity: { '@type': 'ItemList', itemListElement: itemList },
     author: { '@type': 'Person', name: 'Smit Thaker', url: `${SITE}/about#smit-thaker` },
@@ -160,10 +167,12 @@ await writeFile(join(publicDir.pathname, 'free-pdf-library.html'), libraryHtml, 
 try {
   const notesPath = join(publicDir.pathname, 'free-commerce-notes.html');
   let notes = await readFile(notesPath, 'utf8');
-  if (!notes.includes('/free-pdf-library.html')) {
-    notes = notes.replace('</body>', '<p style="text-align:center;margin:24px"><a href="/free-pdf-library.html">Open the direct Free Commerce PDF Library</a></p>\n</body>');
-    await writeFile(notesPath, notes, 'utf8');
+  const before = notes;
+  notes = notes.replaceAll('href="/free-pdf-library.html"', 'href="/free-pdf-library"');
+  if (!notes.includes('/free-pdf-library')) {
+    notes = notes.replace('</body>', '<p style="text-align:center;margin:24px"><a href="/free-pdf-library">Open the direct Free Commerce PDF Library</a></p>\n</body>');
   }
+  if (notes !== before) await writeFile(notesPath, notes, 'utf8');
 } catch (error) {
   if (error?.code !== 'ENOENT') throw error;
 }
