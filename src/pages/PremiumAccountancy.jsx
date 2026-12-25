@@ -202,7 +202,7 @@ export default function PremiumAccountancy() {
 
           <aside className="rounded-3xl p-6 sm:p-7" style={{ background: 'linear-gradient(145deg,#fff9e7,#f7e6b4)', color: '#172033', boxShadow: '0 24px 70px rgba(0,0,0,.25)' }}>
             <div className="flex items-center justify-between"><div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ background: '#17284b', color: '#f3c84d' }}><FileText className="w-7 h-7" /></div><BadgeCheck className="w-8 h-8" style={{ color: '#247447' }} /></div>
-            <span className="text-xs font-black tracking-[.16em] mt-5 block" style={{ color: '#8a6012' }}>PART 1 • COMPLETE</span>
+            <span className="text-xs font-black tracking-[.16em] mt-5 block" style={{ color: '#8a6012' }}>PART 1 • CATALOGUE</span>
             <div className="text-4xl font-black mt-2">Rebuild in progress</div>
             <p className="text-sm mt-2 leading-6" style={{ color: '#5d6471' }}>The chapter catalogue is visible for transparency. Protected PDFs will be activated only after the actual files are synced and verified.</p>
             <div className="grid grid-cols-2 gap-3 mt-5"><div className="rounded-xl bg-white/80 p-4"><strong className="text-2xl">10</strong><span className="block text-xs mt-1">chapters mapped</span></div><div className="rounded-xl bg-white/80 p-4"><strong className="text-2xl">Free</strong><span className="block text-xs mt-1">concept notes available now</span></div></div>
@@ -240,14 +240,14 @@ export default function PremiumAccountancy() {
               <h3 className="text-xl sm:text-2xl mt-4" style={{ fontFamily: 'var(--font-serif)' }}>{chapter.title}</h3>
               <p className="text-sm font-bold mt-2" style={{ color: 'var(--gold)' }}>{chapter.pages} pages</p>
               <div className="space-y-2 mt-4">{chapter.highlights.map((item) => <div key={item} className="flex gap-2 text-sm leading-5"><Check className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#247447' }} /><span>{item}</span></div>)}</div>
-              <button type="button" onClick={() => openResource(chapter)} disabled={Boolean(busy)} className="btn-primary w-full mt-5 inline-flex items-center justify-center gap-2">{busy === chapter.resourceKey ? <><Loader2 className="w-4 h-4 animate-spin" /> Checking…</> : <><LockKeyhole className="w-4 h-4" /> Open / check Premium access</>}</button>
+              <p className="text-sm font-semibold mt-5" role="status">PDF temporarily unavailable.</p>
             </article>
           ))}
         </div>
       </section>
 
       <section className="page-container max-w-6xl py-10 pb-20">
-        <div className="rounded-3xl p-7 sm:p-10 text-center" style={{ background: '#fff2c8', border: '1px solid #e8cf8a' }}><Crown className="w-9 h-9 mx-auto" style={{ color: '#8a6012' }} /><h2 className="text-3xl sm:text-4xl mt-4" style={{ fontFamily: 'var(--font-serif)' }}>Know what you are getting before you pay.</h2><p className="mt-3 max-w-2xl mx-auto leading-7" style={{ color: '#5d6471' }}>No mystery bundle. The exact 10 chapters and their page counts are visible above. Premium access controls only the actual documents.</p><div className="flex flex-wrap justify-center gap-3 mt-6">{!user ? <Link to={`/login?next=${encodeURIComponent(PATH)}`} className="btn-primary">Sign in to check access</Link> : <a href="/my-purchases.html" className="btn-primary">Open My Purchases</a>}<Link to="/premium" className="btn-secondary">Premium information</Link></div></div>
+        <div className="rounded-3xl p-7 sm:p-10 text-center" style={{ background: '#fff2c8', border: '1px solid #e8cf8a' }}><Crown className="w-9 h-9 mx-auto" style={{ color: '#8a6012' }} /><h2 className="text-3xl sm:text-4xl mt-4" style={{ fontFamily: 'var(--font-serif)' }}>Know what you are getting before you pay.</h2><p className="mt-3 max-w-2xl mx-auto leading-7" style={{ color: '#5d6471' }}>The exact 10 catalogue entries are visible above. The protected PDFs are temporarily unavailable even with Premium access while their files are restored.</p><div className="flex flex-wrap justify-center gap-3 mt-6">{!user ? <Link to={`/login?next=${encodeURIComponent(PATH)}`} className="btn-primary">Sign in to check access</Link> : <a href="/my-purchases.html" className="btn-primary">Open My Purchases</a>}<Link to="/premium" className="btn-secondary">Premium information</Link></div></div>
       </section>
 
       {locked ? <AccessDialog resource={locked} user={user} onClose={() => setLocked(null)} /> : null}

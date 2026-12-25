@@ -7,7 +7,7 @@ const DIST = new URL('../dist/', import.meta.url).pathname;
 const BASE = 'https://www.smitsircommerce.in';
 const PREMIUM_PATH = '/premium';
 const TITLE = 'Premium Commerce Notes, PDFs & Quizzes | Smit Sir Commerce';
-const DESCRIPTION = `Compare free resources, focused ₹199 study packs and ₹${PREMIUM_MEGA_PACK.price} Complete Commerce access with protected notes, advanced practice and Premium study tools.`;
+const DESCRIPTION = `Compare free resources, focused ₹199 study packs and ₹${PREMIUM_MEGA_PACK.price} Complete Commerce access with protected notes, advanced practice and Premium study tools. Selected Accountancy and Business Studies PDFs are temporarily unavailable.`;
 
 function esc(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
@@ -41,7 +41,7 @@ function premiumBody() {
   return `<main class="page-container section-padding" data-prerendered="core-page"><article>
     <p><strong>Smit Sir Commerce Premium</strong></p>
     <h1>Choose the Premium study access that matches your need.</h1>
-    <p>Public free resources stay free. Focused packs are available for selected Economics courses, while ₹${PREMIUM_MEGA_PACK.price} Complete Commerce unlocks the current all-in-one Premium ecosystem tied to the signed-in student account.</p>
+    <p>Public free resources stay free. Focused packs are available for selected Economics courses, while ₹${PREMIUM_MEGA_PACK.price} Complete Commerce provides account-based Premium access.</p><p><strong>Before paying:</strong> CBSE Class 12 Business Studies and Accountancy Master PDFs, the GSEB Class 11 Accountancy book, and the free Financial Ratios sample are temporarily unavailable while files are restored. Other listed resources are separate; check their current availability.</p>
     <h2>Focused ₹199 study packs currently published</h2>
     <ul>${focusedPacks}</ul>
     <p><a href="/board-booster-packs">Compare all focused packs and their exact included resources</a>.</p>
@@ -72,7 +72,7 @@ function premiumSchema() {
         '@type': 'Product',
         '@id': `${BASE}${PREMIUM_PATH}#complete-commerce`,
         name: PREMIUM_MEGA_PACK.name,
-        description: PREMIUM_MEGA_PACK.focus,
+        description: PREMIUM_MEGA_PACK.focus + ' CBSE Class 12 Business Studies and Accountancy Master PDFs and the GSEB Class 11 Accountancy book are temporarily unavailable.',
         brand: { '@type': 'Brand', name: 'Smit Sir Commerce' },
         offers: {
           '@type': 'Offer',
