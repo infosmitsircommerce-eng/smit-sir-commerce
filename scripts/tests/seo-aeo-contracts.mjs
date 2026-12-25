@@ -4,6 +4,8 @@ import { createHash } from 'node:crypto';
 import { libraryGroups, freeNotesLibrary, selectLibrarySubject } from '../../src/data/notesLibrary.js';
 import { gsebNotebookManifest } from '../../src/data/gsebNotebookManifest.js';
 import { calculatorStudyLinks } from '../../src/data/toolLearningLinks.js';
+import { commerceTools } from '../../src/data/allCommerceTools.js';
+import { validateCalculatorInputs } from '../../src/lib/calculatorInputs.js';
 const dist = new URL('../../dist/', import.meta.url);
 const pub = new URL('../../public/', import.meta.url);
 const load = name => readFile(new URL(name,dist),'utf8');
@@ -15,6 +17,24 @@ assert.equal(selectLibrarySubject(gseb12,'Accountancy — Part 2').groups[0].ite
 assert.equal(selectLibrarySubject(libraryGroups('GSEB',11),'Economics').groups[0].items.length,12);
 assert.equal(selectLibrarySubject(gseb12,'invalid').subject,'');
 assert.equal(selectLibrarySubject(gseb12,'invalid').groups.length,gseb12.length);
+for(const value of ['Statistics','Statistics — Part 2','Accountancy — Part 1']) {
+  const url = new URL('/study-material?'+new URLSearchParams({board:'GSEB',class:'12',subject:value}),'https://www.smitsircommerce.in');
+  assert.equal(selectLibrarySubject(gseb12,url.searchParams.get('subject')).subject,value);
+}
+for(const tool of commerceTools.filter(tool=>calculatorStudyLinks(tool.slug).length)) {
+  const values=Object.fromEntries(tool.fields.map(field=>[field.key,field.placeholder]));
+  assert.equal(validateCalculatorInputs(tool.fields,values),null,tool.slug);
+  assert(!tool.calculate(values).error,tool.slug);
+  for(const link of calculatorStudyLinks(tool.slug)) {
+    const url=new URL(link.href,'https://www.smitsircommerce.in');
+    if(url.pathname==='/study-material') {
+      const selected=selectLibrarySubject(libraryGroups(url.searchParams.get('board'),Number(url.searchParams.get('class'))),url.searchParams.get('subject'));
+      assert.equal(selected.subject,url.searchParams.get('subject'));
+      assert(selected.groups.length);
+    }
+  }
+}
+
 const ai=JSON.parse(await load('ai-summary.json'));
 assert.equal(ai.freePdfInventory.total,available.length);
 assert.equal(ai.freePdfInventory.originalGsebNotebookChapters,gsebNotebookManifest.length);
@@ -34,7 +54,7 @@ for(const question of ['Are Commerce classes available near me in Mehsana?','How
 assert(local.includes('WhatsApp tuition enquiry'));
 assert(visibleLength(local.match(/<title>(.*?)<\/title>/)?.[1]||'')<=64);
 assert(visibleLength(local.match(/<meta name="description" content="([^"]*)"/)?.[1]||'')<=160);
-assert(local.includes('/study-material?board=GSEB&amp;class=11'));
+assert(local.includes('/study-material?board=GSEB'));
 for(const slug of ['proprietary-ratio-calculator','nfia-calculator','net-indirect-tax-calculator','cost-curves-calculator','factor-cost-from-market-price-calculator']) {
   const content=await load('tools/'+slug+'.html');
   for(const link of calculatorStudyLinks(slug)) assert(content.includes(link.href.replaceAll('&','&amp;'))||content.includes(link.href),`Missing guide ${slug}: ${link.href}`);

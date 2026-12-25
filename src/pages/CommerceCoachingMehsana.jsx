@@ -203,7 +203,7 @@ export default function CommerceCoachingMehsana() {
                 >
                   <BookOpen className="w-4 h-4" /> Free CBSE notes
                 </Link>
-                <Link to="/study-material?board=GSEB&class=11" className="btn-outline-ink inline-flex items-center gap-2"><BookOpen className="w-4 h-4" /> Free GSEB notes (Class 11 & 12)</Link>
+                <Link to="/study-material?board=GSEB" className="btn-outline-ink inline-flex items-center gap-2"><BookOpen className="w-4 h-4" /> Free GSEB notes — choose class</Link>
                 <a href={whatsappEnquiryUrl} target="_blank" rel="noopener noreferrer" data-ssc-contact-tracked="true" onClick={() => trackWhatsAppEnquiry("mehsana-local-hero", PATH)} className="btn-outline-ink inline-flex items-center gap-2"><MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp tuition enquiry</a>
               </div>
 
