@@ -116,7 +116,7 @@ export default function SeoMaterialChapter() {
 
       <nav className="mobile-chapter-nav lg:hidden" aria-label="Chapter shortcuts">
         <a href="#chapter-overview" aria-current={activeSection === "#chapter-overview" ? "location" : undefined}>Overview</a>
-        <Link to={viewerUrl}>Notes PDF</Link>
+        {material.available !== false && <Link to={viewerUrl}>Notes PDF</Link>}
         <a href="#chapter-questions" aria-current={activeSection === "#chapter-questions" ? "location" : undefined}>Questions</a>
         <a href="#chapter-mcqs" aria-current={activeSection === "#chapter-mcqs" ? "location" : undefined}>Practice</a>
       </nav>
@@ -156,6 +156,7 @@ export default function SeoMaterialChapter() {
                 {material.gscIntro || material.summary}
               </p>
               <div className="grid grid-cols-1 sm:flex gap-3 mt-7">
+                {material.available === false ? <p role="status">New notebook edition in preparation. Use the chapter overview and practice below.</p> : <>
                 <Link
                   to={viewerUrl}
                   className="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2"
@@ -171,6 +172,7 @@ export default function SeoMaterialChapter() {
                 >
                   <Download className="w-4 h-4" /> Download PDF
                 </a>
+                </>}
                 {material.subject === "Business Studies" && caseStudyPractice && (
                   <Link
                     to={caseStudyPractice.path}
@@ -226,7 +228,7 @@ export default function SeoMaterialChapter() {
                 <div className="flex justify-between gap-3">
                   <dt style={{ color: "var(--muted)" }}>Length</dt>
                   <dd className="font-semibold" style={{ color: "var(--ink)" }}>
-                    {material.pages} pages
+                    {material.available === false ? "Notebook in preparation" : material.pages + " pages"}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-3">

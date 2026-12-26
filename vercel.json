@@ -26,6 +26,156 @@
       "permanent": true
     },
     {
+      "source": "/materials/class-12/economics/chapter-1-introduction-to-macroeconomics.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/class-12/economics/unit-01-national-income-and-related-aggregates.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/class-12/economics/unit-02-money-and-banking.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/class-12/economics/unit-03-determination-of-income-and-employment.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/class-12/economics/unit-04-government-budget-and-the-economy.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/class-12/economics/unit-05-balance-of-payments.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/cbse/class-12/business-studies/chapter-01-nature-and-significance-of-management.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/cbse/class-12/business-studies/chapter-02-principles-of-management.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/cbse/class-12/business-studies/chapter-03-business-environment.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/cbse/class-12/business-studies/chapter-04-planning.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/cbse/class-12/business-studies/chapter-05-organising.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/cbse/class-12/business-studies/chapter-06-staffing.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/cbse/class-12/business-studies/chapter-07-directing.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/cbse/class-12/business-studies/chapter-08-controlling.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/cbse/class-12/business-studies/chapter-09-financial-management.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/cbse/class-12/business-studies/chapter-10-financial-markets.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/cbse/class-12/business-studies/chapter-11-marketing-management.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/cbse/class-12/business-studies/chapter-12-consumer-protection.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/class-12/economics/ied-chapter-01-indian-economy-on-the-eve-of-independence.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/class-12/economics/ied-chapter-02-indian-economy-1950-1990.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/class-12/economics/ied-chapter-03-liberalisation-privatisation-globalisation.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/class-12/economics/ied-chapter-04-human-capital-formation-in-india.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/class-12/economics/ied-chapter-05-rural-development.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/class-12/economics/ied-chapter-06-employment-growth-informalisation.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/class-12/economics/ied-chapter-07-environment-and-sustainable-development.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/materials/class-12/economics/ied-chapter-08-comparative-development-india-china-pakistan.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/commerce-workbooks/cbse-bst12-revision-workbook-2026-27.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/commerce-workbooks/cbse-acc12-revision-workbook-2026-27.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/commerce-workbooks/cbse-acc11-revision-workbook-2026-27.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/commerce-workbooks/cbse-stats11-revision-workbook-2026-27.pdf",
+      "destination": "/notebook-updates",
+      "permanent": false
+    },
+    {
       "source": "/test-series",
       "destination": "/quizzes",
       "permanent": true

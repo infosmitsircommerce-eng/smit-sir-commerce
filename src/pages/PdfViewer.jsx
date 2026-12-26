@@ -1,3 +1,4 @@
+import { isRetiredNotebookPdf } from '../data/retiredNotebookPdfs.js';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, BrainCircuit, Download, ExternalLink, FileWarning, GraduationCap } from 'lucide-react';
@@ -13,6 +14,7 @@ export default function PdfViewer() {
 
   const fileUrl = useMemo(() => {
     const cleanPath = requestedFile.split('#')[0].split('?')[0];
+    if (isRetiredNotebookPdf(cleanPath)) return '';
     return (cleanPath.startsWith('/materials/') && cleanPath.toLowerCase().endsWith('.pdf')) || commerceWorkbookPdfPaths.has(cleanPath) ? cleanPath : '';
   }, [requestedFile]);
 
@@ -40,7 +42,7 @@ export default function PdfViewer() {
         <div className="card-paper max-w-lg w-full p-8 text-center">
           <FileWarning className="w-12 h-12 mx-auto mb-4" style={{ color: 'var(--gold)' }} />
           <h1 className="text-2xl mb-3" style={{ fontFamily: 'var(--font-serif)', color: 'var(--ink)' }}>PDF not available</h1>
-          <p className="mb-6" style={{ color: 'var(--muted)' }}>This PDF link is missing or invalid.</p>
+          <p className="mb-6" style={{ color: 'var(--muted)' }}>{isRetiredNotebookPdf(requestedFile) ? 'A new notebook edition is being prepared. Existing chapter guides and practice remain available.' : 'This PDF link is missing or invalid.'}</p>
           <Link to="/cbse-notes" className="btn-primary inline-flex items-center gap-2"><ArrowLeft className="w-4 h-4" /> Back to Free Notes</Link>
         </div>
       </div>

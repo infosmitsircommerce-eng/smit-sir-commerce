@@ -1,3 +1,4 @@
+import { isRetiredNotebookPdf } from './retiredNotebookPdfs.js';
 import { seoMaterials } from './seoMaterials.js';
 import { gsebMaterials } from './gsebMaterials.js';
 import { ccspMaterials } from './ccspMaterials.js';
@@ -44,7 +45,7 @@ const workbookNotes = commerceWorkbooks.map(item => ({
   label: 'Complete workbook',
 }));
 export const freeNotesLibrary = [...chapterNotes, ...workbookNotes].filter((item, index, all) =>
-  ['CBSE','GSEB'].includes(item.board) && [11,12].includes(item.classLevel) &&
+  !isRetiredNotebookPdf(item.pdf) && ['CBSE','GSEB'].includes(item.board) && [11,12].includes(item.classLevel) &&
   all.findIndex(other => other.board === item.board && other.classLevel === item.classLevel && other.pdf === item.pdf) === index
 );
 export function libraryGroups(board, classLevel) {

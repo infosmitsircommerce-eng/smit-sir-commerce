@@ -1,3 +1,4 @@
+import { isRetiredNotebookPdf } from './retiredNotebookPdfs.js';
 import { seoMaterials } from './seoMaterials.js';
 import { gsebMaterials, gsebPremiumEconomicsMaterials } from './gsebMaterials.js';
 import { ccspMaterials } from './ccspMaterials.js';
@@ -7,7 +8,7 @@ import { gseb11AccountancyPremiumMaterials } from './gsebAccountancyPremium.js';
 import { commerceTools } from './allCommerceTools.js';
 import { netGsetFreePdfCount } from './netGsetStats.js';
 
-export const freeNoteCount = seoMaterials.length
+export const freeNoteCount = seoMaterials.filter(item => !isRetiredNotebookPdf(item.file_url)).length
   + gsebMaterials.length
   + ccspMaterials.filter(item => item.available !== false).length
   + netGsetFreePdfCount;
