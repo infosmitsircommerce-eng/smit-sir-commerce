@@ -33,7 +33,7 @@ export const seoHubs = [
     label: 'Class 12 Macroeconomics',
     seoTitle: 'Free CBSE Class 12 Macroeconomics Notes PDF',
     description: 'View and download free CBSE Class 12 Macroeconomics chapter-wise notes PDFs prepared for concept clarity and board exam revision.',
-    intro: 'Start CBSE Class 12 Macroeconomics with clear, exam-focused notes. Start with the introduction, then revise all five CBSE Macroeconomics syllabus units using compact, free notes with examples and practice.',
+    intro: 'Six free notebooks cover 12 chapters. Start with the introduction or choose a topic below. Each PDF includes worked examples, quick checks and practice questions with answers.',
   },  {
   "id": "class-12-indian-economic-development",
   "path": "/cbse/class-12/indian-economic-development-notes",
@@ -367,10 +367,11 @@ export const seoMaterials = [
 }),
   makeMaterial({
     hubId: 'class-12-macroeconomics', chapterNumber: 1,
-    slug: 'introduction-to-macroeconomics', chapter: 'Introduction to Macroeconomics', pages: 20,
+    slug: 'introduction-to-macroeconomics', chapter: 'Introduction to Macroeconomics', pages: 9,
     seoTitle: 'Introduction to Macroeconomics Notes — Class 12',
-    fileUrl: '/materials/class-12/economics/chapter-1-introduction-to-macroeconomics.pdf',
-    summary: 'Introduction to Macroeconomics explains how an economy is studied as a whole rather than through individual consumers or firms. These notes introduce aggregate variables and prepare students for national income, money, banking, employment and related macroeconomic analysis.',
+    fileUrl: '/materials/class-12/economics/macro-2026/chapter-01-introduction-to-macroeconomics.pdf',
+    updated: '2026-12-27',
+    summary: 'Chapter 1 introduces economy-wide questions. Compare micro and macro examples, meet the four sectors and see how one person’s spending becomes another person’s income.',
     keyTopics: ['Meaning and scope of macroeconomics', 'Difference between microeconomics and macroeconomics', 'Major sectors of an economy', 'Basic macroeconomic variables and aggregates'],
     examFocus: ['Use economy-wide examples when defining macroeconomics.', 'Learn the micro versus macro distinction with suitable examples.', 'Connect households, firms, government and the external sector through a circular-flow view.'],
   }),
@@ -381,10 +382,10 @@ export const seoMaterials = [
   "unit": 1,
   "slug": "national-income-and-related-aggregates",
   "chapter": "National Income and Related Aggregates",
-  "pages": 4,
-  "fileUrl": "/materials/class-12/economics/unit-01-national-income-and-related-aggregates.pdf",
+  "pages": 28,
+  "fileUrl": "/materials/class-12/economics/macro-2026/chapter-02-national-income-and-related-aggregates.pdf",
   "seoTitle": "Class 12 National Income and Related Aggregates Notes PDF",
-  "summary": "Understand final and intermediate goods, income flows, the three national income methods, GDP conversions and the GDP deflator through simple worked examples.",
+  "summary": "Chapters 2–4 explain stocks and flows, circular flow, GDP and welfare. Follow worked examples for all three methods of measuring income and practise converting GDP to national income.",
   "keyTopics": [
     "Stocks, flows, goods and investment",
     "Circular flow and three methods",
@@ -396,7 +397,7 @@ export const seoMaterials = [
     "Subtract depreciation and net indirect taxes; add NFIA with its sign.",
     "Show each conversion step in numericals."
   ],
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "quizId": "cbse-12-macro-national-income",
   "questions": [
     {
@@ -439,10 +440,10 @@ export const seoMaterials = [
   "unit": 2,
   "slug": "money-and-banking",
   "chapter": "Money and Banking",
-  "pages": 4,
-  "fileUrl": "/materials/class-12/economics/unit-02-money-and-banking.pdf",
+  "pages": 15,
+  "fileUrl": "/materials/class-12/economics/macro-2026/chapter-03-money-and-banking.pdf",
   "seoTitle": "Class 12 Money and Banking Notes PDF",
-  "summary": "Learn the functions of money, the money supply measure, deposit creation and the main central bank credit-control tools with classroom examples.",
+  "summary": "Chapters 5–6 explain how money works and how banks create deposits. Follow the lending rounds and see how central bank policy affects credit.",
   "keyTopics": [
     "Functions of money and money supply",
     "Deposit multiplier",
@@ -454,7 +455,7 @@ export const seoMaterials = [
     "State the assumptions of the simple deposit model.",
     "Explain how tighter or easier credit affects spending."
   ],
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "quizId": "cbse-12-macro-money-banking",
   "questions": [
     {
@@ -497,10 +498,10 @@ export const seoMaterials = [
   "unit": 3,
   "slug": "determination-of-income-and-employment",
   "chapter": "Determination of Income and Employment",
-  "pages": 4,
-  "fileUrl": "/materials/class-12/economics/unit-03-determination-of-income-and-employment.pdf",
+  "pages": 24,
+  "fileUrl": "/materials/class-12/economics/macro-2026/chapter-04-determination-of-income-and-employment.pdf",
   "seoTitle": "Class 12 Determination of Income and Employment Notes PDF",
-  "summary": "Connect consumption, saving, planned aggregate demand and equilibrium output. Practise multiplier numericals and explain excess and deficient demand.",
+  "summary": "Chapters 7–9 connect consumption and saving to equilibrium income. Read the graphs, calculate the multiplier and distinguish an output shortfall from a spending gap.",
   "keyTopics": [
     "AD, consumption and saving",
     "APC, APS, MPC and MPS",
@@ -512,7 +513,7 @@ export const seoMaterials = [
     "Solve Y = C + I step by step.",
     "Match demand gaps with appropriate policy directions."
   ],
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "quizId": "cbse-12-macro-income-employment",
   "questions": [
     {
@@ -555,10 +556,10 @@ export const seoMaterials = [
   "unit": 4,
   "slug": "government-budget-and-the-economy",
   "chapter": "Government Budget and the Economy",
-  "pages": 4,
-  "fileUrl": "/materials/class-12/economics/unit-04-government-budget-and-the-economy.pdf",
+  "pages": 11,
+  "fileUrl": "/materials/class-12/economics/macro-2026/chapter-05-government-budget-and-the-economy.pdf",
   "seoTitle": "Class 12 Government Budget and the Economy Notes PDF",
-  "summary": "Classify receipts and expenditure by their effect on assets and liabilities. Understand budget objectives and calculate revenue, fiscal and primary deficits.",
+  "summary": "Chapter 10 explains how the government raises and spends money. Classify receipts and expenditure, then calculate revenue, fiscal and primary deficits from one budget.",
   "keyTopics": [
     "Government budget objectives",
     "Revenue and capital receipts",
@@ -570,7 +571,7 @@ export const seoMaterials = [
     "Separate interest from principal repayment.",
     "Write the formula before substituting figures."
   ],
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "quizId": "cbse-12-macro-government-budget",
   "questions": [
     {
@@ -613,10 +614,10 @@ export const seoMaterials = [
   "unit": 5,
   "slug": "balance-of-payments",
   "chapter": "Balance of Payments and Foreign Exchange",
-  "pages": 4,
-  "fileUrl": "/materials/class-12/economics/unit-05-balance-of-payments.pdf",
+  "pages": 16,
+  "fileUrl": "/materials/class-12/economics/macro-2026/chapter-06-balance-of-payments-and-foreign-exchange.pdf",
   "seoTitle": "Class 12 Balance of Payments and Foreign Exchange Notes PDF",
-  "summary": "Learn current and capital account transactions, the difference between a trade balance and BoP, exchange rate determination, and fixed, flexible and managed floating rates.",
+  "summary": "Chapters 11–12 explain how the rupee price of a dollar changes. Read the exchange rate graph and record imports, interest and loan repayments in the balance of payments.",
   "keyTopics": [
     "Current and capital accounts",
     "Trade balance and BoP financing",
@@ -628,7 +629,7 @@ export const seoMaterials = [
     "State the currency quotation before interpreting appreciation.",
     "Separate depreciation from official devaluation."
   ],
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "quizId": "cbse-12-macro-bop",
   "questions": [
     {
@@ -1661,6 +1662,13 @@ export function getHubMaterials(hubId) {
 
 export function hasPublishedPdf(material) {
   return material.available !== false && Boolean(material.file_url);
+}
+
+export function getHubPdfUrl(material) {
+  if (!hasPublishedPdf(material)) return null;
+  if (material.hubId === 'class-11-microeconomics') return material.file_url + '?v=20261224';
+  if (material.hubId === 'class-12-macroeconomics') return material.file_url;
+  return null;
 }
 
 export function getHubPresentation(hub) {
