@@ -1,7 +1,11 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 import { BOARD_BOOSTER_PRODUCTS } from '../src/data/boardBoosterProducts.js';
 import { PREMIUM_MEGA_PACK, PREMIUM_MEGA_SECTIONS } from '../src/data/premiumMegaPack.js';
+import { PREPARING_PREMIUM_LIBRARIES, PREMIUM_PURCHASE_DISCLOSURE } from '../src/data/premiumPublication.js';
+import { gseb11AccountancyPremiumMaterials } from '../src/data/gsebAccountancyPremium.js';
+import { cbse12AccountancyPremiumMaterials } from '../src/data/cbse12AccountancyPremium.js';
+import { cbse12BusinessStudiesPremiumMaterials } from '../src/data/cbse12BusinessStudiesPremium.js';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const BASE = 'https://www.smitsircommerce.in';
@@ -35,18 +39,26 @@ function premiumBody() {
     .map((product) => `<li><a href="${esc(product.previewPath || '/board-booster-packs')}">${esc(product.name)}</a> — ₹${product.price} one time.</li>`)
     .join('');
   const completeSections = PREMIUM_MEGA_SECTIONS
+    .filter(section => section.status !== 'preparing')
     .map((section) => `<li><a href="${esc(section.href)}"><strong>${esc(section.title)}</strong></a> — ${esc(section.meta)}. ${esc(section.detail)}</li>`)
     .join('');
+  const preparingSections = PREMIUM_MEGA_SECTIONS.filter(section => section.status === 'preparing')
+    .map(section => `<li><a href="${esc(section.href)}">${esc(section.title)}</a> — ${esc(section.meta)}. ${esc(section.detail)}</li>`).join('');
 
   return `<main class="page-container section-padding" data-prerendered="core-page"><article>
     <p><strong>Smit Sir Commerce Premium</strong></p>
     <h1>Choose the Premium study access that matches your need.</h1>
-    <p>Public free resources stay free. Focused packs are available for selected Economics courses, while ₹${PREMIUM_MEGA_PACK.price} Complete Commerce unlocks the current all-in-one Premium ecosystem tied to the signed-in student account.</p>
+    <p>Browse the exact published resources before paying. Focused packs are available for selected Economics courses. ₹${PREMIUM_MEGA_PACK.price} Complete Commerce includes the published resources listed below, tied to your student account.</p>
+    <h2>GSEB SPCC Premium PDF packs</h2>
+    <p>Class 11 and 12 Secretarial Practice and Commercial Correspondence notes are offered in English and Gujarati through a separate WhatsApp purchase. Request a price, sample and delivery details before paying. <a href="/contact">Contact Smit Sir</a>.</p>
+    <p><strong>${esc(PREMIUM_PURCHASE_DISCLOSURE)}</strong></p>
     <h2>Focused ₹199 study packs currently published</h2>
     <ul>${focusedPacks}</ul>
     <p><a href="/board-booster-packs">Compare all focused packs and their exact included resources</a>.</p>
-    <h2>₹${PREMIUM_MEGA_PACK.price} Complete Commerce</h2>
+    <h2>Currently included in ₹${PREMIUM_MEGA_PACK.price} Complete Commerce</h2>
     <ul>${completeSections}</ul>
+    <h2>In preparation — protected PDFs not currently available</h2>
+    <ul>${preparingSections}</ul>
     <h2>Secure account-based access</h2>
     <p>Students can inspect public catalogues and free previews before buying. Complete Commerce checkout uses Cashfree, and Premium access is granted only after the server verifies a successful payment for the signed-in student account. Never share a UPI PIN or OTP with anyone.</p>
     <p><a href="/premium/cbse-12-business-studies">CBSE Class 12 Business Studies Premium</a> · <a href="/premium/cbse-12-accountancy">CBSE Class 12 Accountancy Premium</a> · <a href="/premium/accountancy">GSEB Class 11 Accountancy Premium</a> · <a href="/my-purchases">My Purchases</a> · <a href="/study-material">Free study material</a></p>
@@ -120,4 +132,50 @@ for (const file of files) {
   }
 }
 
-console.log(`Finalized canonical Premium product and secure-checkout copy in ${changed} static HTML files.`);
+// Give crawlers the same availability information as the React catalogues.
+// Reuse a rendered page shell; never advertise source-only page counts as PDFs.
+const chapterCatalogues = {
+  'gseb-11-accountancy-part1': gseb11AccountancyPremiumMaterials,
+  'cbse-12-accountancy': cbse12AccountancyPremiumMaterials,
+  'cbse-12-business-studies': cbse12BusinessStudiesPremiumMaterials,
+};
+const fallbackShell = await readFile(join(DIST, 'premium/cbse-12-accountancy.html'), 'utf8');
+for (const [productId, library] of Object.entries(PREPARING_PREMIUM_LIBRARIES)) {
+  const title = `${library.title} Premium — In Preparation`;
+  const description = `See the planned ${library.title} Premium catalogue and use the available free resources. Protected PDFs are in preparation.`;
+  const chapters = chapterCatalogues[productId];
+  const body = `<main class="page-container section-padding" data-prerendered="premium-preparation"><article>
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/premium">Premium</a> / ${esc(library.title)}</nav>
+    <p><strong>Premium PDFs · In preparation · ${esc(library.medium)}</strong></p>
+    <h1>${esc(library.title)}</h1>
+    <p>The protected PDFs in this catalogue are being prepared. They are not available to download today, including with Complete Commerce access. Published page counts and download buttons will appear after the files are checked.</p>
+    <h2>Study with the available free resources</h2>
+    <ul>${library.freeResources.map(resource => `<li><a href="${esc(resource.href)}">${esc(resource.label)}</a></li>`).join('')}<li><a href="/quizzes">Open chapter practice</a></li></ul>
+    <h2>Planned chapter coverage</h2>
+    <p>This is a catalogue of work in preparation. It does not represent a downloadable book or a promised release date.</p>
+    <ol>${chapters.map(chapter => `<li id="${esc(chapter.resourceKey)}">${chapter.part ? `Part ${esc(chapter.part)} · ` : ''}Chapter ${esc(chapter.chapterNumber)}: ${esc(chapter.title)} — In preparation</li>`).join('')}</ol>
+    <p><a href="/premium">See currently published Premium options</a> or <a href="/study-material">browse free study material</a>. You can inspect these catalogues without signing in.</p>
+  </article></main>`;
+  const schema = JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${BASE}${library.path}#webpage`, url: `${BASE}${library.path}`, name: title, description, inLanguage: 'en-IN', isAccessibleForFree: true, isPartOf: { '@id': `${BASE}/#website` }, publisher: { '@id': `${BASE}/#organization` } }).replaceAll('<', '\\u003c');
+  for (const relative of [`${library.path.slice(1)}.html`, `${library.path.slice(1)}/index.html`]) {
+    const file = join(DIST, relative);
+    let html = await readFile(file, 'utf8').catch(() => fallbackShell);
+    html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)} | Smit Sir Commerce</title>`);
+    html = html.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '');
+    html = html.replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
+    html = replaceMeta(html, 'description', description);
+    html = replaceMeta(html, 'og:title', title, 'property');
+    html = replaceMeta(html, 'og:description', description, 'property');
+    html = replaceMeta(html, 'og:url', `${BASE}${library.path}`, 'property');
+    html = replaceMeta(html, 'twitter:title', title);
+    html = replaceMeta(html, 'twitter:description', description);
+    html = html.replace('</head>', `<link rel="canonical" href="${BASE}${library.path}"><script type="application/ld+json">${schema}</script></head>`);
+    if (!/<main\b[^>]*data-prerendered=/.test(html)) throw new Error(`Missing rendered Premium shell for ${relative}`);
+    html = html.replace(/<main\b[^>]*data-prerendered=["'][^"']+["'][^>]*>[\s\S]*?<\/main>/i, body);
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, html, 'utf8');
+    changed += 1;
+  }
+}
+
+console.log(`Finalized Premium publication status and checkout copy in ${changed} static HTML files.`);

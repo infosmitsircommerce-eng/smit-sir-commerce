@@ -23,6 +23,8 @@ import {
   cbse12AccountancyPremiumMaterials,
 } from '../data/cbse12AccountancyPremium';
 import { trackEvent } from '../lib/analytics';
+import PreparingPremiumLibrary from '../components/premium/PreparingPremiumLibrary';
+import { isPremiumPdfPreparing } from '../data/premiumPublication';
 
 const PATH = '/premium/cbse-12-accountancy';
 const BASE = 'https://www.smitsircommerce.in';
@@ -92,6 +94,11 @@ function ChapterCard({ chapter, busy, selected, onOpen }) {
 }
 
 export default function Cbse12AccountancyPremium() {
+  if (isPremiumPdfPreparing('cbse-12-accountancy')) return <PreparingPremiumLibrary productId="cbse-12-accountancy" chapters={cbse12AccountancyPremiumMaterials} />;
+  return <PublishedCbse12AccountancyPremium />;
+}
+
+function PublishedCbse12AccountancyPremium() {
   const { user, loading } = useAuth();
   const [params] = useSearchParams();
   const requested = params.get('chapter') || '';

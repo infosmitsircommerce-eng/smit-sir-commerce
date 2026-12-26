@@ -267,6 +267,8 @@ export const ROUTE_SEO = {
 
 export function routeUsesOwnSeo(pathname) {
   return (
+    pathname === "/" ||
+    pathname === "/study-material" ||
     pathname === "/premium" ||
     pathname === "/extras-notes" ||
     pathname === "/premium/economics" ||

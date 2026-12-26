@@ -1,8 +1,8 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve, relative } from 'node:path';
 import { freeNotesLibrary, libraryPdfUrl } from '../src/data/notesLibrary.js';
-import { commerceWorkbooks } from '../src/data/commerceWorkbooks.js';
+import { freePracticePapers } from '../src/data/freePracticePapers.js';
 import { isRetiredNotebookPdf } from '../src/data/retiredNotebookPdfs.js';
 
 const verifyDist = process.argv.includes('--verify-dist');
@@ -11,7 +11,7 @@ const redirects = JSON.parse(await readFile('vercel.json', 'utf8')).redirects ||
 const frozen = JSON.parse(await readFile(resolve(root, 'net-gset-pdfs/frozen/manifest.json'), 'utf8'));
 const candidates = [
   ...freeNotesLibrary.filter(item => libraryPdfUrl(item)).map(item => ({ ...item, collection: 'school' })),
-  ...commerceWorkbooks.map(item => ({ id: 'mock:' + item.key, pdf: item.mock, board: 'CBSE', classLevel: item.classLevel, subject: item.subject, collection: 'mock' })),
+  ...freePracticePapers.map(item => ({ ...item, collection: 'mock' })),
   ...Object.entries(frozen.files).map(([key, pdf]) => ({ id: 'net:' + key, pdf, collection: 'net' })),
 ];
 const excluded = [];
@@ -47,6 +47,31 @@ for (const item of candidates) {
   } catch { skip('file missing or unreadable'); }
 }
 const stats = { total: verified.length, school, mocks, net, chapters: chapterKeys.size, subjects: subjects.size, boards: [...boards].sort(), classes: [...classes].sort() };
+
+// Audit the actual public learning directories independently of the catalogues.
+// This catches a new linked PDF being omitted from the homepage count, while
+// preserving one count for identical NET/GSET aliases and excluding outreach art.
+async function uncountedLearningPdfs(directory) {
+  let entries;
+  try { entries = await readdir(directory, { withFileTypes: true }); }
+  catch (error) { if (error.code === 'ENOENT') return []; throw error; }
+  const missing = [];
+  for (const entry of entries) {
+    const filename = resolve(directory, entry.name);
+    const path = '/' + relative(root, filename).replaceAll('\\', '/');
+    if (/(?:^|\/)(?:premium|private|archive)(?:\/|$)/i.test(path)) continue;
+    if (entry.isDirectory()) missing.push(...await uncountedLearningPdfs(filename));
+    else if (entry.isFile() && /\.pdf$/i.test(entry.name)) {
+      if (isRetiredNotebookPdf(path) || redirects.some(rule => rule.source === path)) continue;
+      const bytes = await readFile(filename);
+      if (!seen.has(createHash('sha256').update(bytes).digest('hex'))) missing.push(path);
+    }
+  }
+  return missing;
+}
+const uncounted = (await Promise.all(['materials', 'downloads', 'net-gset-pdfs'].map(directory => uncountedLearningPdfs(resolve(root, directory))))).flat();
+if (uncounted.length) throw Error('Public learning PDFs are missing from the verified catalogue. Review their integrity and register valid free resources before publishing: ' + uncounted.join(', '));
+
 const report = { stats, verified, excluded };
 if (verifyDist) {
   const expected = JSON.parse(await readFile('public/free-pdf-inventory.json', 'utf8'));

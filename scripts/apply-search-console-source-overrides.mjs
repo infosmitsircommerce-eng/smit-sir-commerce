@@ -54,10 +54,10 @@ await patchFile(new URL('./generate-sitemap.mjs', import.meta.url), (input) => {
       'import { DIAGNOSTIC_ROUTES } from "../src/data/boardDiagnostic.js";\nimport { growthManifest } from "./growth-manifest.mjs";',
     );
   }
-  if (!out.includes('/gseb-class-11-accountancy-premium.html')) {
+  if (!out.includes('/premium/accountancy')) {
     out = out.replace(
       '["/gseb-class-11-accountancy-notes", "weekly", "1.0"],',
-      '["/gseb-class-11-accountancy-notes", "weekly", "1.0"],\n  ["/gseb-class-11-accountancy-premium.html", "weekly", "0.92"],',
+      '["/gseb-class-11-accountancy-notes", "weekly", "1.0"],\n  ["/premium/accountancy", "weekly", "0.92"],',
     );
   }
   if (!out.includes('growthManifest\n    .filter((page) => page.indexable)')) {

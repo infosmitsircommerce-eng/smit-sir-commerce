@@ -28,6 +28,8 @@ import {
   gseb11AccountancyPremiumMaterials,
 } from '../data/gsebAccountancyPremium';
 import { trackEvent } from '../lib/analytics';
+import PreparingPremiumLibrary from '../components/premium/PreparingPremiumLibrary';
+import { isPremiumPdfPreparing } from '../data/premiumPublication';
 
 const PATH = '/premium/accountancy';
 const BASE = 'https://www.smitsircommerce.in';
@@ -83,6 +85,11 @@ function AccessDialog({ resource, user, onClose }) {
 }
 
 export default function PremiumAccountancy() {
+  if (isPremiumPdfPreparing(GSEB_11_ACCOUNTANCY_PRODUCT_ID)) return <PreparingPremiumLibrary productId={GSEB_11_ACCOUNTANCY_PRODUCT_ID} chapters={gseb11AccountancyPremiumMaterials} />;
+  return <PublishedPremiumAccountancy />;
+}
+
+function PublishedPremiumAccountancy() {
   const { user, loading } = useAuth();
   const [busy, setBusy] = useState('');
   const [viewer, setViewer] = useState(null);

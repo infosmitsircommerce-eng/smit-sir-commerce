@@ -122,9 +122,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-5" style={headingStyle}>
+            <h2 className="text-base mb-5" style={headingStyle}>
               Explore
-            </h4>
+            </h2>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.path}>
@@ -135,9 +135,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-5" style={headingStyle}>
+            <h2 className="text-base mb-5" style={headingStyle}>
               Legal &amp; Help
-            </h4>
+            </h2>
             <ul className="space-y-3">
               {legalLinks.map(({ label, path, icon: Icon }) => (
                 <li key={path}>
@@ -166,9 +166,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-5" style={headingStyle}>
+            <h2 className="text-base mb-5" style={headingStyle}>
               Contact &amp; Local Area
-            </h4>
+            </h2>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <Mail

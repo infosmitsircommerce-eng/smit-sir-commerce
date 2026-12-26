@@ -25,7 +25,8 @@ import { verifiedQuizPacks } from '../data/quizPublic';
 import { gsebPremiumEconomicsMaterials } from '../data/gsebMaterials';
 import { gseb11AccountancyPremiumMaterials } from '../data/gsebAccountancyPremium';
 import { cbse12AccountancyPremiumMaterials } from '../data/cbse12AccountancyPremium';
-import { PREMIUM_MEGA_PACK } from '../data/premiumMegaPack';
+import { PREMIUM_MEGA_PACK, PREMIUM_MEGA_SECTIONS } from '../data/premiumMegaPack';
+import { PREMIUM_PURCHASE_DISCLOSURE } from '../data/premiumPublication';
 
 const PATH = '/premium';
 let cashfreeScriptPromise;
@@ -92,7 +93,7 @@ const CATALOG = [
             items: [
               {
                 title: 'Financial Ratios — Analysis',
-                meta: '105-page full Premium-quality sample · free to read now',
+                meta: 'Free formulas and worked examples online · sample PDF temporarily unavailable',
               },
               ...cbse12AccountancyPremiumMaterials.slice(0, 4).map((item) => ({
                 title: item.title,
@@ -255,9 +256,11 @@ function CheckoutDialog({ user, onClose }) {
           <div className="text-xs font-black tracking-[.14em]" style={{ color: '#f2c75b' }}>ONE-TIME ACCESS</div>
           <div className="text-4xl font-black mt-2">₹{PREMIUM_MEGA_PACK.price}</div>
           <p className="text-sm mt-2 leading-6" style={{ color: '#d7deea' }}>
-            Current Premium libraries, advanced practice and newly published Premium resources included in the Complete Commerce plan.
+            Published Premium Economics guides, Extra Notes PDFs and advanced practice included in this plan.
           </p>
         </div>
+
+        <p className="rounded-xl p-4 mt-4 text-sm leading-6" style={{ background: '#fff3cd', color: '#60430c' }}>{PREMIUM_PURCHASE_DISCLOSURE}</p>
 
         {!user ? (
           <div className="mt-5">
@@ -303,7 +306,7 @@ function CheckoutDialog({ user, onClose }) {
 function PlanCard({ title, eyebrow, price, note, features, featured, href, onChoose }) {
   const body = (
     <>
-      {featured ? <span className="absolute -top-3 left-6 rounded-full px-4 py-1.5 text-xs font-black" style={{ background: '#f2c75b', color: '#172033' }}>BEST VALUE</span> : null}
+      {featured ? <span className="absolute -top-3 left-6 rounded-full px-4 py-1.5 text-xs font-black" style={{ background: '#f2c75b', color: '#172033' }}>BROADER ACCESS</span> : null}
       <div className="flex items-start justify-between gap-4 mt-1">
         <div>
           <span className="text-xs font-black tracking-[.12em]" style={{ color: featured ? '#f2c75b' : '#8b6418' }}>{eyebrow}</span>
@@ -394,7 +397,7 @@ export default function Premium() {
     <main className="min-h-screen" style={{ background: 'linear-gradient(180deg,#fffaf0 0%,#f7f9fc 46%,#fff 100%)' }}>
       <SEO
         title="Premium Commerce Notes, PDFs & Quizzes — Smit Sir Commerce"
-        description="Read a full Premium-quality Accountancy chapter free, compare focused ₹199 packs and ₹999 Complete Commerce, then use secure verified checkout."
+        description="Compare published Premium Economics resources, focused ₹199 packs and ₹999 Complete Commerce. Request a price and sample for separate SPCC PDF packs."
         path={PATH}
       />
 
@@ -414,7 +417,7 @@ export default function Premium() {
             See the quality first.<br /><span style={{ color: '#b8872f' }}>Pay only when the deeper library is useful.</span>
           </h1>
           <p className="text-base sm:text-lg leading-8 mt-5" style={{ color: 'var(--muted)' }}>
-            Start with the complete Financial Ratios Premium Master sample below. Focused ₹199 packs unlock one clearly defined published pack; ₹999 Complete Commerce unlocks the current Premium ecosystem tied to your student account.
+            Browse the exact published resources before paying. Focused ₹199 packs unlock a selected Economics course; ₹999 Complete Commerce includes the published resources listed below. SPCC PDF packs have a separate price and delivery process.
           </p>
         </div>
 
@@ -438,6 +441,7 @@ export default function Premium() {
       <section className="page-container max-w-6xl py-10">
         <span className="text-xs font-black tracking-[.13em]" style={{ color: '#8b6418' }}>CLEAR PRICING</span>
         <h2 className="text-3xl sm:text-4xl font-black mt-2">Choose the smallest pack that solves your need.</h2>
+        <p className="rounded-2xl p-5 mt-5 leading-7" style={{ background: '#fff3cd', color: '#60430c' }}>{PREMIUM_PURCHASE_DISCLOSURE}</p>
         <div className="grid lg:grid-cols-2 gap-5 mt-7">
           <PlanCard
             eyebrow="SELECTED PUBLISHED PACKS"
@@ -456,17 +460,23 @@ export default function Premium() {
             eyebrow="COMPLETE ACCESS"
             title="Complete Commerce"
             price={PREMIUM_MEGA_PACK.price}
-            note="One verified student account for the complete current Premium ecosystem."
+            note="One verified student account for the published resources listed here."
             features={[
               'Current Premium Economics libraries',
               'Current Premium practice and protected resources',
-              'Premium Accountancy resources as they are published/synced',
-              'New Premium resources explicitly added to Complete Commerce',
+              '34 published Extra Notes PDFs',
+              'SPCC packs have separate pricing and delivery',
               'Server-verified access after secure checkout',
             ]}
             featured
             onChoose={openCheckout}
           />
+        </div>
+        <div className="mt-8 rounded-2xl p-5 sm:p-6" style={{ background: '#fff', border: '1px solid #e7e0d4' }}>
+          <h3 className="text-xl font-bold">Currently included in Complete Commerce</h3>
+          <ul className="space-y-3 mt-4">
+            {PREMIUM_MEGA_SECTIONS.filter(section => section.status !== 'preparing').map(section => <li key={section.href}><Link to={section.href} className="font-bold underline">{section.title}</Link><span className="block text-sm mt-1" style={{ color: 'var(--muted)' }}>{section.meta}</span></li>)}
+          </ul>
         </div>
       </section>
 
@@ -476,7 +486,7 @@ export default function Premium() {
             <span className="text-xs font-black tracking-[.13em]" style={{ color: '#8b6418' }}>THE CATALOGUE</span>
             <h2 className="text-3xl sm:text-4xl font-black mt-2">See what is live, what is free, and what is being upgraded.</h2>
             <p className="mt-3 max-w-3xl" style={{ color: 'var(--muted)' }}>
-              We no longer treat a chapter name as proof that a protected PDF is ready. Each library page shows its current availability, while the Financial Ratios sample demonstrates the new Premium Master standard.
+              Published libraries link to their resources. Accountancy and Business Studies protected PDF catalogues are marked in preparation; free web guides remain available.
             </p>
           </div>
           <div className="inline-flex items-center gap-2 text-sm font-bold"><LockKeyhole className="w-4 h-4" style={{ color: 'var(--gold)' }} /> Verified access only</div>
@@ -540,7 +550,7 @@ export default function Premium() {
         <div className="rounded-[1.75rem] p-6 sm:p-8" style={{ background: '#fff', border: '1px solid #e7e0d4' }}>
           <div className="grid md:grid-cols-4 gap-6">
             {[
-              ['01', 'Preview first', 'Open the full Financial Ratios Premium sample or another free preview before paying.'],
+              ['01', 'Preview first', 'Read the free web guides or request an SPCC sample before paying.'],
               ['02', 'Choose access', 'Pick a focused ₹199 pack or Complete Commerce depending on what is actually published.'],
               ['03', 'Secure checkout', 'Sign in and use Cashfree so the order is tied to the correct student account.'],
               ['04', 'Verified unlock', 'Access is granted only after server-side payment verification.'],

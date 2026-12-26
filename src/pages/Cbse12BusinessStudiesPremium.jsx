@@ -27,6 +27,8 @@ import {
   cbse12BusinessStudiesPremiumMaterials,
 } from '../data/cbse12BusinessStudiesPremium';
 import { trackEvent } from '../lib/analytics';
+import PreparingPremiumLibrary from '../components/premium/PreparingPremiumLibrary';
+import { isPremiumPdfPreparing } from '../data/premiumPublication';
 
 const PATH = '/premium/cbse-12-business-studies';
 const BASE = 'https://www.smitsircommerce.in';
@@ -132,6 +134,11 @@ function PremiumCard({ chapter, busy, selected, onOpen }) {
 }
 
 export default function Cbse12BusinessStudiesPremium() {
+  if (isPremiumPdfPreparing('cbse-12-business-studies')) return <PreparingPremiumLibrary productId="cbse-12-business-studies" chapters={cbse12BusinessStudiesPremiumMaterials} />;
+  return <PublishedCbse12BusinessStudiesPremium />;
+}
+
+function PublishedCbse12BusinessStudiesPremium() {
   const { user, loading } = useAuth();
   const [params] = useSearchParams();
   const requested = params.get('chapter') || '';

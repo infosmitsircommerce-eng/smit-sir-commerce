@@ -11,7 +11,7 @@ export const PREMIUM_MEGA_INCLUDED_PRODUCT_IDS = [
 
 export const PREMIUM_MEGA_PACK = {
   id: PREMIUM_MEGA_PACK_ID,
-  name: 'Complete Commerce — All Current Premium Resources',
+  name: 'Complete Commerce — Published Premium Resources',
   shortName: 'Complete Commerce',
   price: 999,
   board: 'CBSE + GSEB',
@@ -20,26 +20,29 @@ export const PREMIUM_MEGA_PACK = {
   accessPath: '/premium',
   previewPath: '/premium',
   badge: 'BEST VALUE',
-  focus: 'One purchase for the complete Premium study ecosystem published on Smit Sir Commerce.',
+  focus: 'Access to the listed published Premium Economics guides, extra notes and advanced practice. SPCC packs are sold separately; unpublished Accountancy and Business Studies PDFs are not currently deliverable.',
 };
 
 export const PREMIUM_MEGA_SECTIONS = [
   {
     title: 'GSEB Std. 11 Accountancy — Part 1',
-    meta: '720-page master book + 10 detailed chapter PDFs',
-    detail: 'Accounting formats, tables, worked numericals, chapter practice, MCQs and revision.',
+    status: 'preparing',
+    meta: 'In preparation · protected PDFs unavailable',
+    detail: 'Use the published free concept notes while the numerical library is prepared.',
     href: '/premium/accountancy',
   },
   {
     title: 'CBSE Class 12 Accountancy — Parts I & II',
-    meta: '10 Premium master chapters · 521 pages',
-    detail: 'Partnership accounts, shares, debentures, financial statements, worked numericals, MCQs, cases and exam practice.',
+    status: 'preparing',
+    meta: 'In preparation · protected PDFs unavailable',
+    detail: 'The free Financial Ratios web guide is available; its PDF is temporarily unavailable. The protected library is not currently deliverable.',
     href: '/premium/cbse-12-accountancy',
   },
   {
     title: 'CBSE Class 12 Business Studies — Premium Master',
-    meta: '12 detailed Premium master chapters',
-    detail: 'Theory, case studies, MCQs, model answers and exam-writing guidance across the complete Class 12 Business Studies library.',
+    status: 'preparing',
+    meta: 'In preparation · protected PDFs unavailable',
+    detail: 'Free chapter guides and practice remain available while the protected library is prepared.',
     href: '/premium/cbse-12-business-studies',
   },
   {

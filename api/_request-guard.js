@@ -23,7 +23,11 @@ export function isAllowedSiteOrigin(req) {
   const origin = String(req.headers?.origin || '').trim();
   if (!origin) return true;
   if (ALLOWED_ORIGINS.has(origin)) return true;
-  return /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin);
+  // Only this project's configured deployments are allowed, not every site
+  // hosted on vercel.app. Origin checks supplement authentication.
+  return [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL]
+    .filter(Boolean)
+    .some(host => origin === `https://${String(host).replace(/^https:\/\//, '').replace(/\/$/, '')}`);
 }
 
 export function enforceSiteOrigin(req, res) {

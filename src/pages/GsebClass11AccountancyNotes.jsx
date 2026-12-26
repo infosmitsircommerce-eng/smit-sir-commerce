@@ -198,7 +198,7 @@ export default function GsebClass11AccountancyNotes() {
               <p>Clear English-medium explanations for Gujarat Board students. Choose the topic below. Rebuilt notebooks and earlier concept-only editions are clearly labelled.</p>
               <div className="g11-hero-actions">
                 <a href="#free-chapters" className="g11-btn g11-btn-primary"><BookOpen aria-hidden="true" /> Open free chapters</a>
-                <a href="/gseb-class-11-accountancy-premium.html" className="g11-btn g11-btn-light" onClick={() => void trackEvent('gseb_11_accountancy_premium_preview', { placement: 'hero' })}><LockKeyhole aria-hidden="true" /> See Premium Part 1</a>
+                <a href="/premium/accountancy" className="g11-btn g11-btn-light" onClick={() => void trackEvent('gseb_11_accountancy_premium_preview', { placement: 'hero' })}><LockKeyhole aria-hidden="true" /> See Premium Part 1</a>
               </div>
               <div className="g11-proof-row" aria-label="Collection highlights">
                 <span><Check aria-hidden="true" /> {gsebFreeAccountancyMaterials.length} PDFs available</span>
@@ -308,7 +308,7 @@ export default function GsebClass11AccountancyNotes() {
                 <div><strong>720-page book</strong><span>Tables · numericals · practice</span></div>
               </div>
               <p className="g11-honesty-note"><LockKeyhole aria-hidden="true" /> The chapter catalogue is visible to everyone, but the actual Premium document is served only after the signed-in account passes the access check.</p>
-              <a href="/gseb-class-11-accountancy-premium.html" className="g11-btn g11-btn-primary" onClick={() => void trackEvent('gseb_11_accountancy_premium_preview', { placement: 'premium_section' })}>See exactly what Premium includes <ArrowRight aria-hidden="true" /></a>
+              <a href="/premium/accountancy" className="g11-btn g11-btn-primary" onClick={() => void trackEvent('gseb_11_accountancy_premium_preview', { placement: 'premium_section' })}>See exactly what Premium includes <ArrowRight aria-hidden="true" /></a>
             </div>
             <aside className="g11-qr-card">
               <img src="/gseb-class-11-accountancy-notes-qr.svg" width="180" height="180" alt="QR code for the free GSEB Class 11 Accountancy notes collection" loading="lazy" />

@@ -276,13 +276,6 @@
     </script>
 
     <link rel="dns-prefetch" href="https://abpruwygnsmeqisaehip.supabase.co" />
-    <!-- Only preload the teacher photo on the homepage. Avoid stealing bandwidth on every mobile route. -->
-    <link id="mobile-home-photo" rel="preload" as="image" href="/src/assets/teacher-photo-opt.jpg" media="not all" fetchpriority="high" />
-    <script>
-      if (window.location.pathname === '/') {
-        document.getElementById('mobile-home-photo').media = '(max-width: 1023px)';
-      }
-    </script>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
 
@@ -307,7 +300,7 @@
   <body>
     <div id="root"></div>
     <section id="app-startup-mask" aria-label="Smit Sir Commerce quick access">
-      <h1>Free Commerce study material</h1>
+      <p><strong>Free Commerce study material</strong></p>
       <p>CBSE and GSEB Class 11 &amp; 12 notes, practice and study tools.</p>
       <p><a href="/study-material">Explore Free Notes</a> &middot; <a href="/quizzes">Practice</a> &middot; <a href="/premium">Premium</a></p>
       <p>Interactive features are loading. You can continue using the links above.</p>

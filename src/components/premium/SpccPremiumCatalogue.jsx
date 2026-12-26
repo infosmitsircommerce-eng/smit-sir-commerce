@@ -10,7 +10,7 @@ const packs = [
 ];
 const phone = localTuitionService.phone.replace(/\D/g, '');
 export function spccEnquiryUrl(selection) {
-  return 'https://wa.me/' + phone + '?text=' + encodeURIComponent('Hello Smit Sir! I would like to buy the GSEB SPCC Premium Notes — ' + selection + '. Please share the price, sample and payment/delivery details.');
+  return 'https://wa.me/' + phone + '?text=' + encodeURIComponent('Hello Smit Sir! I am interested in the GSEB SPCC Premium Notes — ' + selection + '. Please share the price, sample and payment/delivery details.');
 }
 export default function SpccPremiumCatalogue({ classLevel, placement = 'premium', pathname = '/premium' }) {
   const visible = classLevel ? packs.filter(pack => pack.classLevel === String(classLevel)) : packs;
@@ -20,13 +20,14 @@ export default function SpccPremiumCatalogue({ classLevel, placement = 'premium'
       <span className="inline-flex items-center gap-2 text-xs font-black tracking-wider" style={{ color: '#805a14' }}><LockKeyhole size={15} aria-hidden="true" /> PREMIUM PDF COLLECTION</span>
       <h2 className="text-2xl sm:text-3xl font-black mt-2" style={{ color: '#14213d' }}>GSEB SPCC — {bundleClass}</h2>
       <p className="mt-2 text-sm leading-6" style={{ color: 'var(--muted)' }}>Secretarial Practice &amp; Commercial Correspondence. Chapter-wise premium notebook notes in English and Gujarati, with detailed theory, model letters, exam-oriented questions and revision support.</p>
+      <p className="mt-3 text-sm font-semibold leading-6" style={{ color: '#805a14' }}>Separate purchase through WhatsApp. These packs are not included in ₹999 Complete Commerce. Confirm the price, sample and delivery before paying.</p>
       <div className="grid sm:grid-cols-2 gap-4 mt-5">
         {visible.map(pack => {
           const selection = 'Class ' + pack.classLevel + ', ' + pack.medium;
           return <article key={selection} className="rounded-2xl p-4 flex flex-col gap-3" style={{ background: '#fff', border: '1px solid #e5ddcf' }}>
             <div className="flex items-center gap-3"><FileText size={24} aria-hidden="true" style={{ color: '#8b6418' }} /><div><h3 className="font-black text-lg" style={{ color: '#14213d' }}>Class {pack.classLevel} — {pack.medium}</h3><p className="text-sm" style={{ color: '#665e52' }}>{pack.chapters} chapters · {pack.pages} pages</p></div></div>
             {pack.bonus && <p className="text-sm" style={{ color: '#665e52' }}>{pack.bonus}</p>}
-            <a href={spccEnquiryUrl(selection)} target="_blank" rel="noopener noreferrer" data-ssc-contact-tracked="true" onClick={() => trackWhatsAppEnquiry('spcc-' + placement + '-' + pack.classLevel + '-' + pack.medium, pathname)} className="inline-flex justify-center items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white mt-auto" style={{ background: '#087C49' }} aria-label={'Buy ' + selection + ' SPCC premium notes: contact Smit Sir on WhatsApp (opens in a new tab)'}><MessageCircle size={18} aria-hidden="true" /> Buy · Contact Smit Sir</a>
+            <a href={spccEnquiryUrl(selection)} target="_blank" rel="noopener noreferrer" data-ssc-contact-tracked="true" onClick={() => trackWhatsAppEnquiry('spcc-' + placement + '-' + pack.classLevel + '-' + pack.medium, pathname)} className="inline-flex justify-center items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white mt-auto" style={{ background: '#087C49' }} aria-label={'Request price and sample for ' + selection + ' SPCC premium notes on WhatsApp (opens in a new tab)'}><MessageCircle size={18} aria-hidden="true" /> Request price &amp; sample</a>
           </article>;
         })}
       </div>
