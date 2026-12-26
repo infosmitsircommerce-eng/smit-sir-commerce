@@ -91,7 +91,7 @@ const CATALOG = [
             items: [
               {
                 title: 'Financial Ratios — Analysis',
-                meta: '105-page full Premium-quality sample · free to read now',
+                meta: '105-page free sample · temporarily unavailable',
               },
               ...cbse12AccountancyPremiumMaterials.slice(0, 4).map((item) => ({
                 title: item.title,
@@ -393,7 +393,7 @@ export default function Premium() {
     <main className="min-h-screen" style={{ background: 'linear-gradient(180deg,#fffaf0 0%,#f7f9fc 46%,#fff 100%)' }}>
       <SEO
         title="Premium Commerce Notes, PDFs & Quizzes — Smit Sir Commerce"
-        description="Read a full Premium-quality Accountancy chapter free, compare focused ₹199 packs and ₹999 Complete Commerce, then use secure verified checkout."
+        description="Compare focused ₹199 packs and ₹999 Complete Commerce. CBSE Class 12 Business Studies and Accountancy Master PDFs, and GSEB Class 11 Accountancy, are temporarily unavailable."
         path={PATH}
       />
 
@@ -413,7 +413,7 @@ export default function Premium() {
             See the quality first.<br /><span style={{ color: '#b8872f' }}>Pay only when the deeper library is useful.</span>
           </h1>
           <p className="text-base sm:text-lg leading-8 mt-5" style={{ color: 'var(--muted)' }}>
-            Start with the complete Financial Ratios Premium Master sample below. Focused ₹199 packs unlock one clearly defined published pack; ₹999 Complete Commerce unlocks the current Premium ecosystem tied to your student account.
+            Focused ₹199 packs cover clearly defined published resources; ₹999 Complete Commerce is account-based access. The CBSE Class 12 Business Studies and Accountancy Master PDFs and GSEB Class 11 Accountancy book are temporarily unavailable while files are restored. The Financial Ratios free sample is also temporarily unavailable. Check the catalogue before paying.
           </p>
         </div>
 
@@ -474,7 +474,7 @@ export default function Premium() {
             <span className="text-xs font-black tracking-[.13em]" style={{ color: '#8b6418' }}>THE CATALOGUE</span>
             <h2 className="text-3xl sm:text-4xl font-black mt-2">See what is live, what is free, and what is being upgraded.</h2>
             <p className="mt-3 max-w-3xl" style={{ color: 'var(--muted)' }}>
-              We no longer treat a chapter name as proof that a protected PDF is ready. Each library page shows its current availability, while the Financial Ratios sample demonstrates the new Premium Master standard.
+              We no longer treat a chapter name as proof that a protected PDF is ready. Each library page shows its current availability. The Financial Ratios sample is temporarily unavailable; free online ratio explanations remain available.
             </p>
           </div>
           <div className="inline-flex items-center gap-2 text-sm font-bold"><LockKeyhole className="w-4 h-4" style={{ color: 'var(--gold)' }} /> Verified access only</div>
@@ -538,7 +538,7 @@ export default function Premium() {
         <div className="rounded-[1.75rem] p-6 sm:p-8" style={{ background: '#fff', border: '1px solid #e7e0d4' }}>
           <div className="grid md:grid-cols-4 gap-6">
             {[
-              ['01', 'Preview first', 'Open the full Financial Ratios Premium sample or another free preview before paying.'],
+              ['01', 'Preview first', 'Read available free notes and check that the intended resource is ready before paying.'],
               ['02', 'Choose access', 'Pick a focused ₹199 pack or Complete Commerce depending on what is actually published.'],
               ['03', 'Secure checkout', 'Sign in and use Cashfree so the order is tied to the correct student account.'],
               ['04', 'Verified unlock', 'Access is granted only after server-side payment verification.'],

@@ -11,7 +11,7 @@ const BASE = 'https://www.smitsircommerce.in';
 const PATH = '/premium/cbse-12-business-studies';
 const TITLE = 'CBSE Class 12 Business Studies Premium Master Notes';
 const FULL_TITLE = `${TITLE} | Smit Sir Commerce`;
-const DESCRIPTION = `Browse all ${CBSE_12_BST_PREMIUM_CHAPTERS} detailed Smit Sir Commerce CBSE Class 12 Business Studies Premium Master chapters — ${CBSE_12_BST_TOTAL_PAGES} pages with theory, case studies, MCQs, model answers and exam-writing guidance.`;
+const DESCRIPTION = `Browse the ${CBSE_12_BST_PREMIUM_CHAPTERS}-chapter Business Studies Master catalogue. Protected PDFs are temporarily unavailable; free quick notes and practice remain available.`;
 const source = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
 const distRoot = new URL('../dist/', import.meta.url);
 
@@ -29,7 +29,7 @@ const chapterItems = cbse12BusinessStudiesPremiumMaterials
     const preview = chapter.freeQuickNotes
       ? ` <a href="${esc(chapter.freeQuickNotes)}">Open the free ${chapter.freeQuickPages}-page quick-note preview</a>.`
       : '';
-    return `<li><strong>Chapter ${chapter.chapterNumber}: ${esc(chapter.title)}</strong> — ${chapter.pages} Premium pages.${preview}</li>`;
+    return `<li><strong>Chapter ${chapter.chapterNumber}: ${esc(chapter.title)}</strong> — ${chapter.pages} catalogued pages. <strong>Master PDF temporarily unavailable.</strong>${preview}</li>`;
   })
   .join('');
 
@@ -68,7 +68,8 @@ const structuredData = {
           '@type': 'LearningResource',
           name: `Chapter ${chapter.chapterNumber}: ${chapter.title}`,
           educationalLevel: 'CBSE Class 12',
-          learningResourceType: 'Premium study notes',
+          learningResourceType: 'Premium study notes catalogue entry',
+          description: 'Protected Master PDF temporarily unavailable while the file is restored.',
           isAccessibleForFree: false,
           url: `${BASE}${PATH}?chapter=${encodeURIComponent(chapter.resourceKey)}`,
         },
@@ -98,7 +99,7 @@ const tags = [
   `<script type="application/ld+json">${JSON.stringify(structuredData).replaceAll('<', '\\u003c')}</script>`,
 ].join('\n');
 
-const body = `<main class="page-container section-padding" data-prerendered="bst-premium-library"><article><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/premium">Premium</a> / CBSE Class 12 Business Studies</nav><p><strong>CBSE · Class 12 · Business Studies · Premium Master</strong></p><h1>CBSE Class 12 Business Studies Premium Master Notes</h1><p>This Premium library contains ${CBSE_12_BST_PREMIUM_CHAPTERS} detailed Business Studies chapters across ${CBSE_12_BST_TOTAL_PAGES} pages. The library combines theory, case-study decoding, MCQs, model answers and board-exam writing guidance.</p><h2>Chapter-wise Premium Master library</h2><ol>${chapterItems}</ol><h2>How access works</h2><p>You can inspect the chapter titles, page counts and available free previews before buying. Detailed Premium PDFs open only after a signed-in student account has eligible Complete Commerce access. Public free notes and practice remain available without Premium.</p><p>${CBSE_12_BST_FREE_PREVIEWS} chapter quick-note preview${CBSE_12_BST_FREE_PREVIEWS === 1 ? ' is' : 's are'} currently linked from this library.</p><h2>Continue studying Business Studies</h2><ul><li><a href="/cbse/class-12/business-studies-notes">Free Class 12 Business Studies notes</a></li><li><a href="/cbse/class-12/business-studies-case-study-questions">Business Studies case-study questions</a></li><li><a href="/cbse/class-12/business-studies-mcq">Business Studies MCQs</a></li><li><a href="/premium">Compare Complete Commerce Premium</a></li><li><a href="/study-material">Browse all study material</a></li></ul></article></main>`;
+const body = `<main class="page-container section-padding" data-prerendered="bst-premium-library"><article><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/premium">Premium</a> / CBSE Class 12 Business Studies</nav><p><strong>CBSE · Class 12 · Business Studies · Premium Master</strong></p><h1>CBSE Class 12 Business Studies Premium Master Notes</h1><p>The catalogue maps ${CBSE_12_BST_PREMIUM_CHAPTERS} Business Studies chapters and ${CBSE_12_BST_TOTAL_PAGES} pages. The protected Master PDFs are temporarily unavailable, including for Premium accounts, while the files are restored.</p><h2>Chapter-wise Premium Master library</h2><ol>${chapterItems}</ol><h2>How access works</h2><p>You can inspect the chapter titles, page counts and available free previews before buying. The catalogue is visible; the detailed Premium PDFs cannot currently open even with eligible access. Public free notes and practice remain available without Premium.</p><p>${CBSE_12_BST_FREE_PREVIEWS} chapter quick-note preview${CBSE_12_BST_FREE_PREVIEWS === 1 ? ' is' : 's are'} currently linked from this library.</p><h2>Continue studying Business Studies</h2><ul><li><a href="/cbse/class-12/business-studies-notes">Free Class 12 Business Studies notes</a></li><li><a href="/cbse/class-12/business-studies-case-study-questions">Business Studies case-study questions</a></li><li><a href="/cbse/class-12/business-studies-mcq">Business Studies MCQs</a></li><li><a href="/premium">Compare Complete Commerce Premium</a></li><li><a href="/study-material">Browse all study material</a></li></ul></article></main>`;
 
 const html = source
   .replace(/<title>.*?<\/title>/is, `<title>${esc(FULL_TITLE)}</title>`)

@@ -26,19 +26,19 @@ export const PREMIUM_MEGA_PACK = {
 export const PREMIUM_MEGA_SECTIONS = [
   {
     title: 'GSEB Std. 11 Accountancy — Part 1',
-    meta: '720-page master book + 10 detailed chapter PDFs',
+    meta: '720-page book catalogue · temporarily unavailable while files are restored',
     detail: 'Accounting formats, tables, worked numericals, chapter practice, MCQs and revision.',
     href: '/premium/accountancy',
   },
   {
     title: 'CBSE Class 12 Accountancy — Parts I & II',
-    meta: '10 Premium master chapters · 521 pages',
+    meta: '10 chapter catalogue · 521 planned pages; protected PDFs temporarily unavailable',
     detail: 'Partnership accounts, shares, debentures, financial statements, worked numericals, MCQs, cases and exam practice.',
     href: '/premium/cbse-12-accountancy',
   },
   {
     title: 'CBSE Class 12 Business Studies — Premium Master',
-    meta: '12 detailed Premium master chapters',
+    meta: '12 chapter catalogue · protected Master PDFs temporarily unavailable',
     detail: 'Theory, case studies, MCQs, model answers and exam-writing guidance across the complete Class 12 Business Studies library.',
     href: '/premium/cbse-12-business-studies',
   },

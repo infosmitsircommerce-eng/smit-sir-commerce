@@ -6,7 +6,6 @@ import {
   BookOpenCheck,
   Calculator,
   CheckCircle2,
-  Eye,
   FileText,
   Lightbulb,
   ShieldCheck,
@@ -15,7 +14,6 @@ import {
 import SEO from '../components/ui/SEO';
 import {
   ACCOUNTANCY_PREMIUM_SAMPLE_COVER,
-  ACCOUNTANCY_PREMIUM_SAMPLE_PDF,
 } from '../components/premium/AccountancyPremiumPreview';
 import { trackEvent } from '../lib/analytics';
 
@@ -57,7 +55,7 @@ const formulas = [
 const faqs = [
   [
     'Is this Financial Ratios PDF free?',
-    'Yes. The complete Financial Ratios Premium Master sample can be opened free. It is published as the quality benchmark for the newer Premium Master format.',
+    'The sample is free but the PDF is temporarily unavailable. The online ratio explanations and linked calculators remain available.',
   ],
   [
     'Does the chapter include numericals?',
@@ -94,11 +92,11 @@ export default function FinancialRatiosNotes() {
         '@id': `${BASE}${PATH}#learning-resource`,
         name: 'CBSE Class 12 Accountancy Financial Ratios Notes',
         description:
-          'Free Financial Ratios Premium Master notes for CBSE Class 12 Accountancy with formula logic, worked numericals, reverse problems, interpretation and visual explanations.',
+          'Free online Financial Ratios explanations and calculators for CBSE Class 12 Accountancy; the full PDF sample is temporarily unavailable.',
         url: BASE + PATH,
-        contentUrl: ACCOUNTANCY_PREMIUM_SAMPLE_PDF,
+        // Do not advertise a file URL until a replacement is verified.
         educationalLevel: 'CBSE Class 12',
-        learningResourceType: 'Study notes PDF',
+        learningResourceType: 'Online study notes',
         isAccessibleForFree: true,
         inLanguage: 'en-IN',
         provider: { '@type': 'Organization', name: 'Smit Sir Commerce', url: BASE },
@@ -122,18 +120,11 @@ export default function FinancialRatiosNotes() {
     ],
   };
 
-  const openPdf = (placement) => {
-    void trackEvent('financial_ratios_pdf_open', {
-      placement,
-      resource: 'financial_ratios_premium_master',
-    });
-  };
-
   return (
     <main style={{ background: 'linear-gradient(180deg,#fbfaf5 0%,#f5faf7 46%,#fff 100%)' }}>
       <SEO
-        title="CBSE Class 12 Financial Ratios Notes PDF — Free Premium Master"
-        description="Free CBSE Class 12 Accountancy Financial Ratios notes PDF with Current Ratio, Quick Ratio, solvency, turnover and profitability formulas, worked numericals, reverse problems and interpretation."
+        title="CBSE Class 12 Financial Ratios Notes & Formulas"
+        description="Free online Class 12 Accountancy Financial Ratios explanations, examples and calculators. The full PDF sample is temporarily unavailable."
         path={PATH}
         keywords="CBSE Class 12 financial ratios notes, financial ratios Accountancy PDF, current ratio formula class 12, quick ratio formula class 12, inventory turnover ratio class 12, proprietary ratio formula, working capital turnover ratio"
         structuredData={structuredData}
@@ -150,7 +141,7 @@ export default function FinancialRatiosNotes() {
               className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-black tracking-[.12em]"
               style={{ background: '#e8f6f1', color: '#0f766e', border: '1px solid #c8e7dc' }}
             >
-              <Sparkles className="w-4 h-4" /> FREE PREMIUM MASTER SAMPLE
+              <Sparkles className="w-4 h-4" /> FREE ONLINE RATIO NOTES
             </span>
 
             <h1
@@ -166,15 +157,7 @@ export default function FinancialRatiosNotes() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 mt-7">
-              <a
-                href={ACCOUNTANCY_PREMIUM_SAMPLE_PDF}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => openPdf('hero')}
-                className="btn-primary inline-flex min-h-12 items-center justify-center gap-2"
-              >
-                <Eye className="w-4 h-4" /> Open Full Free PDF
-              </a>
+              <p role="status" className="text-sm font-semibold">Full PDF temporarily unavailable.</p>
               <Link to="/premium/cbse-12-accountancy" className="btn-secondary inline-flex min-h-12 items-center justify-center gap-2">
                 <BookOpenCheck className="w-4 h-4" /> Accountancy Premium Library
               </Link>
@@ -182,10 +165,10 @@ export default function FinancialRatiosNotes() {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-7">
               {[
-                ['105', 'pages'],
+                ['105', 'sample pages (unavailable)'],
                 ['4', 'ratio families'],
                 ['Visual', 'formula logic'],
-                ['Free', 'full sample'],
+                ['Free', 'online notes'],
               ].map(([value, label]) => (
                 <div key={label} className="rounded-2xl p-4" style={{ background: '#fff', border: '1px solid #e4e6df' }}>
                   <div className="text-xl sm:text-2xl font-black" style={{ color: '#172033' }}>{value}</div>
@@ -197,13 +180,7 @@ export default function FinancialRatiosNotes() {
 
           <div className="relative flex justify-center">
             <div className="absolute inset-10 rounded-full blur-3xl" style={{ background: 'rgba(15,118,110,.10)' }} />
-            <a
-              href={ACCOUNTANCY_PREMIUM_SAMPLE_PDF}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => openPdf('cover')}
-              className="relative group"
-            >
+            <div className="relative group">
               <img
                 src={ACCOUNTANCY_PREMIUM_SAMPLE_COVER}
                 alt="Financial Ratios Analysis Premium Master Notes cover"
@@ -214,7 +191,7 @@ export default function FinancialRatiosNotes() {
                 className="w-[240px] sm:w-[290px] lg:w-[320px] rounded-xl border bg-white shadow-[0_26px_65px_rgba(23,75,66,.20)] transition-transform duration-300 group-hover:-translate-y-1"
                 style={{ borderColor: '#d8ded8' }}
               />
-            </a>
+            </div>
           </div>
         </div>
       </section>
@@ -304,7 +281,7 @@ export default function FinancialRatiosNotes() {
             </div>
           </div>
           <p className="text-sm leading-6 mt-5" style={{ color: 'var(--muted)' }}>
-            The full PDF shows the working step by step and uses the same visual treatment for formula logic, interpretation, exam tips and higher-level problems.
+            The planned full PDF includes step-by-step working. For now, use the examples and calculators available on this website.
           </p>
         </div>
       </section>
@@ -358,21 +335,13 @@ export default function FinancialRatiosNotes() {
         <div className="rounded-3xl p-7 sm:p-9 text-center" style={{ background: '#13213d', color: '#fff' }}>
           <FileText className="w-8 h-8 mx-auto" style={{ color: '#f1d28a' }} />
           <h2 className="text-3xl sm:text-4xl mt-4" style={{ fontFamily: 'var(--font-serif)' }}>
-            Read the entire chapter before deciding whether Premium is useful.
+            Continue learning Financial Ratios for free.
           </h2>
           <p className="mt-3 max-w-2xl mx-auto leading-7" style={{ color: '#d7deea' }}>
-            No teaser pages. The Financial Ratios Premium Master sample is available in full so you can judge the explanation and design yourself.
+            The complete Financial Ratios PDF is temporarily unavailable. The online ratio explanations and calculator tools remain free.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-3 mt-6">
-            <a
-              href={ACCOUNTANCY_PREMIUM_SAMPLE_PDF}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => openPdf('bottom_cta')}
-              className="btn-primary inline-flex items-center justify-center gap-2"
-            >
-              Open Full Free PDF <ArrowRight className="w-4 h-4" />
-            </a>
+            <Link to="/tools/topics/accounting-ratios" className="btn-primary inline-flex items-center justify-center gap-2">Use free ratio calculators <ArrowRight className="w-4 h-4" /></Link>
             <Link to="/premium" className="btn-secondary">Compare Premium access</Link>
           </div>
         </div>
