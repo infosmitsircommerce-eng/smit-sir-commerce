@@ -1,3 +1,4 @@
+import { retiredNotebookPdfs, retiredNotebookPaths } from '../../src/data/retiredNotebookPdfs.js';
 import { readFile, access } from 'node:fs/promises';
 import { freeNotesLibrary, libraryGroups, libraryPdfUrl } from '../../src/data/notesLibrary.js';
 import { ccspMaterials } from '../../src/data/ccspMaterials.js';
@@ -72,7 +73,8 @@ for (const [path, snippet] of Object.entries(prioritySearchSnippets)) {
 }
 for (const board of ['CBSE','GSEB']) {
   for (const classLevel of [11,12]) {
-    expect(libraryGroups(board,classLevel).length > 0, 'Notes library must show published subject groups for ' + board + ' ' + classLevel);
+    const retiredClass = board === 'CBSE' && classLevel === 12 && retiredNotebookPdfs.filter(item => item.classLevel === 12).length === 28;
+    expect(libraryGroups(board,classLevel).length > 0 || retiredClass, 'Notes library must show published subject groups for ' + board + ' ' + classLevel);
   }
 }
 expect(libraryGroups('CBSE',11).find(group => group.name === 'Microeconomics')?.items.length === 13, 'All 13 CBSE Class 11 Microeconomics chapters must remain visible.');
@@ -98,6 +100,17 @@ for (const material of ccspMaterials) {
     }
   }
 }
+const redirects = JSON.parse(vercel).redirects;
+for (const item of retiredNotebookPdfs) {
+  expect(!freeNotesLibrary.some(note=>note.pdf===item.pdf), 'Retired PDF leaked into school library: '+item.pdf);
+  expect(!studyAccessItems.some(note=>note.pdf===item.pdf), 'Retired PDF leaked into study finder: '+item.pdf);
+  expect(redirects.some(r=>r.source===item.pdf && r.destination==='/notebook-updates' && r.permanent===false), 'Retired PDF needs a temporary notice redirect: '+item.pdf);
+  try {
+    const bytes=await readFile(join(ROOT,item.archive));
+    expect(createHash('sha256').update(bytes).digest('hex')===item.sha256,'Original backup bytes changed: '+item.pdf);
+  } catch { expect(false,'Original backup missing: '+item.pdf); }
+}
+
 for (const item of freeNotesLibrary) {
   expect(!item.pdf.startsWith('/premium'), 'Premium file must not appear in free notes library: ' + item.id);
   if (item.pdf.startsWith('/')) {

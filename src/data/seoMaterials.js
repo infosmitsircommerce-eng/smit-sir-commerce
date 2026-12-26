@@ -1,3 +1,4 @@
+import { isRetiredNotebookPdf, notebookUpdateNotice } from './retiredNotebookPdfs.js';
 const SITE_URL = 'https://www.smitsircommerce.in';
 
 export const seoHubs = [
@@ -103,6 +104,7 @@ function makeMaterial({
     pages,
     is_free: true,
     file_url: fileUrl,
+    available: !isRetiredNotebookPdf(fileUrl),
     seo_path: seoPath,
     hub_path: hub.path,
     hubId,
@@ -1656,7 +1658,7 @@ export function getMaterialFaqs(material) {
   return [
     {
       question: `Are these ${material.chapter} notes free?`,
-      answer: `Yes. The complete CBSE Class ${material.class_level} chapter PDF can be viewed online or downloaded without payment or registration.`,
+      answer: material.available === false ? notebookUpdateNotice : `Yes. The complete CBSE Class ${material.class_level} chapter PDF can be viewed online or downloaded without payment or registration.`,
     },
     {
       question: `What is covered in Chapter ${material.chapterNumber}?`,
@@ -1664,7 +1666,7 @@ export function getMaterialFaqs(material) {
     },
     {
       question: 'How should I use these notes for CBSE exam revision?',
-      answer: 'Start with the overview, revise each key topic, read the complete PDF and finish with the exam checklist, important questions and MCQs. Also practise NCERT questions and the latest official CBSE sample papers.',
+      answer: material.available === false ? 'Use the online chapter overview, exam checklist, important questions and MCQs while the notebook is being prepared.' : 'Start with the overview, revise each key topic, read the complete PDF and finish with the exam checklist, important questions and MCQs. Also practise NCERT questions and the latest official CBSE sample papers.',
     },
   ];
 }
@@ -1695,11 +1697,11 @@ export function getMaterialStructuredData(material) {
         },
         author: { '@id': `${SITE_URL}/about#smit-thaker` },
         provider: { '@id': `${SITE_URL}/#organization` },
-        associatedMedia: {
+        ...(material.available === false ? {} : { associatedMedia: {
           '@type': 'MediaObject',
           contentUrl: `${SITE_URL}${material.file_url}`,
           encodingFormat: 'application/pdf',
-        },
+        } }),
       },
       {
         '@type': 'BreadcrumbList',

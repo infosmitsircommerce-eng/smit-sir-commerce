@@ -282,7 +282,7 @@ export default function Cbse12BusinessStudiesPremium() {
               <p className="text-base sm:text-lg leading-8 mt-5 max-w-3xl" style={{ color: '#d9e0ef' }}>The old free notes stay available as fast revision. This is the new detailed Premium layer: deeper theory, case-study decoding, examiner keywords, MCQs, model answers, board-writing strategy and visual revision — chapter by chapter.</p>
               <div className="flex flex-wrap gap-3 mt-7">
                 <a href="#master-library" className="btn-primary inline-flex items-center gap-2">Explore all 12 chapters <ArrowRight className="w-4 h-4" /></a>
-                <a href="/materials/cbse/class-12/business-studies/chapter-01-nature-and-significance-of-management.pdf" target="_blank" rel="noopener noreferrer" className="btn-secondary">Try free quick notes</a>
+                <a href="/cbse/class-12/business-studies-notes" className="btn-secondary">Free chapter guides</a>
               </div>
             </div>
 

@@ -1,3 +1,4 @@
+import { isRetiredNotebookPdf } from './retiredNotebookPdfs.js';
 import { commerceWorkbooks } from './commerceWorkbooks.js';
 import { seoMaterials } from './seoMaterials.js';
 import { gsebMaterials, gsebPremiumEconomicsMaterials } from './gsebMaterials.js';
@@ -6,7 +7,7 @@ import { verifiedQuizPacks } from './quizCatalog.js';
 import { cbse12AccountancyPremiumMaterials } from './cbse12AccountancyPremium.js';
 import { cbse12BusinessStudiesPremiumMaterials } from './cbse12BusinessStudiesPremium.js';
 
-const publicNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials].filter(item => item.available !== false).map(item => {
+const publicNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials].filter(item => item.available !== false && !isRetiredNotebookPdf(item.file_url)).map(item => {
   const isCbse12BstQuick = (item.board || 'CBSE') === 'CBSE'
     && Number(item.class ?? item.class_level) === 12
     && item.subject === 'Business Studies';
@@ -29,7 +30,7 @@ const publicNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials].filter
 
 export const studyAccessItems = [
   ...publicNotes,
-  ...commerceWorkbooks.map(item => ({
+  ...commerceWorkbooks.filter(item => !isRetiredNotebookPdf(item.file)).map(item => ({
     id: `note:commerce-workbook-${item.key}`, kind: 'Notes', title: item.title,
     board: 'CBSE', classLevel: item.classLevel, subject: item.subject,
     path: `/pdf-viewer?file=${encodeURIComponent(item.file)}&title=${encodeURIComponent(item.title)}`,

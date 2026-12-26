@@ -136,6 +136,7 @@ export const POSTBUILD_STAGES = [
       "scripts/dedupe-structured-data.mjs",
       "scripts/normalize-clean-url-canonicals.mjs",
       "scripts/generate-gseb-notebook-discovery.mjs",
+      "scripts/retire-notebook-pdf-links.mjs",
       "scripts/tests/gseb-notebook-contracts.mjs",
       "scripts/tests/seo-aeo-contracts.mjs",
       "scripts/audit-adsense-content.mjs",
