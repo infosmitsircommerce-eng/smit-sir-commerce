@@ -123,9 +123,7 @@ function PremiumCard({ chapter, busy, selected, onOpen }) {
             <BookOpen className="w-4 h-4" /> Free quick notes · {chapter.freeQuickPages}p
           </a>
         ) : null}
-        <button type="button" onClick={() => onOpen(chapter)} disabled={Boolean(busy)} className="bst-premium-open w-full">
-          {busy === chapter.resourceKey ? <><Loader2 className="w-4 h-4 animate-spin" /> Checking access…</> : <><Sparkles className="w-4 h-4" /> Open Detailed Premium Master</>}
-        </button>
+        <p className="text-sm font-semibold" role="status">Master PDF temporarily unavailable.</p>
       </div>
     </motion.article>
   );
@@ -246,7 +244,7 @@ export default function Cbse12BusinessStudiesPremium() {
     <main className="bst-premium-page" style={{ background: 'linear-gradient(180deg,#fbf8f0 0%,#f7f8fb 42%,#fff 100%)' }}>
       <SEO
         title="CBSE Class 12 Business Studies Premium Master Notes"
-        description={`Browse all 12 detailed Smit Sir Commerce CBSE Class 12 Business Studies Premium Master chapters — ${CBSE_12_BST_TOTAL_PAGES} pages with theory, case studies, MCQs, model answers and exam-writing guidance.`}
+        description={`Browse the 12-chapter Business Studies Master catalogue. Protected PDFs are temporarily unavailable; free quick notes and practice remain accessible.`}
         path={PATH}
         structuredData={{
           '@context': 'https://schema.org',
@@ -279,7 +277,7 @@ export default function Cbse12BusinessStudiesPremium() {
             <div>
               <span className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-black tracking-wider" style={{ background: '#f4d486', color: '#172033' }}><Crown className="w-4 h-4" /> PREMIUM MASTER SERIES</span>
               <h1 className="text-4xl sm:text-6xl mt-5 leading-[1.02]" style={{ fontFamily: 'var(--font-serif)', letterSpacing: '-.045em' }}>Business Studies that feels like<br/><span style={{ color: '#f4d486' }}>Smit Sir is teaching beside you.</span></h1>
-              <p className="text-base sm:text-lg leading-8 mt-5 max-w-3xl" style={{ color: '#d9e0ef' }}>The old free notes stay available as fast revision. This is the new detailed Premium layer: deeper theory, case-study decoding, examiner keywords, MCQs, model answers, board-writing strategy and visual revision — chapter by chapter.</p>
+              <p className="text-base sm:text-lg leading-8 mt-5 max-w-3xl" style={{ color: '#d9e0ef' }}>The old free notes stay available as fast revision. The detailed Premium Master catalogue is being restored. Its protected PDFs are temporarily unavailable; please use the free quick notes and practice in the meantime.</p>
               <div className="flex flex-wrap gap-3 mt-7">
                 <a href="#master-library" className="btn-primary inline-flex items-center gap-2">Explore all 12 chapters <ArrowRight className="w-4 h-4" /></a>
                 <a href="/materials/cbse/class-12/business-studies/chapter-01-nature-and-significance-of-management.pdf" target="_blank" rel="noopener noreferrer" className="btn-secondary">Try free quick notes</a>
@@ -289,10 +287,10 @@ export default function Cbse12BusinessStudiesPremium() {
             <aside className="rounded-3xl p-6 sm:p-7" style={{ background: '#fffdf8', color: '#172033', border: '1px solid rgba(244,212,134,.45)', boxShadow: '0 25px 70px rgba(0,0,0,.24)' }}>
               <div className="flex items-center justify-between"><div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ background: '#17284b', color: '#f4d486' }}><Layers3 className="w-7 h-7" /></div><Sparkles className="w-7 h-7" style={{ color: '#b8872f' }} /></div>
               <span className="text-xs font-black tracking-[.15em] mt-5 block" style={{ color: '#8a6012' }}>DETAILED PREMIUM LIBRARY</span>
-              <div className="text-4xl font-black mt-2">{CBSE_12_BST_TOTAL_PAGES} pages</div>
-              <p className="text-sm mt-2 leading-6" style={{ color: '#626b78' }}>12 full Master chapters, plus {CBSE_12_BST_FREE_PREVIEWS} free quick-note examples for students who want to see the teaching approach first.</p>
+              <div className="text-4xl font-black mt-2">{CBSE_12_BST_TOTAL_PAGES} catalogued pages</div>
+              <p className="text-sm mt-2 leading-6" style={{ color: '#626b78' }}>12 Master chapter entries (PDFs temporarily unavailable), plus {CBSE_12_BST_FREE_PREVIEWS} free quick-note examples for students who want to see the teaching approach first.</p>
               <div className="grid grid-cols-3 gap-2 mt-5">
-                <div className="rounded-xl p-3 text-center" style={{ background: '#f7f3e9' }}><strong className="text-2xl">{CBSE_12_BST_PREMIUM_CHAPTERS}</strong><span className="block text-[10px] mt-1 font-bold">MASTER PDFs</span></div>
+                <div className="rounded-xl p-3 text-center" style={{ background: '#f7f3e9' }}><strong className="text-2xl">{CBSE_12_BST_PREMIUM_CHAPTERS}</strong><span className="block text-[10px] mt-1 font-bold">MASTER ENTRIES</span></div>
                 <div className="rounded-xl p-3 text-center" style={{ background: '#edf9f0' }}><strong className="text-2xl">{CBSE_12_BST_FREE_PREVIEWS}</strong><span className="block text-[10px] mt-1 font-bold">FREE EXAMPLES</span></div>
                 <div className="rounded-xl p-3 text-center" style={{ background: '#eef3ff' }}><strong className="text-2xl">12</strong><span className="block text-[10px] mt-1 font-bold">CHAPTERS</span></div>
               </div>
@@ -318,7 +316,7 @@ export default function Cbse12BusinessStudiesPremium() {
 
       <section id="master-library" className="page-container max-w-6xl pb-14">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
-          <div><span className="eyebrow">CBSE · CLASS 12 · BUSINESS STUDIES</span><h2 className="text-3xl sm:text-5xl mt-3" style={{ fontFamily: 'var(--font-serif)' }}>Every chapter. One organised Premium shelf.</h2><p className="mt-3 max-w-3xl leading-7" style={{ color: 'var(--muted)' }}>No hunting through duplicated pages. Pick the exact chapter, see its depth, try the free quick edition where available, and open the protected Master when your account has Premium access.</p></div>
+          <div><span className="eyebrow">CBSE · CLASS 12 · BUSINESS STUDIES</span><h2 className="text-3xl sm:text-5xl mt-3" style={{ fontFamily: 'var(--font-serif)' }}>Every chapter. One organised Premium shelf.</h2><p className="mt-3 max-w-3xl leading-7" style={{ color: 'var(--muted)' }}>No hunting through duplicated pages. Pick the exact chapter, see its depth, try the free quick edition where available, and use free quick notes while the protected Masters are restored.</p></div>
           <Link to="/study-material?board=CBSE&class=12&subject=Business%20Studies#chapter-finder" className="btn-secondary shrink-0">See Free + Premium together</Link>
         </div>
 
@@ -338,7 +336,7 @@ export default function Cbse12BusinessStudiesPremium() {
       <section className="page-container max-w-6xl pb-16">
         <div className="rounded-[2rem] p-6 sm:p-9" style={{ background: '#17284b', color: '#fff' }}>
           <div className="grid lg:grid-cols-[1fr_auto] gap-6 items-center">
-            <div><span className="text-xs font-black tracking-[.13em]" style={{ color: '#f4d486' }}>SMIT SIR COMMERCE PREMIUM</span><h2 className="text-3xl sm:text-4xl mt-3" style={{ fontFamily: 'var(--font-serif)' }}>Know exactly what you are paying for.</h2><p className="mt-3 leading-7 max-w-3xl" style={{ color: '#d9e0ef' }}>All 12 chapter names, page counts and learning coverage are visible before purchase. Premium access protects the detailed files while free quick notes remain available for students who need basic revision.</p></div>
+            <div><span className="text-xs font-black tracking-[.13em]" style={{ color: '#f4d486' }}>SMIT SIR COMMERCE PREMIUM</span><h2 className="text-3xl sm:text-4xl mt-3" style={{ fontFamily: 'var(--font-serif)' }}>Know exactly what you are paying for.</h2><p className="mt-3 leading-7 max-w-3xl" style={{ color: '#d9e0ef' }}>All 12 chapter names, page counts and learning coverage are visible before purchase. The detailed files are currently unavailable even for Premium accounts; free quick notes remain available for basic revision.</p></div>
             <Link to="/premium" className="btn-primary shrink-0">View Premium access</Link>
           </div>
         </div>
