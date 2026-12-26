@@ -1,3 +1,4 @@
+import SpccPremiumCatalogue from '../components/premium/SpccPremiumCatalogue';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
@@ -431,6 +432,7 @@ export default function Premium() {
         ) : null}
       </section>
 
+      <section className="page-container max-w-6xl"><SpccPremiumCatalogue /></section>
       <AccountancyPremiumPreview variant="showcase" />
 
       <section className="page-container max-w-6xl py-10">

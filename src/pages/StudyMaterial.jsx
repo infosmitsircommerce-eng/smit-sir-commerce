@@ -1,3 +1,4 @@
+import SpccPremiumCatalogue from '../components/premium/SpccPremiumCatalogue';
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BookOpen, Download, Eye, FileText, ArrowRight } from 'lucide-react';
@@ -102,6 +103,7 @@ export default function StudyMaterial() {
         </select></label>
       </section>
 
+      {board === 'GSEB' && <SpccPremiumCatalogue classLevel={classLevel} placement="study-material" pathname={PATH} />}
       <div className="nl-results" id="chapter-finder">
         <div><h2>{board} · Class {classLevel}{subject ? " · " + subject : ""}</h2><p aria-live="polite">{pdfCount} free PDFs available{unavailableCount > 0 && ` · ${unavailableCount} temporarily unavailable`}</p></div>
         <span>No login required</span>
