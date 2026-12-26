@@ -4,7 +4,6 @@ import {
   BadgeCheck,
   BookOpenCheck,
   Crown,
-  Eye,
   FileText,
   Sparkles,
 } from "lucide-react";
@@ -25,13 +24,6 @@ const benefits = [
 
 export default function AccountancyPremiumPreview({ variant = "compact" }) {
   const showcase = variant === "showcase";
-
-  const openSample = () => {
-    void trackEvent("premium_accountancy_sample_open", {
-      placement: showcase ? "premium_accountancy_page" : "homepage",
-      resource: "financial_ratios_analysis_105_page_sample",
-    });
-  };
 
   return (
     <section
@@ -69,16 +61,9 @@ export default function AccountancyPremiumPreview({ variant = "compact" }) {
               className="absolute left-3 top-3 z-10 rounded-full px-3 py-1 text-[10px] font-black tracking-[.12em]"
               style={{ background: "#0f766e", color: "#fff" }}
             >
-              FREE FULL SAMPLE
+              SAMPLE TEMPORARILY UNAVAILABLE
             </span>
-            <a
-              href={ACCOUNTANCY_PREMIUM_SAMPLE_PDF}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={openSample}
-              className="group block"
-              aria-label="Open the free Financial Ratios Premium PDF sample"
-            >
+            <div className="group block">
               <img
                 src={ACCOUNTANCY_PREMIUM_SAMPLE_COVER}
                 alt="Financial Ratios Analysis Premium Master Notes cover"
@@ -94,7 +79,7 @@ export default function AccountancyPremiumPreview({ variant = "compact" }) {
                 }
                 style={{ borderColor: "#d9dfdb" }}
               />
-            </a>
+            </div>
           </div>
 
           <div className={showcase ? "p-6 sm:p-9 lg:p-10" : "p-5 sm:p-6 lg:p-7"}>
@@ -109,7 +94,7 @@ export default function AccountancyPremiumPreview({ variant = "compact" }) {
                 className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] sm:text-[11px] font-black tracking-[.1em]"
                 style={{ background: "#fff1c9", color: "#8a6012" }}
               >
-                <Crown className="w-3.5 h-3.5" /> 105-PAGE FREE SAMPLE
+                <Crown className="w-3.5 h-3.5" /> 105-PAGE SAMPLE
               </span>
             </div>
 
@@ -129,7 +114,7 @@ export default function AccountancyPremiumPreview({ variant = "compact" }) {
               className={showcase ? "mt-4 text-base sm:text-lg leading-8 max-w-3xl" : "mt-2 text-sm sm:text-base leading-6 max-w-3xl"}
               style={{ color: "#596273" }}
             >
-              Read <strong style={{ color: "#172033" }}>Financial Ratios — Analysis</strong> completely free.
+              The free <strong style={{ color: "#172033" }}>Financial Ratios — Analysis</strong> PDF is temporarily unavailable.
               This full chapter is the quality benchmark for our Premium Master Notes: visual, detailed,
               exam-focused and built to make difficult Accountancy easier to understand.
             </p>
@@ -157,23 +142,15 @@ export default function AccountancyPremiumPreview({ variant = "compact" }) {
                   })
                 }
               >
-                <BookOpenCheck className="w-4 h-4" /> Read Free Premium Chapter
+                <BookOpenCheck className="w-4 h-4" /> Read free ratio explanations
               </Link>
-              <a
-                href={ACCOUNTANCY_PREMIUM_SAMPLE_PDF}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={openSample}
-                className="btn-secondary inline-flex min-h-12 items-center justify-center gap-2"
-              >
-                <Eye className="w-4 h-4" /> Open PDF
-              </a>
+              <p role="status" className="text-sm font-semibold">PDF temporarily unavailable.</p>
             </div>
 
             <div className="flex items-start gap-2 mt-4 text-xs leading-5" style={{ color: "#6d7582" }}>
               <FileText className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "#b8872f" }} />
               <span>
-                This chapter is free as the quality benchmark. The Accountancy Premium library is being upgraded
+                The sample will remain free once restored. The Accountancy Premium library is being upgraded
                 chapter by chapter to this same Master standard before protected PDFs are presented as ready.
               </span>
             </div>

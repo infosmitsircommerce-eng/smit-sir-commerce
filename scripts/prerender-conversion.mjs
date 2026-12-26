@@ -73,7 +73,6 @@ const packLinks = [
   ['/gseb-class-12-economics.html', 'GSEB Class 12 Economics Notes'],
   ['/cbse-practice', 'Chapter-wise Commerce Practice'],
   ['/tools', '41 Commerce Calculators'],
-  ['/downloads/class-12-economics-quick-revision-pack.pdf', 'Class 12 Economics Quick Revision PDF'],
 ];
 await renderPage({
   path: packPath,
@@ -104,7 +103,7 @@ await renderPage({
       },
     ],
   },
-  body: `<main class="page-container section-padding" data-prerendered="conversion"><article><p>Free · No sign-up required · Class 11 &amp; 12 Commerce</p><h1>Free Commerce Study Pack — CBSE + GSEB</h1><p>Use one page to reach currently published Commerce notes, chapter practice and calculators. Open the resource you need, study it with your prescribed textbook, and share the pack with a classmate if it is useful.</p><h2>What is inside</h2><ul>${packLinks.map(([href, name]) => `<li><a href="${href}">${esc(name)}</a></li>`).join('')}</ul><h2>Marks still not improving?</h2><p>Students in Mehsana can also request a free paper analysis and demo with Smit Sir for Economics, Business Studies, Entrepreneurship and Physical Education. Accountancy calculators on the website are learning resources.</p><p><a href="/book-demo">Request free paper analysis</a> · <a href="/marks-recovery">Use Marks Recovery</a></p></article></main>`,
+  body: `<main class="page-container section-padding" data-prerendered="conversion"><article><p>Free · No sign-up required · Class 11 &amp; 12 Commerce</p><h1>Free Commerce Study Pack — CBSE + GSEB</h1><p>Use one page to reach currently published Commerce notes, chapter practice and calculators. Open the resource you need, study it with your prescribed textbook, and share the pack with a classmate if it is useful.</p><h2>What is inside</h2><ul>${packLinks.map(([href, name]) => `<li><a href="${href}">${esc(name)}</a></li>`).join('')}</ul><p><strong>Economics Quick Revision PDF:</strong> has incomplete opening pages. Please use the chapter notes while the file is reviewed.</p><h2>Marks still not improving?</h2><p>Students in Mehsana can also request a free paper analysis and demo with Smit Sir for Economics, Business Studies, Entrepreneurship and Physical Education. Accountancy calculators on the website are learning resources.</p><p><a href="/book-demo">Request free paper analysis</a> · <a href="/marks-recovery">Use Marks Recovery</a></p></article></main>`,
 });
 
 console.log('Pre-rendered free Commerce paper analysis + free study pack conversion pages.');
