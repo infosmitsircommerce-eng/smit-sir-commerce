@@ -22,15 +22,7 @@ export default function MobileStudySetup({ profile, onSaved }) {
     }
   }, [profile]);
 
-  useEffect(() => {
-    if (preferences || !window.matchMedia('(max-width: 1023px)').matches) return;
-    if (window.localStorage.getItem(SEEN_KEY)) return;
-    const timer = window.setTimeout(() => {
-      setOpen(true);
-      void trackEvent('student_setup_view', { placement: 'mobile_home' });
-    }, 900);
-    return () => window.clearTimeout(timer);
-  }, [preferences]);
+  // Setup is optional and opens only after the student selects their study path.
 
   useEffect(() => {
     if (!open) return;

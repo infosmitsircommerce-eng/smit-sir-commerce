@@ -20,6 +20,7 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import teacherPhoto from "../../assets/teacher-photo-opt.jpg";
 import MobileStudySetup from "./MobileStudySetup";
+import FreeLibraryShowcase from "./FreeLibraryShowcase";
 import { readStudentPreferences, studyPath } from "../../lib/studentPreferences";
 import { trackEvent } from "../../lib/analytics";
 import LanguageSwitcher from "../ui/LanguageSwitcher";
@@ -158,6 +159,8 @@ export default function MobileLearningHome() {
           />
           <button type="submit" aria-label="Search chapters"><SlidersHorizontal aria-hidden="true" /></button>
         </form>
+
+        <FreeLibraryShowcase />
 
         <section aria-labelledby="instagram-reels-title" className="my-5 overflow-hidden rounded-2xl border border-[#dfd9c7] bg-[#fdf8e9] text-[#211e36]">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 sm:p-5">
