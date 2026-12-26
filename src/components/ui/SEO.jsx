@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { hubByPath, materialByPath } from "../../data/seoMaterials";
+import { getMaterialPresentation, hubByPath, materialByPath } from "../../data/seoMaterials";
 import { gsebMaterials } from "../../data/gsebMaterials";
 import { localTuitionService } from "../../data/localTuitionService";
 import { getPrioritySearchSnippet } from "../../data/prioritySearchSnippets";
@@ -17,6 +17,11 @@ const gsebMaterialByPath = Object.fromEntries(
 function getChapterSearchMeta(path) {
   const material = materialByPath[path];
   if (!material) return null;
+
+  const presentation = getMaterialPresentation(material);
+  if (!presentation.hasPdf) {
+    return { title: presentation.title, description: presentation.description };
+  }
 
   if (material.gscTitle || material.gscDescription) {
     return {
