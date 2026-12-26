@@ -29,6 +29,7 @@ const chapterNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials]
     cacheVersion: item.cacheVersion,
     isNew: ['class-11-microeconomics','class-11-business-studies'].includes(item.hubId),
     label: item.collectionLabel || '',
+    medium: /gujarati|ગુજરાતી/i.test([item.medium, item.language, item.collectionLabel, item.file_url, item.title].join(' ')) ? 'gujarati' : (item.board === 'CBSE' || !item.board || /english/i.test([item.medium, item.language, item.collectionLabel, item.provenance].join(' '))) ? 'english' : 'unspecified',
   }));
 const workbookNotes = commerceWorkbooks.map(item => ({
   id: 'note:commerce-workbook-' + item.key,
@@ -43,15 +44,16 @@ const workbookNotes = commerceWorkbooks.map(item => ({
   available: true,
   path: '/cbse-commerce-workbooks.html#' + item.key,
   label: 'Complete workbook',
+  medium: 'english',
 }));
 export const freeNotesLibrary = [...chapterNotes, ...workbookNotes].filter((item, index, all) =>
   !isRetiredNotebookPdf(item.pdf) && ['CBSE','GSEB'].includes(item.board) && [11,12].includes(item.classLevel) &&
   all.findIndex(other => other.board === item.board && other.classLevel === item.classLevel && other.pdf === item.pdf) === index
 );
-export function libraryGroups(board, classLevel) {
+export function libraryGroups(board, classLevel, medium = '') {
   const groups = new Map();
   for (const item of freeNotesLibrary) {
-    if (item.board !== board || item.classLevel !== Number(classLevel)) continue;
+    if (item.board !== board || item.classLevel !== Number(classLevel) || (medium && item.medium !== medium)) continue;
     if (!groups.has(item.group)) groups.set(item.group, []);
     groups.get(item.group).push(item);
   }

@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import { BookOpen, FileQuestion, Wrench } from 'lucide-react';
-import { freeNoteCount, premiumResourceCount, quizChapterCount, quizQuestionCount, toolCount, totalNoteCount } from '../../data/platformStats';
+import { quizChapterCount, quizQuestionCount, toolCount } from '../../data/platformStats';
+import { verifiedFreePdfStats } from '../../data/verifiedFreePdfStats.js';
 
 const stats = [
-  { value: totalNoteCount.toLocaleString('en-IN'), label: 'Notes & study guides', desc: `${freeNoteCount} free + ${premiumResourceCount} Premium`, to: '/study-material', icon: BookOpen },
+  { value: verifiedFreePdfStats ? verifiedFreePdfStats.school.toLocaleString('en-IN') : 'Free', label: 'School PDFs', desc: 'Verified free school notes and workbooks', to: '/study-material', icon: BookOpen },
   { value: quizQuestionCount.toLocaleString('en-IN'), label: 'Quiz questions', desc: `${quizChapterCount} verified chapter packs`, to: '/quizzes', icon: FileQuestion },
   { value: toolCount.toLocaleString('en-IN'), label: 'Commerce tools', desc: 'Calculators and study utilities', to: '/tools', icon: Wrench },
 ];

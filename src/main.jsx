@@ -6,7 +6,7 @@ import './styles/performance.css'
 import App from './App.jsx'
 import { installDownloadTracking } from './lib/conversionTracking';
 
-installDownloadTracking();
+try { installDownloadTracking(); } catch { /* Tracking cannot block learning. */ }
 
 const PWA_RETIRE_KEY = 'ssc-pwa-retired-2026-09-14-v1';
 
@@ -24,7 +24,8 @@ function clearInlineScrollLocks() {
 
 async function retireLegacyPwa() {
   if (typeof window === 'undefined') return false;
-  const alreadyRetired = window.localStorage?.getItem(PWA_RETIRE_KEY) === 'done';
+  let alreadyRetired = false;
+  try { alreadyRetired = window.localStorage?.getItem(PWA_RETIRE_KEY) === 'done'; } catch { /* Storage may be denied. */ }
   const hadController = Boolean(navigator.serviceWorker?.controller);
 
   if (alreadyRetired && !hadController) return false;
@@ -50,6 +51,10 @@ async function retireLegacyPwa() {
   }
 
   if (hadController && !alreadyRetired) {
+    try {
+      if (window.sessionStorage.getItem(PWA_RETIRE_KEY + ':reload') === 'done') return false;
+      window.sessionStorage.setItem(PWA_RETIRE_KEY + ':reload', 'done');
+    } catch { return false; }
     window.location.replace(window.location.href);
     return true;
   }
@@ -109,12 +114,6 @@ function scheduleLegacyPwaRetirement() {
 async function startApp() {
   clearInlineScrollLocks();
 
-  const legacyWorkerControlsPage = Boolean(navigator.serviceWorker?.controller);
-  if (legacyWorkerControlsPage) {
-    const reloadingAfterPwaRetirement = await retireLegacyPwa();
-    if (reloadingAfterPwaRetirement) return;
-  }
-
   const shouldMountInteractiveApp = await warmCurrentPublicRoute();
   if (!shouldMountInteractiveApp) return;
 
@@ -125,22 +124,10 @@ async function startApp() {
     </StrictMode>,
   );
 
-  window.requestAnimationFrame(() => {
-    window.requestAnimationFrame(() => {
-      document.getElementById('app-startup-mask')?.remove();
-      clearInlineScrollLocks();
-    });
-  });
-
-  window.setTimeout(() => {
-    document.getElementById('app-startup-mask')?.remove();
-    clearInlineScrollLocks();
-  }, 1200);
-
   // Intentionally do not load AOS or other scroll-triggered decoration.
   // Native scrolling and immediate content are more important than reveal effects.
-  if (!legacyWorkerControlsPage) scheduleLegacyPwaRetirement();
+  scheduleLegacyPwaRetirement();
 }
 
 window.addEventListener('pageshow', clearInlineScrollLocks);
-startApp();
+startApp().catch(error => console.error('Unable to start interactive features; static links remain available.', error));

@@ -53,7 +53,8 @@ export default class AppErrorBoundary extends Component {
       if (window.sessionStorage.getItem(STALE_ASSET_RECOVERY_KEY) === 'done') return;
       window.sessionStorage.setItem(STALE_ASSET_RECOVERY_KEY, 'done');
     } catch {
-      // If sessionStorage is blocked, continue with one best-effort recovery.
+      // Without a persistent one-shot guard, do not automatically reload.
+      return;
     }
 
     this.setState({ recovering: true });

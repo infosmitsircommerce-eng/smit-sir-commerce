@@ -31,22 +31,18 @@
         margin: 0;
       }
       #app-startup-mask {
-        position: fixed;
-        inset: 0;
-        z-index: 2147483647;
-        display: grid;
-        place-items: center;
-        background: #faf6ee;
-        pointer-events: none;
+        max-width: 56rem;
+        margin: 1.5rem auto;
+        padding: 1.25rem;
+        font: 16px/1.6 system-ui, sans-serif;
+        color: #193d36;
+        background: #fffaf0;
+        border: 1px solid #e5ddcf;
+        border-radius: 12px;
       }
-      #app-startup-mask::after {
-        content: "Smit Sir Commerce";
-        font:
-          700 14px/1.2 system-ui,
-          sans-serif;
-        letter-spacing: 0.04em;
-        color: #8a631c;
-      }
+      #app-startup-mask a { color: #193d36; font-weight: 700; }
+      #root:empty { min-height: 0; }
+      #root:not(:empty) + #app-startup-mask { display: none; }
     </style>
 
     <!-- Crawlable fallback SEO. React Helmet replaces these with route-specific tags. -->
@@ -301,7 +297,7 @@
       "
     />
     <noscript>
-      <style>#app-startup-mask { display: none; }</style>
+      
       <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
         rel="stylesheet"
@@ -309,16 +305,13 @@
     </noscript>
   </head>
   <body>
-    <div id="app-startup-mask" aria-hidden="true"></div>
-    <script>
-      (() => {
-        const revealPage = () => document.getElementById("app-startup-mask")?.remove();
-        window.setTimeout(revealPage, 2400);
-        window.addEventListener("error", revealPage, { once: true });
-        window.addEventListener("unhandledrejection", revealPage, { once: true });
-      })();
-    </script>
     <div id="root"></div>
+    <section id="app-startup-mask" aria-label="Smit Sir Commerce quick access">
+      <h1>Free Commerce study material</h1>
+      <p>CBSE and GSEB Class 11 &amp; 12 notes, practice and study tools.</p>
+      <p><a href="/study-material">Explore Free Notes</a> &middot; <a href="/quizzes">Practice</a> &middot; <a href="/premium">Premium</a></p>
+      <p>Interactive features are loading. You can continue using the links above.</p>
+    </section>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

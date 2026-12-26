@@ -22,7 +22,8 @@ export const PREBUILD_STAGES = [
       "scripts/sync-gset-pdfs.mjs",
       "scripts/generate-direct-pdf-seo.mjs",
       "scripts/strengthen-price-elasticity-pdf-discovery.mjs",
-      "scripts/generate-pdf-provenance.mjs"
+      "scripts/generate-pdf-provenance.mjs",
+      "scripts/audit-free-pdf-inventory.mjs"
     ]
   },
   {
@@ -142,7 +143,8 @@ export const POSTBUILD_STAGES = [
       "scripts/audit-adsense-content.mjs",
       "scripts/audit-seo-integrity.mjs",
       "scripts/tests/architecture-contracts.mjs",
-      "scripts/tests/critical-journeys.mjs"
+      "scripts/tests/critical-journeys.mjs",
+      "scripts/verify-free-pdf-deployment.mjs"
     ]
   }
 ];
