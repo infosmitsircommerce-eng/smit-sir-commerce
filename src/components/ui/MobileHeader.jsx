@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   BookOpen,
@@ -20,6 +20,7 @@ const groups = [
       { label: "Practice", path: "/quizzes" },
       { label: "Board Boosters", path: "/board-booster-packs" },
       { label: "Free Diagnostic", path: "/board-exam-diagnostic" },
+      { label: "NET / GSET Commerce", path: "/net-gset-commerce", fullPage: true },
     ],
   },
   {
@@ -28,6 +29,7 @@ const groups = [
     links: [
       { label: "Study Tools", path: "/tools" },
       { label: "Premium Library", path: "/premium" },
+      { label: "Tuition & free demo", path: "/commerce-coaching-mehsana" },
       { label: "Contact Smit Sir", path: "/contact" },
     ],
   },
@@ -35,6 +37,10 @@ const groups = [
 
 export default function MobileHeader() {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef(null);
+  const headerRef = useRef(null);
+  const navigationRef = useRef(null);
+  const backdropRef = useRef(null);
   const { pathname, search } = useLocation();
   const { user, initials, isAdmin } = useAuth();
   const light = isLightRoute(pathname);
@@ -53,6 +59,25 @@ export default function MobileHeader() {
     [],
   );
 
+  useEffect(() => {
+    if (!open) return undefined;
+    const dismissWithEscape = event => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    const dismissOnFocusOutside = event => {
+      if (!headerRef.current?.contains(event.target) && !navigationRef.current?.contains(event.target) && event.target !== backdropRef.current) setOpen(false);
+    };
+    document.addEventListener("keydown", dismissWithEscape);
+    document.addEventListener("focusin", dismissOnFocusOutside);
+    return () => {
+      document.removeEventListener("keydown", dismissWithEscape);
+      document.removeEventListener("focusin", dismissOnFocusOutside);
+    };
+  }, [open]);
+
   const surface = light ? "#F7F8FC" : "#101828";
   const text = light ? "var(--ink)" : "var(--ivory-on-ink)";
   const muted = light ? "var(--muted)" : "var(--muted-on-ink)";
@@ -60,6 +85,7 @@ export default function MobileHeader() {
   return (
     <>
       <header
+        ref={headerRef}
         className="mobile-site-header lg:hidden sticky top-0 z-[60] flex items-center justify-between px-4 h-16"
         style={{
           background: light ? "rgba(247,248,252,0.96)" : "rgba(16,24,40,0.96)",
@@ -110,9 +136,10 @@ export default function MobileHeader() {
           </Link>
           <button
             type="button"
-            onClick={() =>
-              window.dispatchEvent(new CustomEvent("ssc-open-resource-finder"))
-            }
+            onClick={() => {
+              setOpen(false);
+              window.dispatchEvent(new CustomEvent("ssc-open-resource-finder"));
+            }}
             className="w-10 h-10 rounded-xl flex items-center justify-center"
             style={{
               color: text,
@@ -140,6 +167,7 @@ export default function MobileHeader() {
             </Link>
           )}
           <button
+            ref={toggleRef}
             type="button"
             onClick={() => setOpen((value) => !value)}
             className="w-11 h-11 rounded-xl flex items-center justify-center"
@@ -161,12 +189,15 @@ export default function MobileHeader() {
       {open && (
         <>
           <button
+            ref={backdropRef}
             type="button"
+            tabIndex={-1}
             aria-label="Close navigation"
-            onClick={() => setOpen(false)}
+            onClick={() => { setOpen(false); toggleRef.current?.focus(); }}
             className="lg:hidden fixed inset-0 top-16 z-[54] bg-black/45"
           />
           <nav
+            ref={navigationRef}
             id="mobile-navigation"
             aria-label="Mobile navigation"
             className="lg:hidden fixed top-16 left-0 right-0 z-[55] max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
@@ -235,6 +266,8 @@ export default function MobileHeader() {
                           <Link
                             key={item.path}
                             to={item.path}
+                            reloadDocument={item.fullPage}
+                            aria-current={active ? "page" : undefined}
                             className="min-h-11 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 text-sm font-semibold"
                             style={{
                               color: active ? "var(--gold)" : text,

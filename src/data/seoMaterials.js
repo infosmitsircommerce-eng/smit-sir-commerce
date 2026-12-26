@@ -81,6 +81,8 @@ function makeMaterial({
   unit,
   questions,
   mcqs,
+  practiceNote,
+  sources,
 }) {
   const hub = hubById[hubId];
   const subjectKeyword = hub.subjectSlug === 'business-studies'
@@ -125,6 +127,8 @@ function makeMaterial({
     unit,
     questions,
     mcqs,
+    practiceNote,
+    sources,
   };
 }
 
@@ -845,11 +849,27 @@ export const seoMaterials = [
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 8,
     slug: 'concepts-of-cost', chapter: 'Concepts of Cost', pages: 37,
-    updated: '2026-12-24',
+    updated: '2026-12-26',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-08-concepts-of-cost.pdf',
-    summary: 'Concepts of Cost examines the expenses a producer incurs at different output levels. These notes connect fixed, variable, total, average and marginal costs and explain the shapes and relationships of short-run cost curves.',
+    summary: 'Short-run total cost is the sum of fixed and variable cost: TC = TFC + TVC. For positive output Q, average cost is AC = TC/Q = AFC + AVC. Marginal cost measures the extra cost per extra unit: MC = change in TC/change in Q. Use the free notes and solved questions below to calculate costs and explain how the cost curves are related.',
     keyTopics: ['Fixed, variable and total cost', 'Average fixed, average variable and average total cost', 'Marginal cost', 'Cost schedules and curves', 'Relationship between marginal and average cost'],
-    examFocus: ['Practise deriving every cost from a given table.', 'Remember that TFC remains constant while AFC continuously falls.', 'Use MC to explain changes in AVC and AC.'],
+    examFocus: ['Write the formula, substitute values and state whether the answer is a total cost or cost per unit.', 'TFC is constant within the short-run capacity considered; AFC falls as positive output rises.', 'Calculate MC using the change in output, especially when output increases by more than one unit.', 'Use MC relative to AC or AVC to explain whether the corresponding average is rising or falling.'],
+    practiceNote: 'These are original practice questions with worked answers, not questions from an official CBSE paper. Cost topics are part of Unit 6: Producer Behaviour and Supply in the 2026–27 Class 11 syllabus.',
+    sources: [{ label: 'CBSE Economics syllabus 2026–27 — Class 11, Unit 6', url: 'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf#page=4' }],
+    questions: [
+      { question: 'How are total fixed cost, total variable cost and total cost different?', answer: 'Total fixed cost (TFC) does not vary with output within the short-run capacity considered, such as rent on an existing workshop. Total variable cost (TVC) changes as output changes, such as material used in production. Total cost is TC = TFC + TVC. In the standard short-run schedule, at zero output TVC is zero and TC equals TFC.' },
+      { question: 'A firm produces 4 units with TFC ₹120 and TVC ₹200. Find TC, AFC, AVC and AC.', answer: 'TC = 120 + 200 = ₹320. AFC = 120/4 = ₹30 per unit; AVC = 200/4 = ₹50 per unit; AC = 320/4 = ₹80 per unit. Check: AC = AFC + AVC = 30 + 50 = ₹80. Average costs are not defined at zero output because their denominator would be zero.' },
+      { question: 'Output rises from 4 to 5 units and TVC rises from ₹200 to ₹260. TFC remains ₹120. Find marginal cost.', answer: 'TC at 4 units is ₹320 and TC at 5 units is ₹380. MC = (380 − 320)/(5 − 4) = ₹60 per extra unit. The same answer comes from the change in TVC because fixed cost has not changed. If output changed by two units, divide the change in total cost by two.' },
+      { question: 'Why can average cost fall even when marginal cost is positive?', answer: 'An extra unit costing less than the existing average pulls the average down. In the previous example, AC falls from ₹80 at 4 units to ₹76 at 5 units even though the extra unit costs ₹60. For standard smooth cost curves, MC below AC makes AC fall and MC above AC makes AC rise; MC crosses AC at its minimum. The corresponding relationship also holds between MC and AVC.' },
+      { question: 'If fixed cost rises but variable cost at every output stays unchanged, what happens to MC and AC?', answer: 'Total cost and average cost rise at each positive output because TC includes fixed cost. Marginal cost does not change: the same fixed-cost increase applies to both output levels and cancels when the change in total cost is calculated. AVC also stays unchanged. This is a shift in the cost schedule, not movement along one unchanged schedule.' },
+    ],
+    mcqs: [
+      { question: 'At 4 units of output, TFC is ₹120 and TVC is ₹200. What is average cost?', options: ['₹30 per unit', '₹80 per unit', '₹50 per unit', '₹320 per unit'], answer: 1, explanation: 'TC = ₹120 + ₹200 = ₹320; AC = ₹320/4 = ₹80 per unit.' },
+      { question: 'Total cost rises from ₹460 to ₹560 when output rises from 6 to 8 units. What is marginal cost over this change?', options: ['₹100 per unit', '₹70 per unit', '₹20 per unit', '₹50 per unit'], answer: 3, explanation: 'MC = change in TC/change in Q = (560 − 460)/(8 − 6) = ₹50 per extra unit over this interval.' },
+      { question: 'When marginal cost is below average cost, what happens to average cost as output increases?', options: ['It falls', 'It must be zero', 'It rises', 'It must equal total fixed cost'], answer: 0, explanation: 'An additional unit costing less than the current average reduces that average. MC can be positive while AC falls.' },
+      { question: 'A fixed-cost increase leaves the variable-cost schedule unchanged. Which cost is unaffected at each output?', options: ['Total cost', 'Average fixed cost', 'Marginal cost', 'Average cost'], answer: 2, explanation: 'The fixed-cost increase cancels when the change in TC is calculated. MC depends on the change in variable cost in this short-run comparison.' },
+      { question: 'Why does average fixed cost fall when positive output rises and total fixed cost stays constant?', options: ['Total fixed cost becomes negative', 'The same fixed cost is spread over more units', 'Marginal cost must be zero', 'Variable cost is subtracted from fixed cost'], answer: 1, explanation: 'AFC = TFC/Q. With a constant positive numerator, increasing output reduces fixed cost per unit.' },
+    ],
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 9,
@@ -872,11 +892,27 @@ export const seoMaterials = [
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 11,
     slug: 'supply', chapter: 'Supply', pages: 38,
-    updated: '2026-12-24',
+    updated: '2026-12-26',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-11-supply.pdf',
-    summary: 'Supply explains the quantity a producer is willing to sell at different prices during a period. The notes cover the law of supply, determinants, movement and shift, market supply and price elasticity of supply.',
+    summary: 'Supply describes the quantities a seller is willing and able to offer at different prices during a stated period. A change in the good’s own price causes movement along its supply curve, other things unchanged; a change in a non-price determinant shifts the curve. Use the free notes and solved questions below to practise market supply and percentage-change price elasticity of supply.',
     keyTopics: ['Meaning and determinants of supply', 'Individual and market supply schedules', 'Law of supply', 'Movement along and shift of the supply curve', 'Price elasticity of supply'],
-    examFocus: ['Distinguish change in quantity supplied from change in supply.', 'Draw extension, contraction, increase and decrease correctly.', 'Practise percentage and geometric elasticity questions.'],
+    examFocus: ['State the price, units and time period when describing a quantity supplied.', 'Distinguish a movement caused by the good’s own price from a shift caused by input costs, technology or another determinant.', 'Add sellers’ quantities at the same price to obtain market supply.', 'Use the percentage-change method for price elasticity of supply, as specified in the 2026–27 CBSE syllabus.'],
+    practiceNote: 'These are original practice questions with worked answers, not questions from an official CBSE paper. Supply and its percentage-change elasticity are part of Unit 6 in the 2026–27 Class 11 syllabus.',
+    sources: [{ label: 'CBSE Economics syllabus 2026–27 — Class 11, Unit 6', url: 'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf#page=4' }],
+    questions: [
+      { question: 'What does the law of supply state, and what must be held constant?', answer: 'Other things unchanged, a higher price of a good generally leads to a higher quantity supplied and a lower price to a lower quantity supplied during a stated period. The comparison holds factors such as input prices, technology and government policy unchanged. It describes movement along a given supply curve, not the effect of changing several determinants at once.' },
+      { question: 'How is an extension of supply different from an increase in supply?', answer: 'An extension means more is supplied because the good’s own price rises, with other determinants unchanged: move upward along the same supply curve. An increase in supply means more is supplied at each given price because a non-price factor changes, such as improved technology: shift the supply curve to the right. A price fall causes contraction; a leftward shift is a decrease in supply.' },
+      { question: 'At ₹10, seller A offers 30 notebooks and seller B offers 20 per week. At ₹20, they offer 40 and 35. Find market supply.', answer: 'Add quantities at each common price and for the same period. At ₹10, market supply is 30 + 20 = 50 notebooks per week. At ₹20, it is 40 + 35 = 75 notebooks per week. Do not add prices or combine one seller’s quantity at ₹10 with another seller’s quantity at ₹20.' },
+      { question: 'Price rises from ₹20 to ₹25 and quantity supplied rises from 100 to 150 units. Calculate price elasticity of supply using initial values.', answer: 'Percentage change in quantity supplied = (150 − 100)/100 × 100 = 50%. Percentage change in price = (25 − 20)/20 × 100 = 25%. Es = 50%/25% = 2. Supply is price elastic because quantity changes by a larger percentage than price. The elasticity coefficient has no currency or quantity unit.' },
+      { question: 'What happens to supply when input prices rise or production technology improves?', answer: 'If input prices rise, production becomes more costly and firms generally offer less at each given selling price, shifting supply left. If improved technology reduces production cost, firms can generally offer more at each given price, shifting supply right. State that other determinants are unchanged; neither change is a movement caused by the good’s own price.' },
+    ],
+    mcqs: [
+      { question: 'The price of a good rises while its other supply determinants stay unchanged. This is:', options: ['A rightward shift of supply', 'A decrease in supply', 'An extension along the supply curve', 'A leftward shift of supply'], answer: 2, explanation: 'The good’s own price changes quantity supplied along the same curve. A non-price determinant is needed for a shift.' },
+      { question: 'Improved technology reduces a producer’s cost at each output. Other things unchanged, supply will generally:', options: ['Increase, shifting right', 'Contract along the same curve', 'Decrease, shifting left', 'Become perfectly inelastic'], answer: 0, explanation: 'Lower production costs allow more output to be offered at each given selling price, so the supply curve shifts right.' },
+      { question: 'To calculate market supply, add individual sellers’ quantities:', options: ['At different prices', 'At the same price and for the same period', 'Only when every seller is identical', 'After averaging their prices'], answer: 1, explanation: 'Market supply is the sum of quantities offered by all sellers at a common price during the specified period.' },
+      { question: 'Price increases from ₹20 to ₹25 and quantity supplied from 100 to 150. Using initial values, price elasticity of supply is:', options: ['0.5', '1', '2', '5'], answer: 2, explanation: 'Quantity rises by 50% and price by 25%; Es = 50/25 = 2, so supply is elastic.' },
+      { question: 'Which change generally shifts supply to the left, other things unchanged?', options: ['A fall in input prices', 'Cost-saving technology', 'More sellers entering the market', 'A rise in input prices'], answer: 3, explanation: 'Higher input prices raise production costs, reducing the quantity firms are willing to offer at each given selling price.' },
+    ],
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 12,

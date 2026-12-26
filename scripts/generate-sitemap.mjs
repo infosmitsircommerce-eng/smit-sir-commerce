@@ -14,6 +14,7 @@ import { silentSearchPages } from "../src/data/silentSearchPages.js";
 import { genuineTrafficPages } from "../src/data/genuineTrafficPages.js";
 import { localActionPages } from "../src/data/localActionPages.js";
 import { DIAGNOSTIC_ROUTES } from "../src/data/boardDiagnostic.js";
+import { growthManifest } from "./growth-manifest.mjs";
 
 const BASE = "https://www.smitsircommerce.in";
 
@@ -35,6 +36,7 @@ const basePages = [
   ["/", "weekly", "1.0"],
   ["/study-material", "weekly", "1.0"],
   ["/gseb-class-11-accountancy-notes", "weekly", "1.0"],
+  ["/premium/accountancy", "weekly", "0.92"],
   [
     "/school-resource/gseb/class-11/business-administration/ch-1-nature-purpose-and-scope-of-business-gseb-class-11",
     "weekly",
@@ -204,6 +206,9 @@ const entries = [
   ...authorityGuides.map((guide) =>
     urlEntry(guide.path, "weekly", "0.86", guide.updated),
   ),
+  ...growthManifest
+    .filter((page) => page.indexable)
+    .map((page) => urlEntry(page.path, "weekly", "0.88", page.updated || "2026-09-14")),
   ...toolClusters.map((cluster) =>
     urlEntry(`/tools/topics/${cluster.slug}`, "weekly", "0.9", "2026-09-03"),
   ),

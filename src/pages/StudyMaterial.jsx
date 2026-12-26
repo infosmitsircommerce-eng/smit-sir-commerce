@@ -6,6 +6,7 @@ import SEO from '../components/ui/SEO';
 import { freeNotesLibrary, libraryGroups, libraryPdfUrl, selectLibrarySubject } from '../data/notesLibrary.js';
 import { trackEvent } from '../lib/analytics';
 import { verifiedFreePdfStats } from '../data/verifiedFreePdfStats.js';
+import { seoHubs } from '../data/seoMaterials.js';
 import '../styles/notes-library-v2.css';
 
 const PATH = '/study-material';
@@ -43,16 +44,17 @@ function PdfCard({ item }) {
   const href = libraryPdfUrl(item);
   const remote = Boolean(href && /^https?:/.test(href));
   const chapter = item.chapterNumber ? 'Chapter ' + item.chapterNumber : 'Workbook';
+  const mediumLabel = item.medium === 'gujarati' ? 'Gujarati' : item.medium === 'english' ? 'English' : 'Medium not specified';
   return <article className="nl-pdf">
     <div className="nl-document" aria-hidden="true"><FileText strokeWidth={1.7} /><span>PDF</span></div>
     <div className="nl-pdf-content">
-      <div className="nl-chapter">{chapter}{item.pages ? ' · ' + item.pages + ' pages' : ''}</div>
+      <div className="nl-chapter">{chapter}{item.pages ? ' · ' + item.pages + ' pages' : ''} · {mediumLabel}</div>
       <h3>{href ? <a href={href} target="_blank" rel="noopener noreferrer" onClick={() => remember(item, 'pdf_open')}>{item.title}</a> : item.title}</h3>
       {item.label && item.label !== 'Complete workbook' && <p>{item.label}</p>}
       {href ? <div className="nl-actions">
         <a className="nl-open" href={href} target="_blank" rel="noopener noreferrer" aria-label={'Open ' + chapter + ': ' + item.title} onClick={() => remember(item, 'pdf_open')}><Eye size={16} aria-hidden="true" /> Open PDF</a>
         <a className="nl-download" href={href} download={!remote ? true : undefined} target={remote ? '_blank' : undefined} rel={remote ? 'noopener noreferrer' : undefined} title={remote ? 'Open hosted PDF and use its download button' : 'Download PDF'} aria-label={remote ? 'Open and save ' + item.title : 'Download ' + item.title} onClick={() => remember(item, 'pdf_download')}><Download size={16} aria-hidden="true" /> {remote ? 'Save PDF' : 'Download PDF'}</a>
-      {item.cacheVersion && item.path !== item.pdf && <Link to={item.path} className="nl-guide" onClick={() => remember(item, 'guide_open')}><BookOpen size={16} aria-hidden="true" /> Study guide</Link>}
+      {item.path !== item.pdf && item.path.startsWith('/') && <Link to={item.path} reloadDocument={item.path.includes('.html')} className="nl-guide" onClick={() => remember(item, 'guide_open')}><BookOpen size={16} aria-hidden="true" /> Study guide</Link>}
       </div> : <p className="nl-unavailable"><strong>PDF temporarily unavailable.</strong> This chapter is retained in the library while its file is restored.</p>}
     </div>
   </article>;
@@ -68,6 +70,16 @@ export default function StudyMaterial() {
   const {subject, groups} = selectLibrarySubject(allGroups, params.get('subject'));
   const pdfCount = groups.reduce((total, group) => total + group.items.filter(item => item.available).length, 0);
   const unavailableCount = groups.reduce((total, group) => total + group.items.filter(item => !item.available).length, 0);
+  const englishGroups = useMemo(() => libraryGroups(board, classLevel, 'english'), [board, classLevel]);
+  const englishPdfCount = englishGroups.reduce((total, group) => total + group.items.filter(item => item.available).length, 0);
+  const englishGuides = board === 'CBSE'
+    ? seoHubs.filter(hub => hub.id.startsWith(`class-${classLevel}-`)).map(hub => ({ path: hub.path, title: hub.label }))
+    : englishGroups.map(group => {
+      const item = group.items.find(resource => resource.available && resource.path !== resource.pdf && resource.path.startsWith('/'));
+      return item ? { path: item.path, title: `${group.name}: ${item.title}` } : null;
+    }).filter(Boolean).slice(0, 3);
+  const englishLibraryPath = `${PATH}?${new URLSearchParams({ board, class: classLevel, medium: 'english' })}`;
+  const mediumLabel = medium === 'gujarati' ? 'Gujarati' : medium === 'english' ? 'English' : 'All media';
 
   function selectMedium(nextMedium) {
     const next = new URLSearchParams(params);
@@ -98,7 +110,7 @@ export default function StudyMaterial() {
     <SEO title={TITLE} description={DESCRIPTION} path={PATH} structuredData={structuredData} />
     <main className="page-container nl-main">
       <header className="nl-heading">
-        <div><h1>Notes &amp; PDF Library</h1><p>Choose your board, class and subject. Original chapter notes are ready to open, download or study through their guides.</p></div>
+        <div><h1>Notes &amp; PDF Library</h1><p>Choose your board, class, medium and subject. Open available chapter PDFs directly, or follow the free online study guides.</p></div>
         <div className="nl-total"><BookOpen aria-hidden="true" /><strong>{verifiedFreePdfStats?.school ?? freeNotesLibrary.filter(item => item.available).length}</strong><span>Free PDFs</span></div>
       </header>
 
@@ -114,14 +126,26 @@ export default function StudyMaterial() {
       </section>
 
       <div className="nl-results" id="chapter-finder">
-        <div><h2>{board} · Class {classLevel}{subject ? " · " + subject : ""}</h2><p aria-live="polite">{pdfCount} free PDFs available{unavailableCount > 0 && ` · ${unavailableCount} temporarily unavailable`}</p></div>
+        <div><h2>{board} · Class {classLevel}{subject ? " · " + subject : ""}</h2><p aria-live="polite">{mediumLabel} · {pdfCount} free PDFs available{unavailableCount > 0 && ` · ${unavailableCount} temporarily unavailable`}</p></div>
         <span>No login required</span>
       </div>
-      {groups.length ? groups.map(group => <section className="nl-subject" key={group.name} aria-label={group.name}>
+      {pdfCount === 0 && <section className="nl-empty section-light" aria-labelledby="library-empty-heading">
+        <h2 id="library-empty-heading">{medium === 'gujarati' ? 'Gujarati free-PDF availability' : 'No free PDFs for this selection'}</h2>
+        <p role="status">{medium === 'gujarati'
+          ? `No free Gujarati-medium PDFs are currently verified for ${board} Class ${classLevel}. The English resources below are separate; they are not Gujarati translations.`
+          : `No free PDFs are currently available for this selection. You can use the online guides below or choose another board, class or medium.`}</p>
+        {englishGuides.length > 0 && <><h3>Free English online guides · {board} Class {classLevel}</h3><ul>{englishGuides.map(guide => <li key={guide.path}><Link to={guide.path}>{guide.title} <ArrowRight size={15} aria-hidden="true" /></Link></li>)}</ul></>}
+        <div className="nl-empty-actions">
+          {medium !== 'english' && englishPdfCount > 0 && <Link to={englishLibraryPath}>View {englishPdfCount} English free PDFs <ArrowRight size={16} aria-hidden="true" /></Link>}
+          <Link to={`/quizzes?${new URLSearchParams({ board, class: classLevel })}`}>Open practice library <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link to="/contact">Ask about study resources <ArrowRight size={16} aria-hidden="true" /></Link>
+        </div>
+        {board === 'GSEB' && medium === 'gujarati' && <p className="nl-empty-premium">Gujarati SPCC Premium notes are a separate paid option. See the clearly labelled collection below for samples, price and access enquiries.</p>}
+      </section>}
+      {groups.map(group => <section className="nl-subject section-light" key={group.name} aria-label={group.name}>
         <header className="nl-subject-heading"><div><h2>{group.name}</h2><p>{group.items.filter(item => item.available).length} PDFs available{group.items.some(item => !item.available) && ` · ${group.items.filter(item => !item.available).length} temporarily unavailable`}</p></div>{group.items.some(item => item.isNew) && <span className="nl-new">New notebook notes</span>}</header>
         <div className="nl-grid">{group.items.map(item => <PdfCard key={item.id} item={item} />)}</div>
-      </section>) : <p role="status" className="nl-empty">Detailed notebook PDFs for this selection are in preparation. You can still use chapter guides and practice questions.</p>}
-      {medium === 'gujarati' && !groups.length && <p className="nl-empty">No free Gujarati-medium PDFs are currently verified for this selection. Gujarati SPCC Premium notes are available separately by enquiry.</p>}
+      </section>)}
       {board === 'GSEB' && <SpccPremiumCatalogue classLevel={classLevel} placement="study-material" pathname={PATH} />}
       <aside className="nl-more"><div><h2>More study resources</h2><p>Practice questions, premium material and exam resources are available separately.</p></div><div><Link to="/quizzes">Practice <ArrowRight size={15} /></Link><Link to="/premium">Premium <ArrowRight size={15} /></Link><a href="/cbse-commerce-workbooks.html">Practice papers <ArrowRight size={15} /></a><a href="/net-gset-commerce">NET/GSET <ArrowRight size={15} /></a></div></aside>
     <aside className="nl-local"><div><h2>Need a teacher’s help in Mehsana?</h2><p>Free notes stay free. For personal Economics, Business Studies or Entrepreneurship tuition, ask about a demo and batch availability.</p></div><Link to="/commerce-coaching-mehsana">Commerce tuition in Mehsana <ArrowRight size={15} aria-hidden="true" /></Link></aside>

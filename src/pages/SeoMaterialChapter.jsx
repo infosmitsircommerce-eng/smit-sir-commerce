@@ -86,8 +86,9 @@ export default function SeoMaterialChapter() {
   const previous = currentIndex > 0 ? siblings[currentIndex - 1] : null;
   const next =
     currentIndex < siblings.length - 1 ? siblings[currentIndex + 1] : null;
-  const downloadUrl = material.hubId === 'class-11-microeconomics' ? `${material.file_url}?v=20261224` : material.file_url;
-  const viewerUrl = material.hubId === 'class-11-microeconomics' ? downloadUrl : `/pdf-viewer?file=${encodeURIComponent(material.file_url)}&title=${encodeURIComponent(material.title)}`;
+  const nativePdfView = material.hubId === 'class-11-microeconomics';
+  const downloadUrl = nativePdfView ? `${material.file_url}?v=20261224` : material.file_url;
+  const viewerUrl = nativePdfView ? downloadUrl : `/pdf-viewer?file=${encodeURIComponent(material.file_url)}&title=${encodeURIComponent(material.title)}`;
   const importantQuestions = getImportantQuestions(material);
   const chapterMcqs = getChapterMcqs(material);
   const faqs = getMaterialFaqs(material);
@@ -116,7 +117,7 @@ export default function SeoMaterialChapter() {
 
       <nav className="mobile-chapter-nav lg:hidden" aria-label="Chapter shortcuts">
         <a href="#chapter-overview" aria-current={activeSection === "#chapter-overview" ? "location" : undefined}>Overview</a>
-        {material.available !== false && <Link to={viewerUrl}>Notes PDF</Link>}
+        {material.available !== false && <Link to={viewerUrl} reloadDocument={nativePdfView}>Notes PDF</Link>}
         <a href="#chapter-questions" aria-current={activeSection === "#chapter-questions" ? "location" : undefined}>Questions</a>
         <a href="#chapter-mcqs" aria-current={activeSection === "#chapter-mcqs" ? "location" : undefined}>Practice</a>
       </nav>
@@ -159,6 +160,7 @@ export default function SeoMaterialChapter() {
                 {material.available === false ? <p role="status">New notebook edition in preparation. Use the chapter overview and practice below.</p> : <>
                 <Link
                   to={viewerUrl}
+                  reloadDocument={nativePdfView}
                   className="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2"
                 >
                   <Eye className="w-4 h-4" /> View PDF online
@@ -487,9 +489,23 @@ export default function SeoMaterialChapter() {
                     color: "var(--ink)",
                   }}
                 >
-                  Important questions with answer guidance
+                  {material.practiceNote ? "Practice questions with worked answers" : "Important questions with answer guidance"}
                 </h2>
               </div>
+              {material.practiceNote && (
+                <p className="mb-4 leading-7" style={{ color: "var(--muted)" }}>
+                  {material.practiceNote}
+                </p>
+              )}
+              {material.sources?.length > 0 && (
+                <ul className="mb-5 text-sm">
+                  {material.sources.map((source) => (
+                    <li key={source.url}>
+                      <a href={source.url} className="underline">{source.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <div
                 className="divide-y"
                 style={{ borderColor: "var(--border-soft)" }}

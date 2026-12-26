@@ -9,6 +9,7 @@ out/
 
 # Vercel
 .vercel
+supabase/.temp/
 
 # Local env files
 .env

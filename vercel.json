@@ -2,6 +2,21 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/gseb-class-11-accountancy-premium",
+      "destination": "/premium/accountancy",
+      "permanent": true
+    },
+    {
+      "source": "/gseb-class-11-accountancy-premium.html",
+      "destination": "/premium/accountancy",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/class-12-economics-quick-revision-pack.pdf",
+      "destination": "/free-commerce-study-pack",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -778,15 +793,6 @@
     },
     {
       "source": "/purchase-status",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, nosnippet"
-        }
-      ]
-    },
-    {
-      "source": "/premium/accountancy",
       "headers": [
         {
           "key": "X-Robots-Tag",

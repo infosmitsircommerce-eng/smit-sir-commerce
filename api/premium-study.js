@@ -104,24 +104,16 @@ async function serveCommerceExtra(res, authorization, user, resourceKey) {
 }
 
 async function serveGsetPdf(req, res) {
-  const item = GSET_PDFS[String(req.query?.gset || '').trim()];
+  const key = String(req.query?.gset || '').trim();
+  const item = Object.prototype.hasOwnProperty.call(GSET_PDFS, key) ? GSET_PDFS[key] : null;
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Robots-Tag', 'noindex');
   if (!item) return res.status(404).json({ error: 'PDF not found.' });
-  try {
-    const upstream = await fetch(item[1], { redirect: 'follow' });
-    if (!upstream.ok) return res.status(502).json({ error: 'PDF is temporarily unavailable.' });
-    const type = upstream.headers.get('content-type') || '';
-    if (!type.toLowerCase().includes('pdf')) return res.status(502).json({ error: 'Invalid PDF response.' });
-    const pdf = Buffer.from(await upstream.arrayBuffer());
-    if (pdf.subarray(0, 5).toString() !== '%PDF-') return res.status(502).json({ error: 'Invalid PDF file.' });
-    res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', `${req.query?.download === '1' ? 'attachment' : 'inline'}; filename="${item[0]}"`);
-    res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800');
-    res.setHeader('X-Robots-Tag', 'noindex');
-    return res.status(200).send(pdf);
-  } catch (error) {
-    console.error('gset-pdf', req.query?.gset, error?.message || error);
-    return res.status(503).json({ error: 'Unable to load this PDF right now.' });
-  }
+  // The build verifies and freezes every public NET/GSET file. Legacy links
+  // should use those same bytes, including any checked local layout repairs.
+  const download = req.query?.download === '1' ? '?download=1' : '';
+  res.setHeader('Location', `/net-gset-pdfs/frozen/${key}-${item[0]}${download}`);
+  return res.status(307).end();
 }
 
 export default async function handler(req, res) {

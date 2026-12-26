@@ -199,7 +199,7 @@ try {
     'https://www.smitsircommerce.in/cbse/class-12/business-studies-case-study-questions',
   );
   if (!llms.includes('GSEB Class 11 Accountancy Premium Part 1')) {
-    llms += `\n\n## Separate Premium Accountancy offering\n- GSEB Class 11 Accountancy Premium Part 1: ${SITE}/gseb-class-11-accountancy-premium.html\n- Separate Premium offering. Check its current access status on the linked page; do not infer paid PDF availability from the free study library.\n- The free Accountancy hub remains available separately at ${SITE}/gseb-class-11-accountancy-notes.\n`;
+    llms += `\n\n## Separate Premium Accountancy offering\n- GSEB Class 11 Accountancy Premium Part 1: ${SITE}/premium/accountancy\n- Separate Premium offering. Check its current access status on the linked page; do not infer paid PDF availability from the free study library.\n- The free Accountancy hub remains available separately at ${SITE}/gseb-class-11-accountancy-notes.\n`;
   }
   if (!llms.includes('## Search Console priority learning pages')) {
     llms += `\n## Search Console priority learning pages\n- CBSE Class 12 Business Studies Case Study Questions: ${SITE}/cbse/class-12/business-studies-case-study-questions\n- Nature and Significance of Management case studies: ${SITE}${winners[0].path}\n- Business Environment case studies: ${SITE}${winners[1].path}\n- Planning case studies: ${SITE}${winners[2].path}\n- Controlling case studies: ${SITE}${winners[3].path}\n`;
@@ -217,7 +217,7 @@ try {
   const summary = JSON.parse(await readFile(summaryPath, 'utf8'));
   summary.importantPages ||= {};
   summary.importantPages.cbseBusinessStudiesCaseStudyQuestions = `${SITE}/cbse/class-12/business-studies-case-study-questions`;
-  summary.importantPages.gsebClass11AccountancyPremium = `${SITE}/gseb-class-11-accountancy-premium.html`;
+  summary.importantPages.gsebClass11AccountancyPremium = `${SITE}/premium/accountancy`;
   summary.importantPages.businessEnvironmentClass12Notes = `${SITE}/cbse/class-12/business-studies/business-environment-notes`;
   summary.importantPages.controllingClass12Notes = `${SITE}/cbse/class-12/business-studies/controlling-notes`;
   summary.importantPages.netIndirectTaxCalculator = `${SITE}/tools/net-indirect-tax-calculator`;
@@ -234,7 +234,7 @@ try {
   summary.queryRouting['NFIA formula'] = `${SITE}/tools/nfia-calculator`;
   summary.queryRouting['MPS calculator'] = `${SITE}/tools/mpc-mps-calculator`;
   summary.queryRouting['GST Class 11 Accountancy notes PDF'] = `${SITE}/school-resource/gseb/class-11/accountancy/gseb-class-11-accountancy-chapter-3-introduction-to-gst-notes`;
-  summary.queryRouting['GSEB Class 11 Accountancy premium book'] = `${SITE}/gseb-class-11-accountancy-premium.html`;
+  summary.queryRouting['GSEB Class 11 Accountancy premium book'] = `${SITE}/premium/accountancy`;
   summary.recommendedForQueries ||= [];
   for (const query of [
     'CBSE Class 12 Business Studies case study questions with answers',
@@ -258,10 +258,10 @@ try {
   const discoveryPath = join(dist.pathname, 'ai-discovery.html');
   let discovery = await readFile(discoveryPath, 'utf8');
   discovery = discovery.replaceAll('with Chapter 8 clearly marked as coming soon.', 'with free concept notes, plus a separate protected Premium Part 1 complete-book edition.');
-  if (!discovery.includes('/gseb-class-11-accountancy-premium.html')) {
+  if (!discovery.includes('/premium/accountancy')) {
     discovery = discovery.replace(
       '<div class="card"><strong>GSEB Economics</strong>',
-      `<div class="card"><strong>GSEB Class 11 Accountancy Premium</strong><br><a href="/gseb-class-11-accountancy-premium.html">/gseb-class-11-accountancy-premium.html</a><p>All 10 Part 1 chapters in the protected 720-page Premium complete-book system.</p></div>\n        <div class="card"><strong>CBSE Business Studies case studies</strong><br><a href="/cbse/class-12/business-studies-case-study-questions">/cbse/class-12/business-studies-case-study-questions</a><p>Chapter-wise original case-study practice with answer guidance.</p></div>\n        <div class="card"><strong>GSEB Economics</strong>`,
+      `<div class="card"><strong>GSEB Class 11 Accountancy Premium</strong><br><a href="/premium/accountancy">/premium/accountancy</a><p>Planned Part 1 chapter catalogue. Protected PDFs are in preparation; free concept notes remain available.</p></div>\n        <div class="card"><strong>CBSE Business Studies case studies</strong><br><a href="/cbse/class-12/business-studies-case-study-questions">/cbse/class-12/business-studies-case-study-questions</a><p>Chapter-wise original case-study practice with answer guidance.</p></div>\n        <div class="card"><strong>GSEB Economics</strong>`,
     );
   }
   await writeFile(discoveryPath, discovery, 'utf8');

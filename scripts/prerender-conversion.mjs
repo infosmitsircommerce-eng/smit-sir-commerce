@@ -73,7 +73,7 @@ const packLinks = [
   ['/gseb-class-12-economics.html', 'GSEB Class 12 Economics Notes'],
   ['/cbse-practice', 'Chapter-wise Commerce Practice'],
   ['/tools', '41 Commerce Calculators'],
-  ['/downloads/class-12-economics-quick-revision-pack.pdf', 'Class 12 Economics Quick Revision PDF'],
+  ['/study-material?board=GSEB&class=12&subject=Economics', 'GSEB Class 12 Economics revision notes'],
 ];
 await renderPage({
   path: packPath,

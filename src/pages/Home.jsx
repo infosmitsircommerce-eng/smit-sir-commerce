@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import SEO from "../components/ui/SEO";
 import MobileLearningHome from "../components/home/MobileLearningHome";
 import HomeBelowFold from "../components/home/HomeBelowFold";
+import "../components/home/HomeRefined.css";
 
 function StableHomeBelowFold() {
   const [ready, setReady] = useState(() => {

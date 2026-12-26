@@ -1,14 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
-  BookOpen,
   ChevronDown,
-  ListChecks,
   LogOut,
   Search,
   User,
-  Crown,
-  FileText,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { isLightRoute } from "../../lib/theme";
@@ -26,21 +22,19 @@ const navLinks = [
       { label: "Extras · Notes & Questions", path: "/extras-notes" },
       { label: "Study Tools", path: "/tools" },
       { label: "Free Diagnostic", path: "/board-exam-diagnostic" },
+      { label: "NET / GSET Commerce", path: "/net-gset-commerce", fullPage: true },
+      { label: "Tuition in Mehsana", path: "/commerce-coaching-mehsana" },
       { label: "Contact", path: "/contact" },
     ],
   },
 ];
 
-const featureLinks = [
-  { label: "Notes", path: "/study-material", icon: BookOpen },
-  { label: "Practice", path: "/quizzes", icon: ListChecks },
-  { label: "Premium", path: "/premium", icon: Crown },
-  { label: "Extras", path: "/extras-notes", icon: FileText },
-];
-
 export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState(null);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const navRef = useRef(null);
+  const moreTriggerRef = useRef(null);
+  const accountTriggerRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
   const { user, displayName, initials, isPremium, isAdmin, signOut } = useAuth();
@@ -57,6 +51,30 @@ export default function Navbar() {
     setOpenDropdown(null);
     setUserMenuOpen(false);
   }, [location]);
+
+  useEffect(() => {
+    if (!openDropdown && !userMenuOpen) return undefined;
+    const dismissOutside = event => {
+      if (!navRef.current?.contains(event.target)) {
+        setOpenDropdown(null);
+        setUserMenuOpen(false);
+      }
+    };
+    const dismissWithEscape = event => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      const trigger = openDropdown ? moreTriggerRef.current : accountTriggerRef.current;
+      setOpenDropdown(null);
+      setUserMenuOpen(false);
+      trigger?.focus();
+    };
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("keydown", dismissWithEscape);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("keydown", dismissWithEscape);
+    };
+  }, [openDropdown, userMenuOpen]);
 
   const T = light
     ? {
@@ -107,6 +125,8 @@ export default function Navbar() {
 
   return (
     <nav
+      ref={navRef}
+      aria-label="Primary navigation"
       style={T.bg}
       className="fixed top-0 left-0 right-0 z-50 hidden lg:block"
     >
@@ -147,14 +167,12 @@ export default function Navbar() {
             </div>
           </Link>
 
-          <div className="hidden xl:flex items-center gap-1">
+          <div className="flex items-center gap-1">
             {navLinks.map((link) =>
               link.children ? (
                 <div
                   key={link.label}
                   className="relative"
-                  onMouseEnter={() => setOpenDropdown(link.label)}
-                  onMouseLeave={() => setOpenDropdown(null)}
                   onBlur={(event) => {
                     if (!event.currentTarget.contains(event.relatedTarget)) {
                       setOpenDropdown(null);
@@ -162,6 +180,7 @@ export default function Navbar() {
                   }}
                 >
                   <button
+                    ref={moreTriggerRef}
                     className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-semibold transition-colors"
                     style={{
                       ...linkStyle(false),
@@ -169,14 +188,14 @@ export default function Navbar() {
                       color: openDropdown === link.label ? T.linkActive : T.linkColor,
                     }}
                     type="button"
-                    aria-haspopup="menu"
+                    aria-controls="desktop-more-navigation"
                     aria-expanded={openDropdown === link.label}
-                    onFocus={() => setOpenDropdown(link.label)}
-                    onClick={() =>
+                    onClick={() => {
+                      setUserMenuOpen(false);
                       setOpenDropdown((current) =>
                         current === link.label ? null : link.label,
-                      )
-                    }
+                      );
+                    }}
                   >
                     {link.label}
                     <ChevronDown
@@ -191,14 +210,16 @@ export default function Navbar() {
                   </button>
                   {openDropdown === link.label && (
                     <div
+                      id="desktop-more-navigation"
                       className="absolute top-full left-0 mt-1 rounded-xl py-2 min-w-[240px] max-h-[70vh] overflow-y-auto"
                       style={T.dropdownBg}
-                      role="menu"
                     >
                       {link.children.map((child) => (
                         <Link
                           key={child.path}
                           to={child.path}
+                          reloadDocument={child.fullPage}
+                          aria-current={isActive(child.path) ? "page" : undefined}
                           className="block px-4 py-2 text-sm font-semibold transition-colors"
                           style={{ color: T.dropdownItem }}
                           onMouseEnter={(e) => {
@@ -220,6 +241,7 @@ export default function Navbar() {
                 <Link
                   key={link.path}
                   to={link.path}
+                  aria-current={isActive(link.path) ? "page" : undefined}
                   className="relative px-3 py-2 rounded-lg text-sm font-semibold transition-colors"
                   style={linkStyle(isActive(link.path))}
                 >
@@ -233,23 +255,6 @@ export default function Navbar() {
                 </Link>
               ),
             )}
-          </div>
-
-          <div className="hidden lg:flex xl:hidden items-center gap-2">
-            {featureLinks.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.label}
-                  to={item.path}
-                  className="ssc-dock-link"
-                  data-primary={item.path === "/study-material" ? "true" : undefined}
-                >
-                  <Icon className="w-4 h-4" />
-                  {item.label}
-                </Link>
-              );
-            })}
           </div>
 
           <div className="hidden lg:flex items-center gap-2 shrink-0">
@@ -276,9 +281,19 @@ export default function Navbar() {
               <Search className="w-4 h-4" />
             </button>
             {user ? (
-              <div className="relative">
+              <div className="relative" onBlur={event => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setUserMenuOpen(false);
+              }}>
                 <button
-                  onClick={() => setUserMenuOpen((o) => !o)}
+                  ref={accountTriggerRef}
+                  type="button"
+                  aria-label="Account options"
+                  aria-expanded={userMenuOpen}
+                  aria-controls="desktop-account-navigation"
+                  onClick={() => {
+                    setOpenDropdown(null);
+                    setUserMenuOpen(o => !o);
+                  }}
                   className="flex items-center gap-2 rounded-xl px-3 py-2 transition-colors"
                   style={
                     light
@@ -290,6 +305,7 @@ export default function Navbar() {
                   }
                 >
                   <div
+                    id="desktop-account-navigation"
                     className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
                     style={{
                       background: "linear-gradient(135deg, #C9A050, #B8872F)",
