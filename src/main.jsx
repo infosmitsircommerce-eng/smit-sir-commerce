@@ -5,6 +5,7 @@ import './styles/app.css'
 import './styles/performance.css'
 import App from './App.jsx'
 import { installDownloadTracking } from './lib/conversionTracking';
+import { adoptStaticSeoTags } from './lib/adoptStaticSeoTags';
 
 try { installDownloadTracking(); } catch { /* Tracking cannot block learning. */ }
 
@@ -117,6 +118,7 @@ async function startApp() {
   const shouldMountInteractiveApp = await warmCurrentPublicRoute();
   if (!shouldMountInteractiveApp) return;
 
+  adoptStaticSeoTags();
   const root = createRoot(document.getElementById('root'));
   root.render(
     <StrictMode>
