@@ -22,6 +22,7 @@ import {
   getHubMaterials,
   getImportantQuestions,
   getMaterialFaqs,
+  getMaterialPresentation,
   getMaterialStructuredData,
   materialByPath,
   hubByPath,
@@ -86,6 +87,7 @@ export default function SeoMaterialChapter() {
   const previous = currentIndex > 0 ? siblings[currentIndex - 1] : null;
   const next =
     currentIndex < siblings.length - 1 ? siblings[currentIndex + 1] : null;
+  const presentation = getMaterialPresentation(material);
   const nativePdfView = material.hubId === 'class-11-microeconomics';
   const downloadUrl = nativePdfView ? `${material.file_url}?v=20261224` : material.file_url;
   const viewerUrl = nativePdfView ? downloadUrl : `/pdf-viewer?file=${encodeURIComponent(material.file_url)}&title=${encodeURIComponent(material.title)}`;
@@ -106,8 +108,8 @@ export default function SeoMaterialChapter() {
   return (
     <div className="mobile-chapter-page min-h-screen" style={{ background: "var(--bg-ivory)" }}>
       <SEO
-        title={material.gscTitle || material.seoTitle}
-        description={material.gscDescription || material.description}
+        title={presentation.title}
+        description={presentation.description}
         path={material.seo_path}
         type="article"
         publishedTime={material.updated}
@@ -117,7 +119,7 @@ export default function SeoMaterialChapter() {
 
       <nav className="mobile-chapter-nav lg:hidden" aria-label="Chapter shortcuts">
         <a href="#chapter-overview" aria-current={activeSection === "#chapter-overview" ? "location" : undefined}>Overview</a>
-        {material.available !== false && <Link to={viewerUrl} reloadDocument={nativePdfView}>Notes PDF</Link>}
+        {presentation.hasPdf && <Link to={viewerUrl} reloadDocument={nativePdfView}>Notes PDF</Link>}
         <a href="#chapter-questions" aria-current={activeSection === "#chapter-questions" ? "location" : undefined}>Questions</a>
         <a href="#chapter-mcqs" aria-current={activeSection === "#chapter-mcqs" ? "location" : undefined}>Practice</a>
       </nav>
@@ -144,20 +146,16 @@ export default function SeoMaterialChapter() {
                 Free CBSE Class {material.class_level} notes
               </span>
               <h1 className="mt-5">
-                {material.gscH1 || (
-                  <>
-                    {material.chapter} <em>Notes PDF</em>
-                  </>
-                )}
+                {presentation.heading}
               </h1>
               <p
                 className="mt-5 text-lg leading-relaxed max-w-3xl"
                 style={{ color: "var(--muted)" }}
               >
-                {material.gscIntro || material.summary}
+                {presentation.intro}
               </p>
               <div className="grid grid-cols-1 sm:flex gap-3 mt-7">
-                {material.available === false ? <p role="status">New notebook edition in preparation. Use the chapter overview and practice below.</p> : <>
+                {!presentation.hasPdf ? <p role="status">New notebook edition in preparation. Use the chapter overview and practice below.</p> : <>
                 <Link
                   to={viewerUrl}
                   reloadDocument={nativePdfView}
@@ -230,7 +228,7 @@ export default function SeoMaterialChapter() {
                 <div className="flex justify-between gap-3">
                   <dt style={{ color: "var(--muted)" }}>Length</dt>
                   <dd className="font-semibold" style={{ color: "var(--ink)" }}>
-                    {material.available === false ? "Notebook in preparation" : material.pages + " pages"}
+                    {!presentation.hasPdf ? "Notebook in preparation" : material.pages + " pages"}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-3">
@@ -365,7 +363,7 @@ export default function SeoMaterialChapter() {
                     className="text-sm leading-relaxed"
                     style={{ color: "var(--muted)" }}
                   >
-                    Free to view and download with no account required.
+                    {presentation.accessText}
                   </p>
                 </div>
               </div>

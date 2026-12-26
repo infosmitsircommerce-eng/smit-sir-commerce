@@ -1659,6 +1659,40 @@ export function getHubMaterials(hubId) {
     .sort((a, b) => a.chapterNumber - b.chapterNumber);
 }
 
+export function hasPublishedPdf(material) {
+  return material.available !== false && Boolean(material.file_url);
+}
+
+export function getHubPresentation(hub) {
+  const materials = getHubMaterials(hub.id);
+  const pdfCount = materials.filter(hasPublishedPdf).length;
+  const completePdfCollection = pdfCount > 0 && pdfCount === materials.length;
+  return {
+    pdfCount,
+    hasPdfs: pdfCount > 0,
+    title: pdfCount > 0 ? hub.seoTitle : `Free CBSE ${hub.label} Study Guides`,
+    description: completePdfCollection ? hub.description : `Read free CBSE ${hub.label} chapter guides, revision checklists, questions and MCQs. ${pdfCount > 0 ? `${pdfCount} chapter PDFs are available; other notebook editions are in preparation.` : 'PDF notebook editions are in preparation.'}`,
+    intro: completePdfCollection ? hub.intro : `Study ${hub.label} with free online chapter overviews, important topics, exam checklists and practice. ${pdfCount > 0 ? `Open the ${pdfCount} published PDFs where a download is shown. Other notebook editions are still in preparation.` : 'PDF notebook editions are still in preparation; the web guides can be read now without an account.'}`,
+    linkLabel: `Free ${hub.label} ${pdfCount > 0 ? 'notes PDF' : 'study guides'}`,
+    accessText: pdfCount > 0 ? 'Free guides and published PDF downloads' : 'Free online guides · PDFs in preparation',
+    studyInstructions: pdfCount > 0
+      ? 'Read the chapter overview and key topics, open the PDF where a download is available, and practise the questions. Use the exam checklist to review what you have learned.'
+      : 'Read the online chapter overview and key topics, use the exam checklist, and practise the questions and MCQs. Downloadable notebook editions are in preparation.',
+  };
+}
+
+export function getMaterialPresentation(material) {
+  const hasPdf = hasPublishedPdf(material);
+  return {
+    hasPdf,
+    title: hasPdf ? (material.gscTitle || material.seoTitle) : (material.gscTitle || material.seoTitle).replace(/notes\s+pdf/ig, 'Study Guide'),
+    description: hasPdf ? (material.gscDescription || material.description) : `Free CBSE Class ${material.class_level} ${material.chapter} online study guide with key topics, revision questions and MCQs. The PDF notebook is in preparation.`,
+    heading: hasPdf ? (material.gscH1 || `${material.chapter} Notes PDF`) : (material.gscH1 || `${material.chapter} Study Guide`).replace(/notes\s+pdf/ig, 'Study Guide'),
+    intro: hasPdf ? (material.gscIntro || material.summary) : material.summary,
+    accessText: hasPdf ? 'Free to view and download with no account required.' : 'Free online guide with no account required. The PDF notebook is in preparation.',
+  };
+}
+
 export function getImportantQuestions(material) {
   if (material.questions?.length) return material.questions;
   return material.keyTopics.slice(0, 4).map((topic, index) => ({
@@ -1694,7 +1728,7 @@ export function getMaterialFaqs(material) {
   return [
     {
       question: `Are these ${material.chapter} notes free?`,
-      answer: material.available === false ? notebookUpdateNotice : `Yes. The complete CBSE Class ${material.class_level} chapter PDF can be viewed online or downloaded without payment or registration.`,
+      answer: !hasPublishedPdf(material) ? `Yes. The online chapter guide and practice are free without registration. ${notebookUpdateNotice}` : `Yes. The complete CBSE Class ${material.class_level} chapter PDF can be viewed online or downloaded without payment or registration.`,
     },
     {
       question: `What is covered in Chapter ${material.chapterNumber}?`,
@@ -1710,14 +1744,15 @@ export function getMaterialFaqs(material) {
 export function getMaterialStructuredData(material) {
   const hub = hubById[material.hubId];
   const faqs = getMaterialFaqs(material);
+  const presentation = getMaterialPresentation(material);
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'LearningResource',
         '@id': `${SITE_URL}${material.seo_path}#resource`,
-        name: material.seoTitle,
-        description: material.description,
+        name: presentation.title,
+        description: presentation.description,
         url: `${SITE_URL}${material.seo_path}`,
         educationalLevel: `CBSE Class ${material.class_level}`,
         learningResourceType: 'Revision notes',
@@ -1733,7 +1768,7 @@ export function getMaterialStructuredData(material) {
         },
         author: { '@id': `${SITE_URL}/about#smit-thaker` },
         provider: { '@id': `${SITE_URL}/#organization` },
-        ...(material.available === false ? {} : { associatedMedia: {
+        ...(!presentation.hasPdf ? {} : { associatedMedia: {
           '@type': 'MediaObject',
           contentUrl: `${SITE_URL}${material.file_url}`,
           encodingFormat: 'application/pdf',
@@ -1762,14 +1797,15 @@ export function getMaterialStructuredData(material) {
 
 export function getHubStructuredData(hub) {
   const items = getHubMaterials(hub.id);
+  const presentation = getHubPresentation(hub);
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'CollectionPage',
         '@id': `${SITE_URL}${hub.path}#page`,
-        name: hub.seoTitle,
-        description: hub.description,
+        name: presentation.title,
+        description: presentation.description,
         url: `${SITE_URL}${hub.path}`,
         isAccessibleForFree: true,
         inLanguage: 'en-IN',

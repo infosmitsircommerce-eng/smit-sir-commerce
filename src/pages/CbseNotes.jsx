@@ -8,16 +8,16 @@ import {
   FileText,
 } from 'lucide-react';
 import SEO from '../components/ui/SEO';
-import { getHubMaterials, seoHubs } from '../data/seoMaterials';
+import { getHubMaterials, getHubPresentation, hasPublishedPdf, seoHubs } from '../data/seoMaterials';
 
 const PATH = '/cbse-notes';
 const TITLE = 'Free CBSE Commerce Notes Class 11 & 12';
-const DESCRIPTION = 'Free CBSE Class 11–12 Commerce notes with chapter-wise PDFs for Economics, Business Studies and Accountancy, plus connected practice and revision support.';
+const DESCRIPTION = 'Free CBSE Class 11–12 Commerce chapter guides, published Microeconomics and Business Studies PDFs, and connected practice. Other PDF editions are in preparation.';
 
 const faqItems = [
   {
     question: 'Are these CBSE Commerce notes free?',
-    answer: 'Yes. The notes available through this library can be viewed online or downloaded free. No registration is required to open the public study material.',
+    answer: 'Yes. The online guides and published PDFs are free without registration. PDF downloads are shown only where a file is available.',
   },
   {
     question: 'Which Class 11 Commerce notes are available?',
@@ -74,7 +74,7 @@ const structuredData = {
 
 export default function CbseNotes() {
   const allNotes = seoHubs.flatMap((hub) => getHubMaterials(hub.id));
-  const totalChapters = allNotes.filter(item => item.available !== false).length;
+  const totalChapters = allNotes.filter(hasPublishedPdf).length;
   const priorityPaths = new Set([
     '/cbse/class-12/business-studies/controlling-notes',
     '/cbse/class-11/microeconomics/economics-and-economy-notes',
@@ -104,7 +104,7 @@ export default function CbseNotes() {
               Find free CBSE Commerce notes for Class 11 and Class 12 in one organised library. Use published chapter notebooks, online chapter guides and practice. Older Class 12 PDFs and revision workbooks are being replaced.
             </p>
             <p className="mt-3 leading-7" style={{ color: 'var(--muted)' }}>
-              The aim is simple: instead of searching for scattered PDFs, students can choose a class, subject and chapter, study the notes online or download the PDF, then continue with practice and exam-preparation resources on the same website.
+              The aim is simple: instead of searching for scattered PDFs, students can choose a class, subject and chapter, read the online guide or download a published PDF, then continue with practice and exam-preparation resources on the same website.
             </p>
 
             <div className="flex flex-wrap gap-3 mt-7">
@@ -115,7 +115,7 @@ export default function CbseNotes() {
                 <FileText className="w-4 h-4" style={{ color: 'var(--gold)' }} /> {totalChapters} chapter PDFs
               </span>
               <span className="tile-paper px-4 py-2 text-sm inline-flex items-center gap-2">
-                <Download className="w-4 h-4" style={{ color: 'var(--gold)' }} /> Free view and download
+                <Download className="w-4 h-4" style={{ color: 'var(--gold)' }} /> Free guides and published PDFs
               </span>
             </div>
           </div>
@@ -125,7 +125,7 @@ export default function CbseNotes() {
       <main className="page-container section-padding">
         <section className="card-paper p-6 mb-8">
           <h2 className="text-2xl font-semibold" style={{ color: 'var(--ink)' }}>Free revision workbooks and practice papers</h2>
-          <p className="mt-2" style={{color:'var(--muted)'}}>Class 11 and 12 Accountancy, Business Studies and Statistics for Economics — 40 topic maps, solved applications and 40-mark practice papers.</p>
+          <p className="mt-2" style={{color:'var(--muted)'}}>Use the available Accountancy, Business Studies and Statistics for Economics practice papers. Replacement revision workbooks are in preparation.</p>
           <a href="/cbse-commerce-workbooks.html" className="btn-primary inline-flex mt-4 gap-2">Open free practice papers <ArrowRight className="w-4 h-4" /></a>
         </section>
         <section>
@@ -134,25 +134,26 @@ export default function CbseNotes() {
             CBSE Commerce notes by class and subject
           </h2>
           <p className="max-w-3xl leading-7 mb-8" style={{ color: 'var(--muted)' }}>
-            Start with the subject you are studying now. Every collection below links to its available chapters, so you can reach a specific notes PDF without browsing through unrelated material.
+            Start with the subject you are studying now. Every collection below links to its available chapters, so you can reach a chapter guide or a published PDF without browsing through unrelated material.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {seoHubs.map((hub) => {
               const chapters = getHubMaterials(hub.id);
+              const presentation = getHubPresentation(hub);
               return (
                 <article key={hub.id} className="card-paper p-6 flex flex-col">
                   <div className="text-xs font-bold tracking-widest uppercase mb-3" style={{ color: 'var(--gold)' }}>
                     CBSE Class {hub.classLevel}
                   </div>
                   <h3 className="text-2xl mb-3" style={{ fontFamily: 'var(--font-serif)', color: 'var(--ink)' }}>
-                    {hub.label} Notes PDF
+                    {hub.label} {presentation.hasPdfs ? "Notes PDF" : "Study Guides"}
                   </h3>
                   <p className="text-sm leading-relaxed mb-5 flex-1" style={{ color: 'var(--muted)' }}>
-                    {hub.intro}
+                    {presentation.intro}
                   </p>
                   <div className="text-sm mb-5" style={{ color: 'var(--subtle)' }}>
-                    {chapters.length} {chapters.length === 1 ? 'chapter' : 'chapters'} currently available
+                    {chapters.length} chapter guides · {presentation.pdfCount} PDFs available
                   </div>
                   <Link to={hub.path} className="btn-primary inline-flex items-center justify-center gap-2">
                     Open free notes <ArrowRight className="w-4 h-4" />
@@ -181,7 +182,7 @@ export default function CbseNotes() {
             <div>
               <h3 className="text-xl font-semibold" style={{ color: 'var(--ink)' }}>CBSE Class 12 Commerce notes</h3>
               <p className="mt-3 text-sm leading-7" style={{ color: 'var(--muted)' }}>
-                Class 12 students can revise Business Studies chapter by chapter and use the Macroeconomics and Indian Economic Development notes for concept clarity. The subject hubs keep every PDF connected to the exact chapter it belongs to.
+                Class 12 students can revise Business Studies chapter by chapter and use the Macroeconomics and Indian Economic Development notes for concept clarity. The subject hubs connect each chapter with its online guide and practice. Detailed Class 12 PDF notebooks are in preparation.
               </p>
               <div className="flex flex-wrap gap-4 mt-4">
                 <Link to="/cbse/class-12/business-studies-notes" className="font-semibold text-sm inline-flex items-center gap-1" style={{ color: 'var(--gold)' }}>
@@ -201,7 +202,7 @@ export default function CbseNotes() {
         <section className="mt-12">
           <span className="eyebrow">Google is already finding these chapters</span>
           <h2 className="text-3xl mt-3 mb-7" style={{ fontFamily: 'var(--font-serif)', color: 'var(--ink)' }}>
-            High-priority free CBSE Commerce notes PDFs
+            Featured free CBSE Commerce notes and guides
           </h2>
           <div className="grid md:grid-cols-2 gap-4">
             {popularNotes.map((material) => (
@@ -211,7 +212,7 @@ export default function CbseNotes() {
                     CBSE Class {material.class_level} · Chapter {material.chapterNumber}
                   </div>
                   <span className="font-semibold" style={{ color: 'var(--ink)' }}>
-                    {material.chapter} notes PDF
+                    {material.chapter} {hasPublishedPdf(material) ? "notes PDF" : "study guide"}
                   </span>
                 </div>
                 <ArrowRight className="w-5 h-5 shrink-0" style={{ color: 'var(--gold)' }} />
@@ -227,7 +228,7 @@ export default function CbseNotes() {
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              ['1', 'Read the chapter', 'Start with the chapter PDF and understand the meaning of each concept before trying to memorise it.'],
+              ['1', 'Read the chapter', 'Start with the online chapter guide or an available PDF and understand each concept before trying to memorise it.'],
               ['2', 'Mark key points', 'Focus on definitions, formulas, diagrams, differences and headings that are useful during revision.'],
               ['3', 'Practise immediately', 'Attempt questions from the same chapter while the concepts are fresh instead of postponing practice.'],
               ['4', 'Test your recall', 'Return to sample-paper and exam-preparation resources to check whether you can apply what you studied.'],
