@@ -84,7 +84,7 @@ export default function Navbar() {
           boxShadow: "0 2px 10px rgba(16,24,40,0.035)",
         },
         linkColor: "var(--charcoal)",
-        linkActive: "var(--gold)",
+        linkActive: "#805414",
         linkHoverBg: "rgba(184,135,47,0.07)",
         brandTop: "var(--ink)",
         dropdownBg: {
@@ -159,7 +159,7 @@ export default function Navbar() {
                   fontFamily: "var(--font-sans)",
                   fontWeight: 800,
                   letterSpacing: "0.14em",
-                  color: "var(--gold)",
+                  color: T.linkActive,
                 }}
               >
                 COMMERCE

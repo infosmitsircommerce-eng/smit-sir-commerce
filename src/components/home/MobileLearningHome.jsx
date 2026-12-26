@@ -79,7 +79,7 @@ export default function MobileLearningHome() {
         {recent && (
           <aside className="ssc-home-recent" aria-label="Continue learning">
             <BookOpen size={20} aria-hidden="true" />
-            <span><small>Continue learning</small><Link to={recent.path}>{recent.title}<ArrowRight size={16} aria-hidden="true" /></Link></span>
+            <span><small>Continue learning</small><Link to={recent.path} reloadDocument={/\.(?:pdf|html)(?:[?#]|$)/i.test(recent.path)}>{recent.title}<ArrowRight size={16} aria-hidden="true" /></Link></span>
           </aside>
         )}
 
