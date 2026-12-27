@@ -90,10 +90,10 @@ const CATALOG = [
             name: 'Business Studies',
             type: cbse12BusinessStudiesPremiumMaterials.length + ' Premium notebooks · ' + CBSE_12_BST_TOTAL_PAGES + ' pages · Pricing pending',
             href: '/premium/cbse-12-business-studies',
-            status: 'ENQUIRIES ONLY',
+            status: '2 FREE DEMOS',
             items: cbse12BusinessStudiesPremiumMaterials.map(item => ({
               title: item.title,
-              meta: item.pages + ' pages · ' + item.questions + ' MCQs · ' + item.caseTitle,
+              meta: (item.demoPdf ? 'Free demo · ' : '') + item.pages + ' pages · ' + item.questions + ' MCQs · ' + item.caseTitle,
             })),
           },
           {
@@ -497,7 +497,7 @@ export default function Premium() {
             <span className="text-xs font-black tracking-[.13em]" style={{ color: '#8b6418' }}>THE CATALOGUE</span>
             <h2 className="text-3xl sm:text-4xl font-black mt-2">See what is live, what is free, and what is being upgraded.</h2>
             <p className="mt-3 max-w-3xl" style={{ color: 'var(--muted)' }}>
-              Explore published resources or look inside the <Link to="/premium/cbse-12-business-studies" className="font-bold underline">Class 12 Business Studies Premium catalogue</Link>. These notebooks are open for enquiries only. Accountancy PDFs are in preparation.
+              Read <Link to="/premium/cbse-12-business-studies" className="font-bold underline">two complete Class 12 Business Studies Premium demos</Link> without signing in. The other ten workbooks are open for enquiries. Accountancy PDFs are in preparation.
             </p>
           </div>
           <div className="inline-flex items-center gap-2 text-sm font-bold"><LockKeyhole className="w-4 h-4" style={{ color: 'var(--gold)' }} /> Verified access only</div>

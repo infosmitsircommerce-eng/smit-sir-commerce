@@ -47,7 +47,7 @@ const homeBody = `<main data-prerendered="home-refined" class="ssc-home-refined 
     </div>
       <div id="gujarati-medium" class="ssc-home-medium"><p><strong>Gujarati-medium resources</strong><span>Check current free-PDF availability or view the separate SPCC Premium collection.</span></p><div><a href="/study-material?board=GSEB&amp;class=11&amp;medium=gujarati">Class 11 availability</a><a href="/study-material?board=GSEB&amp;class=12&amp;medium=gujarati">Class 12 availability</a><a href="/premium#spcc-premium">Gujarati SPCC Premium</a></div></div>
     <p class="library-facts"><strong>${number(stats.total)} free PDFs</strong> · ${number(stats.school)} school notes &amp; workbooks · ${number(stats.mocks)} practice papers · ${number(stats.net)} NET/GSET</p>
-    <p class="ssc-home-support-links"><a href="/premium/cbse-12-business-studies">BST Premium catalogue</a></p>
+    <p class="ssc-home-support-links"><a href="/premium/cbse-12-business-studies">2 free BST Premium demos</a></p>
     <section class="ssc-home-next section-light" aria-labelledby="home-next-heading"><h2 id="home-next-heading">Practice and exam resources</h2><div class="ssc-home-next-grid">
       <article class="ssc-home-resource"><h3>Practise your chapter</h3><p>Try free questions and quizzes. Review the explanations before moving on.</p><a href="/quizzes">Open practice →</a></article>
       <article class="ssc-home-resource"><h3>Explore Premium PDFs</h3><p>Check samples, published resources and access details. GSEB SPCC notes have English and Gujarati options.</p><a href="/premium">View Premium options →</a></article>

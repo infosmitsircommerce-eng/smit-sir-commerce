@@ -94,7 +94,7 @@ export default function MobileLearningHome() {
           </div>
           <div className="ssc-home-support-links">
             <Link to="/cbse/class-12/business-studies-notes">Class 12 BST notes</Link>
-            <Link to="/premium/cbse-12-business-studies">BST Premium catalogue</Link>
+            <Link to="/premium/cbse-12-business-studies">2 free BST Premium demos</Link>
             <Link to="/tools">Check a numerical with a calculator</Link>
             <Link to="/board-exam-diagnostic">Try the free board diagnostic</Link>
             <Link to="/board-booster-packs">See Board Booster packs</Link>

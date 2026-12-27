@@ -15,6 +15,9 @@ export const cbse12BusinessStudiesPremiumMaterials = [
   {
     resourceKey: 'chapter-2',
     chapterNumber: 2,
+    demoPdf: '/premium/demos/bst-principles-of-management.pdf',
+    casePage: 46,
+    demoPrompt: 'Two workers make 59 and 61 toys. How does Taylor’s wage system change their pay?',
     title: 'Principles of Management',
     pages: 53,
     questions: 28,
@@ -86,6 +89,9 @@ export const cbse12BusinessStudiesPremiumMaterials = [
   {
     resourceKey: 'chapter-9',
     chapterNumber: 9,
+    demoPdf: '/premium/demos/bst-financial-management.pdf',
+    casePage: 48,
+    demoPrompt: 'A firm needs ₹12 lakh. Should it borrow or issue shares if profits might fall?',
     title: 'Financial Management',
     pages: 55,
     questions: 28,

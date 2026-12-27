@@ -25,6 +25,6 @@ export const PREPARING_PREMIUM_LIBRARIES = {
   },
 };
 
-export const PREMIUM_PURCHASE_DISCLOSURE = 'SPCC English and Gujarati PDF packs are sold separately through WhatsApp and are not included in the ₹999 checkout. The GSEB Class 11 and CBSE Class 12 Accountancy PDFs are in preparation. CBSE Class 12 Business Studies Premium notebooks are open for enquiries only. No current purchase unlocks these books.';
+export const PREMIUM_PURCHASE_DISCLOSURE = 'SPCC English and Gujarati PDF packs are sold separately through WhatsApp and are not included in the ₹999 checkout. The GSEB Class 11 and CBSE Class 12 Accountancy PDFs are in preparation. Read two full CBSE Class 12 Business Studies Premium demos for free. The other ten chapters are open for enquiries only and are not included in any current purchase.';
 
 export const isPremiumPdfPreparing = (productId) => Boolean(PREPARING_PREMIUM_LIBRARIES[productId]);

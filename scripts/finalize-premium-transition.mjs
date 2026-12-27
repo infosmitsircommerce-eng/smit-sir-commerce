@@ -61,7 +61,7 @@ function premiumBody() {
     <ul>${preparingSections}</ul>
     <h2>Secure account-based access</h2>
     <p>Students can inspect public catalogues and free previews before buying. Complete Commerce checkout uses Cashfree, and Premium access is granted only after the server verifies a successful payment for the signed-in student account. Never share a UPI PIN or OTP with anyone.</p>
-    <p><a href="/premium/cbse-12-business-studies">CBSE Class 12 Business Studies Premium</a> · <a href="/premium/cbse-12-accountancy">CBSE Class 12 Accountancy Premium</a> · <a href="/premium/accountancy">GSEB Class 11 Accountancy Premium</a> · <a href="/my-purchases">My Purchases</a> · <a href="/study-material">Free study material</a></p>
+    <p><a href="/premium/cbse-12-business-studies">CBSE Class 12 Business Studies Premium · 2 free demos</a> · <a href="/premium/cbse-12-accountancy">CBSE Class 12 Accountancy Premium</a> · <a href="/premium/accountancy">GSEB Class 11 Accountancy Premium</a> · <a href="/my-purchases">My Purchases</a> · <a href="/study-material">Free study material</a></p>
   </article></main>`;
 }
 
@@ -142,12 +142,15 @@ const chapterCatalogues = {
 const fallbackShell = await readFile(join(DIST, 'premium/cbse-12-accountancy.html'), 'utf8');
 for (const [productId, library] of Object.entries(PREPARING_PREMIUM_LIBRARIES)) {
   const title = library.enquiryOnly ? library.title + ' Premium Notebooks' : `${library.title} Premium — In Preparation`;
-  const description = library.enquiryOnly ? 'Compare all 12 English-medium workbooks by Smit Sir. Pricing will be announced later. Enquiries only.' : `See the planned ${library.title} Premium catalogue and use the available free resources. Protected PDFs are in preparation.`;
+  const description = library.enquiryOnly ? 'Read two full CBSE Class 12 Business Studies Premium PDF demos for free. Browse all 12 English-medium workbooks by Smit Sir.' : `See the planned ${library.title} Premium catalogue and use the available free resources. Protected PDFs are in preparation.`;
   const chapters = chapterCatalogues[productId];
   const body = library.enquiryOnly ? `<main class="page-container section-padding" data-prerendered="premium-preparation"><article>
     <h1>${esc(library.title)} Premium Notebooks</h1>
     <p>${chapters.length} chapter PDFs · ${chapters.reduce((sum,c) => sum + c.pages, 0)} pages · English medium</p>
-    <p>Enquiries only. Pricing will be announced later. Orders and downloads are closed, including through Complete Commerce.</p>
+    <h2>Read two full Premium demos for free</h2>
+    <p>No sign-in needed. Each PDF opens in a new tab.</p>
+    <ul>${chapters.filter(c => c.demoPdf).map(c => `<li><a href="${esc(c.demoPdf)}" target="_blank" rel="noopener noreferrer">Chapter ${c.chapterNumber} · ${esc(c.title)} · ${c.pages} pages</a></li>`).join('')}</ul>
+    <p>The other 10 chapters are open for enquiries only. Pricing is pending. No current purchase unlocks them.</p>
     <p><a href="https://wa.me/916353709585?text=Class%2012%20Business%20Studies%20Premium%20enquiry">Enquire on WhatsApp</a> · <a href="/cbse/class-12/business-studies-notes">Read the free chapters</a></p>
     <ol>${chapters.map(c => `<li id="${esc(c.resourceKey)}"><strong>${c.chapterNumber}. ${esc(c.title)}</strong> · ${c.pages} pages · ${c.questions} MCQs · ${esc(c.caseTitle)}</li>`).join('')}</ol>
     </article></main>` : `<main class="page-container section-padding" data-prerendered="premium-preparation"><article>

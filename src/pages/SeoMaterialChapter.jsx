@@ -1,3 +1,4 @@
+import { cbse12BusinessStudiesPremiumMaterials } from '../data/cbse12BusinessStudiesPremium';
 import { NotebookLessons } from '../components/notes/NotebookCollection';
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -30,6 +31,14 @@ import {
   seoHubs,
 } from "../data/seoMaterials";
 import { getGrowthPagesForMaterial } from "../data/contentGrowth";
+
+function BstWorkbookLink({ chapter }) {
+  const book = cbse12BusinessStudiesPremiumMaterials.find(c => c.chapterNumber === Number(chapter));
+  if (book?.demoPdf) {
+    return <a href={book.demoPdf} target="_blank" rel="noopener noreferrer">Read the full Premium demo · {book.pages} pages</a>;
+  }
+  return <Link to={`/premium/cbse-12-business-studies#chapter-${chapter}`}>Explore the Premium workbook</Link>;
+}
 
 function ChapterNotFound({ pathname }) {
   return (
@@ -195,7 +204,7 @@ export default function SeoMaterialChapter() {
               <div className="ssc-next-links">
                 <Link to={hub.path}>All {material.subject} chapters</Link>
                 {material.subject === "Business Studies" && Number(material.class_level) === 12 &&
-                  <Link to={`/premium/cbse-12-business-studies#chapter-${material.chapterNumber}`}>Explore the Premium workbook</Link>}
+                  <BstWorkbookLink chapter={material.chapterNumber} />}
                 <Link to="/book-demo">Request a free demo with Smit Sir</Link>
               </div>
               {material.notebook && presentation.hasPdf && (

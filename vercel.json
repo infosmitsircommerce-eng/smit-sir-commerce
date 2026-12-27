@@ -829,6 +829,14 @@
   ],
   "rewrites": [
     {
+      "source": "/premium/demos/bst-principles-of-management.pdf",
+      "destination": "/api/premium-business-studies?demo=2"
+    },
+    {
+      "source": "/premium/demos/bst-financial-management.pdf",
+      "destination": "/api/premium-business-studies?demo=9"
+    },
+    {
       "source": "/courses",
       "destination": "/"
     },

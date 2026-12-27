@@ -41,8 +41,8 @@ export const PREMIUM_MEGA_SECTIONS = [
   {
     title: 'CBSE Class 12 Business Studies — Premium Notebooks',
     status: 'preparing',
-    meta: 'Enquiries only · Pricing to be announced',
-    detail: 'Explore the chapter list and solved case topics. No current checkout unlocks these downloads.',
+    meta: '2 free full chapters · 10 open for enquiries',
+    detail: 'Read Principles of Management and Financial Management without signing in. No current checkout unlocks the remaining workbooks.',
     href: '/premium/cbse-12-business-studies',
   },
   {
