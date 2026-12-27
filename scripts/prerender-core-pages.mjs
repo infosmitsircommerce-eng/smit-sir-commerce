@@ -584,8 +584,8 @@ const pages = [
   },
 ];
 
-// The normal library URL stays canonical. Vercel serves these lighter HTML
-// variants on the two Gujarati shortcuts before the same app initializes.
+// The library stays canonical. Each Gujarati shortcut has its own initial view
+// so the availability answer is readable before the interactive filters load.
 const notesPage = pages.find(page => page.path === '/study-material');
 for (const classLevel of [11, 12]) {
   const groups = libraryGroups('GSEB', classLevel, 'gujarati');
@@ -599,10 +599,11 @@ for (const classLevel of [11, 12]) {
     ${count ? notesLibraryHtml(['GSEB'], [classLevel], 'gujarati') : ''}
     <h2>Free English-medium alternatives</h2><p><a href="/study-material?board=GSEB&amp;class=${classLevel}&amp;medium=english">Browse GSEB Class ${classLevel} English-medium PDFs</a></p>
     ${classLevel === 12 ? '<h2>Paid Gujarati SPCC notes</h2><p><a href="/premium#spcc-premium">View Gujarati SPCC Premium samples and access details</a></p>' : ''}
+    <p><a href="/study-material/gujarati-${classLevel === 11 ? 12 : 11}">Check Gujarati-medium availability for Class ${classLevel === 11 ? 12 : 11}</a></p>
     <p><a href="/study-material">Browse all free notes</a> · <a href="/contact">Ask about study resources</a></p>
   </article></main>`;
   const variant = { ...notesPage, title: heading, description: availability, body };
-  await writeRoute(`/_notes-gseb-gujarati-${classLevel}`, buildHtml(variant));
+  await writeRoute(`/study-material/gujarati-${classLevel}`, buildHtml(variant));
 }
 
 for (const page of pages) {

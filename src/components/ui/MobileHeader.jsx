@@ -99,7 +99,6 @@ export default function MobileHeader() {
         <Link
           to="/"
           className="flex items-center gap-2.5 min-w-0"
-          aria-label="Smit Sir Commerce home"
         >
           <img
             src="/brand-logo.webp"

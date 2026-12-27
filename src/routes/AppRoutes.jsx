@@ -212,6 +212,8 @@ function AnimatedRoutes() {
           <Route path="/courses" element={withPage(<Courses />)} />
           <Route path="/lectures" element={withPage(<Lectures />)} />
           <Route path="/study-material" element={withPage(<StudyMaterial />)} />
+          <Route path="/study-material/gujarati-11" element={withPage(<StudyMaterial gujaratiClass="11" />)} />
+          <Route path="/study-material/gujarati-12" element={withPage(<StudyMaterial gujaratiClass="12" />)} />
           <Route path="/extras-notes" element={withPage(<CommerceExtras />)} />
           <Route
             path="/gseb-class-11-accountancy-notes"

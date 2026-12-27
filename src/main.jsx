@@ -66,7 +66,7 @@ async function retireLegacyPwa() {
 function currentRouteWarmup() {
   const path = window.location.pathname.replace(/\/$/, '') || '/';
 
-  if (path === '/study-material') return () => import('./pages/StudyMaterial');
+  if (path === '/study-material' || /^\/study-material\/gujarati-(11|12)$/.test(path)) return () => import('./pages/StudyMaterial');
   if (path === '/cbse-notes') return () => import('./pages/CbseNotes');
   if (path === '/commerce-coaching-mehsana') return () => import('./pages/CommerceCoachingMehsana');
 
@@ -113,10 +113,6 @@ function scheduleLegacyPwaRetirement() {
 }
 
 async function startApp() {
-  const notesVariant = /^\/_notes-gseb-gujarati-(11|12)\/?$/.exec(window.location.pathname);
-  if (notesVariant) {
-    window.history.replaceState(window.history.state, '', `/study-material?board=GSEB&class=${notesVariant[1]}&medium=gujarati`);
-  }
   clearInlineScrollLocks();
 
   const shouldMountInteractiveApp = await warmCurrentPublicRoute();

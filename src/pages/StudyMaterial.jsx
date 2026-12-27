@@ -1,6 +1,6 @@
 import SpccPremiumCatalogue from '../components/premium/SpccPremiumCatalogue';
 import { useMemo } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { BookOpen, Download, Eye, FileText, ArrowRight, MessageCircle } from 'lucide-react';
 import { localTuitionService } from '../data/localTuitionService';
 import { trackWhatsAppEnquiry } from '../components/ui/WhatsAppButton';
@@ -63,12 +63,13 @@ function PdfCard({ item }) {
   </article>;
 }
 
-export default function StudyMaterial() {
+export default function StudyMaterial({ gujaratiClass }) {
   const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
   const initialPreference = useMemo(readPreference, []);
-  const board = params.has('board') ? (params.get('board')?.toUpperCase() === 'GSEB' ? 'GSEB' : 'CBSE') : initialPreference.board === 'GSEB' ? 'GSEB' : 'CBSE';
-  const classLevel = ['11','12'].includes(params.get('class')) ? params.get('class') : String(initialPreference.classLevel) === '12' ? '12' : '11';
-  const medium = ['english','gujarati'].includes(params.get('medium')) ? params.get('medium') : '';
+  const board = gujaratiClass ? 'GSEB' : params.has('board') ? (params.get('board')?.toUpperCase() === 'GSEB' ? 'GSEB' : 'CBSE') : initialPreference.board === 'GSEB' ? 'GSEB' : 'CBSE';
+  const classLevel = gujaratiClass || (['11','12'].includes(params.get('class')) ? params.get('class') : String(initialPreference.classLevel) === '12' ? '12' : '11');
+  const medium = gujaratiClass ? 'gujarati' : ['english','gujarati'].includes(params.get('medium')) ? params.get('medium') : '';
   const allGroups = useMemo(() => libraryGroups(board, classLevel, medium), [board, classLevel, medium]);
   const {subject, groups: subjectGroups} = selectLibrarySubject(allGroups, params.get('subject'));
   const search = params.get('search') || '';
@@ -86,11 +87,23 @@ export default function StudyMaterial() {
   const enquiryUrl = 'https://wa.me/' + localTuitionService.phone.replace(/\D/g, '') + '?text=' +
     encodeURIComponent('Hello Smit Sir, could you help me find notes for ' + enquiryTopic + '?');
 
+  function setLibraryParams(next) {
+    const options = { replace: true, preventScrollReset: true };
+    if (gujaratiClass) navigate({ pathname: PATH, search: next.toString() }, options);
+    else setParams(next, options);
+  }
+
+  function currentLibraryParams() {
+    return gujaratiClass
+      ? new URLSearchParams({ board, class: classLevel, medium })
+      : new URLSearchParams(params);
+  }
+
   function updateSearch(value) {
-    const next = new URLSearchParams(params);
+    const next = currentLibraryParams();
     if (value) next.set('search', value);
     else next.delete('search');
-    setParams(next, { replace: true, preventScrollReset: true });
+    setLibraryParams(next);
   }
   const pdfCount = groups.reduce((total, group) => total + group.items.filter(item => item.available).length, 0);
   const unavailableCount = groups.reduce((total, group) => total + group.items.filter(item => !item.available).length, 0);
@@ -106,27 +119,27 @@ export default function StudyMaterial() {
   const mediumLabel = medium === 'gujarati' ? 'Gujarati' : medium === 'english' ? 'English' : 'All languages';
 
   function selectMedium(nextMedium) {
-    const next = new URLSearchParams(params);
+    const next = currentLibraryParams();
     next.set('board', board); next.set('class', classLevel); next.delete('subject');
     if (nextMedium) next.set('medium', nextMedium); else next.delete('medium');
-    setParams(next, { replace: true, preventScrollReset: true });
+    setLibraryParams(next);
   }
 
   function selectSubject(nextSubject) {
-    const next = new URLSearchParams(params);
+    const next = currentLibraryParams();
     next.set('board', board); next.set('class', classLevel);
     if (nextSubject) next.set('subject', nextSubject); else next.delete('subject');
-    setParams(next, { replace: true, preventScrollReset: true });
+    setLibraryParams(next);
   }
 
   function select(nextBoard, nextClass) {
-    const next = new URLSearchParams(params);
+    const next = currentLibraryParams();
     next.set('board', nextBoard);
     next.set('class', nextClass);
     next.delete('subject');
     next.delete('search');
     next.delete('pack');
-    setParams(next, { replace: true, preventScrollReset: true });
+    setLibraryParams(next);
     try { localStorage.setItem('ssc-resource-finder-v1', JSON.stringify({ ...readPreference(), board: nextBoard, classLevel: nextClass })); } catch {}
   }
 
@@ -134,7 +147,7 @@ export default function StudyMaterial() {
     <SEO title={TITLE} description={DESCRIPTION} path={PATH} structuredData={structuredData} />
     <main className="page-container nl-main">
       <header className="nl-heading">
-        <div><h1>Notes &amp; PDF Library</h1><p>Choose your board, class, medium and subject. Open available chapter PDFs directly, or follow the free online study guides.</p></div>
+        <div><h1>{gujaratiClass ? `GSEB Class ${gujaratiClass} Gujarati-medium notes availability` : "Notes & PDF Library"}</h1><p>Choose your board, class, medium and subject. Open available chapter PDFs directly, or follow the free online study guides.</p></div>
         <div className="nl-total"><BookOpen aria-hidden="true" /><strong>{verifiedFreePdfStats?.school ?? freeNotesLibrary.filter(item => item.available).length}</strong><span>Free PDFs</span></div>
       </header>
 
