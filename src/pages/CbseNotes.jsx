@@ -25,7 +25,7 @@ const faqItems = [
   },
   {
     question: 'Which Class 12 Commerce notes are available?',
-    answer: 'Class 12 Economics includes six Macroeconomics PDFs, eight Indian Economic Development topics and a complete 91-page IED notebook. You can also use the online Business Studies guides.',
+    answer: 'Class 12 Economics includes six Macroeconomics PDFs, eight Indian Economic Development topics and a complete 91-page IED notebook. Business Studies includes 12 free chapter PDFs and a complete 176-page notebook with solved cases and mind maps.',
   },
   {
     question: 'Can I download the CBSE notes PDF?',
@@ -153,7 +153,7 @@ export default function CbseNotes() {
                     {presentation.intro}
                   </p>
                   <div className="text-sm mb-5" style={{ color: 'var(--subtle)' }}>
-                    {chapters.length} {hub.fullNotebook ? 'topic' : 'chapter'} guides · {presentation.pdfCount} PDFs available
+                    {chapters.length} {hub.id === 'class-12-indian-economic-development' ? 'topic' : 'chapter'} guides · {presentation.pdfCount} PDFs available
                   </div>
                   <Link to={hub.path} className="btn-primary inline-flex items-center justify-center gap-2">
                     Open free notes <ArrowRight className="w-4 h-4" />

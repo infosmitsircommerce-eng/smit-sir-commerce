@@ -9,14 +9,14 @@ import { cbse12AccountancyPremiumMaterials } from './cbse12AccountancyPremium.js
 import { cbse12BusinessStudiesPremiumMaterials } from './cbse12BusinessStudiesPremium.js';
 
 const publicNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials].filter(item => item.available !== false && !isRetiredNotebookPdf(item.file_url)).map(item => {
-  const isCbse12BstQuick = (item.board || 'CBSE') === 'CBSE'
+  const isCbse12Bst = (item.board || 'CBSE') === 'CBSE'
     && Number(item.class ?? item.class_level) === 12
     && item.subject === 'Business Studies';
 
   return {
     id: `note:${item.id}`,
     kind: 'Notes',
-    title: isCbse12BstQuick ? `${item.title} · FREE Quick Notes` : item.hubId === 'class-12-indian-economic-development' ? `IED · ${item.title}` : item.hubId === 'class-12-macroeconomics' ? `Macroeconomics · ${item.title}` : item.title,
+    title: isCbse12Bst ? `BST · ${item.title}` : item.hubId === 'class-12-indian-economic-development' ? `IED · ${item.title}` : item.hubId === 'class-12-macroeconomics' ? `Macroeconomics · ${item.title}` : item.title,
     board: item.board || 'CBSE',
     classLevel: Number(item.class ?? item.class_level),
     subject: item.subject,
@@ -25,7 +25,7 @@ const publicNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials].filter
       : item.file_url),
     pdf: item.file_url || '',
     access: 'free',
-    edition: isCbse12BstQuick ? 'quick' : 'standard',
+    edition: 'standard',
   };
 });
 

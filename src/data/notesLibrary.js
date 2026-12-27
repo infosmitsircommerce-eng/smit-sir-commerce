@@ -26,9 +26,9 @@ const chapterNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials]
     pdf: item.file_url,
     available: item.available !== false,
     path: item.seo_path || item.file_url,
-    cacheVersion: item.cacheVersion,
-    isNew: ['class-11-microeconomics','class-11-business-studies'].includes(item.hubId),
-    ...(item.notebook ? { formatLabel: 'Topic ' + item.chapterNumber } : {}),
+    cacheVersion: item.notebook?.group ? '20261227' : item.cacheVersion,
+    isNew: ['class-11-microeconomics','class-11-business-studies','class-12-business-studies'].includes(item.hubId),
+    ...(item.notebook ? { formatLabel: (item.notebook.group ? 'Chapter ' : 'Topic ') + item.chapterNumber } : {}),
     label: item.notebook ? 'Unit ' + item.unit + ' · ' + item.notebook.range : item.collectionLabel || '',
     medium: /gujarati|ગુજરાતી/i.test([item.medium, item.language, item.collectionLabel, item.file_url, item.title].join(' ')) ? 'gujarati' : (item.board === 'CBSE' || !item.board || /english/i.test([item.medium, item.language, item.collectionLabel, item.provenance].join(' '))) ? 'english' : 'unspecified',
   }));

@@ -22,7 +22,7 @@ const cbseNotesFaqs = [
   },
   {
     question: 'Which Class 12 Commerce notes are available?',
-    answer: 'Class 12 Economics includes six Macroeconomics PDFs, eight Indian Economic Development topics and a complete 91-page IED notebook. You can also use the online Business Studies guides.',
+    answer: 'Class 12 Economics includes six Macroeconomics PDFs, eight Indian Economic Development topics and a complete 91-page IED notebook. Business Studies includes 12 free chapter PDFs and a complete 176-page notebook with solved cases and mind maps.',
   },
   {
     question: 'Can I download the CBSE notes PDF?',
@@ -40,21 +40,22 @@ function escapeHtml(value) {
 
 function renderNotebookCollection(hub, materials) {
   const book = hub.fullNotebook;
+  const bst = hub.id === 'class-12-business-studies';
   const url = escapeHtml(book.pdf);
   const topics = hub.units.map(unit => {
-    const entries = materials.filter(m => m.unit === unit.number).map(m => {
+    const entries = materials.filter(m => (m.notebook?.group ?? m.unit) === unit.number).map(m => {
       const pdf = getHubPdfUrl(m);
       const index = m.notebook.lessons.map(({ page, title }) =>
         `<li><a href="${escapeHtml(pdf)}#page=${page}">${escapeHtml(title)} · p. ${page}</a></li>`
       ).join('');
-      return `<article><h3><a href="${escapeHtml(m.seo_path)}">Topic ${m.chapterNumber} · ${escapeHtml(m.chapter)}</a></h3>
+      return `<article><h3><a href="${escapeHtml(m.seo_path)}">${bst ? 'Chapter' : 'Topic'} ${m.chapterNumber} · ${escapeHtml(m.chapter)}</a></h3>
         <p>${escapeHtml(m.notebook.range)} · ${m.pages} pages</p><p>${escapeHtml(m.summary)}</p>
         <p><a href="${escapeHtml(pdf)}">Open PDF</a> · <a href="${escapeHtml(pdf)}" download>Download PDF</a></p>
         <details><summary>Jump to a lesson</summary><ol>${index}</ol></details></article>`;
     }).join('');
-    return `<section id="ied-unit-${unit.number}"><h2>Unit ${unit.number} · ${escapeHtml(unit.title)} · ${unit.marks} marks</h2>${entries}</section>`;
+    return `<section id="${bst ? 'bst' : 'ied'}-unit-${unit.number}"><h2>${bst ? 'Units' : 'Unit'} ${unit.number} · ${escapeHtml(unit.title)} · ${unit.marks} marks</h2>${entries}</section>`;
   }).join('');
-  return `<h2>Complete IED notebook · ${book.pages} pages</h2><p>${escapeHtml(book.label)}</p>
+  return `<h2>Complete ${bst ? 'BST' : 'IED'} notebook · ${book.pages} pages</h2><p>${escapeHtml(book.label)}</p>
     <p><a href="${url}">Open full notebook</a> · <a href="${url}" download>Download full PDF</a></p>${topics}`;
 }
 
@@ -136,9 +137,9 @@ function renderMaterial(material) {
     ? '<p role="status"><strong>New notebook edition in preparation.</strong> Use the free chapter guide and practice on this page.</p>'
     : `<p class="chapter-pdf-access"><a href="${escapeHtml(material.file_url)}">Open the free ${escapeHtml(material.chapter)} notes PDF</a> · <a href="${escapeHtml(material.file_url)}" download>Download PDF</a> (${material.pages} pages; no sign-in required).</p>`;
   const notebookHelp = material.notebook && presentation.hasPdf
-    ? `<p>Unit ${material.unit} · ${escapeHtml(material.notebook.range)}</p><p>${escapeHtml(material.notebook.outcome)}</p><p><a href="${escapeHtml(hub.fullNotebook.pdf)}">Open the complete ${hub.fullNotebook.pages}-page IED notebook</a></p>` : '';
+    ? `<p>Unit ${material.unit} · ${escapeHtml(material.notebook.range)}</p><p>${escapeHtml(material.notebook.outcome)}</p><p><a href="${escapeHtml(hub.fullNotebook.pdf)}">Open the complete ${hub.fullNotebook.pages}-page ${material.notebook.group ? 'BST' : 'IED'} notebook</a></p>` : '';
   const practiceIntro = `${material.practiceNote ? `<p>${escapeHtml(material.practiceNote)}</p>` : ''}${material.sources?.length ? `<ul>${material.sources.map((item) => `<li><a href="${escapeHtml(item.url)}">${escapeHtml(item.label)}</a></li>`).join('')}</ul>` : ''}`;
-  return `<main class="page-container section-padding" data-prerendered="seo-chapter"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/study-material">Study Material</a> / <a href="${escapeHtml(hub.path)}">${escapeHtml(hub.label)}</a> / ${material.notebook ? "Topic" : "Chapter"} ${material.chapterNumber}</nav><article><h1>${escapeHtml(presentation.heading)}</h1><p>${escapeHtml(material.summary)}</p><p><strong>Board:</strong> CBSE · <strong>Class:</strong> ${material.class_level} · <strong>Updated:</strong> ${escapeHtml(material.updated)} · <strong>Access:</strong> Free, no registration</p>${pdfAccess}${notebookHelp}<h2>Important topics covered</h2><ul>${material.keyTopics.map((topic) => `<li>${escapeHtml(topic)}</li>`).join('')}</ul><h2>Exam-focused revision checklist</h2><ol>${material.examFocus.map((point) => `<li>${escapeHtml(point)}</li>`).join('')}</ol><h2>${material.practiceNote ? "Practice questions with worked answers" : "Important questions with answer guidance"}</h2>${practiceIntro}${importantQuestions.map((item) => `<h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p>`).join('')}<h2>Chapter MCQs with answers</h2>${chapterMcqs.map((mcq, index) => `<section><h3>MCQ ${index + 1}: ${escapeHtml(mcq.question)}</h3><ol type="A">${mcq.options.map((option) => `<li>${escapeHtml(option)}</li>`).join('')}</ol><p><strong>Answer: ${String.fromCharCode(65 + mcq.answer)}.</strong> ${escapeHtml(mcq.explanation)}</p></section>`).join('')}<h2>Why you can trust this study resource</h2><p>This chapter-specific resource is organised by Smit Sir for Class ${material.class_level} Commerce students. ${escapeHtml(presentation.accessText)} Use it alongside NCERT questions and the latest official CBSE sample papers.</p><h2>Frequently asked questions</h2>${faqs.map((faq) => `<h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p>`).join('')}<h2>Continue learning</h2><ul>${previous ? `<li><a href="${escapeHtml(previous.seo_path)}">Previous: ${previous.notebook ? "Topic" : "Chapter"} ${previous.chapterNumber} ${escapeHtml(previous.chapter)} notes</a></li>` : ''}${next ? `<li><a href="${escapeHtml(next.seo_path)}">Next: ${next.notebook ? "Topic" : "Chapter"} ${next.chapterNumber} ${escapeHtml(next.chapter)} notes</a></li>` : ''}<li><a href="${escapeHtml(hub.path)}">All ${escapeHtml(hub.label)} notes</a></li><li><a href="/cbse-notes">All free CBSE Commerce notes</a></li></ul><h2>Other free CBSE Commerce subjects</h2><ul>${relatedHubs.map((item) => `<li><a href="${escapeHtml(item.path)}">${escapeHtml(getHubPresentation(item).linkLabel)}</a></li>`).join('')}</ul></article></main>`;
+  return `<main class="page-container section-padding" data-prerendered="seo-chapter"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/study-material">Study Material</a> / <a href="${escapeHtml(hub.path)}">${escapeHtml(hub.label)}</a> / ${material.notebook && !material.notebook.group ? 'Topic' : 'Chapter'} ${material.chapterNumber}</nav><article><h1>${escapeHtml(presentation.heading)}</h1><p>${escapeHtml(material.summary)}</p><p><strong>Board:</strong> CBSE · <strong>Class:</strong> ${material.class_level} · <strong>Updated:</strong> ${escapeHtml(material.updated)} · <strong>Access:</strong> Free, no registration</p>${pdfAccess}${notebookHelp}<h2>Important topics covered</h2><ul>${material.keyTopics.map((topic) => `<li>${escapeHtml(topic)}</li>`).join('')}</ul><h2>Exam-focused revision checklist</h2><ol>${material.examFocus.map((point) => `<li>${escapeHtml(point)}</li>`).join('')}</ol><h2>${material.practiceNote ? "Practice questions with worked answers" : "Important questions with answer guidance"}</h2>${practiceIntro}${importantQuestions.map((item) => `<h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p>`).join('')}<h2>Chapter MCQs with answers</h2>${chapterMcqs.map((mcq, index) => `<section><h3>MCQ ${index + 1}: ${escapeHtml(mcq.question)}</h3><ol type="A">${mcq.options.map((option) => `<li>${escapeHtml(option)}</li>`).join('')}</ol><p><strong>Answer: ${String.fromCharCode(65 + mcq.answer)}.</strong> ${escapeHtml(mcq.explanation)}</p></section>`).join('')}<h2>Why you can trust this study resource</h2><p>This chapter-specific resource is organised by Smit Sir for Class ${material.class_level} Commerce students. ${escapeHtml(presentation.accessText)} Use it alongside NCERT questions and the latest official CBSE sample papers.</p><h2>Frequently asked questions</h2>${faqs.map((faq) => `<h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p>`).join('')}<h2>Continue learning</h2><ul>${previous ? `<li><a href="${escapeHtml(previous.seo_path)}">Previous: ${previous.notebook && !previous.notebook.group ? 'Topic' : 'Chapter'} ${previous.chapterNumber} ${escapeHtml(previous.chapter)} notes</a></li>` : ''}${next ? `<li><a href="${escapeHtml(next.seo_path)}">Next: ${next.notebook && !next.notebook.group ? 'Topic' : 'Chapter'} ${next.chapterNumber} ${escapeHtml(next.chapter)} notes</a></li>` : ''}<li><a href="${escapeHtml(hub.path)}">All ${escapeHtml(hub.label)} notes</a></li><li><a href="/cbse-notes">All free CBSE Commerce notes</a></li></ul><h2>Other free CBSE Commerce subjects</h2><ul>${relatedHubs.map((item) => `<li><a href="${escapeHtml(item.path)}">${escapeHtml(getHubPresentation(item).linkLabel)}</a></li>`).join('')}</ul></article></main>`;
 }
 
 const gsebChapterDetails = {

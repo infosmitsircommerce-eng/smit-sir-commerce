@@ -139,7 +139,7 @@ export default function SeoMaterialChapter() {
             <Link to={hub.path}>{hub.label}</Link>
             <span>/</span>
             <span style={{ color: "var(--gold)" }}>
-              {material.notebook ? 'Topic' : 'Chapter'} {material.chapterNumber}
+              {material.notebook && !material.notebook.group ? 'Topic' : 'Chapter'} {material.chapterNumber}
             </span>
           </nav>
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-9 items-start">
@@ -188,12 +188,12 @@ export default function SeoMaterialChapter() {
               {material.notebook && presentation.hasPdf && (
                 <div className="mt-6 max-w-3xl">
                   <p className="text-sm leading-6" style={{ color: 'var(--muted)' }}>
-                    <strong>After this topic</strong> · {material.notebook.outcome}
+                    <strong>After this {material.notebook.group ? 'chapter' : 'topic'}</strong> · {material.notebook.outcome}
                   </p>
                   <NotebookLessons material={material} />
                   <a href={hub.fullNotebook.pdf} target="_blank" rel="noopener noreferrer"
                      className="mt-4 inline-flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--gold)' }}>
-                    <BookOpen size={16} aria-hidden="true" /> Open the complete {hub.fullNotebook.pages}-page IED notebook
+                    <BookOpen size={16} aria-hidden="true" /> Open the complete {hub.fullNotebook.pages}-page {material.notebook.group ? 'BST' : 'IED'} notebook
                   </a>
                 </div>
               )}
@@ -214,7 +214,7 @@ export default function SeoMaterialChapter() {
                     className="font-semibold"
                     style={{ color: "var(--ink)" }}
                   >
-                    {material.notebook ? 'Topic' : 'Chapter'} {material.chapterNumber}
+                    {material.notebook && !material.notebook.group ? 'Topic' : 'Chapter'} {material.chapterNumber}
                   </div>
                 </div>
               </div>
@@ -725,7 +725,7 @@ export default function SeoMaterialChapter() {
                       style={{ color: "var(--gold)" }}
                     />
                     <span>
-                      {previous.notebook ? 'Topic' : 'Chapter'} {previous.chapterNumber}: {previous.chapter}
+                      {previous.notebook && !previous.notebook.group ? 'Topic' : 'Chapter'} {previous.chapterNumber}: {previous.chapter}
                     </span>
                   </Link>
                 )}
@@ -735,7 +735,7 @@ export default function SeoMaterialChapter() {
                     className="tile-paper p-3 flex items-center justify-between gap-3 text-sm"
                   >
                     <span>
-                      {next.notebook ? 'Topic' : 'Chapter'} {next.chapterNumber}: {next.chapter}
+                      {next.notebook && !next.notebook.group ? 'Topic' : 'Chapter'} {next.chapterNumber}: {next.chapter}
                     </span>
                     <ArrowRight
                       className="w-4 h-4 flex-shrink-0"

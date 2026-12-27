@@ -1,3 +1,4 @@
+import { bstCollection, bstChapter } from './bstNotebook2026.js';
 import { isRetiredNotebookPdf, notebookUpdateNotice } from './retiredNotebookPdfs.js';
 const SITE_URL = 'https://www.smitsircommerce.in';
 
@@ -10,8 +11,7 @@ export const seoHubs = [
     subjectSlug: 'business-studies',
     label: 'Class 12 Business Studies',
     seoTitle: 'Free CBSE Class 12 Business Studies Notes PDF',
-    description: 'View and download free chapter-wise CBSE Class 12 Business Studies notes PDFs covering all 12 NCERT chapters, prepared by Smit Sir.',
-    intro: 'Revise the complete CBSE Class 12 Business Studies syllabus with organised, chapter-wise notes. Every chapter page includes a focused overview, important topics, exam priorities and a free PDF that can be viewed online or downloaded.',
+    ...bstCollection,
   },
   {
     id: 'class-11-microeconomics',
@@ -108,7 +108,7 @@ function makeMaterial({
   const seoPath = `/cbse/class-${hub.classLevel}/${hub.subjectSlug}/${slug}-notes`;
   return {
     id: `${hubId}-chapter-${String(chapterNumber).padStart(2, '0')}`,
-    title: `${notebook ? 'Topic' : 'Chapter'} ${chapterNumber} - ${chapter}`,
+    title: `${notebook && !notebook.group ? 'Topic' : 'Chapter'} ${chapterNumber} - ${chapter}`,
     ...(notebook ? { notebook } : {}),
     chapter,
     chapterNumber,
@@ -684,108 +684,92 @@ export const seoMaterials = [
 
   makeMaterial({
     hubId: 'class-12-business-studies', chapterNumber: 1,
-    slug: 'nature-and-significance-of-management', chapter: 'Nature and Significance of Management', pages: 46,
+    ...bstChapter(1),
+    slug: 'nature-and-significance-of-management', chapter: 'Nature and Significance of Management',
     seoTitle: 'Nature of Management Notes — Class 12 BST',
-    fileUrl: '/materials/cbse/class-12/business-studies/chapter-01-nature-and-significance-of-management.pdf',
-    summary: 'This chapter establishes management as a goal-oriented process that coordinates people and resources. The notes explain effectiveness, efficiency, management objectives, levels and functions, along with the important debate on management as an art, science and profession.',
     keyTopics: ['Meaning, objectives and importance of management', 'Effectiveness and efficiency', 'Levels and functions of management', 'Management as art, science and profession', 'Coordination as the essence of management'],
     examFocus: ['Differentiate effectiveness from efficiency with an example.', 'Prepare the art-science-profession comparison in a structured format.', 'Explain why coordination is continuous and all-pervasive.'],
   }),
   makeMaterial({
     hubId: 'class-12-business-studies', chapterNumber: 2,
-    slug: 'principles-of-management', chapter: 'Principles of Management', pages: 50,
-    fileUrl: '/materials/cbse/class-12/business-studies/chapter-02-principles-of-management.pdf',
-    summary: 'Principles of Management introduces broad managerial guidelines and their practical importance. It covers Fayol’s administrative principles and Taylor’s scientific management, helping students recognise each principle in application-based and case-study questions.',
+    ...bstChapter(2),
+    slug: 'principles-of-management', chapter: 'Principles of Management',
     keyTopics: ['Nature and significance of management principles', 'Fayol’s 14 principles of management', 'Taylor’s scientific management principles', 'Techniques of scientific management', 'Fayol and Taylor comparison'],
     examFocus: ['Identify the principle hidden in a business situation.', 'Do not confuse unity of command with unity of direction.', 'Revise functional foremanship and differential piece wage system carefully.'],
   }),
   makeMaterial({
     hubId: 'class-12-business-studies', chapterNumber: 3,
-    slug: 'business-environment', chapter: 'Business Environment', pages: 44,
-    fileUrl: '/materials/cbse/class-12/business-studies/chapter-03-business-environment.pdf',
+    ...bstChapter(3),
+    slug: 'business-environment', chapter: 'Business Environment',
     gscTitle: 'Business Environment Class 12 Notes PDF (Chapter 3)',
     gscDescription: 'Download free CBSE Business Environment Class 12 notes PDF for Chapter 3, with dimensions, importance, LPG reforms, questions and MCQs.',
     gscH1: 'Business Environment Class 12 Notes PDF — CBSE Chapter 3',
-    gscIntro: 'Read or download free CBSE Class 12 Business Studies Chapter 3 notes. Revise the meaning, features, importance and dimensions of Business Environment, plus LPG reforms, exam questions and chapter MCQs.',
-    updated: '2026-09-10',
-    summary: 'Business Environment examines the external forces that influence business decisions. These notes organise the economic, social, technological, political and legal dimensions and connect them with liberalisation, privatisation and globalisation in India.',
     keyTopics: ['Meaning and features of business environment', 'Importance of environmental understanding', 'Economic, social, technological, political and legal dimensions', 'Demonetisation and changing business conditions', 'Liberalisation, privatisation and globalisation'],
     examFocus: ['Classify examples under the correct environmental dimension.', 'Link environmental change with business opportunity or threat.', 'Prepare the impact of government policy changes on business and industry.'],
   }),
   makeMaterial({
     hubId: 'class-12-business-studies', chapterNumber: 4,
-    slug: 'planning', chapter: 'Planning', pages: 44,
-    fileUrl: '/materials/cbse/class-12/business-studies/chapter-04-planning.pdf',
-    summary: 'Planning explains how managers decide objectives and courses of action before work begins. The chapter covers its importance, limitations, process and the different standing and single-use plans that guide organisational decisions.',
+    ...bstChapter(4),
+    slug: 'planning', chapter: 'Planning',
     keyTopics: ['Meaning, features and importance of planning', 'Limitations of planning', 'Steps in the planning process', 'Objectives, strategy, policy and procedure', 'Method, rule, programme and budget'],
     examFocus: ['Write planning steps in the correct sequence.', 'Distinguish policy, procedure, method and rule.', 'Support limitations such as rigidity and uncertain environments with examples.'],
   }),
   makeMaterial({
     hubId: 'class-12-business-studies', chapterNumber: 5,
-    slug: 'organising', chapter: 'Organising', pages: 48,
-    fileUrl: '/materials/cbse/class-12/business-studies/chapter-05-organising.pdf',
-    summary: 'Organising converts plans into a workable structure by identifying tasks, grouping activities and establishing authority relationships. These notes cover organisation structures, delegation and decentralisation with clear comparisons.',
+    ...bstChapter(5),
+    slug: 'organising', chapter: 'Organising',
     keyTopics: ['Meaning, importance and process of organising', 'Functional and divisional structures', 'Formal and informal organisation', 'Delegation: authority, responsibility and accountability', 'Decentralisation and its importance'],
     examFocus: ['Compare functional and divisional structures using suitable bases.', 'Remember the relationship among authority, responsibility and accountability.', 'Differentiate delegation from decentralisation.'],
   }),
   makeMaterial({
     hubId: 'class-12-business-studies', chapterNumber: 6,
-    slug: 'staffing', chapter: 'Staffing', pages: 51,
-    fileUrl: '/materials/cbse/class-12/business-studies/chapter-06-staffing.pdf',
-    summary: 'Staffing focuses on obtaining, developing and retaining the right people for organisational positions. The notes explain manpower planning, recruitment, selection, training and development from both managerial and employee perspectives.',
+    ...bstChapter(6),
+    slug: 'staffing', chapter: 'Staffing',
     keyTopics: ['Meaning and importance of staffing', 'Staffing process and human resource management', 'Internal and external recruitment sources', 'Selection process', 'Training, development and training methods'],
     examFocus: ['Distinguish recruitment from selection.', 'Learn the selection steps in sequence.', 'Compare on-the-job and off-the-job training methods with examples.'],
   }),
   makeMaterial({
     hubId: 'class-12-business-studies', chapterNumber: 7,
-    slug: 'directing', chapter: 'Directing', pages: 43,
-    fileUrl: '/materials/cbse/class-12/business-studies/chapter-07-directing.pdf',
-    summary: 'Directing activates employees and guides their efforts towards organisational goals. This chapter brings together supervision, motivation, leadership and communication, including Maslow’s hierarchy and barriers to effective communication.',
+    ...bstChapter(7),
+    slug: 'directing', chapter: 'Directing',
     keyTopics: ['Meaning, features and importance of directing', 'Supervision and the role of a supervisor', 'Motivation and Maslow’s need hierarchy', 'Leadership styles and qualities', 'Communication process and barriers'],
     examFocus: ['Identify financial and non-financial incentives in case studies.', 'Learn each element of the communication process.', 'Suggest appropriate remedies for semantic, psychological, organisational and personal barriers.'],
   }),
   makeMaterial({
     hubId: 'class-12-business-studies', chapterNumber: 8,
-    slug: 'controlling', chapter: 'Controlling', pages: 46,
-    fileUrl: '/materials/cbse/class-12/business-studies/chapter-08-controlling.pdf',
+    ...bstChapter(8),
+    slug: 'controlling', chapter: 'Controlling',
     gscTitle: 'Controlling Class 12 Notes PDF | CBSE Business Studies',
     gscDescription: 'Download free Controlling Class 12 notes PDF for CBSE Business Studies Chapter 8, including the process, planning relationship, questions and MCQs.',
     gscH1: 'Controlling Class 12 Notes PDF — Free CBSE Chapter 8',
-    gscIntro: 'Download or read these free Controlling Class 12 notes for the CBSE 2026–27 session. Business Studies Chapter 8 covers the complete controlling process, planning and controlling relationship, management by exception, critical point control and corrective action, followed by important questions and MCQs for revision.',
-    updated: '2026-09-10',
-    summary: 'Controlling measures actual performance against planned standards and initiates corrective action. The notes explain the control process, its importance, limitations and its close relationship with planning.',
     keyTopics: ['Meaning, nature and importance of controlling', 'Relationship between planning and controlling', 'Steps in the controlling process', 'Critical point control and management by exception', 'Corrective action'],
     examFocus: ['Present the controlling steps in the correct order.', 'Explain planning and controlling as inseparable twins.', 'Apply management by exception to performance deviations.'],
   }),
   makeMaterial({
     hubId: 'class-12-business-studies', chapterNumber: 9,
-    slug: 'financial-management', chapter: 'Financial Management', pages: 48,
-    fileUrl: '/materials/cbse/class-12/business-studies/chapter-09-financial-management.pdf',
-    summary: 'Financial Management deals with obtaining and using funds to maximise shareholder wealth. These notes explain investment, financing and dividend decisions along with capital structure, fixed capital and working capital requirements.',
+    ...bstChapter(9),
+    slug: 'financial-management', chapter: 'Financial Management',
     keyTopics: ['Objectives and role of financial management', 'Investment, financing and dividend decisions', 'Financial planning', 'Capital structure and its factors', 'Fixed and working capital requirements'],
     examFocus: ['Classify decisions as investment, financing or dividend decisions.', 'Connect risk, cost and control with capital structure choices.', 'Differentiate factors affecting fixed capital and working capital.'],
   }),
   makeMaterial({
     hubId: 'class-12-business-studies', chapterNumber: 10,
-    slug: 'financial-markets', chapter: 'Financial Markets', pages: 49,
-    fileUrl: '/materials/cbse/class-12/business-studies/chapter-10-financial-markets.pdf',
-    summary: 'Financial Markets explain how savings are channelled to productive investment. The chapter covers money and capital markets, primary and secondary markets, stock exchange functions, trading procedures and SEBI’s regulatory role.',
+    ...bstChapter(10),
+    slug: 'financial-markets', chapter: 'Financial Markets',
     keyTopics: ['Functions and types of financial markets', 'Money market instruments', 'Primary and secondary capital markets', 'Stock exchange and trading procedure', 'Objectives and functions of SEBI'],
     examFocus: ['Differentiate money market and capital market.', 'Match treasury bills, commercial paper and certificates of deposit with their features.', 'Learn the demat-based stock exchange trading steps.'],
   }),
   makeMaterial({
     hubId: 'class-12-business-studies', chapterNumber: 11,
-    slug: 'marketing-management', chapter: 'Marketing Management', pages: 51,
-    fileUrl: '/materials/cbse/class-12/business-studies/chapter-11-marketing-management.pdf',
-    summary: 'Marketing Management connects customer needs with product, price, place and promotion decisions. These notes cover marketing philosophies, branding, packaging, labelling, physical distribution, promotion tools and factors affecting price.',
+    ...bstChapter(11),
+    slug: 'marketing-management', chapter: 'Marketing Management',
     keyTopics: ['Meaning, functions and philosophies of marketing', 'Marketing mix: product, price, place and promotion', 'Branding, packaging and labelling', 'Advertising, personal selling, sales promotion and public relations', 'Channels of distribution and physical distribution'],
     examFocus: ['Identify the marketing philosophy used in a situation.', 'Differentiate selling from marketing.', 'Recognise branding, packaging, labelling and promotion decisions in case studies.'],
   }),
   makeMaterial({
     hubId: 'class-12-business-studies', chapterNumber: 12,
-    slug: 'consumer-protection', chapter: 'Consumer Protection', pages: 50,
-    fileUrl: '/materials/cbse/class-12/business-studies/chapter-12-consumer-protection.pdf',
-    summary: 'Consumer Protection explains why buyers require legal and organisational safeguards in the marketplace. The notes cover consumer rights, responsibilities, reliefs, redressal mechanisms and the role of consumer organisations.',
+    ...bstChapter(12),
+    slug: 'consumer-protection', chapter: 'Consumer Protection',
     keyTopics: ['Importance of consumer protection', 'Consumer rights and responsibilities', 'Who can file a consumer complaint', 'Redressal agencies and remedies', 'Role of consumer organisations and NGOs'],
     examFocus: ['Identify the violated consumer right from the facts of a case.', 'Know the appropriate relief that may be granted.', 'Revise responsibilities alongside rights for balanced answers.'],
   }),
@@ -1825,7 +1809,9 @@ export function getHubPresentation(hub) {
     intro: completePdfCollection ? hub.intro : `Study ${hub.label} with free online chapter overviews, important topics, exam checklists and practice. ${pdfCount > 0 ? `Open the ${pdfCount} published PDFs where a download is shown. Other notebook editions are still in preparation.` : 'PDF notebook editions are still in preparation; the web guides can be read now without an account.'}`,
     linkLabel: `Free ${hub.label} ${pdfCount > 0 ? 'notes PDF' : 'study guides'}`,
     accessText: pdfCount > 0 ? 'Free guides and published PDF downloads' : 'Free online guides · PDFs in preparation',
-    studyInstructions: hub.fullNotebook
+    studyInstructions: hub.id === 'class-12-business-studies'
+      ? 'Open a chapter and use its mind map to recall the main ideas. Choose a lesson to jump to that page. Attempt the case and the six-mark question before reading the model answers.'
+      : hub.fullNotebook
       ? 'Use the unit list to choose a topic. Open its lesson list to go to a specific PDF page. Try the quick checks before reading the answers, then use the online guide for MCQs and written practice.'
       : pdfCount > 0
       ? 'Read the chapter overview and key topics, open the PDF where a download is available, and practise the questions. Use the exam checklist to review what you have learned.'
@@ -1883,7 +1869,7 @@ export function getMaterialFaqs(material) {
       answer: !hasPublishedPdf(material) ? `Yes. The online chapter guide and practice are free without registration. ${notebookUpdateNotice}` : `Yes. The complete CBSE Class ${material.class_level} chapter PDF can be viewed online or downloaded without payment or registration.`,
     },
     {
-      question: `What is covered in ${material.notebook ? 'Topic' : 'Chapter'} ${material.chapterNumber}?`,
+      question: `What is covered in ${material.notebook && !material.notebook.group ? 'Topic' : 'Chapter'} ${material.chapterNumber}?`,
       answer: `The notes cover ${material.keyTopics.slice(0, 3).join(', ')} and the other important concepts listed on this page.`,
     },
     {
