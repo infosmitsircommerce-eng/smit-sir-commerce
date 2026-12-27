@@ -157,7 +157,14 @@ export default function SeoMaterialChapter() {
               >
                 {presentation.intro}
               </p>
-              <div className="grid grid-cols-1 sm:flex gap-3 mt-7">
+              <style>{`
+                .ssc-chapter-open .btn-primary{background:#154b3e!important;color:#fff!important;border:1px solid #154b3e!important;box-shadow:none!important;min-height:48px}
+                .ssc-chapter-open .btn-secondary{background:#fff!important;color:#154b3e!important;border:1px solid #24654f!important;min-height:48px}
+                .ssc-chapter-open a:focus-visible,.ssc-next-links a:focus-visible{outline:3px solid #885419;outline-offset:4px}
+                .ssc-next-links{display:flex;align-items:center;flex-wrap:wrap;gap:2px 18px;margin-top:13px}
+                .ssc-next-links a{font-weight:700;color:#19483c;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+              `}</style>
+              <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-3 mt-7 ssc-chapter-open">
                 {!presentation.hasPdf ? <p role="status">New notebook edition in preparation. Use the chapter overview and practice below.</p> : <>
                 <Link
                   to={viewerUrl}
@@ -184,6 +191,12 @@ export default function SeoMaterialChapter() {
                     <FileQuestion className="w-4 h-4" /> Chapter Case Studies
                   </Link>
                 )}
+              </div>
+              <div className="ssc-next-links">
+                <Link to={hub.path}>All {material.subject} chapters</Link>
+                {material.subject === "Business Studies" && Number(material.class_level) === 12 &&
+                  <Link to={`/premium/cbse-12-business-studies#chapter-${material.chapterNumber}`}>Explore the Premium workbook</Link>}
+                <Link to="/book-demo">Request a free demo with Smit Sir</Link>
               </div>
               {material.notebook && presentation.hasPdf && (
                 <div className="mt-6 max-w-3xl">
@@ -322,11 +335,10 @@ export default function SeoMaterialChapter() {
                 Chapter overview
               </h2>
               <p className="leading-8" style={{ color: "var(--muted)" }}>
-                {material.summary} The material is organised for students who
-                want a clear first reading as well as quick revision before
-                school tests and CBSE examinations. Definitions, relationships
-                and application points should be learned with their supporting
-                examples rather than memorised in isolation.
+                {material.summary && presentation.intro?.trim() !== material.summary?.trim() && <>{material.summary} </>}
+                {material.notebook?.outcome || (importantQuestions?.length
+                  ? "Try this before opening the answer key. " + (importantQuestions[0]?.question || "Write a definition from memory, then give an example of the concept in action.")
+                  : "Pick one topic below. Explain it in your own words, then use a real example to show how it works.")}
               </p>
             </section>
 

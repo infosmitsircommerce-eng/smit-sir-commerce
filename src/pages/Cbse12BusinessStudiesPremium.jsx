@@ -27,7 +27,7 @@ import {
   cbse12BusinessStudiesPremiumMaterials,
 } from '../data/cbse12BusinessStudiesPremium';
 import { trackEvent } from '../lib/analytics';
-import PreparingPremiumLibrary from '../components/premium/PreparingPremiumLibrary';
+
 import { isPremiumPdfPreparing } from '../data/premiumPublication';
 
 const PATH = '/premium/cbse-12-business-studies';
@@ -134,8 +134,73 @@ function PremiumCard({ chapter, busy, selected, onOpen }) {
 }
 
 export default function Cbse12BusinessStudiesPremium() {
-  if (isPremiumPdfPreparing('cbse-12-business-studies')) return <PreparingPremiumLibrary productId="cbse-12-business-studies" chapters={cbse12BusinessStudiesPremiumMaterials} />;
+  if (isPremiumPdfPreparing('cbse-12-business-studies')) return <NotebookCatalogue />;
   return <PublishedCbse12BusinessStudiesPremium />;
+}
+
+function NotebookCatalogue() {
+  const [query, setQuery] = useState('');
+  const [params] = useSearchParams();
+  const selected = params.get('chapter')?.replace(/^chapter-/, '');
+  const chapters = cbse12BusinessStudiesPremiumMaterials;
+  const shown = chapters.filter(c => [c.chapterNumber, c.title, c.caseTitle, ...c.highlights].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+  const enquiry = (chapter) => {
+    const choice = chapter ? 'Chapter ' + chapter.chapterNumber + ' (' + chapter.title + ')' : 'the full set';
+    return 'https://wa.me/916353709585?text=' + encodeURIComponent('Hi Smit Sir, I am interested in ' + choice + ' of the CBSE Class 12 Business Studies Premium notebooks. Please let me know when access and pricing are available.');
+  };
+  const action = (c) => (
+    <a className="bst-enquiry" href={enquiry(c)} target="_blank" rel="noopener noreferrer"
+       aria-label={c ? 'Ask about ' + c.title + ' on WhatsApp' : 'Ask about the full set on WhatsApp'}
+       onClick={() => void trackEvent('bst_notebook_enquiry_click', { chapter: c?.chapterNumber || 'full_set' })}>
+      {c ? 'Ask about this chapter' : 'Enquire on WhatsApp'} <ArrowRight size={17} aria-hidden="true" />
+    </a>
+  );
+  return <div className="page-container bst-release">
+    <SEO title="CBSE Class 12 Business Studies Premium Notebooks" description="Explore all 12 English-medium workbooks by Smit Sir. Compare case studies, practice questions and chapter lengths. Enquiries only." path={PATH} structuredData={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'CBSE Class 12 Business Studies Premium Notebooks', url: BASE + PATH, isAccessibleForFree: false }} />
+    <style>{`
+      .bst-release{max-width:1120px;padding-block:clamp(24px,5vw,64px) 120px;color:#192844}
+      .bst-release :is(a,input,button):focus-visible{outline:3px solid #b86a09;outline-offset:4px}
+      .bst-release header{border-radius:22px;background:#123f36;color:#fffdf6;padding:clamp(22px,5vw,54px)}
+      .bst-release header h1{font-size:clamp(2rem,4.6vw,3.65rem);font-weight:850;line-height:1.09;max-width:810px;letter-spacing:-.035em;margin:15px 0;color:inherit}
+      .bst-release header p{color:#f2f9f2;max-width:760px;line-height:1.65}
+      .bst-release small{letter-spacing:.08em;font-weight:800;color:#805417;font-size:.75rem}
+      .bst-release header small{color:#ffdf86}
+      .bst-release .bst-controls{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:20px}
+      .bst-release .bst-enquiry{display:inline-flex;gap:8px;align-items:center;min-height:46px;color:#12483b;font-weight:800}
+      .bst-release header .bst-enquiry{padding:12px 18px;background:#ffdf86;color:#19332b;border-radius:10px}
+      .bst-release header a:not(.bst-enquiry){color:white;text-decoration:underline;text-underline-offset:5px;font-weight:650}
+      .bst-release .bst-catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:16px}
+      .bst-release article{display:flex;flex-direction:column;padding:clamp(18px,3vw,28px);border:1px solid #dedbcb;border-radius:15px;background:#fffef9;scroll-margin:104px 0}
+      .bst-release article:target,.bst-release article[data-selected=true]{border-color:#205747;box-shadow:0 0 0 2px #205747}
+      .bst-release article h3{font-size:1.32rem;line-height:1.25;margin:10px 0 14px;font-weight:820;color:#172f2c}
+      .bst-release article p{font-size:.97rem;line-height:1.6;margin:0 0 12px;color:#3d5050}
+      .bst-release article .bst-enquiry{margin-top:auto}
+      .bst-release .bst-search{border:1px solid #b0bfb6;background:white;font-size:16px;min-height:48px;border-radius:10px;padding:10px 15px;max-width:100%;width:340px;color:#162a29}
+    `}</style>
+    <nav aria-label="Breadcrumb" className="mb-5 font-semibold text-sm"><Link to="/premium">Premium</Link> / CBSE Class 12</nav>
+    <header>
+      <small>PREMIUM NOTEBOOKS  ·  CBSE 054  ·  2026–27</small>
+      <h1>Class 12 Business Studies</h1>
+      <p><strong>{chapters.length} chapter PDFs · {CBSE_12_BST_TOTAL_PAGES} pages · English medium</strong></p>
+      <p className="mt-3">Start with the free notebook lessons. The Premium edition adds paired examples, common mistakes, {chapters.reduce((a,c) => a+c.questions,0)} new MCQs with explanations and a longer solved case in every chapter.</p>
+      <p className="mt-4"><strong>Enquiries only.</strong> Pricing will be announced later. Orders and downloads are closed, including through Complete Commerce.</p>
+      <div className="bst-controls">{action()}<Link to="/cbse/class-12/business-studies-notes">Read the free chapters</Link></div>
+    </header>
+    <div className="bst-controls justify-between mb-5">
+      <h2 className="font-bold text-2xl">Inside the workbooks</h2>
+      <input type="search" className="bst-search" aria-label="Find a workbook by chapter or topic" placeholder="Search a chapter or topic" value={query} onChange={e => setQuery(e.target.value)} />
+    </div>
+    <div role="status" className={shown.length ? 'sr-only' : ''}>{shown.length ? shown.length+' chapters shown' : 'No matching chapters. '} {!shown.length && <button type="button" className="underline font-bold" onClick={()=>setQuery('')}>Show all chapters</button>}</div>
+    <div className="bst-catalog">{shown.map(c =>
+      <article key={c.resourceKey} id={c.resourceKey} data-selected={selected===String(c.chapterNumber)}>
+        <small>CHAPTER {String(c.chapterNumber).padStart(2,'0')}  /  {c.pages} PAGES</small>
+        <h3>{c.title}</h3>
+        <p>{c.highlights[0]} · {c.highlights[1]}</p>
+        <p><strong>Case study</strong>  ·  {c.caseTitle}</p>
+        <p>{c.questions/2} concept comparisons · {c.questions} MCQs · 14-mark test</p>
+        {action(c)}
+      </article>)}</div>
+  </div>;
 }
 
 function PublishedCbse12BusinessStudiesPremium() {

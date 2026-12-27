@@ -27,25 +27,33 @@ const teacherPhotoPath = teacherPhoto ? '/assets/' + teacherPhoto : '/teacher.jp
 // Keep the crawlable document aligned with Home.jsx, MobileLearningHome,
 // FreeLibraryShowcase and HomeBelowFold. Use the same verified build input for
 // the public count; never keep an old deployment's count in static HTML.
-const boardLinks = ['GSEB', 'CBSE'].map(board => `<div class="ssc-home-board"><h3>${board}</h3><p>English-medium notes &amp; guides</p><div>${['11', '12'].map(classLevel => `<a href="/study-material?board=${board}&amp;class=${classLevel}&amp;medium=english" aria-label="${board} Class ${classLevel} English-medium free notes">Class ${classLevel}</a>`).join('')}</div></div>`).join('');
+const boardLinks = ['CBSE','GSEB'].map(board => `<div><h2>${board}</h2>${['11','12'].map(level=>`<a href="/study-material?board=${board}&amp;class=${level}&amp;medium=english" aria-label="${board} Class ${level} English-medium free notes">Class ${level} →</a>`).join('')}</div>`).join('');
 const homeBody = `<main data-prerendered="home-refined" class="ssc-home-refined section-light">
   <div class="ssc-home-shell">
     <nav class="ssc-home-support-links" aria-label="Primary navigation"><a href="/">Smit Sir Commerce</a><a href="/study-material">Notes</a><a href="/quizzes">Practice</a><a href="/premium">Premium</a><a href="/commerce-coaching-mehsana">Tuition in Mehsana</a><a href="/contact">Contact</a></nav>
-    <p><a href="/admissions-2027-28">Mehsana offline tuition · 2027–28 enquiries · Request a free demo →</a></p>
-    <header class="ssc-home-intro"><p class="ssc-home-eyebrow">SMIT SIR COMMERCE · CBSE &amp; GSEB</p><h1>Class 11 &amp; 12 Commerce,<br class="ssc-home-wide-break"> one chapter at a time.</h1><p class="ssc-home-lead">Find free chapter notes, practise what you learn, and get support from Smit Sir in Mehsana.</p></header>
-    <p><a class="ssc-home-library-all" href="/study-material">Find a chapter in the free library</a></p>
-    <section class="ssc-home-library section-light" aria-labelledby="free-library-heading">
-      <div class="ssc-home-library-heading"><div><p class="ssc-home-eyebrow">THE FREE PDF LIBRARY</p><h2 id="free-library-heading">Choose your board and class.</h2><p>Open the chapter you need. Free PDFs require no login.</p><a class="ssc-home-library-all" href="/study-material">Explore Free Notes →</a></div><div class="ssc-home-library-total"><span class="ssc-free-pdf-count" data-verified-free-pdf-count="${stats.total}">${number(stats.total)}</span><p class="ssc-free-pdf-label">Free educational PDFs</p><p>${number(stats.school)} school notes &amp; workbooks · ${number(stats.mocks)} practice papers · ${number(stats.net)} NET/GSET PDFs</p></div></div>
-      <div class="ssc-home-board-grid">${boardLinks}</div>
-      <div class="ssc-home-medium"><p><strong>Gujarati-medium resources</strong><span>Check current free-PDF availability or view the separate SPCC Premium collection.</span></p><div><a href="/study-material?board=GSEB&amp;class=11&amp;medium=gujarati">Class 11 availability</a><a href="/study-material?board=GSEB&amp;class=12&amp;medium=gujarati">Class 12 availability</a><a href="/premium#spcc-premium">Gujarati SPCC Premium</a></div></div>
-      <p class="ssc-home-count-note">The count covers unique verified public files across the school, practice-paper and NET/GSET catalogues. Premium resources are separate.</p>
-    </section>
-    <section class="ssc-home-next section-light" aria-labelledby="home-next-heading"><h2 id="home-next-heading">After your notes</h2><div class="ssc-home-next-grid">
+    <div class="notebook-front">
+      <div class="notebook-start">
+        <header><p class="ssc-home-eyebrow">CBSE &amp; GSEB / English medium</p>
+          <h1>Free Commerce notes<br>for <em>Classes 11 &amp; 12</em></h1>
+          <p class="ssc-home-lead">Choose your board and class. Read a chapter online or download the PDF without signing in.</p></header>
+        <div class="board-launch">${boardLinks}</div>
+        <div class="notebook-mini"><a href="/study-material">All free notes</a><a href="/net-gset-commerce">NET / GSET</a><a href="#gujarati-medium">ગુજરાતી માધ્યમ ↓</a></div>
+      </div>
+      <figure class="notebook-display">
+        <a class="printed-note" href="/materials/cbse/class-12/business-studies/2026-27/chapter-02-principles-of-management.pdf#page=3"><img src="/notebook-samples/principles.webp" width="714" height="1011" alt="Open the free Principles of Management PDF, page 3"></a>
+        <figcaption><a href="/cbse/class-12/business-studies-notes">Class 12 Business Studies</a></figcaption>
+      </figure>
+      <aside class="notebook-demo"><div><h2>Study with Smit Sir</h2><p>Commerce tuition in Mehsana and online</p></div><a href="/book-demo">Request a free demo</a><a href="/admissions-2027-28">2027–28 admissions</a></aside>
+    </div>
+      <div id="gujarati-medium" class="ssc-home-medium"><p><strong>Gujarati-medium resources</strong><span>Check current free-PDF availability or view the separate SPCC Premium collection.</span></p><div><a href="/study-material?board=GSEB&amp;class=11&amp;medium=gujarati">Class 11 availability</a><a href="/study-material?board=GSEB&amp;class=12&amp;medium=gujarati">Class 12 availability</a><a href="/premium#spcc-premium">Gujarati SPCC Premium</a></div></div>
+    <p class="library-facts"><strong>${number(stats.total)} free PDFs</strong> · ${number(stats.school)} school notes &amp; workbooks · ${number(stats.mocks)} practice papers · ${number(stats.net)} NET/GSET</p>
+    <p class="ssc-home-support-links"><a href="/premium/cbse-12-business-studies">BST Premium catalogue</a></p>
+    <section class="ssc-home-next section-light" aria-labelledby="home-next-heading"><h2 id="home-next-heading">Practice and exam resources</h2><div class="ssc-home-next-grid">
       <article class="ssc-home-resource"><h3>Practise your chapter</h3><p>Try free questions and quizzes. Review the explanations before moving on.</p><a href="/quizzes">Open practice →</a></article>
       <article class="ssc-home-resource"><h3>Explore Premium PDFs</h3><p>Check samples, published resources and access details. GSEB SPCC notes have English and Gujarati options.</p><a href="/premium">View Premium options →</a></article>
       <article class="ssc-home-resource"><h3>NET / GSET Commerce</h3><p>${number(stats.net)} free PDFs across ${netGsetLiveUnitCount} units, with a dedicated library for Commerce candidates.</p><a href="/net-gset-commerce">Open NET / GSET notes →</a></article>
     </div><div class="ssc-home-support-links"><a href="/tools">Check a numerical with a calculator</a><a href="/board-exam-diagnostic">Try the free board diagnostic</a><a href="/board-booster-packs">See Board Booster packs</a></div></section>
-    <aside class="ssc-home-update" aria-label="New free notes"><p><strong>New: CBSE Class 11 Microeconomics</strong><span>All 13 chapters are available as individual free PDFs.</span></p><a href="/cbse/class-11/microeconomics-notes">Browse 13 chapters →</a><a href="/materials/cbse/class-11/microeconomics/chapter-01-economics-and-economy.pdf?v=20261224" target="_blank" rel="noopener noreferrer">Open Chapter 1 PDF →</a></aside>
+    <aside class="ssc-home-update" aria-label="New free notes"><p><strong>CBSE Class 11 Microeconomics</strong><span>All 13 chapters are available as individual free PDFs.</span></p><a href="/cbse/class-11/microeconomics-notes">Browse 13 chapters →</a><a href="/materials/cbse/class-11/microeconomics/chapter-01-economics-and-economy.pdf?v=20261224" target="_blank" rel="noopener noreferrer">Open Chapter 1 PDF →</a></aside>
   </div>
   <div class="ssc-home-below"><div class="ssc-home-shell">
     <section class="ssc-home-teacher section-light" aria-labelledby="home-teacher-heading"><img src="${escape(teacherPhotoPath)}" alt="Smit Thaker, Commerce teacher in Mehsana" width="594" height="700" loading="lazy" decoding="async"><div><p class="ssc-home-eyebrow">YOUR COMMERCE TEACHER</p><h2 id="home-teacher-heading">Meet Smit Sir</h2><p>Smit Thaker teaches Economics, Business Studies and Entrepreneurship, with a focus on clear explanations, practice and exam preparation.</p><p>Students and parents can enquire about Class 11 and 12 tuition in Mehsana or online support. Timings, fees and availability are confirmed before you join.</p><div class="ssc-home-teacher-actions"><a class="ssc-home-primary" href="/commerce-coaching-mehsana">Tuition &amp; free demo details →</a><a href="/about">About Smit Sir →</a></div></div></section>

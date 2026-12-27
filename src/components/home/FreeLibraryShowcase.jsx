@@ -1,61 +1,79 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, FileText } from 'lucide-react';
-import { verifiedFreePdfStats as stats } from '../../data/verifiedFreePdfStats.js';
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
+import { useLanguage } from "../../i18n/LanguageContext";
+import { trackEvent } from "../../lib/analytics";
+import { verifiedFreePdfStats as stats } from "../../data/verifiedFreePdfStats.js";
 
-const number = value => Number(value).toLocaleString('en-IN');
-const boards = ['GSEB', 'CBSE'];
+const previews = [
+  { title: "Mind map", gu: "માઇન્ડ મૅપ", page: 3, image: "/notebook-samples/principles.webp" },
+  { title: "Worked example", gu: "ઉદાહરણ", page: 14, image: "/notebook-samples/gang-plank.webp" },
+];
+const chapter = "/materials/cbse/class-12/business-studies/2026-27/chapter-02-principles-of-management.pdf";
 
-function CountUp({ value }) {
-  const ref = useRef(null);
-  const [display, setDisplay] = useState(0);
-  useEffect(() => {
-    let frame, observer, started = false;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const start = () => {
-      if (started) return;
-      started = true;
-      observer?.disconnect();
-      if (reduce) { setDisplay(value); return; }
-      const beginning = performance.now();
-      const tick = now => {
-        const progress = Math.min((now - beginning) / 950, 1);
-        setDisplay(Math.round(value * (1 - Math.pow(1 - progress, 3))));
-        if (progress < 1) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-    };
-    if (reduce || !('IntersectionObserver' in window)) start();
-    else {
-      observer = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) start(); }, { threshold: 0.15 });
-      if (ref.current) observer.observe(ref.current);
-    }
-    return () => { observer?.disconnect(); if (frame != null) cancelAnimationFrame(frame); };
-  }, [value]);
-  return <span ref={ref} className="ssc-free-pdf-count"><span aria-hidden="true">{number(display)}</span><span className="sr-only">{number(value)}</span></span>;
-}
-
-export default function FreeLibraryShowcase() {
-  return <section aria-labelledby="free-library-heading" className="ssc-home-library section-light">
-    <div className="ssc-home-library-heading">
-      <div>
-        <p className="ssc-home-eyebrow"><FileText size={16} aria-hidden="true" /> THE FREE PDF LIBRARY</p>
-        <h2 id="free-library-heading">Choose your board and class.</h2>
-        <p>Open the chapter you need. Free PDFs require no login.</p>
-        <Link className="ssc-home-library-all" to="/study-material">Explore Free Notes <ArrowRight size={17} aria-hidden="true" /></Link>
+export default function FreeLibraryShowcase({ search, setSearch, submitSearch }) {
+  const { isGujarati: gu } = useLanguage();
+  const [example, setExample] = useState(0);
+  const sample = previews[example];
+  const choose = (en, gj) => gu ? gj : en;
+  const event = (action, data={}) => { void trackEvent(action, { placement: "home", ...data }); };
+  return <div data-no-translate="true" lang={gu ? "gu" : "en"}>
+    <div className="notebook-front">
+      <div className="notebook-start">
+        <header>
+          <p className="ssc-home-eyebrow"><span className="ink-stroke" />{choose("CBSE & GSEB   /   English medium", "CBSE અને GSEB   /   અંગ્રેજી માધ્યમ")}</p>
+          <h1>{choose("Free Commerce notes", "કોમર્સની મફત નોટ્સ")}<br />{choose("for ", "")}<em>{choose("Classes 11 & 12", "ધોરણ 11 અને 12")}</em></h1>
+          <p className="ssc-home-lead">{choose("Choose your board and class. Read a chapter online or download the PDF without signing in.", "બોર્ડ અને ધોરણ પસંદ કરો. લૉગિન કર્યા વિના પ્રકરણ વાંચો અથવા PDF ડાઉનલોડ કરો.")}</p>
+        </header>
+        <div className="board-launch" role="group" aria-label={choose("English-medium notes", "અંગ્રેજી માધ્યમની નોટ્સ")}>
+          {["CBSE","GSEB"].map(board => <div key={board}>
+            <h2>{board}</h2>
+            {["11","12"].map(level => <Link key={level} to={"/study-material?board="+board+"&class="+level+"&medium=english"}
+              aria-label={board+choose(" Class ", " ધોરણ ")+level+choose(" English-medium free notes", " અંગ્રેજી માધ્યમની મફત નોટ્સ")}
+              onClick={() => event("home_class_click", {board, class_level: level})}>
+              {choose("Class ", "ધોરણ ")}{level} <ArrowRight size={17} aria-hidden="true" /></Link>)}
+          </div>)}
+        </div>
+        <form className="ssc-home-search" onSubmit={submitSearch} role="search">
+          <Search size={19} aria-hidden="true" />
+          <label className="sr-only" htmlFor="home-chapter-search">{choose("Search study notes and chapters", "નોટ્સ અને પ્રકરણ શોધો")}</label>
+          <input id="home-chapter-search" type="search" value={search} onChange={e => setSearch(e.target.value)}
+            placeholder={choose("Try demand or planning", "પ્રકરણ અથવા વિષય શોધો")} enterKeyHint="search" />
+          <button type="submit">{choose("Search", "શોધો")} <ArrowRight size={17} aria-hidden="true" /></button>
+        </form>
+        <div className="notebook-mini">
+          <Link to="/study-material">{choose("All free notes", "બધી મફત નોટ્સ")} <ArrowRight size={15} aria-hidden="true" /></Link>
+          <a href="/net-gset-commerce" onClick={() => event("home_net_gset_click")}>NET / GSET <ArrowRight size={15} aria-hidden="true" /></a>
+          <a href="#gujarati-medium">ગુજરાતી માધ્યમ ↓</a>
+        </div>
       </div>
-      {stats && <div className="ssc-home-library-total"><CountUp value={stats.total} /><p className="ssc-free-pdf-label">Free educational PDFs</p><p>{number(stats.school)} school notes &amp; workbooks · {number(stats.mocks)} practice papers · {number(stats.net)} NET/GSET PDFs</p></div>}
+      <figure className="notebook-display">
+        <div className="note-switch" role="group" aria-label={choose("Preview a notebook page","નોટબુકનું પાનું જુઓ")}>
+          {previews.map((p,i) => <button type="button" key={p.page} aria-pressed={example===i} onClick={() => setExample(i)}>{choose(p.title,p.gu)}</button>)}
+        </div>
+        <a className="printed-note" href={chapter+"#page="+sample.page} target="_blank" rel="noopener noreferrer"
+            onClick={() => event("home_sample_open", {page:sample.page})}>
+          <img width="714" height="1011" src={sample.image} alt={choose("Open the free Principles of Management PDF, page ", "મૅનેજમેન્ટના સિદ્ધાંતોની મફત PDF ખોલો, પાનું ")+sample.page} />
+        </a>
+        <figcaption aria-live="polite">
+          <a href={chapter+"#page="+sample.page} target="_blank" rel="noopener noreferrer" onClick={() => event("home_sample_open", {page:sample.page})}>
+            {choose("Open the free chapter", "મફત પ્રકરણ ખોલો")} <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+          <span>{choose("Class 12 BST", "ધોરણ 12 BST")} · {choose("Page", "પાનું")} {sample.page}</span>
+        </figcaption>
+      </figure>
+      <aside className="notebook-demo">
+        <div><h2>{choose("Study with Smit Sir", "સ્મિત સર સાથે ભણો")}</h2>
+          <p>{choose("Commerce tuition in Mehsana and online", "મહેસાણા અને ઑનલાઇન કોમર્સ ટ્યુશન")}</p></div>
+        <Link to="/book-demo" onClick={() => event("home_demo_click")}>{choose("Request a free demo", "મફત ડેમો માગો")} <ArrowRight size={17} aria-hidden="true" /></Link>
+        <Link to="/admissions-2027-28">{choose("2027–28 admissions", "પ્રવેશ 2027–28")}</Link>
+      </aside>
     </div>
-    <div className="ssc-home-board-grid">
-      {boards.map(board => <div key={board} className="ssc-home-board">
-        <h3>{board}</h3><p>English-medium notes &amp; guides</p>
-        <div>{['11', '12'].map(classLevel => <Link key={classLevel} to={`/study-material?board=${board}&class=${classLevel}&medium=english`} aria-label={`${board} Class ${classLevel} English-medium free notes`}>Class {classLevel}<ArrowRight size={16} aria-hidden="true" /></Link>)}</div>
-      </div>)}
-    </div>
-    <div className="ssc-home-medium">
-      <p><strong>Gujarati-medium resources</strong><span>Check current free-PDF availability or view the separate SPCC Premium collection.</span></p>
-      <div><Link to="/study-material?board=GSEB&class=11&medium=gujarati">Class 11 availability</Link><Link to="/study-material?board=GSEB&class=12&medium=gujarati">Class 12 availability</Link><Link to="/premium#spcc-premium">Gujarati SPCC Premium</Link></div>
-    </div>
-    <p className="ssc-home-count-note">The count covers unique verified public files across the school, practice-paper and NET/GSET catalogues. Premium resources are separate.</p>
-  </section>;
+    <section className="ssc-home-medium" id="gujarati-medium" aria-label="Gujarati medium">
+      <p><strong>{choose("Gujarati-medium resources", "ગુજરાતી માધ્યમના અભ્યાસ માટે")}</strong>{choose("Check availability for your class.", "તમારા ધોરણ પ્રમાણે ઉપલબ્ધતા જુઓ.")}</p>
+      <div>{["11","12"].map(level=><Link key={level} to={"/study-material?board=GSEB&class="+level+"&medium=gujarati"}>ધોરણ {level}</Link>)}
+        <Link to="/premium#spcc-premium">SPCC Premium</Link></div>
+    </section>
+    {stats && <p className="library-facts"><strong>{stats.total} {choose("free PDFs", "મફત PDF")}</strong> · {stats.school} {choose("school notes & workbooks", "નોટ્સ અને વર્કબુક")} · {stats.mocks} {choose("practice papers","પ્રેક્ટિસ પેપર")} · {stats.net} NET/GSET</p>}
+  </div>;
 }

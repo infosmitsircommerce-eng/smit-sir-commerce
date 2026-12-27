@@ -39,10 +39,10 @@ export const PREMIUM_MEGA_SECTIONS = [
     href: '/premium/cbse-12-accountancy',
   },
   {
-    title: 'CBSE Class 12 Business Studies — Premium Master',
+    title: 'CBSE Class 12 Business Studies — Premium Notebooks',
     status: 'preparing',
-    meta: 'In preparation · protected PDFs unavailable',
-    detail: 'Free chapter guides and practice remain available while the protected library is prepared.',
+    meta: 'Enquiries only · Pricing to be announced',
+    detail: 'Explore the chapter list and solved case topics. No current checkout unlocks these downloads.',
     href: '/premium/cbse-12-business-studies',
   },
   {

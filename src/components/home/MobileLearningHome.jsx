@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, BookOpen, FileQuestion, GraduationCap, Search } from "lucide-react";
+import { ArrowRight, BookOpen, FileQuestion, GraduationCap } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import FreeLibraryShowcase from "./FreeLibraryShowcase";
 import { readStudentPreferences, studyPath } from "../../lib/studentPreferences";
@@ -61,20 +61,7 @@ export default function MobileLearningHome() {
   return (
     <section className="ssc-home-refined section-light" aria-label="Commerce study resources">
       <div className="ssc-home-shell">
-        <header className="ssc-home-intro">
-          <p className="ssc-home-eyebrow">SMIT SIR COMMERCE · CBSE &amp; GSEB</p>
-          <h1>Class 11 &amp; 12 Commerce,<br className="ssc-home-wide-break" /> one chapter at a time.</h1>
-          <p className="ssc-home-lead">Find free chapter notes, practise what you learn, and get support from Smit Sir in Mehsana.</p>
-        </header>
-
-        <form className="ssc-home-search" onSubmit={submitSearch} role="search">
-          <Search size={20} aria-hidden="true" />
-          <label className="sr-only" htmlFor="home-chapter-search">Search study notes and chapters</label>
-          <input id="home-chapter-search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search a chapter or topic…" enterKeyHint="search" />
-          <button type="submit">Search <ArrowRight size={17} aria-hidden="true" /></button>
-        </form>
-
-        <FreeLibraryShowcase />
+        <FreeLibraryShowcase search={search} setSearch={setSearch} submitSearch={submitSearch} />
 
         {recent && (
           <aside className="ssc-home-recent" aria-label="Continue learning">
@@ -84,7 +71,7 @@ export default function MobileLearningHome() {
         )}
 
         <section className="ssc-home-next section-light" aria-labelledby="home-next-heading">
-          <h2 id="home-next-heading">After your notes</h2>
+          <h2 id="home-next-heading">Practice and exam resources</h2>
           <div className="ssc-home-next-grid">
             <article className="ssc-home-resource">
               <FileQuestion size={24} aria-hidden="true" />
@@ -106,14 +93,16 @@ export default function MobileLearningHome() {
             </article>
           </div>
           <div className="ssc-home-support-links">
+            <Link to="/cbse/class-12/business-studies-notes">Class 12 BST notes</Link>
+            <Link to="/premium/cbse-12-business-studies">BST Premium catalogue</Link>
             <Link to="/tools">Check a numerical with a calculator</Link>
             <Link to="/board-exam-diagnostic">Try the free board diagnostic</Link>
             <Link to="/board-booster-packs">See Board Booster packs</Link>
           </div>
         </section>
 
-        <aside className="ssc-home-update" aria-label="New free notes">
-          <p><strong>New: CBSE Class 11 Microeconomics</strong><span>All 13 chapters are available as individual free PDFs.</span></p>
+        <aside className="ssc-home-update" aria-label="Microeconomics notes">
+          <p><strong>CBSE Class 11 Microeconomics</strong><span>All 13 chapters are available as individual free PDFs.</span></p>
           <Link to="/cbse/class-11/microeconomics-notes">Browse 13 chapters <ArrowRight size={17} aria-hidden="true" /></Link>
           <a href="/materials/cbse/class-11/microeconomics/chapter-01-economics-and-economy.pdf?v=20261224" target="_blank" rel="noopener noreferrer">Open Chapter 1 PDF <ArrowRight size={17} aria-hidden="true" /></a>
         </aside>

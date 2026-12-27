@@ -57,7 +57,7 @@ function premiumBody() {
     <p><a href="/board-booster-packs">Compare all focused packs and their exact included resources</a>.</p>
     <h2>Currently included in ₹${PREMIUM_MEGA_PACK.price} Complete Commerce</h2>
     <ul>${completeSections}</ul>
-    <h2>In preparation — protected PDFs not currently available</h2>
+    <h2>Upcoming libraries and enquiries</h2>
     <ul>${preparingSections}</ul>
     <h2>Secure account-based access</h2>
     <p>Students can inspect public catalogues and free previews before buying. Complete Commerce checkout uses Cashfree, and Premium access is granted only after the server verifies a successful payment for the signed-in student account. Never share a UPI PIN or OTP with anyone.</p>
@@ -141,10 +141,16 @@ const chapterCatalogues = {
 };
 const fallbackShell = await readFile(join(DIST, 'premium/cbse-12-accountancy.html'), 'utf8');
 for (const [productId, library] of Object.entries(PREPARING_PREMIUM_LIBRARIES)) {
-  const title = `${library.title} Premium — In Preparation`;
-  const description = `See the planned ${library.title} Premium catalogue and use the available free resources. Protected PDFs are in preparation.`;
+  const title = library.enquiryOnly ? library.title + ' Premium Notebooks' : `${library.title} Premium — In Preparation`;
+  const description = library.enquiryOnly ? 'Compare all 12 English-medium workbooks by Smit Sir. Pricing will be announced later. Enquiries only.' : `See the planned ${library.title} Premium catalogue and use the available free resources. Protected PDFs are in preparation.`;
   const chapters = chapterCatalogues[productId];
-  const body = `<main class="page-container section-padding" data-prerendered="premium-preparation"><article>
+  const body = library.enquiryOnly ? `<main class="page-container section-padding" data-prerendered="premium-preparation"><article>
+    <h1>${esc(library.title)} Premium Notebooks</h1>
+    <p>${chapters.length} chapter PDFs · ${chapters.reduce((sum,c) => sum + c.pages, 0)} pages · English medium</p>
+    <p>Enquiries only. Pricing will be announced later. Orders and downloads are closed, including through Complete Commerce.</p>
+    <p><a href="https://wa.me/916353709585?text=Class%2012%20Business%20Studies%20Premium%20enquiry">Enquire on WhatsApp</a> · <a href="/cbse/class-12/business-studies-notes">Read the free chapters</a></p>
+    <ol>${chapters.map(c => `<li id="${esc(c.resourceKey)}"><strong>${c.chapterNumber}. ${esc(c.title)}</strong> · ${c.pages} pages · ${c.questions} MCQs · ${esc(c.caseTitle)}</li>`).join('')}</ol>
+    </article></main>` : `<main class="page-container section-padding" data-prerendered="premium-preparation"><article>
     <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/premium">Premium</a> / ${esc(library.title)}</nav>
     <p><strong>Premium PDFs · In preparation · ${esc(library.medium)}</strong></p>
     <h1>${esc(library.title)}</h1>
