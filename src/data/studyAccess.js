@@ -1,5 +1,6 @@
 import { isRetiredNotebookPdf } from './retiredNotebookPdfs.js';
 import { commerceWorkbooks } from './commerceWorkbooks.js';
+import { completeNotebooks } from './notesLibrary.js';
 import { seoMaterials } from './seoMaterials.js';
 import { gsebMaterials, gsebPremiumEconomicsMaterials } from './gsebMaterials.js';
 import { ccspMaterials } from './ccspMaterials.js';
@@ -30,6 +31,7 @@ const publicNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials].filter
 
 export const studyAccessItems = [
   ...publicNotes,
+  ...completeNotebooks.map(item => ({ ...item, kind: 'Notes', access: 'free', edition: 'standard' })),
   ...commerceWorkbooks.filter(item => !isRetiredNotebookPdf(item.file)).map(item => ({
     id: `note:commerce-workbook-${item.key}`, kind: 'Notes', title: item.title,
     board: 'CBSE', classLevel: item.classLevel, subject: item.subject,

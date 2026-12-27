@@ -1,3 +1,4 @@
+import { NotebookLessons } from '../components/notes/NotebookCollection';
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -88,8 +89,9 @@ export default function SeoMaterialChapter() {
   const next =
     currentIndex < siblings.length - 1 ? siblings[currentIndex + 1] : null;
   const presentation = getMaterialPresentation(material);
-  const nativePdfView = material.hubId === 'class-11-microeconomics';
-  const downloadUrl = nativePdfView ? `${material.file_url}?v=20261224` : material.file_url;
+  const micro = material.hubId === 'class-11-microeconomics';
+  const nativePdfView = micro || Boolean(material.notebook);
+  const downloadUrl = micro ? `${material.file_url}?v=20261224` : material.file_url;
   const viewerUrl = nativePdfView ? downloadUrl : `/pdf-viewer?file=${encodeURIComponent(material.file_url)}&title=${encodeURIComponent(material.title)}`;
   const importantQuestions = getImportantQuestions(material);
   const chapterMcqs = getChapterMcqs(material);
@@ -137,13 +139,14 @@ export default function SeoMaterialChapter() {
             <Link to={hub.path}>{hub.label}</Link>
             <span>/</span>
             <span style={{ color: "var(--gold)" }}>
-              Chapter {material.chapterNumber}
+              {material.notebook ? 'Topic' : 'Chapter'} {material.chapterNumber}
             </span>
           </nav>
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-9 items-start">
             <div>
               <span className="eyebrow">
                 Free CBSE Class {material.class_level} notes
+                {material.notebook && <> · Unit {material.unit} · {material.notebook.range}</>}
               </span>
               <h1 className="mt-5">
                 {presentation.heading}
@@ -182,6 +185,18 @@ export default function SeoMaterialChapter() {
                   </Link>
                 )}
               </div>
+              {material.notebook && presentation.hasPdf && (
+                <div className="mt-6 max-w-3xl">
+                  <p className="text-sm leading-6" style={{ color: 'var(--muted)' }}>
+                    <strong>After this topic</strong> · {material.notebook.outcome}
+                  </p>
+                  <NotebookLessons material={material} />
+                  <a href={hub.fullNotebook.pdf} target="_blank" rel="noopener noreferrer"
+                     className="mt-4 inline-flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--gold)' }}>
+                    <BookOpen size={16} aria-hidden="true" /> Open the complete {hub.fullNotebook.pages}-page IED notebook
+                  </a>
+                </div>
+              )}
             </div>
             <aside className="card-paper p-5 sm:p-6">
               <div className="flex items-center gap-3 mb-5">
@@ -199,7 +214,7 @@ export default function SeoMaterialChapter() {
                     className="font-semibold"
                     style={{ color: "var(--ink)" }}
                   >
-                    Chapter {material.chapterNumber}
+                    {material.notebook ? 'Topic' : 'Chapter'} {material.chapterNumber}
                   </div>
                 </div>
               </div>
@@ -710,7 +725,7 @@ export default function SeoMaterialChapter() {
                       style={{ color: "var(--gold)" }}
                     />
                     <span>
-                      Chapter {previous.chapterNumber}: {previous.chapter}
+                      {previous.notebook ? 'Topic' : 'Chapter'} {previous.chapterNumber}: {previous.chapter}
                     </span>
                   </Link>
                 )}
@@ -720,7 +735,7 @@ export default function SeoMaterialChapter() {
                     className="tile-paper p-3 flex items-center justify-between gap-3 text-sm"
                   >
                     <span>
-                      Chapter {next.chapterNumber}: {next.chapter}
+                      {next.notebook ? 'Topic' : 'Chapter'} {next.chapterNumber}: {next.chapter}
                     </span>
                     <ArrowRight
                       className="w-4 h-4 flex-shrink-0"

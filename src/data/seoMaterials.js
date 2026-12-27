@@ -42,8 +42,20 @@ export const seoHubs = [
   "subjectSlug": "indian-economic-development",
   "label": "Class 12 Indian Economic Development",
   "seoTitle": "Free CBSE Class 12 Indian Economic Development Notes PDF",
-  "description": "Free CBSE Class 12 Indian Economic Development chapter-wise PDF notes, aligned to the 2026-27 syllabus, with explanations, MCQs and written practice.",
-  "intro": "Revise all eight topic-based chapters in Part B of CBSE Class 12 Economics (2026-27): Units 6–8, worth 40 marks. These original, concise revision notes use simple English, examples, exam questions, answer explanations and quick checklists. Open or download every PDF free, without signing in."
+  "description": "Free CBSE Class 12 Indian Economic Development notes for 2026–27. Get the 91-page notebook or eight PDFs with examples, charts and solved questions.",
+  "intro": "Study Part B of CBSE Class 12 Economics with the complete notebook or eight topic PDFs. Each topic includes worked examples, quick checks and practice questions with answers.",
+  "fullNotebook": {
+    "id": "note:cbse-12-ied-complete",
+    "title": "Indian Economic Development · Complete notebook",
+    "pdf": "/materials/class-12/economics/ied-2026/indian-economic-development-complete-notebook.pdf",
+    "pages": 91,
+    "label": "All 13 book chapters, including Poverty and Infrastructure as extra reading."
+  },
+  "units": [
+    { "number": 6, "title": "Development and economic reforms", "marks": 12 },
+    { "number": 7, "title": "Challenges facing the Indian economy", "marks": 20 },
+    { "number": 8, "title": "India and its neighbours", "marks": 8 }
+  ]
 },
 {
   "id": "class-11-business-studies",
@@ -63,6 +75,7 @@ const hubById = Object.fromEntries(seoHubs.map((hub) => [hub.id, hub]));
 function makeMaterial({
   hubId,
   chapterNumber,
+  notebook,
   slug,
   chapter,
   pages,
@@ -95,7 +108,8 @@ function makeMaterial({
   const seoPath = `/cbse/class-${hub.classLevel}/${hub.subjectSlug}/${slug}-notes`;
   return {
     id: `${hubId}-chapter-${String(chapterNumber).padStart(2, '0')}`,
-    title: `Chapter ${chapterNumber} - ${chapter}`,
+    title: `${notebook ? 'Topic' : 'Chapter'} ${chapterNumber} - ${chapter}`,
+    ...(notebook ? { notebook } : {}),
     chapter,
     chapterNumber,
     subject: hub.subject,
@@ -939,10 +953,24 @@ export const seoMaterials = [
   "unit": 6,
   "slug": "indian-economy-on-the-eve-of-independence",
   "chapter": "Indian Economy on the Eve of Independence",
-  "pages": 6,
-  "fileUrl": "/materials/class-12/economics/ied-chapter-01-indian-economy-on-the-eve-of-independence.pdf",
+  "pages": 10,
+  "notebook": {
+    "range": "Book chapter 1",
+    "outcome": "Explain how trade policy affected weavers, farm productivity and the use of export earnings.",
+    "lessons": [
+      {"title":"Who earned from Indian cotton?","page":3},
+      {"title":"What did India inherit in 1947?","page":4},
+      {"title":"Why were crop yields so low?","page":5},
+      {"title":"Where did the weavers go?","page":6},
+      {"title":"A surplus that did little for India","page":7},
+      {"title":"What do the social indicators show?","page":8},
+      {"title":"Why build a railway to a port?","page":9},
+      {"title":"Build a cause-and-effect answer","page":10}
+    ]
+  },
+  "fileUrl": "/materials/class-12/economics/ied-2026/topic-01-indian-economy-on-the-eve-of-independence.pdf",
   "seoTitle": "Class 12 Indian Economy on the Eve of Independence Notes PDF",
-  "summary": "Learn how colonial priorities shaped Indian agriculture, industry, trade, demography and infrastructure before independence.",
+  "summary": "Follow cotton from Indian farms to British mills. See how colonial trade shaped local jobs and why an export surplus could leave Indian households worse off.",
   "keyTopics": [
     "The economy India inherited",
     "Agriculture and industry",
@@ -956,7 +984,7 @@ export const seoMaterials = [
     "Demography: poor health, education and sanitation.",
     "Infrastructure existed but priorities and access were uneven."
   ],
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "quizId": "cbse-12-ied-ch1",
   "quizIds": [
     "cbse-12-ied-ch1"
@@ -1028,10 +1056,37 @@ export const seoMaterials = [
   "unit": 6,
   "slug": "indian-economy-1950-1990",
   "chapter": "Indian Economy 1950-1990",
-  "pages": 7,
-  "fileUrl": "/materials/class-12/economics/ied-chapter-02-indian-economy-1950-1990.pdf",
+  "pages": 24,
+  "notebook": {
+    "range": "Book chapters 2–5",
+    "outcome": "Work out crop yields and tariff-inclusive prices, and weigh the gains from protection against its costs.",
+    "lessons": [
+      {"title":"Why plan after Independence?","page":4},
+      {"title":"Why a mixed economy?","page":5},
+      {"title":"Four goals of the Five Year Plans","page":6},
+      {"title":"How did priorities change?","page":7},
+      {"title":"What did planning achieve?","page":8},
+      {"title":"Match each decision to a goal","page":9},
+      {"title":"Why was agriculture a priority?","page":10},
+      {"title":"Who controls the land?","page":11},
+      {"title":"How did the Green Revolution work?","page":12},
+      {"title":"When does a bigger harvest reach markets?","page":13},
+      {"title":"Who gained and what did it cost?","page":14},
+      {"title":"Use the farm figures","page":15},
+      {"title":"Why did the state build steel plants?","page":16},
+      {"title":"Industrial Policy Resolution, 1956","page":17},
+      {"title":"Why protect small producers?","page":18},
+      {"title":"What did protection achieve?","page":19},
+      {"title":"Choose the right industrial policy","page":20},
+      {"title":"What changed after Independence?","page":21},
+      {"title":"What is import substitution?","page":22},
+      {"title":"When should protection end?","page":23},
+      {"title":"Tariff, quota or substitution?","page":24}
+    ]
+  },
+  "fileUrl": "/materials/class-12/economics/ied-2026/topic-02-indian-economy-1950-1990.pdf",
   "seoTitle": "Class 12 Indian Economy 1950-1990 Notes PDF",
-  "summary": "Understand the five-year plan goals, land reforms, Green Revolution, industrial policies and import substitution in India’s mixed economy.",
+  "summary": "Compare the four goals of planning, then see how land reforms, the Green Revolution, industrial licensing and import duties changed decisions on farms and in factories.",
   "keyTopics": [
     "Planning and the mixed economy",
     "Agriculture: institutional reform",
@@ -1046,7 +1101,7 @@ export const seoMaterials = [
     "IPR 1956 and SSI shaped industrial development.",
     "Import substitution protects locally produced goods; long protection has costs."
   ],
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "quizId": "cbse-12-ied-ch2",
   "quizIds": [
     "cbse-12-ied-ch2",
@@ -1121,10 +1176,25 @@ export const seoMaterials = [
   "unit": 6,
   "slug": "liberalisation-privatisation-globalisation",
   "chapter": "Liberalisation, Privatisation and Globalisation",
-  "pages": 6,
-  "fileUrl": "/materials/class-12/economics/ied-chapter-03-liberalisation-privatisation-globalisation.pdf",
+  "pages": 11,
+  "notebook": {
+    "range": "Book chapter 6",
+    "outcome": "Identify the policy in a business case and calculate the seller’s net tax payment.",
+    "lessons": [
+      {"title":"Why did India change course in 1991?","page":3},
+      {"title":"Emergency action or lasting change?","page":4},
+      {"title":"What could firms decide for themselves?","page":5},
+      {"title":"Who owns and controls the enterprise?","page":6},
+      {"title":"How can a service cross a border?","page":7},
+      {"title":"Who benefited from the reforms?","page":8},
+      {"title":"Demonetisation in India","page":9},
+      {"title":"How GST avoids tax on tax","page":10},
+      {"title":"Identify the policy and its effect","page":11}
+    ]
+  },
+  "fileUrl": "/materials/class-12/economics/ied-2026/topic-03-liberalisation-privatisation-and-globalisation.pdf",
   "seoTitle": "Class 12 Liberalisation, Privatisation and Globalisation Notes PDF",
-  "summary": "Understand the 1991 reforms, their achievements and limitations, and the aims and effects of demonetisation and GST.",
+  "summary": "Start with the 1991 foreign exchange crisis. Distinguish liberalisation, privatisation and globalisation, then work through demonetisation and a GST input credit calculation.",
   "keyTopics": [
     "Why reforms became necessary",
     "Liberalisation",
@@ -1138,7 +1208,7 @@ export const seoMaterials = [
     "Globalisation = cross-border integration.",
     "2016 demonetisation; 2017 GST; evaluate intentions and outcomes separately."
   ],
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "quizId": "cbse-12-ied-ch6",
   "quizIds": [
     "cbse-12-ied-ch6"
@@ -1210,10 +1280,23 @@ export const seoMaterials = [
   "unit": 7,
   "slug": "human-capital-formation-in-india",
   "chapter": "Human Capital Formation in India",
-  "pages": 6,
-  "fileUrl": "/materials/class-12/economics/ied-chapter-04-human-capital-formation-in-india.pdf",
+  "pages": 9,
+  "notebook": {
+    "range": "Book chapter 8",
+    "outcome": "Calculate gross and net enrolment ratios and explain how training affects productivity.",
+    "lessons": [
+      {"title":"When does a skill become capital?","page":3},
+      {"title":"Five ways to build human capital","page":4},
+      {"title":"How does education affect output?","page":5},
+      {"title":"Human capital or human development?","page":6},
+      {"title":"How did education expand in India?","page":7},
+      {"title":"Can enrolment exceed 100%?","page":8},
+      {"title":"Explain the return on learning","page":9}
+    ]
+  },
+  "fileUrl": "/materials/class-12/economics/ied-2026/topic-04-human-capital-formation-in-india.pdf",
   "seoTitle": "Class 12 Human Capital Formation in India Notes PDF",
-  "summary": "Connect education, health, training and human capital formation to productivity, economic growth and human development.",
+  "summary": "Compare human capital with human development. Use school data to see why gross enrolment can exceed 100% even when some children miss school.",
   "keyTopics": [
     "People become productive resources",
     "Sources of human capital",
@@ -1227,7 +1310,7 @@ export const seoMaterials = [
     "Human development is broader than productivity.",
     "Access, quality and equity all matter."
   ],
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "quizId": "cbse-12-ied-ch8",
   "quizIds": [
     "cbse-12-ied-ch8"
@@ -1299,10 +1382,24 @@ export const seoMaterials = [
   "unit": 7,
   "slug": "rural-development",
   "chapter": "Rural Development",
-  "pages": 6,
-  "fileUrl": "/materials/class-12/economics/ied-chapter-05-rural-development.pdf",
+  "pages": 10,
+  "notebook": {
+    "range": "Book chapter 9",
+    "outcome": "Compare what a farmer keeps after costs and explain how cooperatives can improve bargaining power.",
+    "lessons": [
+      {"title":"What counts as rural development?","page":3},
+      {"title":"Why borrow before the harvest?","page":4},
+      {"title":"Who supplies rural credit?","page":5},
+      {"title":"What happens after harvest?","page":6},
+      {"title":"How does a milk cooperative help?","page":7},
+      {"title":"Where does income come from in summer?","page":8},
+      {"title":"What changes under organic farming?","page":9},
+      {"title":"Choose the better market","page":10}
+    ]
+  },
+  "fileUrl": "/materials/class-12/economics/ied-2026/topic-05-rural-development.pdf",
   "seoTitle": "Class 12 Rural Development Notes PDF",
-  "summary": "Explore rural credit, cooperatives, agricultural marketing, diversification and organic farming with practical examples.",
+  "summary": "Follow a Gujarat milk cooperative from collection to sale. Compare rural credit, crop diversification and organic farming, then choose between two markets after spoilage and transport costs.",
   "keyTopics": [
     "More than farming",
     "Credit and cooperatives",
@@ -1316,7 +1413,7 @@ export const seoMaterials = [
     "Marketing: storage, transport, information, fair price discovery.",
     "Diversification spreads risk; organic farming has trade-offs."
   ],
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "quizId": "cbse-12-ied-ch9",
   "quizIds": [
     "cbse-12-ied-ch9"
@@ -1388,10 +1485,26 @@ export const seoMaterials = [
   "unit": 7,
   "slug": "employment-growth-informalisation",
   "chapter": "Employment: Growth and Informalisation",
-  "pages": 6,
-  "fileUrl": "/materials/class-12/economics/ied-chapter-06-employment-growth-informalisation.pdf",
+  "pages": 12,
+  "notebook": {
+    "range": "Book chapter 10",
+    "outcome": "Choose the correct denominator for each rate and recognise disguised unemployment.",
+    "lessons": [
+      {"title":"Who counts as a worker?","page":3},
+      {"title":"Population, labour force and workforce","page":4},
+      {"title":"Which denominator should you use?","page":5},
+      {"title":"How did participation change?","page":6},
+      {"title":"What kind of work does a person do?","page":7},
+      {"title":"Formal or informal work?","page":8},
+      {"title":"Can a rising number mean a falling share?","page":9},
+      {"title":"Why can growth leave workers behind?","page":10},
+      {"title":"Which measure fits the job problem?","page":11},
+      {"title":"Read the labour survey","page":12}
+    ]
+  },
+  "fileUrl": "/materials/class-12/economics/ied-2026/topic-06-employment-and-informalisation.pdf",
   "seoTitle": "Class 12 Employment: Growth and Informalisation Notes PDF",
-  "summary": "Understand the workforce, labour force, employment categories, jobless growth, informalisation, unemployment and policy.",
+  "summary": "Use a survey of 1,000 people to calculate participation, employment and unemployment rates. Read the charts and explain how informal jobs can grow in number while their share falls.",
   "keyTopics": [
     "Who is a worker?",
     "Employment categories and sector changes",
@@ -1405,7 +1518,7 @@ export const seoMaterials = [
     "Informal work can lack protection; jobless growth is about output versus jobs.",
     "Policy should address quantity and quality of work."
   ],
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "quizId": "cbse-12-ied-ch10",
   "quizIds": [
     "cbse-12-ied-ch10"
@@ -1477,10 +1590,23 @@ export const seoMaterials = [
   "unit": 7,
   "slug": "environment-and-sustainable-development",
   "chapter": "Environment and Sustainable Development",
-  "pages": 6,
-  "fileUrl": "/materials/class-12/economics/ied-chapter-07-environment-and-sustainable-development.pdf",
+  "pages": 9,
+  "notebook": {
+    "range": "Book chapter 12",
+    "outcome": "Calculate the change in a resource stock and choose a practical way to reduce environmental damage.",
+    "lessons": [
+      {"title":"What does the environment provide?","page":3},
+      {"title":"Can a renewable resource run out?","page":4},
+      {"title":"How much pressure can nature take?","page":5},
+      {"title":"Why can GDP rise as a river gets dirtier?","page":6},
+      {"title":"What causes global warming?","page":7},
+      {"title":"What makes development sustainable?","page":8},
+      {"title":"Follow the cost through time","page":9}
+    ]
+  },
+  "fileUrl": "/materials/class-12/economics/ied-2026/topic-07-environment-and-sustainable-development.pdf",
   "seoTitle": "Class 12 Environment and Sustainable Development Notes PDF",
-  "summary": "Connect economic activity to environmental pressure and learn practical strategies for sustainable development.",
+  "summary": "Track a village’s groundwater over one year. Compare extraction with recharge, trace the costs of river pollution and distinguish climate mitigation from adaptation.",
   "keyTopics": [
     "Environment and the economy",
     "Economic development and environmental pressure",
@@ -1494,7 +1620,7 @@ export const seoMaterials = [
     "Sustainable development considers future generations.",
     "Cleaner energy, conservation, waste treatment and fair policies."
   ],
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "quizId": "cbse-12-ied-ch12",
   "quizIds": [
     "cbse-12-ied-ch12"
@@ -1566,10 +1692,26 @@ export const seoMaterials = [
   "unit": 8,
   "slug": "comparative-development-india-china-pakistan",
   "chapter": "Comparative Development: India, China and Pakistan",
-  "pages": 6,
-  "fileUrl": "/materials/class-12/economics/ied-chapter-08-comparative-development-india-china-pakistan.pdf",
+  "pages": 12,
+  "notebook": {
+    "range": "Book chapter 13",
+    "outcome": "Use the same years and units to compare countries, then explain what the figures can establish.",
+    "lessons": [
+      {"title":"Why compare neighbouring economies?","page":3},
+      {"title":"India and China before reform","page":4},
+      {"title":"How did China open its economy?","page":5},
+      {"title":"India and Pakistan","page":6},
+      {"title":"Who grew fastest in each period?","page":7},
+      {"title":"Size, growth and urbanisation","page":8},
+      {"title":"Which sector supports the most jobs?","page":9},
+      {"title":"How can we compare well-being?","page":10},
+      {"title":"How to compare without listing facts","page":11},
+      {"title":"Make a comparison with evidence","page":12}
+    ]
+  },
+  "fileUrl": "/materials/class-12/economics/ied-2026/topic-08-india-china-and-pakistan.pdf",
   "seoTitle": "Class 12 Comparative Development: India, China and Pakistan Notes PDF",
-  "summary": "Compare development paths, demographic indicators, economic growth, sectoral changes and human development in India, China and Pakistan.",
+  "summary": "Compare India, China and Pakistan using dated figures for growth, population, sector shares and living standards. See a worked answer that supports a comparison with evidence.",
   "keyTopics": [
     "Different starting paths",
     "China and Pakistan: policy experiences",
@@ -1583,7 +1725,7 @@ export const seoMaterials = [
     "Compare growth, population, output and work by sector.",
     "HDI measures health, education and income; cite year and source."
   ],
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "quizId": "cbse-12-ied-ch13",
   "quizIds": [
     "cbse-12-ied-ch13"
@@ -1667,7 +1809,7 @@ export function hasPublishedPdf(material) {
 export function getHubPdfUrl(material) {
   if (!hasPublishedPdf(material)) return null;
   if (material.hubId === 'class-11-microeconomics') return material.file_url + '?v=20261224';
-  if (material.hubId === 'class-12-macroeconomics') return material.file_url;
+  if (material.hubId === 'class-12-macroeconomics' || material.notebook) return material.file_url;
   return null;
 }
 
@@ -1676,14 +1818,16 @@ export function getHubPresentation(hub) {
   const pdfCount = materials.filter(hasPublishedPdf).length;
   const completePdfCollection = pdfCount > 0 && pdfCount === materials.length;
   return {
-    pdfCount,
+    pdfCount: pdfCount + (hub.fullNotebook ? 1 : 0),
     hasPdfs: pdfCount > 0,
     title: pdfCount > 0 ? hub.seoTitle : `Free CBSE ${hub.label} Study Guides`,
     description: completePdfCollection ? hub.description : `Read free CBSE ${hub.label} chapter guides, revision checklists, questions and MCQs. ${pdfCount > 0 ? `${pdfCount} chapter PDFs are available; other notebook editions are in preparation.` : 'PDF notebook editions are in preparation.'}`,
     intro: completePdfCollection ? hub.intro : `Study ${hub.label} with free online chapter overviews, important topics, exam checklists and practice. ${pdfCount > 0 ? `Open the ${pdfCount} published PDFs where a download is shown. Other notebook editions are still in preparation.` : 'PDF notebook editions are still in preparation; the web guides can be read now without an account.'}`,
     linkLabel: `Free ${hub.label} ${pdfCount > 0 ? 'notes PDF' : 'study guides'}`,
     accessText: pdfCount > 0 ? 'Free guides and published PDF downloads' : 'Free online guides · PDFs in preparation',
-    studyInstructions: pdfCount > 0
+    studyInstructions: hub.fullNotebook
+      ? 'Use the unit list to choose a topic. Open its lesson list to go to a specific PDF page. Try the quick checks before reading the answers, then use the online guide for MCQs and written practice.'
+      : pdfCount > 0
       ? 'Read the chapter overview and key topics, open the PDF where a download is available, and practise the questions. Use the exam checklist to review what you have learned.'
       : 'Read the online chapter overview and key topics, use the exam checklist, and practise the questions and MCQs. Downloadable notebook editions are in preparation.',
   };
@@ -1739,7 +1883,7 @@ export function getMaterialFaqs(material) {
       answer: !hasPublishedPdf(material) ? `Yes. The online chapter guide and practice are free without registration. ${notebookUpdateNotice}` : `Yes. The complete CBSE Class ${material.class_level} chapter PDF can be viewed online or downloaded without payment or registration.`,
     },
     {
-      question: `What is covered in Chapter ${material.chapterNumber}?`,
+      question: `What is covered in ${material.notebook ? 'Topic' : 'Chapter'} ${material.chapterNumber}?`,
       answer: `The notes cover ${material.keyTopics.slice(0, 3).join(', ')} and the other important concepts listed on this page.`,
     },
     {
@@ -1818,6 +1962,11 @@ export function getHubStructuredData(hub) {
         isAccessibleForFree: true,
         inLanguage: 'en-IN',
         provider: { '@id': `${SITE_URL}/#organization` },
+        ...(hub.fullNotebook ? { hasPart: {
+          '@type': 'DigitalDocument', name: hub.fullNotebook.title,
+          url: SITE_URL + hub.fullNotebook.pdf, encodingFormat: 'application/pdf',
+          isAccessibleForFree: true,
+        } } : {}),
         mainEntity: {
           '@type': 'ItemList',
           numberOfItems: items.length,

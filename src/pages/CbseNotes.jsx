@@ -12,7 +12,7 @@ import { getHubMaterials, getHubPresentation, hasPublishedPdf, seoHubs } from '.
 
 const PATH = '/cbse-notes';
 const TITLE = 'Free CBSE Commerce Notes Class 11 & 12';
-const DESCRIPTION = 'Free CBSE Class 11 and 12 Commerce study guides, practice and downloadable Microeconomics, Business Studies and Macroeconomics notebooks.';
+const DESCRIPTION = 'Free CBSE Class 11 and 12 Commerce notes with Microeconomics, Business Studies, Macroeconomics and Indian Economic Development PDFs and practice.';
 
 const faqItems = [
   {
@@ -25,7 +25,7 @@ const faqItems = [
   },
   {
     question: 'Which Class 12 Commerce notes are available?',
-    answer: 'Download six free Macroeconomics notebooks covering 12 chapters. You can also use the Class 12 chapter guides and practice questions.',
+    answer: 'Class 12 Economics includes six Macroeconomics PDFs, eight Indian Economic Development topics and a complete 91-page IED notebook. You can also use the online Business Studies guides.',
   },
   {
     question: 'Can I download the CBSE notes PDF?',
@@ -101,7 +101,7 @@ export default function CbseNotes() {
             <span className="eyebrow">Free study material • No registration</span>
             <h1 className="mt-5">Free CBSE Commerce Notes for Class 11 &amp; 12</h1>
             <p className="mt-5 text-lg leading-relaxed" style={{ color: 'var(--muted)' }}>
-              Find free CBSE Commerce notes for Class 11 and Class 12 in one organised library. Use published chapter notebooks, online chapter guides and practice. Class 12 Macroeconomics now includes six free PDF notebooks.
+              Find free CBSE Commerce notes for Class 11 and Class 12 in one organised library. Use published chapter notebooks, online chapter guides and practice. Class 12 Economics includes both Macroeconomics and Indian Economic Development.
             </p>
             <p className="mt-3 leading-7" style={{ color: 'var(--muted)' }}>
               The aim is simple: instead of searching for scattered PDFs, students can choose a class, subject and chapter, read the online guide or download a published PDF, then continue with practice and exam-preparation resources on the same website.
@@ -153,7 +153,7 @@ export default function CbseNotes() {
                     {presentation.intro}
                   </p>
                   <div className="text-sm mb-5" style={{ color: 'var(--subtle)' }}>
-                    {chapters.length} chapter guides · {presentation.pdfCount} PDFs available
+                    {chapters.length} {hub.fullNotebook ? 'topic' : 'chapter'} guides · {presentation.pdfCount} PDFs available
                   </div>
                   <Link to={hub.path} className="btn-primary inline-flex items-center justify-center gap-2">
                     Open free notes <ArrowRight className="w-4 h-4" />
@@ -182,7 +182,7 @@ export default function CbseNotes() {
             <div>
               <h3 className="text-xl font-semibold" style={{ color: 'var(--ink)' }}>CBSE Class 12 Commerce notes</h3>
               <p className="mt-3 text-sm leading-7" style={{ color: 'var(--muted)' }}>
-                Class 12 students can revise Business Studies chapter by chapter and use the Macroeconomics and Indian Economic Development notes for concept clarity. The subject hubs connect each chapter with its online guide and practice. Download the six free Macroeconomics notebooks for worked examples, graphs and revision questions.
+                Class 12 students can revise Business Studies chapter by chapter and use the Macroeconomics and Indian Economic Development notes for concept clarity. The subject hubs connect each chapter with its online guide and practice. Choose one of six Macroeconomics PDFs, explore eight IED topics by unit or download the complete IED notebook.
               </p>
               <div className="flex flex-wrap gap-4 mt-4">
                 <Link to="/cbse/class-12/business-studies-notes" className="font-semibold text-sm inline-flex items-center gap-1" style={{ color: 'var(--gold)' }}>

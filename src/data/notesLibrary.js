@@ -1,5 +1,5 @@
 import { isRetiredNotebookPdf } from './retiredNotebookPdfs.js';
-import { seoMaterials } from './seoMaterials.js';
+import { seoMaterials, seoHubs } from './seoMaterials.js';
 import { gsebMaterials } from './gsebMaterials.js';
 import { ccspMaterials } from './ccspMaterials.js';
 import { commerceWorkbooks } from './commerceWorkbooks.js';
@@ -28,7 +28,8 @@ const chapterNotes = [...seoMaterials, ...gsebMaterials, ...ccspMaterials]
     path: item.seo_path || item.file_url,
     cacheVersion: item.cacheVersion,
     isNew: ['class-11-microeconomics','class-11-business-studies'].includes(item.hubId),
-    label: item.collectionLabel || '',
+    ...(item.notebook ? { formatLabel: 'Topic ' + item.chapterNumber } : {}),
+    label: item.notebook ? 'Unit ' + item.unit + ' · ' + item.notebook.range : item.collectionLabel || '',
     medium: /gujarati|ગુજરાતી/i.test([item.medium, item.language, item.collectionLabel, item.file_url, item.title].join(' ')) ? 'gujarati' : (item.board === 'CBSE' || !item.board || /english/i.test([item.medium, item.language, item.collectionLabel, item.provenance].join(' '))) ? 'english' : 'unspecified',
   }));
 const workbookNotes = commerceWorkbooks.map(item => ({
@@ -46,7 +47,12 @@ const workbookNotes = commerceWorkbooks.map(item => ({
   label: 'Complete workbook',
   medium: 'english',
 }));
-export const freeNotesLibrary = [...chapterNotes, ...workbookNotes].filter((item, index, all) =>
+export const completeNotebooks = seoHubs.filter(hub => hub.fullNotebook).map(hub => ({
+  ...hub.fullNotebook, board: 'CBSE', classLevel: hub.classLevel, subject: hub.subject,
+  group: groupNames[hub.id], chapterNumber: null, formatLabel: 'Complete notebook',
+  path: hub.path, available: true, medium: 'english',
+}));
+export const freeNotesLibrary = [...chapterNotes, ...completeNotebooks, ...workbookNotes].filter((item, index, all) =>
   !isRetiredNotebookPdf(item.pdf) && ['CBSE','GSEB'].includes(item.board) && [11,12].includes(item.classLevel) &&
   all.findIndex(other => other.board === item.board && other.classLevel === item.classLevel && other.pdf === item.pdf) === index
 );

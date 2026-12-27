@@ -28,7 +28,7 @@ function readPreference() {
 function remember(item, action) {
   try {
     const recent = JSON.parse(localStorage.getItem('ssc-resource-recents-v1') || '[]');
-    const entry = { id: item.id, title: item.chapterNumber ? 'Chapter ' + item.chapterNumber + ' - ' + item.title : item.title, path: item.path,
+    const entry = { id: item.id, title: item.chapterNumber ? (item.formatLabel || 'Chapter ' + item.chapterNumber) + ' - ' + item.title : item.title, path: item.path,
       board: item.board, classLevel: item.classLevel, subject: item.subject, kind: 'Notes', viewedAt: new Date().toISOString() };
     localStorage.setItem('ssc-resource-recents-v1', JSON.stringify([entry, ...(Array.isArray(recent) ? recent : []).filter(old => old.id !== item.id)].slice(0, 5)));
     window.dispatchEvent(new CustomEvent('ssc-study-state-changed'));
@@ -43,7 +43,7 @@ function Choice({ legend, values, value, onChange }) {
 function PdfCard({ item }) {
   const href = libraryPdfUrl(item);
   const remote = Boolean(href && /^https?:/.test(href));
-  const chapter = item.chapterNumber ? 'Chapter ' + item.chapterNumber : 'Workbook';
+  const chapter = item.formatLabel || (item.chapterNumber ? 'Chapter ' + item.chapterNumber : 'Workbook');
   const mediumLabel = item.medium === 'gujarati' ? 'Gujarati' : item.medium === 'english' ? 'English' : 'Medium not specified';
   return <article className="nl-pdf">
     <div className="nl-document" aria-hidden="true"><FileText strokeWidth={1.7} /><span>PDF</span></div>
