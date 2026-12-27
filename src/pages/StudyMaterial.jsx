@@ -1,7 +1,9 @@
 import SpccPremiumCatalogue from '../components/premium/SpccPremiumCatalogue';
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { BookOpen, Download, Eye, FileText, ArrowRight } from 'lucide-react';
+import { BookOpen, Download, Eye, FileText, ArrowRight, MessageCircle } from 'lucide-react';
+import { localTuitionService } from '../data/localTuitionService';
+import { trackWhatsAppEnquiry } from '../components/ui/WhatsAppButton';
 import SEO from '../components/ui/SEO';
 import { freeNotesLibrary, libraryGroups, libraryPdfUrl, selectLibrarySubject } from '../data/notesLibrary.js';
 import { trackEvent } from '../lib/analytics';
@@ -67,7 +69,28 @@ export default function StudyMaterial() {
   const classLevel = ['11','12'].includes(params.get('class')) ? params.get('class') : String(initialPreference.classLevel) === '12' ? '12' : '11';
   const medium = ['english','gujarati'].includes(params.get('medium')) ? params.get('medium') : '';
   const allGroups = useMemo(() => libraryGroups(board, classLevel, medium), [board, classLevel, medium]);
-  const {subject, groups} = selectLibrarySubject(allGroups, params.get('subject'));
+  const {subject, groups: subjectGroups} = selectLibrarySubject(allGroups, params.get('subject'));
+  const search = params.get('search') || '';
+  const query = search.trim().toLowerCase();
+  const groups = query ? subjectGroups.map(group => ({
+    ...group,
+    items: group.items.filter(item => {
+      const chapter = item.formatLabel || (item.chapterNumber ? 'Chapter ' + item.chapterNumber : 'Workbook');
+      const chapterNumber = /^(?:chapter\s+)?(\d+)$/i.exec(query);
+      if (chapterNumber) return item.chapterNumber === Number(chapterNumber[1]);
+      return [group.name, chapter, item.title, item.label].join(' ').toLowerCase().includes(query);
+    }),
+  })).filter(group => group.items.length) : subjectGroups;
+  const enquiryTopic = [board, 'Class ' + classLevel, medium && medium + ' medium', subject, query && '“' + search.trim() + '”'].filter(Boolean).join(', ');
+  const enquiryUrl = 'https://wa.me/' + localTuitionService.phone.replace(/\D/g, '') + '?text=' +
+    encodeURIComponent('Hello Smit Sir, could you help me find notes for ' + enquiryTopic + '?');
+
+  function updateSearch(value) {
+    const next = new URLSearchParams(params);
+    if (value) next.set('search', value);
+    else next.delete('search');
+    setParams(next, { replace: true, preventScrollReset: true });
+  }
   const pdfCount = groups.reduce((total, group) => total + group.items.filter(item => item.available).length, 0);
   const unavailableCount = groups.reduce((total, group) => total + group.items.filter(item => !item.available).length, 0);
   const englishGroups = useMemo(() => libraryGroups(board, classLevel, 'english'), [board, classLevel]);
@@ -79,7 +102,7 @@ export default function StudyMaterial() {
       return item ? { path: item.path, title: `${group.name}: ${item.title}` } : null;
     }).filter(Boolean).slice(0, 3);
   const englishLibraryPath = `${PATH}?${new URLSearchParams({ board, class: classLevel, medium: 'english' })}`;
-  const mediumLabel = medium === 'gujarati' ? 'Gujarati' : medium === 'english' ? 'English' : 'All media';
+  const mediumLabel = medium === 'gujarati' ? 'Gujarati' : medium === 'english' ? 'English' : 'All languages';
 
   function selectMedium(nextMedium) {
     const next = new URLSearchParams(params);
@@ -117,19 +140,28 @@ export default function StudyMaterial() {
       <section className="nl-filters" aria-label="Choose board and class">
         <Choice legend="Board" values={ [['CBSE','CBSE'],['GSEB','GSEB']] } value={board} onChange={next => select(next, classLevel)} />
         <Choice legend="Class" values={ [['11','Class 11'],['12','Class 12']] } value={classLevel} onChange={next => select(board, next)} />
-        <Choice legend="Medium" values={ [['','All media'],['english','English'],['gujarati','Gujarati']] } value={medium} onChange={selectMedium} />
+        <Choice legend="Medium" values={ [['','All'],['english','English'],['gujarati','Gujarati']] } value={medium} onChange={selectMedium} />
         <label className="nl-subject-select"><span>Subject</span><select value={subject} onChange={event => selectSubject(event.target.value)}>
           <option value="">All subjects</option>
           {subject && !allGroups.some(group => group.name === subject) && <option value={subject}>{subject} — all parts</option>}
           {allGroups.map(group => <option key={group.name} value={group.name}>{group.name} ({group.items.filter(item => item.available).length})</option>)}
         </select></label>
+        <label className="nl-chapter-search"><span>Find a chapter</span>
+          <input type="search" value={search} maxLength={120} placeholder="Chapter name or number, e.g. Chapter 3" onChange={event => updateSearch(event.target.value)} />
+        </label>
       </section>
 
       <div className="nl-results" id="chapter-finder">
         <div><h2>{board} · Class {classLevel}{subject ? " · " + subject : ""}</h2><p aria-live="polite">{mediumLabel} · {pdfCount} free PDFs available{unavailableCount > 0 && ` · ${unavailableCount} temporarily unavailable`}</p></div>
-        <span>No login required</span>
+        <a className="nl-ask" href={enquiryUrl} target="_blank" rel="noopener noreferrer" data-ssc-contact-tracked="true" onClick={() => trackWhatsAppEnquiry('notes-library', PATH)}>
+          <MessageCircle size={17} aria-hidden="true" /> Ask Smit Sir on WhatsApp
+        </a>
       </div>
-      {pdfCount === 0 && <section className="nl-empty section-light" aria-labelledby="library-empty-heading">
+      {query && subjectGroups.length > 0 && !groups.length && <section className="nl-empty section-light">
+        <h2>No chapters match “{search.trim()}”</h2>
+        <button type="button" className="nl-clear" onClick={() => updateSearch('')}>Show all chapters in this selection</button>
+      </section>}
+      {pdfCount === 0 && (!query || subjectGroups.length === 0 || groups.length > 0) && <section className="nl-empty section-light" aria-labelledby="library-empty-heading">
         <h2 id="library-empty-heading">{medium === 'gujarati' ? 'Gujarati free-PDF availability' : 'No free PDFs for this selection'}</h2>
         <p role="status">{medium === 'gujarati'
           ? `No free Gujarati-medium PDFs are currently verified for ${board} Class ${classLevel}. The English resources below are separate; they are not Gujarati translations.`
