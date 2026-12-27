@@ -143,6 +143,12 @@ function NotebookCatalogue() {
   const [params] = useSearchParams();
   const selected = params.get('chapter')?.replace(/^chapter-/, '');
   const chapters = cbse12BusinessStudiesPremiumMaterials;
+  useEffect(() => {
+    const target = window.location.hash.slice(1);
+    if (!chapters.some(c => c.resourceKey === target)) return;
+    const id = requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView({ block: "start" }));
+    return () => cancelAnimationFrame(id);
+  }, [chapters]);
   const shown = chapters.filter(c => [c.chapterNumber, c.title, c.caseTitle, ...c.highlights].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
   const enquiry = (chapter) => {
     const choice = chapter ? 'Chapter ' + chapter.chapterNumber + ' (' + chapter.title + ')' : 'the full set';
@@ -155,10 +161,12 @@ function NotebookCatalogue() {
       {c ? 'Ask about this chapter' : 'Enquire on WhatsApp'} <ArrowRight size={17} aria-hidden="true" />
     </a>
   );
-  return <div className="page-container bst-release">
+  return <div style={{background:"#fbfaf7"}}><div className="page-container bst-release">
     <SEO title="CBSE Class 12 Business Studies Premium Notebooks" description="Explore all 12 English-medium workbooks by Smit Sir. Compare case studies, practice questions and chapter lengths. Enquiries only." path={PATH} structuredData={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'CBSE Class 12 Business Studies Premium Notebooks', url: BASE + PATH, isAccessibleForFree: false }} />
     <style>{`
       .bst-release{max-width:1120px;padding-block:clamp(24px,5vw,64px) 120px;color:#192844}
+      .bst-release nav,.bst-release nav a,.bst-release h2,.bst-release [role=status]{color:#193f36}
+      .bst-release .bst-search::placeholder{color:#51645b;opacity:1}
       .bst-release :is(a,input,button):focus-visible{outline:3px solid #b86a09;outline-offset:4px}
       .bst-release header{border-radius:22px;background:#123f36;color:#fffdf6;padding:clamp(22px,5vw,54px)}
       .bst-release header h1{font-size:clamp(2rem,4.6vw,3.65rem);font-weight:850;line-height:1.09;max-width:810px;letter-spacing:-.035em;margin:15px 0;color:inherit}
@@ -200,7 +208,7 @@ function NotebookCatalogue() {
         <p>{c.questions/2} concept comparisons · {c.questions} MCQs · 14-mark test</p>
         {action(c)}
       </article>)}</div>
-  </div>;
+  </div></div>;
 }
 
 function PublishedCbse12BusinessStudiesPremium() {

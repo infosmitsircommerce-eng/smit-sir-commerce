@@ -24,6 +24,7 @@ import { trackEvent } from '../lib/analytics';
 import { verifiedQuizPacks } from '../data/quizPublic';
 import { gsebPremiumEconomicsMaterials } from '../data/gsebMaterials';
 import { gseb11AccountancyPremiumMaterials } from '../data/gsebAccountancyPremium';
+import { cbse12BusinessStudiesPremiumMaterials, CBSE_12_BST_TOTAL_PAGES } from '../data/cbse12BusinessStudiesPremium';
 import { cbse12AccountancyPremiumMaterials } from '../data/cbse12AccountancyPremium';
 import { PREMIUM_MEGA_PACK, PREMIUM_MEGA_SECTIONS } from '../data/premiumMegaPack';
 import { PREMIUM_PURCHASE_DISCLOSURE } from '../data/premiumPublication';
@@ -85,6 +86,16 @@ const CATALOG = [
       {
         level: 'Class 12',
         subjects: [
+          {
+            name: 'Business Studies',
+            type: cbse12BusinessStudiesPremiumMaterials.length + ' Premium notebooks · ' + CBSE_12_BST_TOTAL_PAGES + ' pages · Pricing pending',
+            href: '/premium/cbse-12-business-studies',
+            status: 'ENQUIRIES ONLY',
+            items: cbse12BusinessStudiesPremiumMaterials.map(item => ({
+              title: item.title,
+              meta: item.pages + ' pages · ' + item.questions + ' MCQs · ' + item.caseTitle,
+            })),
+          },
           {
             name: 'Accountancy — Parts I & II',
             type: 'Premium Master rebuild in progress',

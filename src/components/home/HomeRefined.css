@@ -28,7 +28,7 @@
 .ssc-home-search button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; background: #193d36; color: #fff; border: 0; border-radius: 8px; font-size: .9rem; font-weight: 750; }
 
 .ssc-home-medium { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #dfd6c4; }
-.ssc-home-medium p { flex: 1 1 300px; font-size: .8rem; }
+#gujarati-medium p { flex: 1 1 300px; font-size: .89rem; color: #475e55 !important; }
 .ssc-home-medium strong { display: block; color: #172c29; font-size: .9rem; }
 .ssc-home-medium span { display: block; margin-top: 3px; }
 .ssc-home-medium > div { display: flex; flex-wrap: wrap; gap: 4px 18px; }
@@ -138,6 +138,7 @@
   .notebook-demo a { font-size:.85rem; }
   .notebook-demo a:first-of-type { padding-inline:12px; }
   .notebook-display { margin-top:8px; }
+  .notebook-start .notebook-mini a { min-height:44px; }
   .printed-note { width:min(74%,290px); }
   .notebook-display::before { max-width:455px; margin-inline:auto; }
 }
