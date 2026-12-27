@@ -5,6 +5,8 @@ import {
   hasProductAccess,
   serviceRequest,
   serviceRoleKey,
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY,
   verifyUser,
 } from './_purchase-utils.js';
 import {
@@ -17,9 +19,36 @@ const RESOURCES = new Set(cbse12BusinessStudiesPremiumMaterials.map((item) => it
 // Only these reviewed editions may be read anonymously. A replacement
 // workbook needs an explicit update before it can become a public demo.
 const DEMOS = new Map([
-  ['2', { key: 'notebook-2027-chapter-2', sha256: 'b134d130f1f7e1b97a866c7a5c3fde9659a1f31c37b788972ca748fece13184d' }],
-  ['9', { key: 'notebook-2027-chapter-9', sha256: '5e6aa5f7e1fd24ba094657277e0cfcf9dd69b45336d244e9756db696d2b48b05' }],
+  ['2', { chapter: '2', name: 'bst-principles-of-management.pdf', sha256: 'b134d130f1f7e1b97a866c7a5c3fde9659a1f31c37b788972ca748fece13184d' }],
+  ['9', { chapter: '9', name: 'bst-financial-management.pdf', sha256: '5e6aa5f7e1fd24ba094657277e0cfcf9dd69b45336d244e9756db696d2b48b05' }],
 ]);
+
+async function serveDemo(req, res) {
+  const demo = DEMOS.get(req.query?.demo);
+  if (!demo) return res.status(404).json({ error: 'Preview unavailable.' });
+  try {
+    // This dedicated reader knows only the two reviewed samples. No paid
+    // resource identifier or student credential is forwarded with this request.
+    const origin = await fetch(
+      SUPABASE_URL + '/functions/v1/bst-notebook-demos?chapter=' + demo.chapter,
+      { headers: { apikey: SUPABASE_ANON_KEY }, signal: AbortSignal.timeout(12000) },
+    );
+    if (!origin.ok) throw new Error('Demo origin ' + origin.status);
+    const pdf = inflateSync(Buffer.from(await origin.text(), 'base64'), { maxOutputLength: 1000000 });
+    if (createHash('sha256').update(pdf).digest('hex') !== demo.sha256) throw new Error('Demo integrity');
+    res.removeHeader('Pragma');
+    res.setHeader('Cache-Control', 'public, max-age=120, s-maxage=600');
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'inline; filename="' + demo.name + '"');
+    res.setHeader('Content-Length', String(pdf.length));
+    if (req.method === 'HEAD') return res.status(200).end();
+    return res.status(200).send(pdf);
+  } catch (error) {
+    console.error('bst-demo', demo.chapter, error?.message);
+    res.setHeader('Retry-After', '30');
+    return res.status(503).json({ error: 'The demo could not open. Please try again shortly.' });
+  }
+}
 
 function safeFilename(value) {
   return String(value || 'business-studies-premium')
@@ -35,12 +64,7 @@ export default async function handler(req, res) {
   res.setHeader('Vary', 'Authorization');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow, nosnippet');
 
-  if (req.method === 'GET' || req.method === 'HEAD') {
-    const demo = DEMOS.get(req.query?.demo);
-    if (!demo) return res.status(404).json({ error: 'Preview unavailable.' });
-    return sendWorkbook(req, res, demo.key, demo.sha256);
-  }
-
+  if (req.method === 'GET' || req.method === 'HEAD') return serveDemo(req, res);
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
 
   const resourceKey = String(req.body?.resourceKey || '').trim();
@@ -61,14 +85,6 @@ export default async function handler(req, res) {
       });
     }
 
-    return await sendWorkbook(req, res, resourceKey);
-  } catch {
-    return res.status(503).json({ error: 'Unable to verify Premium access right now. Please try again.' });
-  }
-}
-
-async function sendWorkbook(req, res, resourceKey, demoHash = null) {
-  try {
     // Premium PDF storage uses privileged Supabase reads. Fail cleanly when
     // deployment configuration is incomplete instead of throwing/logging a
     // server configuration detail for every legitimate student request.
@@ -94,23 +110,17 @@ async function sendWorkbook(req, res, resourceKey, demoHash = null) {
     const pdf = inflateSync(compressed);
     const validHeader = pdf.subarray(0, 5).toString() === '%PDF-';
     const validHash = createHash('sha256').update(pdf).digest('hex') === metadata.sha256;
-    if (!validHeader || !validHash || metadata.resource_key !== resourceKey ||
-        (demoHash && metadata.sha256 !== demoHash)) {
+    if (!validHeader || !validHash) {
       console.error('premium-bst-integrity', resourceKey, validHeader, validHash);
       return res.status(503).json({ error: 'Unable to load this PDF safely. Please try again.' });
     }
 
-    if (demoHash) {
-      res.setHeader('Cache-Control', 'public, max-age=120, s-maxage=600');
-      res.removeHeader('Pragma');
-    }
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `inline; filename="${safeFilename(`chapter-${metadata.chapter}-${metadata.title}`)}.pdf"`);
     res.setHeader('Content-Length', String(pdf.length));
-    if (req.method === 'HEAD') return res.status(200).end();
     return res.status(200).send(pdf);
   } catch (error) {
-    console.error('premium-business-studies', resourceKey, error?.name);
+    console.error('premium-business-studies', resourceKey, error?.message || error);
     return res.status(503).json({ error: 'Unable to load this Premium resource right now. Please try again.' });
   }
 }
