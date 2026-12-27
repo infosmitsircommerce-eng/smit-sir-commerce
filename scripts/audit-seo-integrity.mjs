@@ -2,6 +2,7 @@ import { access, readFile, writeFile } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cbse12BusinessStudiesPremiumMaterials } from '../src/data/cbse12BusinessStudiesPremium.js';
 import { getStudyPathway } from '../src/data/studyPathways.js';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -113,6 +114,21 @@ function isKnownAppRoute(pathname) {
 }
 
 const vercel = JSON.parse(await readFile(join(ROOT, 'vercel.json'), 'utf8'));
+// The two full BST demos are streamed by the server. Validate the catalogue
+// against its exact rewrite and handler instead of expecting static paid files.
+const bstDemoRoutes = new Set();
+for (const chapter of cbse12BusinessStudiesPremiumMaterials.filter(c => c.demoPdf)) {
+  const target = '/api/premium-business-studies?demo=' + chapter.chapterNumber;
+  const rules = (vercel.rewrites || []).filter(r => r.source === chapter.demoPdf);
+  if (rules.length !== 1 || rules[0].destination !== target || rules[0].has || rules[0].missing ||
+      !(await exists(join(ROOT, 'api/premium-business-studies.js'))) ||
+      await exists(join(DIST, chapter.demoPdf))) {
+    issue(critical, 'INVALID_BST_DEMO', 'Missing, shadowed or incorrect demo route: ' + chapter.demoPdf);
+  } else {
+    bstDemoRoutes.add(chapter.demoPdf);
+  }
+}
+if (bstDemoRoutes.size !== 2) issue(critical, 'BST_DEMO_COUNT', 'Expected two distinct BST Premium demo routes.');
 const redirectRules = (vercel.redirects || []).filter((rule) => !rule.has && rule.source && rule.destination);
 const exactRedirects = new Map(
   redirectRules
@@ -294,6 +310,7 @@ async function assetExists(pathname) {
 async function isValidInternalTarget(pathname) {
   if (pathname === '/' || sitemapSet.has(pathname) || exactRedirects.has(pathname) || isKnownAppRoute(pathname)) return true;
   if (await findDedicatedHtml(pathname)) return true;
+  if (bstDemoRoutes.has(pathname)) return true;
   if (staticAssetExtensions.has(extname(pathname).toLowerCase())) return assetExists(pathname);
   return false;
 }
