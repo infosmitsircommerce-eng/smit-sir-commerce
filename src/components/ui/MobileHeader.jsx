@@ -128,7 +128,7 @@ export default function MobileHeader() {
           <Link
             to="/study-material"
             className="mobile-header-demo hidden min-[390px]:inline-flex items-center gap-1.5 min-h-10 px-3 rounded-xl text-[11px] font-black"
-            aria-label="Open free study material"
+            aria-label="Notes — open free study material"
           >
             <BookOpen className="w-4 h-4" />
             Notes
