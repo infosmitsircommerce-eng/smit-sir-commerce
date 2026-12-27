@@ -46,6 +46,7 @@ function PdfCard({ item }) {
   const href = libraryPdfUrl(item);
   const remote = Boolean(href && /^https?:/.test(href));
   const chapter = item.formatLabel || (item.chapterNumber ? 'Chapter ' + item.chapterNumber : 'Workbook');
+  const resource = `${item.board} Class ${item.classLevel} ${item.subject}: ${item.title}`;
   const mediumLabel = item.medium === 'gujarati' ? 'Gujarati' : item.medium === 'english' ? 'English' : 'Medium not specified';
   return <article className="nl-pdf">
     <div className="nl-document" aria-hidden="true"><FileText strokeWidth={1.7} /><span>PDF</span></div>
@@ -54,9 +55,9 @@ function PdfCard({ item }) {
       <h3>{href ? <a href={href} target="_blank" rel="noopener noreferrer" onClick={() => remember(item, 'pdf_open')}>{item.title}</a> : item.title}</h3>
       {item.label && item.label !== 'Complete workbook' && <p>{item.label}</p>}
       {href ? <div className="nl-actions">
-        <a className="nl-open" href={href} target="_blank" rel="noopener noreferrer" aria-label={'Open ' + chapter + ': ' + item.title} onClick={() => remember(item, 'pdf_open')}><Eye size={16} aria-hidden="true" /> Open PDF</a>
-        <a className="nl-download" href={href} download={!remote ? true : undefined} target={remote ? '_blank' : undefined} rel={remote ? 'noopener noreferrer' : undefined} title={remote ? 'Open hosted PDF and use its download button' : 'Download PDF'} aria-label={remote ? 'Open and save ' + item.title : 'Download ' + item.title} onClick={() => remember(item, 'pdf_download')}><Download size={16} aria-hidden="true" /> {remote ? 'Save PDF' : 'Download PDF'}</a>
-      {item.path !== item.pdf && item.path.startsWith('/') && <Link to={item.path} reloadDocument={item.path.includes('.html')} className="nl-guide" onClick={() => remember(item, 'guide_open')}><BookOpen size={16} aria-hidden="true" /> Study guide</Link>}
+        <a className="nl-open" href={href} target="_blank" rel="noopener noreferrer" aria-label={'Open PDF: ' + resource} onClick={() => remember(item, 'pdf_open')}><Eye size={16} aria-hidden="true" /> Open PDF</a>
+        <a className="nl-download" href={href} download={!remote ? true : undefined} target={remote ? '_blank' : undefined} rel={remote ? 'noopener noreferrer' : undefined} title={remote ? 'Open hosted PDF and use its download button' : 'Download PDF'} aria-label={(remote ? 'Save PDF: ' : 'Download PDF: ') + resource} onClick={() => remember(item, 'pdf_download')}><Download size={16} aria-hidden="true" /> {remote ? 'Save PDF' : 'Download PDF'}</a>
+      {item.path !== item.pdf && item.path.startsWith('/') && <Link to={item.path} reloadDocument={item.path.includes('.html')} className="nl-guide" aria-label={'Study guide: ' + resource} onClick={() => remember(item, 'guide_open')}><BookOpen size={16} aria-hidden="true" /> Study guide</Link>}
       </div> : <p className="nl-unavailable"><strong>PDF temporarily unavailable.</strong> This chapter is retained in the library while its file is restored.</p>}
     </div>
   </article>;

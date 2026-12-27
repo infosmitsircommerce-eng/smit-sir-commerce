@@ -846,6 +846,19 @@
     },
     {
       "source": "/study-material",
+      "has": [
+        { "type": "query", "key": "board", "value": "GSEB" },
+        { "type": "query", "key": "class", "value": "(?<notesClass>11|12)" },
+        { "type": "query", "key": "medium", "value": "gujarati" }
+      ],
+      "missing": [
+        { "type": "query", "key": "subject" },
+        { "type": "query", "key": "search" }
+      ],
+      "destination": "/_notes-gseb-gujarati-:notesClass"
+    },
+    {
+      "source": "/study-material",
       "destination": "/"
     },
     {

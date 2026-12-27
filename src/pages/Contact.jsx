@@ -66,7 +66,7 @@ export default function Contact() {
       <div className="page-hero">
         <div className="page-container text-center">
           <span className="eyebrow">Send an enquiry</span>
-          <h1 className="mt-5">Start with your <em>actual learning problem.</em></h1>
+          <h1 className="mt-5">Contact Smit Sir Commerce</h1>
           <p className="mx-auto max-w-3xl">
             You do not need a sales pitch first. Tell us the subject, chapter, test result or confusion you are facing. Start with a question, a free paper analysis or a demo.
           </p>

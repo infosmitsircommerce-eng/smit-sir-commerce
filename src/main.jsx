@@ -113,6 +113,10 @@ function scheduleLegacyPwaRetirement() {
 }
 
 async function startApp() {
+  const notesVariant = /^\/_notes-gseb-gujarati-(11|12)\/?$/.exec(window.location.pathname);
+  if (notesVariant) {
+    window.history.replaceState(window.history.state, '', `/study-material?board=GSEB&class=${notesVariant[1]}&medium=gujarati`);
+  }
   clearInlineScrollLocks();
 
   const shouldMountInteractiveApp = await warmCurrentPublicRoute();
