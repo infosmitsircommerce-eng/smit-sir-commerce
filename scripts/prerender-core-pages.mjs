@@ -36,7 +36,7 @@ function notesLibraryHtml() {
     `<section data-notes-library-board="${board}-${classLevel}"><h2>${board} Class ${classLevel} — free PDFs</h2>${libraryGroups(board, classLevel).map(group =>
       `<section><h3>${esc(group.name)}</h3><ul>${group.items.map(item => {
         const pdfUrl = libraryPdfUrl(item);
-        const label = `${item.chapterNumber ? 'Chapter ' + item.chapterNumber + ': ' : ''}${esc(item.title)}${item.pages ? ' — ' + item.pages + ' pages' : ''}`;
+        const label = `${item.chapterNumber ? 'Chapter ' + item.chapterNumber + ': ' : ''}${esc(item.title)}${item.pages ? ' — ' + item.pages + ' pages' : ''} · ${item.medium === 'english' ? 'English medium' : item.medium === 'gujarati' ? 'Gujarati medium' : 'Medium unspecified'}`;
         if (!pdfUrl) return `<li>${label} · <strong>PDF temporarily unavailable.</strong></li>`;
         const href = esc(pdfUrl);
         const remote = /^https?:/.test(pdfUrl);
@@ -453,7 +453,7 @@ const pages = [
       "Free CBSE and GSEB Class 11–12 Commerce notes by subject and chapter. Open the original notebook PDFs and study guides directly, without login.",
     collection: true,
     body:
-      '<main class="page-container section-padding" data-prerendered="core-page"><article><h1>Notes &amp; PDF Library</h1><p>Choose your board, class and subject. Every available notebook is listed and ready to open or download. Older CBSE PDFs are being replaced; chapter guides and practice remain available.</p>' +
+      '<main class="page-container section-padding" data-prerendered="core-page"><article><h1>Notes &amp; PDF Library</h1><p>Find free Class 11 and 12 Commerce notes by board, subject and chapter. Each listing identifies the language of the material. Open or download available PDFs without signing in.</p>' +
       notesLibraryHtml() +
       '<h2>More resources</h2><p><a href="/cbse-commerce-workbooks.html">Practice papers</a> · <a href="/quizzes">Practice</a> · <a href="/premium">Premium resources</a></p><h2>Need a teacher’s help in Mehsana?</h2><p>Free notes stay free. For personal Economics, Business Studies or Entrepreneurship tuition, <a href="/commerce-coaching-mehsana">ask about a demo and batch availability</a>.</p>' +
       coreNav() +
