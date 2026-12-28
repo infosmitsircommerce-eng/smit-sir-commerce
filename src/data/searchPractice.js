@@ -188,4 +188,220 @@ export const searchPractice = {
       "Practise the national-income conversion ladder"
     ]
   },
+  "/tools/cost-curves-calculator": {
+    "title": "TFC, TVC and cost formulas: five practice checks",
+    "intro": "In the short run, TC = TFC + TVC, TFC = TC − TVC and TVC = TC − TFC. For positive output Q, AFC = TFC/Q, AVC = TVC/Q and AC = TC/Q = AFC + AVC. MC is the change in TC divided by the change in output. Enter TFC and TVC in this calculator to calculate the remaining costs; if either is missing, find it from the first identity.",
+    "updated": "29 December 2026",
+    "source": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "questions": [
+      {
+        "topic": "Find total fixed cost",
+        "question": "Total cost is ₹950 and total variable cost is ₹650. What is TFC?",
+        "options": [
+          "₹1,600",
+          "₹300",
+          "₹650",
+          "₹950"
+        ],
+        "answer": 1,
+        "explanation": "TFC = TC − TVC = 950 − 650 = ₹300."
+      },
+      {
+        "topic": "Find total variable cost",
+        "question": "Total cost is ₹720 and fixed cost is ₹240. What is TVC?",
+        "options": [
+          "₹240",
+          "₹960",
+          "₹720",
+          "₹480"
+        ],
+        "answer": 3,
+        "explanation": "TVC = TC − TFC = 720 − 240 = ₹480."
+      },
+      {
+        "topic": "Average cost per unit",
+        "question": "A firm produces 6 units with TFC ₹180 and TVC ₹480. Find AC.",
+        "options": [
+          "₹110",
+          "₹80",
+          "₹30",
+          "₹660"
+        ],
+        "answer": 0,
+        "explanation": "TC = 180 + 480 = ₹660. AC = TC/Q = 660/6 = ₹110 per unit. AFC = 30 and AVC = 80, so AC = 30 + 80."
+      },
+      {
+        "topic": "Marginal cost across two units",
+        "question": "Total cost rises from ₹360 at 4 units to ₹500 at 6 units. Find the additional cost per additional unit over this interval.",
+        "options": [
+          "₹140",
+          "₹35",
+          "₹70",
+          "₹250"
+        ],
+        "answer": 2,
+        "explanation": "Change in total cost is ₹140; change in output is 2 units. MC over this interval = 140/2 = ₹70 per unit. Do not use ΔTC alone when output changes by more than one unit."
+      },
+      {
+        "topic": "Zero output",
+        "question": "In the short run, TFC is ₹120 at zero output and TVC is zero. Which statement is correct?",
+        "options": [
+          "TC is zero and AFC is zero",
+          "TC is ₹120 and AFC is undefined at Q = 0",
+          "TC is ₹120 and AFC is ₹120 per unit",
+          "TC and TFC are both undefined"
+        ],
+        "answer": 1,
+        "explanation": "TC = 120 + 0 = ₹120. AFC = TFC/Q is undefined at zero output because division by zero is not possible."
+      }
+    ],
+    "next": [
+      "/cbse/class-11/microeconomics/concepts-of-cost-notes",
+      "Read the Class 11 concepts of cost notes"
+    ]
+  },
+  "/tools/factor-cost-from-market-price-calculator": {
+    "title": "Market price to factor cost: five conversion checks",
+    "intro": "Factor cost = market price − net indirect taxes (NIT). NIT = indirect taxes − subsidies, so FC = MP − indirect taxes + subsidies. If taxes and subsidies are given separately, work out NIT first and enter it with market price. Use the reverse FC-to-MP calculator if factor cost is given, and do not change the gross/net or domestic/national basis unless the question asks for that separately.",
+    "updated": "29 December 2026",
+    "source": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "questions": [
+      {
+        "topic": "Separate taxes and subsidies",
+        "question": "Market price is ₹1,550 crore, indirect taxes are ₹140 crore and subsidies ₹35 crore. Find factor cost.",
+        "options": [
+          "₹1,655 crore",
+          "₹1,515 crore",
+          "₹1,445 crore",
+          "₹1,375 crore"
+        ],
+        "answer": 2,
+        "explanation": "NIT = 140 − 35 = ₹105 crore. FC = 1,550 − 105 = ₹1,445 crore."
+      },
+      {
+        "topic": "Negative net indirect taxes",
+        "question": "Market price is ₹800 crore and NIT is −₹25 crore. Factor cost is:",
+        "options": [
+          "₹775 crore",
+          "₹825 crore",
+          "₹800 crore",
+          "−₹825 crore"
+        ],
+        "answer": 1,
+        "explanation": "FC = MP − NIT = 800 − (−25) = ₹825 crore. A negative NIT is subtracted as a negative number."
+      },
+      {
+        "topic": "Zero adjustment",
+        "question": "Market price is ₹680 crore. Indirect taxes and subsidies are each ₹40 crore. Factor cost is:",
+        "options": [
+          "₹600 crore",
+          "₹720 crore",
+          "₹640 crore",
+          "₹680 crore"
+        ],
+        "answer": 3,
+        "explanation": "NIT = 40 − 40 = 0. FC = 680 − 0 = ₹680 crore."
+      },
+      {
+        "topic": "Choose the relevant tax",
+        "question": "Market price is ₹900 crore, indirect taxes ₹75 crore, subsidies ₹15 crore and direct taxes ₹40 crore. Factor cost equals:",
+        "options": [
+          "₹840 crore",
+          "₹800 crore",
+          "₹960 crore",
+          "₹825 crore"
+        ],
+        "answer": 0,
+        "explanation": "Only indirect taxes and subsidies enter NIT here: 75 − 15 = ₹60 crore. FC = 900 − 60 = ₹840 crore. Do not subtract direct taxes in this conversion."
+      },
+      {
+        "topic": "Preserve the aggregate",
+        "question": "NNP at market price is ₹1,200 crore and NIT is ₹90 crore. What is obtained by adjusting only for NIT?",
+        "options": [
+          "GDP at factor cost: ₹1,110 crore",
+          "NNP at factor cost: ₹1,110 crore",
+          "NNP at factor cost: ₹1,290 crore",
+          "NDP at market price: ₹1,110 crore"
+        ],
+        "answer": 1,
+        "explanation": "NNPfc = NNPmp − NIT = 1,200 − 90 = ₹1,110 crore. This does not change net to gross or national to domestic."
+      }
+    ],
+    "next": [
+      "/tools/market-price-from-factor-cost-calculator",
+      "Try the reverse factor-cost to market-price calculator"
+    ]
+  },
+  "/tools/mpc-mps-calculator": {
+    "title": "MPC and MPS formulas: five marginal propensity checks",
+    "intro": "MPC = change in consumption ÷ change in income (ΔC/ΔY), while MPS = change in saving ÷ change in income (ΔS/ΔY). Since ΔY = ΔC + ΔS in the simple model, MPC + MPS = 1 if ΔY is not zero. Enter changes, not total income and total consumption, in the calculator.",
+    "updated": "29 December 2026",
+    "source": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+    "questions": [
+      {
+        "topic": "Find both marginal propensities",
+        "question": "Income rises by ₹400 and consumption rises by ₹280. Find MPC and MPS, respectively.",
+        "options": [
+          "0.30 and 0.70",
+          "0.70 and 0.30",
+          "0.28 and 0.12",
+          "0.40 and 0.28"
+        ],
+        "answer": 1,
+        "explanation": "MPC = 280/400 = 0.70. Change in saving is 400 − 280 = ₹120; MPS = 120/400 = 0.30."
+      },
+      {
+        "topic": "MPS from saving",
+        "question": "Income increases by ₹150 and saving increases by ₹45. Find MPS.",
+        "options": [
+          "0.45",
+          "0.70",
+          "3.33",
+          "0.30"
+        ],
+        "answer": 3,
+        "explanation": "MPS = ΔS/ΔY = 45/150 = 0.30. In the simple model, MPC = 1 − 0.30 = 0.70."
+      },
+      {
+        "topic": "Use the complement",
+        "question": "If MPC is 0.65, what is MPS in the simple consumption-saving model?",
+        "options": [
+          "0.35",
+          "0.65",
+          "1.65",
+          "0.55"
+        ],
+        "answer": 0,
+        "explanation": "MPC + MPS = 1, so MPS = 1 − 0.65 = 0.35."
+      },
+      {
+        "topic": "Both income and consumption fall",
+        "question": "Income falls by ₹200 and consumption falls by ₹120. What is MPC?",
+        "options": [
+          "−0.60",
+          "0.40",
+          "0.60",
+          "1.67"
+        ],
+        "answer": 2,
+        "explanation": "Use signed changes: ΔY = −200, ΔC = −120. MPC = (−120)/(−200) = 0.60; MPS = 0.40."
+      },
+      {
+        "topic": "Zero change in income",
+        "question": "If ΔY = 0 and consumption changes by ₹50, what is the value of MPC by ΔC/ΔY?",
+        "options": [
+          "0",
+          "Undefined",
+          "1",
+          "50"
+        ],
+        "answer": 1,
+        "explanation": "MPC divides the consumption change by the income change. Division by zero is undefined. A ratio cannot be calculated from those values."
+      }
+    ],
+    "next": [
+      "/tools/topics/income-determination",
+      "Continue with income determination and multiplier practice"
+    ]
+  },
 };

@@ -1,5 +1,13 @@
 // December 2026 search experiment: shared by client and generated HTML.
 export const prioritySearchSnippets = {
+  "/tools/cost-curves-calculator": {
+    "title": "TFC & TVC Formulas | Cost Calculator",
+    "description": "Class 11 cost formulas: TFC = TC − TVC; TVC = TC − TFC. Calculate TC, AFC, AVC, AC and MC from TFC and TVC, with 5 explained practice checks."
+  },
+  "/tools/factor-cost-from-market-price-calculator": {
+    "title": "Factor Cost Formula & Calculator",
+    "description": "Convert market price to factor cost: FC = MP − NIT. Find NIT first if indirect taxes and subsidies are separate; practise five explained conversions."
+  },
   "/tools/proprietary-ratio-calculator": {
     "title": "Proprietary Ratio Formula & Calculator",
     "description": "Proprietary ratio = shareholders’ funds ÷ total assets. Enter your figures for the ratio, percentage and step-by-step working; practise five questions."

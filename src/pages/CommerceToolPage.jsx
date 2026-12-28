@@ -44,8 +44,14 @@ const searchBoostBySlug = {
   'factor-cost-from-market-price-calculator': {
     title: 'Market Price to Factor Cost Calculator & Formula',
     answer: 'Factor Cost = Market Price − Indirect Taxes + Subsidies, or Market Price − NIT.',
-    detail: 'Enter the market-price value, indirect taxes and subsidies below. The calculator shows the conversion and every adjustment.',
+    detail: 'Enter the market-price value and net indirect taxes (NIT). If indirect taxes and subsidies are provided separately, work out NIT = indirect taxes − subsidies first. For example, MP 1,550, taxes 140 and subsidies 35 give NIT 105 and FC 1,445.',
     examTip: 'Taxes make market price higher; subsidies make it lower. This sign logic helps you remember the formula.',
+  },
+  'cost-curves-calculator': {
+    title: 'TFC & TVC Formulas | Cost Calculator',
+    answer: 'TC = TFC + TVC; TFC = TC − TVC; TVC = TC − TFC.',
+    detail: 'Find any missing TFC or TVC from the total cost identity. Enter TFC, TVC, current output and previous cost/output to calculate TC, AFC, AVC, AC and MC.',
+    examTip: 'For positive Q, AC = AFC + AVC. Average cost is undefined at zero output, and MC over an interval is the change in TC divided by the change in output.',
   },
   'gdp-to-ndp-calculator': {
     title: 'GDP to NDP Formula & Calculator — Class 12 Economics',
