@@ -1,3 +1,4 @@
+import './funnel-paths.mjs';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';

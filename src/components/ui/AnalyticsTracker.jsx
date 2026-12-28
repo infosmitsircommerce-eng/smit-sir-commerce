@@ -4,36 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { trackEvent } from '../../lib/analytics';
 import { captureAcquisition } from '../../lib/acquisition';
 
-function isMehsanaLanding(pathname) {
-  return pathname === '/commerce-coaching-mehsana'
-    || pathname === '/cbse-commerce-classes-mehsana'
-    || pathname === '/class-11-commerce-tuition-mehsana'
-    || pathname === '/class-12-commerce-tuition-mehsana'
-    || pathname === '/economics-tuition-mehsana'
-    || pathname === '/gseb-economics-tuition-mehsana'
-    || pathname === '/business-studies-tuition-mehsana'
-    || pathname === '/mehsana-commerce-student-resources.html';
-}
-
-function funnelEventForPath(pathname) {
-  if (pathname === '/') return 'funnel_home_view';
-  if (pathname === '/cbse-notes' || pathname === '/study-material') return 'funnel_notes_library_view';
-  if (pathname === '/cbse-pyq') return 'funnel_exam_prep_view';
-  if (/\/cbse\/class-\d+\/.+-notes$/.test(pathname)) return 'funnel_subject_notes_view';
-  if (/\/cbse\/class-\d+\/.+\/.+-notes$/.test(pathname)) return 'funnel_chapter_open';
-  if (pathname === '/pdf-viewer') return 'funnel_pdf_open';
-  if (pathname === '/cbse-practice' || pathname.includes('/practice/')) return 'funnel_practice_start';
-  if (pathname === '/daily-practice' || pathname === '/exam-mode') return 'funnel_practice_start';
-  if (isMehsanaLanding(pathname)) return 'local_mehsana_landing_view';
-  if (pathname === '/book-demo') return 'funnel_demo_open';
-  if (pathname === '/demo-success') return 'funnel_demo_success';
-  if (pathname === '/premium') return 'premium_offer_view';
-  if (pathname === '/premium/economics') return 'premium_library_view';
-  if (pathname === '/marks-recovery') return 'marks_recovery_view';
-  if (pathname.startsWith('/tools/topics/')) return 'calculator_cluster_view';
-  if (/^\/tools\/[^/]+$/.test(pathname)) return 'calculator_view';
-  return null;
-}
+import { funnelEventForPath, isMehsanaLanding } from '../../lib/funnelPath.js';
 
 function sendGoogleEvent(name, metadata = {}) {
   if (typeof window.gtag === 'function') window.gtag('event', name, metadata);
