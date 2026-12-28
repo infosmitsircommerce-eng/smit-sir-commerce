@@ -103,7 +103,7 @@ function getCluster(path) {
   // Match board before subject: GSEB OCM and Economics must not lead to CBSE notes.
   const material = gsebMaterials.find(m => normalizePath(m.seo_path) === path);
   if (material?.subject === 'Business Administration') {
-    const siblings = gsebMaterials.filter(m => m.subject === material.subject && m.class_level === material.class_level && m.id !== material.id)
+    const siblings = gsebMaterials.filter(m => m.subject === material.subject && m.class_level === material.class_level && (m.medium ?? 'english') === (material.medium ?? 'english') && m.id !== material.id)
       .sort((a, b) => Math.abs(a.chapterNumber - material.chapterNumber) - Math.abs(b.chapterNumber - material.chapterNumber)).slice(0, 3);
     return {
       eyebrow: `GSEB Class ${material.class_level} BA / OCM`,

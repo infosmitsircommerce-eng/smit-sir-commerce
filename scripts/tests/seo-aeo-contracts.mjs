@@ -15,7 +15,12 @@ const gseb12 = libraryGroups('GSEB',12), available=freeNotesLibrary.filter(item=
 const allStats=selectLibrarySubject(gseb12,'Statistics');
 assert.deepEqual(allStats.groups.map(group=>group.name),['Statistics — Part 1','Statistics — Part 2']);
 assert.equal(selectLibrarySubject(gseb12,'Accountancy — Part 2').groups[0].items.length,6);
-assert.equal(selectLibrarySubject(libraryGroups('GSEB',11),'Economics').groups[0].items.length,12);
+assert.equal(selectLibrarySubject(libraryGroups('GSEB',11,'english'),'Economics').groups[0].items.length,12);
+const gseb11Gujarati = libraryGroups('GSEB',11,'gujarati');
+for (const subject of ['Economics','Business Administration','Accountancy — Part 1','Accountancy — Part 2','Statistics']) {
+  const { groups } = selectLibrarySubject(gseb11Gujarati, subject);
+  assert(groups.some(group => group.name === subject && group.items.some(item => item.chapterNumber === 1)));
+}
 assert.equal(selectLibrarySubject(gseb12,'invalid').subject,'');
 assert.equal(selectLibrarySubject(gseb12,'invalid').groups.length,gseb12.length);
 for(const value of ['Statistics','Statistics — Part 2','Accountancy — Part 1']) {
