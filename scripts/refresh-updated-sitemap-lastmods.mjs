@@ -41,7 +41,9 @@ let xml = await readFile(SITEMAP, "utf8");
 let updated = 0;
 let missing = 0;
 
-for (const path of UPDATED_PATHS) {
+const calculatorUpdates = ['/tools/apc-aps-calculator', '/tools/net-indirect-tax-calculator'];
+for (const path of new Set([...UPDATED_PATHS, ...calculatorUpdates])) {
+  const modifiedDate = calculatorUpdates.includes(path) ? '2026-12-28' : MODIFIED_DATE;
   const absolute = `${BASE}${path}`;
   const blockPattern = new RegExp(
     `<url>\\s*<loc>${escapeRegex(absolute)}</loc>[\\s\\S]*?</url>`,
@@ -57,11 +59,11 @@ for (const path of UPDATED_PATHS) {
   const refreshed = /<lastmod>[^<]*<\/lastmod>/.test(block)
     ? block.replace(
         /<lastmod>[^<]*<\/lastmod>/,
-        `<lastmod>${MODIFIED_DATE}</lastmod>`,
+        `<lastmod>${modifiedDate}</lastmod>`,
       )
     : block.replace(
         `<loc>${absolute}</loc>`,
-        `<loc>${absolute}</loc>\n    <lastmod>${MODIFIED_DATE}</lastmod>`,
+        `<loc>${absolute}</loc>\n    <lastmod>${modifiedDate}</lastmod>`,
       );
 
   if (refreshed !== block) {

@@ -6,6 +6,7 @@ import { gsebNotebookManifest } from '../../src/data/gsebNotebookManifest.js';
 import { calculatorStudyLinks } from '../../src/data/toolLearningLinks.js';
 import { commerceTools } from '../../src/data/allCommerceTools.js';
 import { validateCalculatorInputs } from '../../src/lib/calculatorInputs.js';
+import { seoMaterials } from '../../src/data/seoMaterials.js';
 const dist = new URL('../../dist/', import.meta.url);
 const pub = new URL('../../public/', import.meta.url);
 const load = name => readFile(new URL(name,dist),'utf8');
@@ -65,3 +66,41 @@ for (const item of available) {
   assert.equal(createHash('sha256').update(src).digest('hex'),createHash('sha256').update(output).digest('hex'),`PDF bytes changed during build: ${item.pdf}`);
 }
 console.log(`SEO/AEO contracts PASS — subject/part deep links, verified catalogue, truthful AI summary, concise snippets, visible local FAQ/enquiry, calculator guide paths, ${available.length} unchanged public/build PDF bytes.`);
+
+const sprintChapters = [
+  'theory-of-demand', 'production-function-and-returns-to-a-factor',
+  'concept-of-revenue', 'market-equilibrium',
+];
+for (const slug of sprintChapters) {
+  const path = '/cbse/class-11/microeconomics/' + slug + '-notes';
+  const material = seoMaterials.find(item => item.seo_path === path);
+  assert(material?.questions?.length === 5 && material.mcqs?.length === 5, slug);
+  assert(material.sources?.[0]?.url.startsWith('https://cbseacademic.nic.in/'), slug);
+  for (const mcq of material.mcqs) {
+    assert.equal(mcq.options.length, 4, slug);
+    assert(Number.isInteger(mcq.answer) && mcq.answer >= 0 && mcq.answer < 4, slug);
+    assert(mcq.explanation.length > 15, slug);
+  }
+  for (const suffix of ['.html', '/index.html']) {
+    const html = await load(path.slice(1) + suffix);
+    assert(html.includes('Original practice questions and worked answers'), path+suffix);
+    assert(html.includes('Practice questions with worked answers'), path+suffix);
+    assert(html.includes('CBSE Economics syllabus 2026–27'), path+suffix);
+  }
+}
+for (const slug of ['concepts-of-cost', 'supply', 'production-function-and-returns-to-a-factor', 'theory-of-demand', 'concept-of-revenue', 'market-equilibrium']) {
+  const path = 'cbse/class-11/microeconomics/' + slug + '-notes';
+  for (const suffix of ['.html', '/index.html']) {
+    const html = await load(path + suffix);
+    assert(visibleLength(html.match(/<title>(.*?)<\/title>/)?.[1] || '') <= 64, path+suffix);
+    assert(visibleLength(html.match(/<meta name="description" content="([^"]*)"/)?.[1] || '') <= 160, path+suffix);
+    assert(html.includes('https://www.smitsircommerce.in/' + path), path+suffix);
+  }
+}
+for (const slug of ['apc-aps-calculator', 'net-indirect-tax-calculator']) {
+  const html = await load('tools/' + slug + '.html');
+  assert.equal((html.match(/id="practice-check-/g) || []).length, 5, slug);
+  assert(html.includes('Added 28 December 2026'), slug);
+  assert(html.includes('CBSE Economics syllabus 2026–27'), slug);
+}
+console.log('December search sprint contracts PASS — original practice, source links and focused search metadata.');

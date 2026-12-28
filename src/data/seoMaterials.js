@@ -820,11 +820,94 @@ export const seoMaterials = [
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 5,
     slug: 'theory-of-demand', chapter: 'Theory of Demand', pages: 37,
-    updated: '2026-12-24',
+    updated: '2026-12-28',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-05-theory-of-demand.pdf',
-    summary: 'Theory of Demand explains how quantity demanded responds to price and other determinants. The notes distinguish individual and market demand, movement and shift, normal and inferior goods, substitutes and complements.',
+    summary: "Demand refers to the willingness and ability to buy a good at different prices during a stated period. The law of demand describes an inverse relationship between own price and quantity demanded, other things unchanged. A change in the good’s own price causes movement along an unchanged demand curve; income, tastes and related-goods prices can shift the curve.",
     keyTopics: ['Meaning and determinants of demand', 'Individual and market demand schedules', 'Law of demand and its assumptions', 'Movement along and shift of the demand curve', 'Normal, inferior, substitute and complementary goods'],
-    examFocus: ['Separate change in quantity demanded from change in demand.', 'Use correct diagrams for extension, contraction, increase and decrease.', 'Explain exceptions only where the syllabus requires them.'],
+    examFocus: ["State willingness, ability, price and period when defining demand.","Use ceteris paribus: income, tastes, prices of related goods and other determinants are held constant.","Distinguish extension and contraction from increase and decrease in demand.","Classify a good as normal or inferior using the response to income; distinguish substitutes from complements."],
+    gscTitle: "Theory of Demand Class 11 Notes PDF",
+    gscDescription: "Free CBSE Class 11 demand notes: law and assumptions, determinants, individual and market demand, movement versus shift, solved examples and MCQs.",
+    practiceNote: 'Original practice questions and worked answers, not official CBSE board questions. Use the current CBSE Economics syllabus and prescribed textbook to check exam scope.',
+    sources: [{ label: 'CBSE Economics syllabus 2026–27', url: 'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf#page=3' }],
+    questions: [
+      {
+        "question": "Why do price and quantity demanded normally move in opposite directions?",
+        "answer": "With other determinants unchanged, a price fall makes a good cheaper relative to alternatives (substitution effect) and raises the purchasing power of given money income. For a normal good these effects support increased purchases. The law describes the usual inverse relationship, not an unconditional claim for every possible good."
+      },
+      {
+        "question": "What are the assumptions of the law of demand?",
+        "answer": "Keep the consumer’s money income, tastes and preferences, prices of substitutes and complements, expectations and other relevant demand determinants unchanged. Compare the same good, buyer or market and time period. Only its own price changes in the comparison."
+      },
+      {
+        "question": "A notebook costs ₹40 and students demand 80 each week. Its price falls to ₹30 and demand rises to 110, with everything else fixed. Identify the change.",
+        "answer": "This is an extension of quantity demanded, shown by moving downward along the same demand curve. It is not a rightward shift of the demand curve, because only own price changed."
+      },
+      {
+        "question": "At ₹20, buyer A demands 7 pens and buyer B demands 5 pens per week. At ₹30 they demand 4 and 3. Obtain market demand.",
+        "answer": "At ₹20, market quantity demanded is 7 + 5 = 12 pens per week. At ₹30, it is 4 + 3 = 7 pens per week. Add individual quantities at each common price and for the same period."
+      },
+      {
+        "question": "Differentiate an inferior good from a Giffen good.",
+        "answer": "An inferior good has demand that falls when income rises, other things unchanged. A Giffen good is an unusual inferior good for which the negative income effect of a price increase outweighs the substitution effect, leading to more quantity demanded at the higher price. Not every inferior good is Giffen."
+      }
+    ],
+    mcqs: [
+      {
+        "question": "Which condition is essential for a movement along one demand curve?",
+        "options": [
+          "Change in tastes",
+          "Change in own price only",
+          "Change in income only",
+          "Change in market population"
+        ],
+        "answer": 1,
+        "explanation": "Own price changes quantity demanded; changing other determinants may shift demand."
+      },
+      {
+        "question": "If tea and coffee are substitutes, a rise in the price of coffee generally makes demand for tea:",
+        "options": [
+          "Increase",
+          "Decrease",
+          "Necessarily zero",
+          "Stay fixed by definition"
+        ],
+        "answer": 0,
+        "explanation": "Consumers tend to switch toward the relatively cheaper substitute, other things unchanged."
+      },
+      {
+        "question": "If income increases and demand for a good falls, the good is:",
+        "options": [
+          "Normal",
+          "Always Giffen",
+          "Inferior",
+          "A complement"
+        ],
+        "answer": 2,
+        "explanation": "An inferior good is defined by a negative response to income, not an upward-sloping demand curve."
+      },
+      {
+        "question": "Own price falls with all other factors fixed. The usual movement is:",
+        "options": [
+          "Contraction",
+          "Decrease in demand",
+          "Increase in demand",
+          "Extension of demand"
+        ],
+        "answer": 3,
+        "explanation": "A fall in own price normally increases quantity demanded along the same curve."
+      },
+      {
+        "question": "Market demand for a good at ₹50 is found by:",
+        "options": [
+          "Adding quantities demanded by all buyers at ₹50",
+          "Adding every price",
+          "Averaging all prices",
+          "Adding quantities at unrelated prices"
+        ],
+        "answer": 0,
+        "explanation": "Market demand sums individual quantities at a common price and period."
+      }
+    ],
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 6,
@@ -838,16 +921,100 @@ export const seoMaterials = [
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 7,
     slug: 'production-function-and-returns-to-a-factor', chapter: 'Production Function and Returns to a Factor', pages: 35,
-    updated: '2026-12-24',
-    seoTitle: 'Production Function Notes — Class 11 Economics',
+    updated: '2026-12-28',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-07-production-function.pdf',
-    summary: 'Production Function explains the technical relationship between inputs and output. The chapter studies short-run production through total, average and marginal product and the three stages of the law of variable proportions.',
+    summary: "A production function describes the maximum output obtainable from given inputs with a given technology. In the short run at least one input is fixed; in the long run all inputs can vary. When labour is the variable factor, AP = TP/L and MP = change in TP/change in L. Returns to a factor explain how extra units of labour affect output while other inputs are fixed.",
     keyTopics: ['Production function and factors of production', 'Short run and long run', 'Total, average and marginal product', 'Relationship among TP, AP and MP', 'Law of variable proportions and its stages'],
-    examFocus: ['Calculate AP and MP from a production schedule.', 'Explain the TP-MP and AP-MP relationships.', 'Identify the rational stage of production with reasons.'],
+    examFocus: ["Calculate total, average and marginal product independently from a schedule; AP and MP need a non-zero denominator.","Use the sign of MP to explain whether TP increases, stops increasing or falls.","Explain diminishing marginal returns separately from negative marginal returns.","Draw and label the TP and MP curves; under standard smooth curves, MP intersects AP at its maximum."],
+    gscTitle: "Production Function Class 11 Notes PDF",
+    gscDescription: "Free CBSE Class 11 production function notes: short run, total, average and marginal product, returns to a factor, solved numericals and MCQs.",
+    practiceNote: 'Original practice questions and worked answers, not official CBSE board questions. Use the current CBSE Economics syllabus and prescribed textbook to check exam scope.',
+    sources: [{ label: 'CBSE Economics syllabus 2026–27', url: 'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf#page=4' }],
+    questions: [
+      {
+        "question": "How is the short run different from the long run?",
+        "answer": "The short run is a period in which at least one production input is fixed, such as factory space. The long run is a period in which all inputs can vary. These periods are defined by input flexibility, not by a fixed number of days or months."
+      },
+      {
+        "question": "One worker makes 12 units, two make 30 and three make 42. Calculate TP, AP and MP for the third worker.",
+        "answer": "TP = 42 units. AP = 42/3 = 14 units per worker. MP = (42 − 30)/(3 − 2) = 12 extra units per worker. MP is below AP, so the average is lower than it was with two workers (15 units)."
+      },
+      {
+        "question": "Why does total product still rise when marginal product falls?",
+        "answer": "Falling marginal product means each additional worker contributes less than the preceding worker. As long as MP remains positive, each new worker still adds to total product. In the example, MP falls from 18 to 12, but TP rises from 30 to 42."
+      },
+      {
+        "question": "When labour increases from 4 to 5 workers, output stays at 54 units. What does this show?",
+        "answer": "MP = (54 − 54)/(5 − 4) = 0. The extra worker adds no output. In a standard smooth TP curve, the maximum occurs where MP reaches zero and subsequently turns negative. A flat interval alone is not proof that output can never increase again."
+      },
+      {
+        "question": "Explain why diminishing returns can begin before the point of maximum output.",
+        "answer": "As additional workers share a fixed input, marginal product may eventually decline. This is diminishing marginal returns. Total output can still increase while MP is positive. Negative marginal returns are different: if MP becomes negative, total output falls."
+      }
+    ],
+    mcqs: [
+      {
+        "question": "Which input must be fixed in the short run?",
+        "options": [
+          "All inputs",
+          "At least one input",
+          "No inputs",
+          "Only labour"
+        ],
+        "answer": 1,
+        "explanation": "The short run is defined by the existence of at least one fixed input."
+      },
+      {
+        "question": "TP is 72 units with 6 workers. AP equals:",
+        "options": [
+          "12 units per worker",
+          "6 units",
+          "72 units per worker",
+          "432 units"
+        ],
+        "answer": 0,
+        "explanation": "AP = TP/L = 72/6 = 12 units per worker."
+      },
+      {
+        "question": "TP increases from 80 to 90 when labour rises from 5 to 7. The marginal product over the interval is:",
+        "options": [
+          "10",
+          "45",
+          "5",
+          "2"
+        ],
+        "answer": 2,
+        "explanation": "MP = change in TP/change in labour = 10/2 = 5 units per additional worker over the interval."
+      },
+      {
+        "question": "If MP is positive but declining, TP generally:",
+        "options": [
+          "Declines immediately",
+          "Is constant",
+          "Becomes negative",
+          "Rises by smaller successive increments"
+        ],
+        "answer": 3,
+        "explanation": "Positive MP still adds output; declining MP means smaller increments."
+      },
+      {
+        "question": "If MP is below AP, increasing labour causes AP to:",
+        "options": [
+          "Rise",
+          "Fall",
+          "Always become zero",
+          "Stay constant"
+        ],
+        "answer": 1,
+        "explanation": "An incremental product below the previous average pulls the average down."
+      }
+    ],
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 8,
     slug: 'concepts-of-cost', chapter: 'Concepts of Cost', pages: 37,
+    gscTitle: "Concepts of Cost Class 11 Notes PDF",
+    gscDescription: "Free CBSE Class 11 cost notes: TFC, TVC, TC, AFC, AVC, AC and MC formulas, cost relationships, solved examples and MCQs.",
     updated: '2026-12-26',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-08-concepts-of-cost.pdf',
     summary: 'Short-run total cost is the sum of fixed and variable cost: TC = TFC + TVC. For positive output Q, average cost is AC = TC/Q = AFC + AVC. Marginal cost measures the extra cost per extra unit: MC = change in TC/change in Q. Use the free notes and solved questions below to calculate costs and explain how the cost curves are related.',
@@ -873,11 +1040,94 @@ export const seoMaterials = [
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 9,
     slug: 'concept-of-revenue', chapter: 'Concept of Revenue', pages: 33,
-    updated: '2026-12-24',
+    updated: '2026-12-28',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-09-concept-of-revenue.pdf',
-    summary: 'Concept of Revenue explains receipts from selling output. Total Revenue (TR) = price × quantity; Average Revenue (AR) = TR ÷ quantity; Marginal Revenue (MR) = change in TR ÷ change in quantity. At a price of ₹10, selling 4 units gives TR ₹40 and AR ₹10. If 5 units sell at the same price, TR becomes ₹50 and MR is ₹10. Revise schedules and compare revenue curves under perfect and imperfect competition.',
+    summary: "Total revenue (TR) is the receipt from sales, equal to price × quantity when all units sell at the same price. Average revenue is TR/Q (equal to that price for Q greater than zero). Marginal revenue is ΔTR/ΔQ. Under perfect competition the firm takes a constant price, so AR = MR; if selling more requires a lower uniform price, MR is below AR.",
     keyTopics: ['Total, average and marginal revenue', 'Revenue schedules and calculations', 'AR as the firm’s demand curve', 'Revenue under perfect competition', 'Revenue under imperfect competition'],
-    examFocus: ['Calculate TR, AR and MR from incomplete schedules.', 'Explain why AR equals MR under a constant price.', 'Connect the slope of AR with the position of MR.'],
+    examFocus: ["Distinguish total sales receipts from revenue per unit and extra revenue per unit.","Calculate MR from the change in total revenue; do not take the change in price alone.","Compare constant-price and downward-sloping average revenue cases.","Read a schedule before drawing the TR, AR and MR curves; revenue is not profit."],
+    gscTitle: "Concept of Revenue Class 11 Notes PDF",
+    gscDescription: "Free Class 11 Economics revenue notes: TR, AR and MR formulas, constant and changing prices, solved schedules, practice questions and MCQs.",
+    practiceNote: 'Original practice questions and worked answers, not official CBSE board questions. Use the current CBSE Economics syllabus and prescribed textbook to check exam scope.',
+    sources: [{ label: 'CBSE Economics syllabus 2026–27', url: 'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf#page=4' }],
+    questions: [
+      {
+        "question": "What do TR, AR and MR measure?",
+        "answer": "TR is the total amount received from sales. AR is revenue per unit sold, TR/Q; it is undefined at zero sales. MR is the change in TR divided by the change in quantity. For profit, subtract total cost from TR; revenue alone does not measure profit."
+      },
+      {
+        "question": "A shop sells 5 identical units for ₹20 each and 6 units for the same price per unit. Find TR, AR and MR at 6 units.",
+        "answer": "TR = 6 × ₹20 = ₹120. AR = ₹120/6 = ₹20 per unit. MR = (120 − 100)/(6 − 5) = ₹20 per extra unit. With a constant price, AR and MR are equal to the price."
+      },
+      {
+        "question": "A firm reduces its uniform selling price from ₹50 at 4 units to ₹45 at 5 units. Calculate marginal revenue.",
+        "answer": "TR at 4 units = 4 × 50 = ₹200. TR at 5 units = 5 × 45 = ₹225. MR = (225 − 200)/(5 − 4) = ₹25. AR at 5 units is ₹45. MR is below AR because the lower price also applies to the four earlier units."
+      },
+      {
+        "question": "How can marginal revenue be negative even when the price is positive?",
+        "answer": "At a uniform price of ₹40, 5 units yield TR ₹200. At a lower price of ₹30, 6 units yield TR ₹180. MR = (180 − 200)/(6 − 5) = −₹20. The revenue lost on previous units exceeds the revenue earned by the additional sale."
+      },
+      {
+        "question": "When is total revenue at a maximum in the standard smooth revenue diagram?",
+        "answer": "For a differentiable curve, MR is the slope of TR. TR rises with positive MR and falls with negative MR. If MR changes from positive to negative through zero, TR is at a local maximum. Always check the sign change, not merely whether MR equals zero."
+      }
+    ],
+    mcqs: [
+      {
+        "question": "A seller receives ₹360 for 12 units. AR is:",
+        "options": [
+          "₹30/unit",
+          "₹360/unit",
+          "₹12/unit",
+          "₹4,320/unit"
+        ],
+        "answer": 0,
+        "explanation": "AR = 360/12 = ₹30 per unit."
+      },
+      {
+        "question": "TR rises from ₹100 to ₹160 as sales increase from 2 to 5 units. Average MR over the interval is:",
+        "options": [
+          "₹60",
+          "₹20",
+          "₹32",
+          "₹15"
+        ],
+        "answer": 1,
+        "explanation": "MR = (160 − 100)/(5 − 2) = ₹20 per additional unit."
+      },
+      {
+        "question": "A price-taking firm sells more at the unchanged market price. Which equality holds?",
+        "options": [
+          "MR = TC",
+          "AR = TR",
+          "AR = MR = price",
+          "TR = profit"
+        ],
+        "answer": 2,
+        "explanation": "Each extra unit adds exactly the constant selling price to total revenue."
+      },
+      {
+        "question": "If MR is negative, increasing quantity over that interval makes TR:",
+        "options": [
+          "Rise",
+          "Stay fixed",
+          "Always zero",
+          "Fall"
+        ],
+        "answer": 3,
+        "explanation": "Negative MR means total receipts fall as quantity increases."
+      },
+      {
+        "question": "If TR is ₹500 and TC is ₹420, profit equals:",
+        "options": [
+          "₹80",
+          "₹920",
+          "₹500",
+          "₹420"
+        ],
+        "answer": 0,
+        "explanation": "Profit = TR − TC = 500 − 420 = ₹80; revenue and profit are not the same."
+      }
+    ],
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 10,
@@ -891,6 +1141,8 @@ export const seoMaterials = [
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 11,
     slug: 'supply', chapter: 'Supply', pages: 38,
+    gscTitle: "Theory of Supply Class 11 Notes PDF",
+    gscDescription: "Free CBSE Class 11 supply notes: law of supply, movements and shifts, market supply, price elasticity, solved questions and MCQs.",
     updated: '2026-12-26',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-11-supply.pdf',
     summary: 'Supply describes the quantities a seller is willing and able to offer at different prices during a stated period. A change in the good’s own price causes movement along its supply curve, other things unchanged; a change in a non-price determinant shifts the curve. Use the free notes and solved questions below to practise market supply and percentage-change price elasticity of supply.',
@@ -925,11 +1177,94 @@ export const seoMaterials = [
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 13,
     slug: 'market-equilibrium', chapter: 'Market Equilibrium', pages: 49,
-    updated: '2026-12-24',
+    updated: '2026-12-28',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-13-market-equilibrium.pdf',
-    summary: 'Market Equilibrium brings demand and supply together to determine equilibrium price and quantity. The chapter analyses excess demand, excess supply and the effects of shifts in demand and supply, including price ceilings and price floors.',
+    summary: "Under perfect competition, market equilibrium occurs where quantity demanded equals quantity supplied at the same price. Above equilibrium, excess supply tends to put downward pressure on price; below equilibrium, excess demand tends to put upward pressure on price. Shifts in demand or supply change the equilibrium. A binding price ceiling is below equilibrium; a binding floor is above it.",
     keyTopics: ['Equilibrium price and quantity', 'Excess demand and excess supply', 'Effects of changes in demand', 'Effects of changes in supply', 'Price ceiling and price floor'],
-    examFocus: ['Show adjustment from disequilibrium to equilibrium.', 'Use diagrams to analyse shifts one at a time.', 'Explain binding price controls and their likely market effects.'],
+    examFocus: ["Find the price where demand and supply quantities are equal from a schedule.","Distinguish excess demand from excess supply at a specified price.","Analyse one curve shift at a time before discussing simultaneous shifts.","Explain when a price ceiling or price floor is binding, with the resulting shortage or surplus."],
+    gscTitle: "Market Equilibrium Class 11 Notes PDF",
+    gscDescription: "Free Class 11 Economics market equilibrium notes: demand and supply schedules, equilibrium price, excess demand and supply, price ceilings, floors and MCQs.",
+    practiceNote: 'Original practice questions and worked answers, not official CBSE board questions. Use the current CBSE Economics syllabus and prescribed textbook to check exam scope.',
+    sources: [{ label: 'CBSE Economics syllabus 2026–27', url: 'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf#page=4' }],
+    questions: [
+      {
+        "question": "Find equilibrium from this schedule: at ₹10, Qd=90 and Qs=50; at ₹20, Qd=70 and Qs=70; at ₹30, Qd=50 and Qs=90.",
+        "answer": "Equilibrium is ₹20 with 70 units traded in the basic model, because quantity demanded and quantity supplied are equal. At ₹10, excess demand is 40; at ₹30, excess supply is 40."
+      },
+      {
+        "question": "What happens when the market price is below equilibrium?",
+        "answer": "Quantity demanded exceeds quantity supplied under the usual downward-sloping demand and upward-sloping supply curves. Competition among buyers tends to bid price up toward equilibrium, provided prices can adjust and other determinants are unchanged."
+      },
+      {
+        "question": "A cost-saving technology increases market supply while demand is unchanged. What is the likely effect?",
+        "answer": "The supply curve shifts right. With a downward-sloping demand curve and upward-sloping supply curve, the equilibrium price falls and equilibrium quantity rises. Do not describe this as movement along the old supply curve."
+      },
+      {
+        "question": "What is a binding price ceiling?",
+        "answer": "A legally imposed maximum price set below the market-clearing equilibrium price is binding. At that price quantity demanded exceeds quantity supplied, so a shortage can arise. A ceiling above equilibrium is not binding in the simple competitive model."
+      },
+      {
+        "question": "A government sets a minimum price at ₹30. Equilibrium price without the floor is ₹20; at ₹30, Qd=50 and Qs=90. Find the effect.",
+        "answer": "The floor is binding because it exceeds equilibrium. Excess supply is 90 − 50 = 40 units. Unless additional buyers or other arrangements absorb the surplus, not all the quantity offered can be sold."
+      }
+    ],
+    mcqs: [
+      {
+        "question": "Market equilibrium means:",
+        "options": [
+          "Price equals quantity",
+          "Qd = Qs at the same price",
+          "Qd is zero",
+          "Qs is greater than Qd"
+        ],
+        "answer": 1,
+        "explanation": "Equilibrium is equality of quantity demanded and quantity supplied at one price."
+      },
+      {
+        "question": "If Qd=100 and Qs=75, the market has:",
+        "options": [
+          "25 units excess demand",
+          "175 units excess demand",
+          "25 units excess supply",
+          "No imbalance"
+        ],
+        "answer": 0,
+        "explanation": "Excess demand = Qd − Qs = 25 units."
+      },
+      {
+        "question": "With supply unchanged, an increase in demand generally raises:",
+        "options": [
+          "Only quantity, never price",
+          "Neither price nor quantity",
+          "Both equilibrium price and quantity",
+          "Only price under all conditions"
+        ],
+        "answer": 2,
+        "explanation": "For normal sloping curves, a rightward demand shift raises both equilibrium values."
+      },
+      {
+        "question": "A binding price floor generally creates:",
+        "options": [
+          "A shortage",
+          "No change",
+          "Zero demand necessarily",
+          "Excess supply"
+        ],
+        "answer": 3,
+        "explanation": "A floor above equilibrium generally causes quantity supplied to exceed quantity demanded."
+      },
+      {
+        "question": "A ceiling above equilibrium is generally:",
+        "options": [
+          "Non-binding",
+          "Binding with excess demand",
+          "A price floor",
+          "An increase in supply"
+        ],
+        "answer": 0,
+        "explanation": "The market-clearing price is permitted under a maximum above equilibrium."
+      }
+    ],
   }),
   makeMaterial({
   "hubId": "class-12-indian-economic-development",
