@@ -1,6 +1,6 @@
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabaseConfig.js';
 
-const names = new Set(['premium_qr_open', 'premium_qr_download', 'pdf_download_click', 'premium_reference_submitted']);
+const names = new Set(['premium_qr_open', 'premium_qr_download', 'pdf_download_click', 'pdf_open_click', 'premium_reference_submitted']);
 const fields = new Set(['resource', 'board', 'chapter', 'access', 'surface', 'offer']);
 
 // No account IDs, payment references, search queries or revenue in browser events.
@@ -38,7 +38,10 @@ export function downloadEvent(anchor, origin) {
     if (url.pathname === '/premium-payment-qr.jpg' && anchor.hasAttribute('download')) {
       return ['premium_qr_download', { offer: 'lifetime-999' }];
     }
-    if (/\.pdf$/i.test(url.pathname)) return ['pdf_download_click', { resource: url.pathname, access: 'free' }];
+    if (/\.pdf$/i.test(url.pathname)) {
+      const action = anchor.hasAttribute('download') ? 'pdf_download_click' : 'pdf_open_click';
+      return [action, { resource: url.pathname, access: 'free' }];
+    }
   } catch { /* Ignore malformed or external URLs. */ }
   return null;
 }

@@ -6,7 +6,8 @@ assert.equal(conversionPayload('premium_activation_verified'), null);
 assert.equal(conversionPayload('purchase'), null);
 const payload = conversionPayload('premium_reference_submitted', { offer: 'lifetime-999', email: 'private@example.test', reference: 'PRIVATE-UTR', value: 999, user_id: 'private', chapter: NaN }, '/premium?reference=secret#private');
 assert.deepEqual(payload, { user_id: null, event_name: 'premium_reference_submitted', path: '/premium', metadata: { offer: 'lifetime-999' } });
-assert.deepEqual(downloadEvent(anchor('/materials/free.pdf?token=secret'), origin), ['pdf_download_click', { resource: '/materials/free.pdf', access: 'free' }]);
+assert.deepEqual(downloadEvent(anchor('/materials/free.pdf?token=secret'), origin), ['pdf_open_click', { resource: '/materials/free.pdf', access: 'free' }]);
+assert.deepEqual(downloadEvent(anchor('/materials/free.pdf', {}, true), origin), ['pdf_download_click', { resource: '/materials/free.pdf', access: 'free' }]);
 assert.equal(downloadEvent(anchor('https://external.test/notes.pdf'), origin), null);
 assert.equal(downloadEvent(anchor('blob:private-session-url'), origin), null);
 assert.deepEqual(downloadEvent(anchor('blob:private-session-url', { pdfResource: 'gseb-economics-chapter-2' }), origin), ['pdf_download_click', { resource: 'gseb-economics-chapter-2', access: 'premium' }]);
@@ -24,7 +25,7 @@ assert.equal('value' in google[2], false);
 assert.equal(await trackConversion('premium_activation_verified'), false);
 globalThis.fetch = async () => { throw new Error('offline'); };
 assert.equal(await trackConversion('pdf_download_click'), false);
-console.log('Conversion privacy, event separation and download tracking checks passed (18 assertions).');
+console.log('Conversion privacy, event separation and download tracking checks passed.');
 
 let listeners = 0;
 globalThis.document = { addEventListener: () => { listeners++; }, removeEventListener: () => { listeners--; } };

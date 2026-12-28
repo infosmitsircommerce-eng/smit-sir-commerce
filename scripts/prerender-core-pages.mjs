@@ -31,16 +31,17 @@ function esc(value) {
     .replaceAll("'", "&#039;");
 }
 
-function notesLibraryHtml() {
-  return ['CBSE', 'GSEB'].flatMap(board => [11,12].map(classLevel =>
-    `<section data-notes-library-board="${board}-${classLevel}"><h2>${board} Class ${classLevel} — free PDFs</h2>${libraryGroups(board, classLevel).map(group =>
+function notesLibraryHtml(boards = ['CBSE', 'GSEB'], classes = [11, 12], medium = '') {
+  return boards.flatMap(board => classes.map(classLevel =>
+    `<section data-notes-library-board="${board}-${classLevel}"><h2>${board} Class ${classLevel} — free PDFs</h2>${libraryGroups(board, classLevel, medium).map(group =>
       `<section><h3>${esc(group.name)}</h3><ul>${group.items.map(item => {
         const pdfUrl = libraryPdfUrl(item);
         const label = `${item.chapterNumber ? 'Chapter ' + item.chapterNumber + ': ' : ''}${esc(item.title)}${item.pages ? ' — ' + item.pages + ' pages' : ''} · ${item.medium === 'english' ? 'English medium' : item.medium === 'gujarati' ? 'Gujarati medium' : 'Medium unspecified'}`;
         if (!pdfUrl) return `<li>${label} · <strong>PDF temporarily unavailable.</strong></li>`;
         const href = esc(pdfUrl);
+        const resource = esc(`${board} Class ${classLevel} ${group.name}: ${item.title}`);
         const remote = /^https?:/.test(pdfUrl);
-        return `<li>${item.cacheVersion ? `<a href="${esc(item.path)}">${label}</a>` : label} · <a href="${href}" target="_blank" rel="noopener noreferrer">Open PDF</a> · <a href="${href}" ${remote ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>${remote ? 'Save PDF' : 'Download PDF'}</a></li>`;
+        return `<li>${item.cacheVersion ? `<a href="${esc(item.path)}">${label}</a>` : label} · <a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Open PDF: ${resource}">Open PDF</a> · <a href="${href}" aria-label="${remote ? 'Save' : 'Download'} PDF: ${resource}" ${remote ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>${remote ? 'Save PDF' : 'Download PDF'}</a></li>`;
       }).join('')}</ul></section>`).join('')}</section>`)).join('');
 }
 
@@ -582,6 +583,28 @@ const pages = [
       "</article></main>",
   },
 ];
+
+// The library stays canonical. Each Gujarati shortcut has its own initial view
+// so the availability answer is readable before the interactive filters load.
+const notesPage = pages.find(page => page.path === '/study-material');
+for (const classLevel of [11, 12]) {
+  const groups = libraryGroups('GSEB', classLevel, 'gujarati');
+  const count = groups.flatMap(group => group.items).filter(item => item.available).length;
+  const availability = count
+    ? `${count} verified free Gujarati-medium ${count === 1 ? 'PDF is' : 'PDFs are'} available for GSEB Class ${classLevel}.`
+    : `No free Gujarati-medium PDFs are currently verified for GSEB Class ${classLevel}.`;
+  const heading = `GSEB Class ${classLevel} Gujarati-medium notes availability`;
+  const body = `<main class="page-container section-padding" data-prerendered="notes-medium"><article>
+    <h1>${heading}</h1><p>${availability}</p>
+    ${count ? notesLibraryHtml(['GSEB'], [classLevel], 'gujarati') : ''}
+    <h2>Free English-medium alternatives</h2><p><a href="/study-material?board=GSEB&amp;class=${classLevel}&amp;medium=english">Browse GSEB Class ${classLevel} English-medium PDFs</a></p>
+    ${classLevel === 12 ? '<h2>Paid Gujarati SPCC notes</h2><p><a href="/premium#spcc-premium">View Gujarati SPCC Premium samples and access details</a></p>' : ''}
+    <p><a href="/study-material/gujarati-${classLevel === 11 ? 12 : 11}">Check Gujarati-medium availability for Class ${classLevel === 11 ? 12 : 11}</a></p>
+    <p><a href="/study-material">Browse all free notes</a> · <a href="/contact">Ask about study resources</a></p>
+  </article></main>`;
+  const variant = { ...notesPage, title: heading, description: availability, body };
+  await writeRoute(`/study-material/gujarati-${classLevel}`, buildHtml(variant));
+}
 
 for (const page of pages) {
   await writeRoute(page.path, buildHtml(page));

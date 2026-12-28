@@ -45,7 +45,7 @@ const homeBody = `<main data-prerendered="home-refined" class="ssc-home-refined 
       </figure>
       <aside class="notebook-demo"><div><h2>Study with Smit Sir</h2><p>Commerce tuition in Mehsana and online</p></div><a href="/book-demo">Request a free demo</a><a href="/admissions-2027-28">2027–28 admissions</a></aside>
     </div>
-      <div id="gujarati-medium" class="ssc-home-medium"><p><strong>Gujarati-medium resources</strong><span>Check current free-PDF availability or view the separate SPCC Premium collection.</span></p><div><a href="/study-material?board=GSEB&amp;class=11&amp;medium=gujarati">Class 11 availability</a><a href="/study-material?board=GSEB&amp;class=12&amp;medium=gujarati">Class 12 availability</a><a href="/premium#spcc-premium">Gujarati SPCC Premium</a></div></div>
+      <div id="gujarati-medium" class="ssc-home-medium"><p><strong>Gujarati-medium resources</strong><span>Check current free-PDF availability or view the separate SPCC Premium collection.</span></p><div><a href="/study-material/gujarati-11">Class 11 availability</a><a href="/study-material/gujarati-12">Class 12 availability</a><a href="/premium#spcc-premium">Gujarati SPCC Premium</a></div></div>
     <p class="library-facts"><strong>${number(stats.total)} free PDFs</strong> · ${number(stats.school)} school notes &amp; workbooks · ${number(stats.mocks)} practice papers · ${number(stats.net)} NET/GSET</p>
     <p class="ssc-home-support-links"><a href="/premium/cbse-12-business-studies">2 free BST Premium demos</a></p>
     <section class="ssc-home-next section-light" aria-labelledby="home-next-heading"><h2 id="home-next-heading">Practice and exam resources</h2><div class="ssc-home-next-grid">

@@ -28,10 +28,10 @@ export default function LanguageSwitcher({ tone = "light", compact = false, clas
         type="button"
         onClick={() => setLanguage("en")}
         aria-pressed={language === "en"}
-        aria-label="Use English"
+        aria-label="EN — English"
         className="min-w-9 h-8 px-2 rounded-lg text-[11px] font-black transition-all"
         style={{
-          background: language === "en" ? (dark ? "#D9AC5C" : "var(--gold)") : "transparent",
+          background: language === "en" ? "#D9AC5C" : "transparent",
           color: language === "en" ? "#1E1812" : (dark ? "#E5E7EB" : "var(--charcoal)"),
         }}
       >
@@ -41,10 +41,10 @@ export default function LanguageSwitcher({ tone = "light", compact = false, clas
         type="button"
         onClick={() => setLanguage("gu")}
         aria-pressed={language === "gu"}
-        aria-label="ગુજરાતી ભાષા પસંદ કરો"
+        aria-label="ગુજ — ગુજરાતી"
         className="min-w-9 h-8 px-2 rounded-lg text-[11px] font-black transition-all"
         style={{
-          background: language === "gu" ? (dark ? "#D9AC5C" : "var(--gold)") : "transparent",
+          background: language === "gu" ? "#D9AC5C" : "transparent",
           color: language === "gu" ? "#1E1812" : (dark ? "#E5E7EB" : "var(--charcoal)"),
         }}
       >

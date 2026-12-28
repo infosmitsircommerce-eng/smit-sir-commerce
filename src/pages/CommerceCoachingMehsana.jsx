@@ -68,11 +68,6 @@ const faqs = [
       "Yes. The website provides free Accountancy calculators and learning resources as separate study support. Accountancy is not presented as a personal tuition subject.",
   },
   {
-    question: "Can I take a demo class before joining?",
-    answer:
-      "Yes. Students and parents can request a free paper analysis or demo before deciding on a batch. There is no admission commitment just to try the teaching approach.",
-  },
-  {
     question: "Are free Commerce notes and tools available?",
     answer:
       "Yes. Smit Sir Commerce publishes free chapter-wise notes, practice resources and Commerce calculators that students can use independently of tuition.",
@@ -190,24 +185,21 @@ export default function CommerceCoachingMehsana() {
               </p>
 
               <div className="flex flex-wrap gap-3 mt-7">
-                <Link to="/admissions-2027-28" className="btn-primary inline-flex items-center gap-2">2027–28 admissions enquiries</Link>
                 <Link
                   to={DEMO_PATH}
                   className="btn-primary inline-flex items-center gap-2"
                 >
-                  Ask about tuition / free demo <ArrowRight className="w-4 h-4" />
+                  Request a free demo <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
-                <Link
-                  to="/cbse-notes"
-                  className="btn-outline-ink inline-flex items-center gap-2"
-                >
-                  <BookOpen className="w-4 h-4" /> Free CBSE notes
-                </Link>
-                <Link to="/study-material?board=GSEB" className="btn-outline-ink inline-flex items-center gap-2"><BookOpen className="w-4 h-4" /> Free GSEB notes — choose class</Link>
                 <a href={whatsappEnquiryUrl} target="_blank" rel="noopener noreferrer" data-ssc-contact-tracked="true" onClick={() => trackWhatsAppEnquiry("mehsana-local-hero", PATH)} className="btn-outline-ink inline-flex items-center gap-2"><MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp tuition enquiry</a>
               </div>
 
-              <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>The separate free GSEB library includes Economics, Business Administration, Accountancy, Statistics, CC and SP. No tuition enrolment is required to download notes. For personally taught subjects, request a demo and confirm venue, fees and availability.</p>
+              <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>{localTuitionService.demoFollowUp}</p>
+              <nav aria-label="Admissions and free notes" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                <Link className="underline" to="/admissions-2027-28">2027–28 admissions</Link>
+                <Link className="underline" to="/cbse-notes">Free CBSE notes</Link>
+                <Link className="underline" to="/study-material?board=GSEB">Free GSEB notes</Link>
+              </nav>
 
               <div
                 className="flex flex-wrap gap-2 mt-6 text-sm"

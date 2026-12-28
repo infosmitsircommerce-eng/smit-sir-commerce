@@ -2,6 +2,20 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/study-material",
+      "has": [
+        { "type": "query", "key": "board", "value": "GSEB" },
+        { "type": "query", "key": "class", "value": "(?<notesClass>11|12)" },
+        { "type": "query", "key": "medium", "value": "gujarati" }
+      ],
+      "missing": [
+        { "type": "query", "key": "subject" },
+        { "type": "query", "key": "search" }
+      ],
+      "destination": "/study-material/gujarati-:notesClass",
+      "permanent": false
+    },
+    {
       "source": "/gseb-class-11-accountancy-premium",
       "destination": "/premium/accountancy",
       "permanent": true

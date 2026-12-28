@@ -75,7 +75,7 @@ export default function FreeLibraryShowcase({ search, setSearch, submitSearch })
     </div>
     <section className="ssc-home-medium" id="gujarati-medium" aria-label="Gujarati medium">
       <p><strong>{choose("Gujarati-medium resources", "ગુજરાતી માધ્યમના અભ્યાસ માટે")}</strong>{choose("Check availability for your class.", "તમારા ધોરણ પ્રમાણે ઉપલબ્ધતા જુઓ.")}</p>
-      <div>{["11","12"].map(level=><Link key={level} to={"/study-material?board=GSEB&class="+level+"&medium=gujarati"}>ધોરણ {level}</Link>)}
+      <div>{["11","12"].map(level=><Link key={level} to={"/study-material/gujarati-"+level}>ધોરણ {level}</Link>)}
         <Link to="/premium#spcc-premium">SPCC Premium</Link></div>
     </section>
     {stats && <p className="library-facts"><strong>{stats.total} {choose("free PDFs", "મફત PDF")}</strong> · {stats.school} {choose("school notes & workbooks", "નોટ્સ અને વર્કબુક")} · {stats.mocks} {choose("practice papers","પ્રેક્ટિસ પેપર")} · {stats.net} NET/GSET</p>}
