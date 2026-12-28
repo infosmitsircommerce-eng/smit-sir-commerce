@@ -10,7 +10,7 @@ export const prioritySearchSnippets = {
   },
   "/tools/net-indirect-tax-calculator": {
     "title": "Net Indirect Tax Formula & Calculator",
-    "description": "NIT = indirect taxes − subsidies. Enter your own values to calculate signed NIT; see the working and how to convert market price to factor cost."
+    "description": "NIT = indirect taxes − subsidies. Free calculator with five practice questions, including negative NIT and market price to factor cost."
   },
   "/accountancy-ratio-formulas-class-12": {
     "title": "Accounting Ratios Class 12: Formula Sheet",
@@ -18,11 +18,11 @@ export const prioritySearchSnippets = {
   },
   "/tools/apc-aps-calculator": {
     "title": "APC & APS Formula Calculator | Class 12",
-    "description": "APC = consumption ÷ income; APS = saving ÷ income. Use the free Class 12 calculator, see worked examples and learn how APC differs from MPC."
+    "description": "APC = consumption ÷ income; APS = saving ÷ income. Free Class 12 calculator, five solved questions, negative saving and APC vs MPC."
   },
   "/cbse/class-11/microeconomics/concept-of-revenue-notes": {
     "title": "Concept of Revenue Class 11 Notes PDF",
-    "description": "Free CBSE Class 11 Economics Chapter 9 notes PDF: TR, AR and MR formulas, solved revenue schedule example, curves, MCQs and revision."
+    "description": "Free Class 11 revenue notes PDF: TR, AR and MR formulas, solved schedules, constant and changing prices, practice questions and MCQs."
   }
 };
 

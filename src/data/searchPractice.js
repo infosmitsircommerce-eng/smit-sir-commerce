@@ -44,4 +44,148 @@ export const searchPractice = {
     ],
     next: ['/tools/debt-equity-ratio-calculator', 'Compare with the debt-equity ratio'],
   },
+  "/tools/apc-aps-calculator": {
+    "title": "APC and APS formula: five solved practice checks",
+    "intro": "Average propensity to consume (APC) = C/Y. Average propensity to save (APS) = S/Y, where S = Y − C. Since income is split into consumption and saving in this simple model, APC + APS = 1 for non-zero income. The ratios have no units. APC can exceed 1 if consumption exceeds positive income; then APS is negative. At Y = 0 both average ratios are undefined. MPC and MPS use changes, not totals.",
+    "updated": "28 December 2026",
+    "source": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf#page=7",
+    "questions": [
+      {
+        "topic": "Compute the averages",
+        "question": "Income is ₹2,000 and consumption is ₹1,500. What are APC and APS?",
+        "options": [
+          "0.25 and 0.75",
+          "0.75 and 0.25",
+          "1.50 and 0.50",
+          "0.50 and 0.50"
+        ],
+        "answer": 1,
+        "explanation": "S = 2,000 − 1,500 = ₹500. APC = 1,500/2,000 = 0.75; APS = 500/2,000 = 0.25. Their sum is 1."
+      },
+      {
+        "topic": "Dissaving",
+        "question": "Income is ₹500 and consumption is ₹600. Which pair is correct?",
+        "options": [
+          "APC 0.8, APS 0.2",
+          "APC 1.2, APS 0.2",
+          "APC 1.2, APS −0.2",
+          "APC 0, APS 1"
+        ],
+        "answer": 2,
+        "explanation": "Saving = 500 − 600 = −₹100. APC = 600/500 = 1.2 and APS = −100/500 = −0.2. Negative saving is dissaving; it does not invalidate the formula."
+      },
+      {
+        "topic": "Identify undefined ratios",
+        "question": "At Y = 0 and C = ₹100, what are APC and APS?",
+        "options": [
+          "Both undefined",
+          "APC 0 and APS 1",
+          "APC 100 and APS −99",
+          "Both zero"
+        ],
+        "answer": 0,
+        "explanation": "Both ratios divide by income, which is zero. Saving is −₹100 but the average propensities are undefined."
+      },
+      {
+        "topic": "APC versus MPC",
+        "question": "Income rises from ₹1,000 to ₹1,500; consumption rises from ₹750 to ₹1,050. Find final APC and MPC.",
+        "options": [
+          "0.60, 0.70",
+          "0.70, 0.70",
+          "0.75, 0.60",
+          "0.70, 0.60"
+        ],
+        "answer": 3,
+        "explanation": "Final APC = 1,050/1,500 = 0.70; MPC = (1,050 − 750)/(1,500 − 1,000) = 300/500 = 0.60."
+      },
+      {
+        "topic": "Work backward",
+        "question": "At income ₹4,000, APS is 0.15. Consumption equals:",
+        "options": [
+          "₹600",
+          "₹3,400",
+          "₹4,600",
+          "₹4,000"
+        ],
+        "answer": 1,
+        "explanation": "S = APS × Y = 0.15 × 4,000 = ₹600. C = Y − S = ₹3,400; equivalently APC = 0.85."
+      }
+    ],
+    "next": [
+      "/tools/mpc-mps-calculator",
+      "Compare average and marginal propensities"
+    ]
+  },
+  "/tools/net-indirect-tax-calculator": {
+    "title": "Net indirect tax: five sign and conversion checks",
+    "intro": "Net indirect tax (NIT) = indirect taxes − subsidies. In the school-level national-income conversion, market price = factor cost + NIT, so factor cost = market price − NIT. Keep the same gross/net and domestic/national basis during this adjustment. NIT may be positive, zero or negative. Direct taxes are not part of this adjustment.",
+    "updated": "28 December 2026",
+    "source": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf#page=6",
+    "questions": [
+      {
+        "topic": "Positive NIT",
+        "question": "Indirect taxes are ₹75 crore and subsidies ₹25 crore. NIT equals:",
+        "options": [
+          "₹100 crore",
+          "₹50 crore",
+          "−₹50 crore",
+          "₹75 crore"
+        ],
+        "answer": 1,
+        "explanation": "NIT = 75 − 25 = ₹50 crore."
+      },
+      {
+        "topic": "Negative NIT",
+        "question": "Indirect taxes are ₹30 crore; subsidies are ₹60 crore. NIT equals:",
+        "options": [
+          "₹90 crore",
+          "₹30 crore",
+          "−₹30 crore",
+          "−₹90 crore"
+        ],
+        "answer": 2,
+        "explanation": "NIT = 30 − 60 = −₹30 crore. Subsidies can exceed indirect taxes."
+      },
+      {
+        "topic": "Market price to factor cost",
+        "question": "GDP at market price is ₹1,000 crore and NIT is ₹80 crore. GDP at factor cost equals:",
+        "options": [
+          "₹920 crore",
+          "₹1,080 crore",
+          "₹80 crore",
+          "₹1,000 crore"
+        ],
+        "answer": 0,
+        "explanation": "GDPfc = GDPmp − NIT = 1,000 − 80 = ₹920 crore. Stay on the gross domestic basis."
+      },
+      {
+        "topic": "Subtract a negative",
+        "question": "An aggregate at market price is ₹700 and NIT = −₹40. Its corresponding factor-cost value is:",
+        "options": [
+          "₹660",
+          "₹700",
+          "₹−740",
+          "₹740"
+        ],
+        "answer": 3,
+        "explanation": "FC = MP − NIT = 700 − (−40) = ₹740."
+      },
+      {
+        "topic": "Find NIT from aggregates",
+        "question": "NNP at market price is ₹950 crore and NNP at factor cost is ₹890 crore. NIT equals:",
+        "options": [
+          "−₹60 crore",
+          "₹60 crore",
+          "₹1,840 crore",
+          "₹890 crore"
+        ],
+        "answer": 1,
+        "explanation": "NIT = NNPmp − NNPfc = 950 − 890 = ₹60 crore. Both measures refer to the same net national base."
+      }
+    ],
+    "next": [
+      "/tools/topics/national-income-gdp",
+      "Practise the national-income conversion ladder"
+    ]
+  },
 };

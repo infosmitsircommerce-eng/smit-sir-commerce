@@ -13,4 +13,4 @@ for (const path of Object.keys(searchPractice)) {
     await writeFile(file, html);
   }
 }
-console.log('Added matching original practice to three search landing pages (six HTML variants).');
+console.log(`Added matching original practice to ${Object.keys(searchPractice).length} search landing pages.`);
