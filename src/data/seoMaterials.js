@@ -1,4 +1,5 @@
 import { bstCollection, bstChapter } from './bstNotebook2026.js';
+import { acc11Hub, acc11Chapters } from './cbse11AccountancyNotebook.js';
 import { isRetiredNotebookPdf, notebookUpdateNotice } from './retiredNotebookPdfs.js';
 const SITE_URL = 'https://www.smitsircommerce.in';
 
@@ -68,6 +69,7 @@ export const seoHubs = [
   "description": "Download 11 free detailed CBSE Class 11 Business Studies notebook-style chapter PDFs, with simple explanations, examples, concept maps and exam practice.",
   "intro": "Study all 11 NCERT chapters in the detailed notebook edition, with simple English, practical examples, concept maps and exam questions. The 11 chapters cover the 10 CBSE theory units, including Formation of a Company separately. Open or download each PDF free without signing in."
 },
+  acc11Hub,
 ];
 
 const hubById = Object.fromEntries(seoHubs.map((hub) => [hub.id, hub]));
@@ -98,7 +100,9 @@ function makeMaterial({
   sources,
 }) {
   const hub = hubById[hubId];
-  const subjectKeyword = hub.subjectSlug === 'business-studies'
+  const subjectKeyword = hub.subjectSlug === 'accountancy'
+    ? 'Accountancy'
+    : hub.subjectSlug === 'business-studies'
     ? 'Business Studies'
     : hub.subjectSlug === 'microeconomics'
       ? 'Microeconomics'
@@ -2110,6 +2114,7 @@ export const seoMaterials = [
     }
   ]
 }),
+  ...acc11Chapters.map(makeMaterial),
 ];
 
 export const materialByPath = Object.fromEntries(seoMaterials.map((material) => [material.seo_path, material]));
@@ -2127,6 +2132,7 @@ export function hasPublishedPdf(material) {
 
 export function getHubPdfUrl(material) {
   if (!hasPublishedPdf(material)) return null;
+  if (material.hubId === 'class-11-accountancy') return material.file_url;
   if (material.hubId === 'class-11-microeconomics') return material.file_url + '?v=20261224';
   if (material.hubId === 'class-12-macroeconomics' || material.notebook) return material.file_url;
   return null;
@@ -2310,3 +2316,4 @@ export function getHubStructuredData(hub) {
     ],
   };
 }
+

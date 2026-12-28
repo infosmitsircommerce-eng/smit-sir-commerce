@@ -12,6 +12,7 @@ const ccspTitles = new Map(ccspMaterials.filter(item => item.available !== false
 // (or material for which redistribution rights are held) belong here.
 // Do not add official NCERT/GSEB/third-party textbooks without permission.
 const ORIGINAL_FREE_PDF_ROOTS = [
+  'materials/cbse/class-11/accountancy',
   'materials/cbse/class-11/microeconomics',
   'materials/cbse/class-11/business-studies',
   'materials/cbse/class-12/business-studies',
@@ -26,6 +27,7 @@ const ORIGINAL_FREE_PDF_ROOTS = [
 ];
 
 const LABELS = {
+  'materials/cbse/class-11/accountancy': 'CBSE Class 11 Accountancy',
   'materials/cbse/class-11/microeconomics': 'CBSE Class 11 Microeconomics',
   'materials/cbse/class-11/business-studies': 'CBSE Class 11 Business Studies',
   'materials/cbse/class-12/business-studies': 'CBSE Class 12 Business Studies',
@@ -191,3 +193,4 @@ try {
 }
 
 console.log(`[pdf-seo] Published direct-PDF discovery for ${all.length} original/free PDFs across ${groups.length} collections.`);
+

@@ -99,7 +99,8 @@ export default function SeoMaterialChapter() {
     currentIndex < siblings.length - 1 ? siblings[currentIndex + 1] : null;
   const presentation = getMaterialPresentation(material);
   const micro = material.hubId === 'class-11-microeconomics';
-  const nativePdfView = micro || Boolean(material.notebook);
+  const accountancy11 = material.hubId === 'class-11-accountancy';
+  const nativePdfView = micro || accountancy11 || Boolean(material.notebook);
   const downloadUrl = micro ? `${material.file_url}?v=20261224` : material.file_url;
   const viewerUrl = nativePdfView ? downloadUrl : `/pdf-viewer?file=${encodeURIComponent(material.file_url)}&title=${encodeURIComponent(material.title)}`;
   const importantQuestions = getImportantQuestions(material);
@@ -203,6 +204,7 @@ export default function SeoMaterialChapter() {
               </div>
               <div className="ssc-next-links">
                 <Link to={hub.path}>All {material.subject} chapters</Link>
+                {accountancy11 && <a href={'https://wa.me/916353709585?text=' + encodeURIComponent('Hi Smit Sir! I am studying CBSE Class 11 Accountancy Chapter ' + material.chapterNumber + '. Please share details of your Premium notes.')} target="_blank" rel="noopener noreferrer">Ask about Premium notes</a>}
                 {material.subject === "Business Studies" && Number(material.class_level) === 12 &&
                   <BstWorkbookLink chapter={material.chapterNumber} />}
                 <Link to="/book-demo">Request a free demo with Smit Sir</Link>
@@ -815,3 +817,4 @@ export default function SeoMaterialChapter() {
     </div>
   );
 }
+

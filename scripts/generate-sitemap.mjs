@@ -191,7 +191,7 @@ const entries = [
   ...localSeoPages.map((page) =>
     urlEntry(page.path, "weekly", "0.9", "2026-09-03"),
   ),
-  ...seoHubs.map((hub) => urlEntry(hub.path, "weekly", "0.9", "2026-09-06")),
+  ...seoHubs.map((hub) => urlEntry(hub.path, "weekly", "0.9", hub.updated || "2026-09-06")),
   ...seoMaterials.map((material) =>
     urlEntry(material.seo_path, "monthly", "0.8", material.updated),
   ),
@@ -237,3 +237,4 @@ await writeFile(new URL("../public/sitemap.xml", import.meta.url), xml, "utf8");
 console.log(
   `Generated focused sitemap with ${uniqueEntries.length} high-value indexable URLs for crawl-budget hygiene.`,
 );
+

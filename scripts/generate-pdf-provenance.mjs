@@ -39,6 +39,9 @@ function classify(path) {
       basis: "Smit Sir Commerce-branded NET/GSET study notes supplied by the creator, organized into original chapter-wise learning and revision resources."
     };
   }
+  if (path.includes("cbse/class-11/accountancy/")) {
+    return { collection: "CBSE Class 11 Accountancy notebooks", provenance: "creator_resource", basis: "Original Smit Sir Commerce free study notebooks with original explanations, examples, formats and practice, aligned with the CBSE Accountancy syllabus 2026-27. No textbook scans." };
+  }
   if (path.includes("cbse/class-11/microeconomics/")) {
     return {
       collection: "CBSE Class 11 Microeconomics notes",
@@ -147,3 +150,4 @@ if (reviewRequired.length) {
 } else {
   console.log("[provenance] PASS - " + items.length + " public PDFs classified; 0 require review.");
 }
+
