@@ -21,6 +21,10 @@ export default function FreeLibraryShowcase({ search, setSearch, submitSearch })
     <div className="notebook-front">
       <div className="notebook-start">
         <header>
+          <div className="ssc-home-brand ssc-home-mobile-brand" data-brand-mark="home-mobile">
+            <img src="/favicon-96.png" width="48" height="48" alt="" aria-hidden="true" />
+            <span>Smit Sir Commerce</span>
+          </div>
           <p className="ssc-home-eyebrow"><span className="ink-stroke" />{choose("CBSE & GSEB   /   English medium", "CBSE અને GSEB   /   અંગ્રેજી માધ્યમ")}</p>
           <h1>{choose("Free Commerce notes", "કોમર્સની મફત નોટ્સ")}<br />{choose("for ", "")}<em>{choose("Classes 11 & 12", "ધોરણ 11 અને 12")}</em></h1>
           <p className="ssc-home-lead">{choose("Choose your board and class. Read a chapter online or download the PDF without signing in.", "બોર્ડ અને ધોરણ પસંદ કરો. લૉગિન કર્યા વિના પ્રકરણ વાંચો અથવા PDF ડાઉનલોડ કરો.")}</p>

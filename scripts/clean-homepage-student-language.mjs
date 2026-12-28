@@ -30,7 +30,7 @@ const teacherPhotoPath = teacherPhoto ? '/assets/' + teacherPhoto : '/teacher.jp
 const boardLinks = ['CBSE','GSEB'].map(board => `<div><h2>${board}</h2>${['11','12'].map(level=>`<a href="/study-material?board=${board}&amp;class=${level}&amp;medium=english" aria-label="${board} Class ${level} English-medium free notes">Class ${level} →</a>`).join('')}</div>`).join('');
 const homeBody = `<main data-prerendered="home-refined" class="ssc-home-refined section-light">
   <div class="ssc-home-shell">
-    <nav class="ssc-home-support-links" aria-label="Primary navigation"><a href="/">Smit Sir Commerce</a><a href="/study-material">Notes</a><a href="/quizzes">Practice</a><a href="/premium">Premium</a><a href="/commerce-coaching-mehsana">Tuition in Mehsana</a><a href="/contact">Contact</a></nav>
+    <nav class="ssc-home-support-links" aria-label="Primary navigation"><a href="/" class="ssc-home-brand" data-brand-mark="home-prerender"><img src="/favicon-96.png" width="48" height="48" alt="" aria-hidden="true" /> Smit Sir Commerce</a><a href="/study-material">Notes</a><a href="/quizzes">Practice</a><a href="/premium">Premium</a><a href="/commerce-coaching-mehsana">Tuition in Mehsana</a><a href="/contact">Contact</a></nav>
     <div class="notebook-front">
       <div class="notebook-start">
         <header><p class="ssc-home-eyebrow">CBSE &amp; GSEB / English medium</p>

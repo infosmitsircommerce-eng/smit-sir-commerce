@@ -104,3 +104,21 @@ for (const slug of ['apc-aps-calculator', 'net-indirect-tax-calculator']) {
   assert(html.includes('CBSE Economics syllabus 2026–27'), slug);
 }
 console.log('December search sprint contracts PASS — original practice, source links and focused search metadata.');
+
+// Prevent the branded search and browser icon from reverting to a 404 or an HTML fallback.
+const brandedHome = await load('index.html');
+assert.match(brandedHome, /<link\b[^>]*rel="icon"[^>]*href="\/favicon-96\.png"/);
+assert.match(brandedHome, /<link\b[^>]*rel="icon"[^>]*href="\/favicon\.ico"/);
+assert.match(brandedHome, /data-brand-mark="home-prerender"[^>]*>\s*<img[^>]*src="\/favicon-96\.png"/);
+assert.match(brandedHome, /class="startup-brand"[^>]*>\s*<img[^>]*src="\/favicon-96\.png"/);
+const brandedPng = await readFile(new URL('favicon-96.png', dist));
+assert.equal(brandedPng.subarray(0,8).toString('hex'), '89504e470d0a1a0a');
+assert.equal(brandedPng.readUInt32BE(16), 96);
+assert.equal(brandedPng.readUInt32BE(20), 96);
+const brandedIco = await readFile(new URL('favicon.ico', dist));
+assert.equal(brandedIco.readUInt16LE(0), 0);
+assert.equal(brandedIco.readUInt16LE(2), 1);
+const iconCount = brandedIco.readUInt16LE(4);
+const sizes = Array.from({length:iconCount}, (_,i)=> [brandedIco[6+i*16], brandedIco[7+i*16]]);
+for (const size of [16,32,48,96]) assert(sizes.some(([w,h])=>w===size && h===size), 'Missing favicon ICO size '+size);
+console.log('Brand favicon contracts PASS — square PNG, multi-size ICO, crawlable and startup logos.');
