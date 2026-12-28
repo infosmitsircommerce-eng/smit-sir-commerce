@@ -653,6 +653,15 @@
       ]
     },
     {
+      "source": "/reset-password",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, nosnippet"
+        }
+      ]
+    },
+    {
       "source": "/onboarding",
       "headers": [
         {
@@ -978,10 +987,6 @@
     },
     {
       "source": "/reel",
-      "destination": "/"
-    },
-    {
-      "source": "/login",
       "destination": "/"
     },
     {

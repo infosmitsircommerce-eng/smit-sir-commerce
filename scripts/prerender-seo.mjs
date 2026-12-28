@@ -250,6 +250,30 @@ async function writeRoute(path, html) {
   await writeFile(directoryFile, html, 'utf8');
 }
 
+// Email callbacks need their own HTML entry instead of the public homepage fallback.
+const appModule = source.match(/<script\b[^>]*type="module"[^>]*><\/script>/)?.[0];
+const appStyles = source.match(/<link\b[^>]*rel="stylesheet"[^>]*href="\/assets\/[^>]+>/g) || [];
+if (!appModule || !appStyles.length) throw new Error('Cannot build student account pages without the app bundle.');
+for (const [path, pageTitle] of [['/login', 'Student sign in'], ['/reset-password', 'Reset your password']]) {
+  await writeRoute(path, `<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>${pageTitle} | ${SITE}</title>
+  <link rel="icon" href="/favicon.ico">
+  ${appStyles.join('\n  ')}
+  ${appModule}
+</head>
+<body style="background:#f7f5ee">
+  <div id="root"><main class="mx-auto max-w-xl px-5 py-10"><h1 class="text-2xl font-bold">${pageTitle}</h1><p class="mt-3" role="status">Opening the student account page…</p><p class="mt-4"><a href="/study-material" class="underline">Browse free notes</a></p></main></div>
+  <noscript>Enable JavaScript to use your student account.</noscript>
+</body>
+</html>`);
+}
+
 await writeRoute(cbseNotesPath, buildHtml({ path: cbseNotesPath, title: cbseNotesTitle, description: cbseNotesDescription, body: renderCbseNotes(), schema: getCbseNotesStructuredData() }));
 for (const hub of seoHubs) {
   const presentation = getHubPresentation(hub);

@@ -144,6 +144,7 @@ function AnimatedRoutes() {
         <Route path="/admin/growth" element={withPage(<GrowthLaunchKit />)} />
         <Route path="/admin-studio" element={withPage(<AdminStudio />)} />
         <Route path="/login" element={withPage(<Login />)} />
+        <Route path="/reset-password" element={withPage(<Login recovery />)} />
         <Route
           element={
             <Layout>

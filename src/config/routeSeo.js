@@ -209,8 +209,13 @@ export const ROUTE_SEO = {
     description: "Information for parents.",
   },
   "/login": {
-    title: "Student Login",
-    description: "Student login.",
+    title: "Student sign in",
+    description: "Sign in or create your Smit Sir Commerce student account.",
+    noindex: true,
+  },
+  "/reset-password": {
+    title: "Reset your password",
+    description: "Set a new password for your Smit Sir Commerce account.",
     noindex: true,
   },
   "/onboarding": {

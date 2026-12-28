@@ -26,11 +26,11 @@ const [routes, routeSeo, checkout, status, webhook, purchaseUtils, vercel] = awa
   read('vercel.json'),
 ]);
 
-for (const route of ['/', '/study-material', '/quizzes', '/premium', '/login', '/my-purchases', '/purchase-status']) {
+for (const route of ['/', '/study-material', '/quizzes', '/premium', '/login', '/reset-password', '/my-purchases', '/purchase-status']) {
   const needle = route === '/' ? 'path="/" ' : `path="${route}"`;
   expect(routes.includes(needle), `Critical student route missing from centralized route table: ${route}`);
 }
-for (const privateRoute of ['/login', '/dashboard', '/learning-insights', '/my-data']) {
+for (const privateRoute of ['/login', '/reset-password', '/dashboard', '/learning-insights', '/my-data']) {
   expect(routeSeo.includes(`"${privateRoute}"`), `Private route missing from centralized SEO policy: ${privateRoute}`);
 }
 expect(checkout.includes('verifyUser(authorization)'), 'Checkout must authenticate the student.');
@@ -100,7 +100,10 @@ for (const material of ccspMaterials) {
     }
   }
 }
-const redirects = JSON.parse(vercel).redirects;
+const { redirects, rewrites } = JSON.parse(vercel);
+for (const route of ['/login', '/reset-password']) {
+  expect(![...redirects, ...rewrites].some(rule => rule.source === route), `Email callback must serve its own HTML entry: ${route}`);
+}
 for (const item of retiredNotebookPdfs) {
   expect(!freeNotesLibrary.some(note=>note.pdf===item.pdf), 'Retired PDF leaked into school library: '+item.pdf);
   expect(!studyAccessItems.some(note=>note.pdf===item.pdf), 'Retired PDF leaked into study finder: '+item.pdf);

@@ -3,6 +3,18 @@ import { PREMIUM_MEGA_INCLUDED_PRODUCT_IDS, PREMIUM_MEGA_PACK_ID } from '../data
 
 const AuthContext = createContext({});
 let supabasePromise;
+const SIGNUP_RETURN = 'https://www.smitsircommerce.in/login';
+const RECOVERY_RETURN = 'https://www.smitsircommerce.in/reset-password';
+
+function readEmailReturn() {
+  const { pathname, search, hash } = window.location;
+  if (!/^\/(login|reset-password)\/?$/.test(pathname)) return {};
+  const fragment = new URLSearchParams(hash.slice(1));
+  return {
+    emailLinkError: fragment.has('error_code') || new URLSearchParams(search).has('error_code'),
+    isRecoveryLink: fragment.get('type') === 'recovery' && fragment.has('access_token'),
+  };
+}
 
 function getSupabase() {
   if (!supabasePromise) {
@@ -12,7 +24,7 @@ function getSupabase() {
 }
 
 function shouldLoadAuthImmediately() {
-  return /^\/(login|onboarding|premium|extras-notes|dashboard|admin(?:\/|$)|admin-studio|learning-insights|my-data|my-purchases|purchase-status)/.test(window.location.pathname);
+  return /^\/(login|reset-password|onboarding|premium|extras-notes|dashboard|admin(?:\/|$)|admin-studio|learning-insights|my-data|my-purchases|purchase-status)/.test(window.location.pathname);
 }
 
 function entitlementIsActive(row) {
@@ -48,6 +60,7 @@ async function loadAccountState(supabase, userId) {
 }
 
 export function AuthProvider({ children }) {
+  const [emailReturn] = useState(readEmailReturn);
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [hasMegaPremium, setHasMegaPremium] = useState(false);
@@ -127,19 +140,26 @@ export function AuthProvider({ children }) {
     }
   }
 
-  async function signUp(email, password, name, classLevel) {
+  async function signUp(email, password, name) {
     const supabase = await getSupabase();
     return supabase.auth.signUp({
       email,
       password,
       options: {
-        emailRedirectTo: 'https://www.smitsircommerce.in/login',
-        data: {
-          full_name: name,
-          class_level: Number(classLevel),
-        },
+        emailRedirectTo: SIGNUP_RETURN,
+        data: { full_name: name },
       },
     });
+  }
+
+  async function verifySignUp(email, token) {
+    const supabase = await getSupabase();
+    return supabase.auth.verifyOtp({ email, token, type: 'email' });
+  }
+
+  async function resendSignUp(email) {
+    const supabase = await getSupabase();
+    return supabase.auth.resend({ type: 'signup', email, options: { emailRedirectTo: SIGNUP_RETURN } });
   }
 
   async function signIn(email, password) {
@@ -167,8 +187,13 @@ export function AuthProvider({ children }) {
   async function resetPassword(email) {
     const supabase = await getSupabase();
     return supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`,
+      redirectTo: RECOVERY_RETURN,
     });
+  }
+
+  async function updatePassword(password) {
+    const supabase = await getSupabase();
+    return supabase.auth.updateUser({ password });
   }
 
   const premiumUntil = profile?.premium_until ? new Date(profile.premium_until) : null;
@@ -190,7 +215,8 @@ export function AuthProvider({ children }) {
       user, profile, loading,
       isPremium, legacyPremium, hasMegaPremium, activeProductIds, hasProductEntitlement, premiumUntil, premiumExpired,
       isAdmin, displayName, initials,
-      signIn, signUp, signOut, resetPassword, fetchProfile,
+      ...emailReturn,
+      signIn, signUp, verifySignUp, resendSignUp, signOut, resetPassword, updatePassword, fetchProfile,
     }}>
       {children}
     </AuthContext.Provider>

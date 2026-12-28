@@ -7,6 +7,7 @@ const NEVER_AD_PREFIXES = [
   '/admin',
   '/dashboard',
   '/login',
+  '/reset-password',
   '/onboarding',
   '/my-data',
   '/learning-insights',
