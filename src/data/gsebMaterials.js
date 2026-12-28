@@ -480,8 +480,8 @@ const legacyOcmMaterials = [
   { id:'gseb-12-ocm-ch11', title:'Chapter 11 - Consumer Protection', subject:'Business Administration', board:'GSEB', class_level:12, chapter:'Consumer Protection', chapterNumber:11, type:'Complete Concept Notes', pages:43, is_free:true, file_url:`${OCM_ROOT}/chapter-11-consumer-protection-notes.pdf`, seo_path:'/school-resource/gseb/class-12/business-administration/gseb-class-12-ocm-chapter-11-consumer-protection-notes', updated:'2026-09-09' },
 ];
 
-const accountancy11p1 = row => row.classLevel === 11 && row.subject === 'Accountancy' && row.part === 1;
-const economics12 = row => row.classLevel === 12 && row.subject === 'Economics';
+const accountancy11p1 = row => row.medium !== 'gujarati' && row.classLevel === 11 && row.subject === 'Accountancy' && row.part === 1;
+const economics12 = row => row.medium !== 'gujarati' && row.classLevel === 12 && row.subject === 'Economics';
 const ocm = row => row.subject === 'Business Administration';
 export const gsebFreeAccountancyMaterials = overlayGsebNotebooks(
   legacyFreeAccountancyMaterials.map(item => ({ ...item, title: `Part 1 · ${item.title}`, part: 1, section: notebookGroup(item.subject, 1) })),

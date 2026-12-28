@@ -22,7 +22,7 @@ assert.match(test[2].seo_path,/part-2/);
 assert.notEqual(test[0].section,test[2].section);
 const unique = new Set();
 for (const row of gsebNotebookManifest) {
-  const key = [row.classLevel,row.subject,row.part,row.chapterNumber].join('|');
+  const key = [row.classLevel,row.subject,row.part,row.chapterNumber,row.medium ?? 'english'].join('|');
   assert(!unique.has(key), `Duplicate notebook chapter: ${key}`);
   unique.add(key);
   assert([11,12].includes(row.classLevel));
@@ -38,7 +38,7 @@ for (const row of gsebNotebookManifest) {
   const m=published[0];
   assert.equal(m.pages,row.pages);
   assert.equal(gsebMaterials.filter(item=>item.file_url===row.fileUrl).length,1);
-  assert.equal(freeNotesLibrary.filter(item=>item.pdf===row.fileUrl).length,1);
+  assert.equal(freeNotesLibrary.filter(item=>item.pdf===row.fileUrl && item.medium===(row.medium ?? 'english')).length,1);
   assert.equal(studyAccessItems.filter(item=>item.pdf===row.fileUrl && item.access==='free').length,1);
   const output = await readFile(new URL('.'+row.fileUrl,distRoot));
   assert.equal(createHash('sha256').update(output).digest('hex'),row.sha256);

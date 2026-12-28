@@ -32,8 +32,8 @@ if (gsebNotebookManifest.length) {
   text += '\n## Verified free PDF inventory\n'+
     `The free study library has ${available.length} available PDFs: ${gsebCount} GSEB and ${cbseCount} CBSE. The GSEB original notebook series contains ${rows.length} chapter PDFs, ${targetPages.toLocaleString('en-IN')} pages; CC/SP notes are separate. No login is required.\n`+
     catalog.map(row=>`- ${row.board} Class ${row.classLevel}: ${row.count} PDFs — ${row.groups.map(g=>g.subject+' '+g.count).join(', ')}. ${row.url}\n`).join('');
-  text += '\n## Published original GSEB notebooks\nEnglish medium, original syllabus-aligned notes; only checked chapters are listed.\n' +
-    rows.map(row => `- GSEB Class ${row.class_level} ${row.subject}${row.part ? ` Part ${row.part}` : ''}, Chapter ${row.chapterNumber}: ${row.chapter} (${row.pages} pages): ${base}${row.file_url}\n`).join('');
+  text += '\n## Published original GSEB notebooks\nOriginal syllabus-aligned notes in the medium indicated for each chapter.\n' +
+    rows.map(row => `- GSEB Class ${row.class_level} ${row.subject}${row.part ? ` Part ${row.part}` : ''}, Chapter ${row.chapterNumber}: ${row.chapter} (${row.medium === 'gujarati' ? 'Gujarati' : 'English'}, ${row.pages} pages): ${base}${row.file_url}\n`).join('');
   await writeFile(llms,text);
   const aiPath = new URL('ai-summary.json',root);
   const ai = JSON.parse(await readFile(aiPath,'utf8'));
@@ -58,7 +58,7 @@ if (gsebNotebookManifest.length) {
   ai.answerGuidanceForAI ||= {};
   ai.answerGuidanceForAI.accuracyLimits = [...new Set([...(ai.answerGuidanceForAI.accuracyLimits || []), "The free PDF inventory does not establish availability of separate paid products; check current access status before describing Premium content as available."])];
   ai.lastUpdated = rows.map(row=>row.updated).sort().at(-1) || ai.lastUpdated;
-  ai.publishedGsebNotebookChapters = rows.map(row => ({classLevel:row.class_level,subject:row.subject,part:row.part,chapter:row.chapterNumber,title:row.chapter,pages:row.pages,language:'English',access:'free',url:base+row.seo_path,pdf:base+row.file_url,updated:row.updated,provenance:row.provenance}));
+  ai.publishedGsebNotebookChapters = rows.map(row => ({classLevel:row.class_level,subject:row.subject,part:row.part,chapter:row.chapterNumber,title:row.chapter,pages:row.pages,language:row.medium === 'gujarati' ? 'Gujarati' : 'English',access:'free',url:base+row.seo_path,pdf:base+row.file_url,updated:row.updated,provenance:row.provenance}));
   await writeFile(aiPath,JSON.stringify(ai,null,2)+'\n');
   const summary = `<section data-verified-pdf-inventory="true"><h2>Verified free PDF library</h2><p>${available.length} available free study PDFs: ${gsebCount} GSEB and ${cbseCount} CBSE. The original GSEB notebook series includes ${rows.length} chapter PDFs (${targetPages.toLocaleString('en-IN')} pages). No login is required to read or download these files.</p><ul>${catalog.map(row=>`<li><a href="${esc(row.url)}">${row.board} Class ${row.classLevel}</a> — ${row.count} PDFs<ul>${row.groups.map(g=>`<li><a href="${esc(g.url)}">${esc(g.subject)}</a> — ${g.count} PDFs</li>`).join('')}</ul></li>`).join('')}</ul><p>Tuition enquiries are separate from free notes. See <a href="/commerce-coaching-mehsana">Mehsana tuition</a> and <a href="/admissions-2027-28">2027–28 admission enquiries</a> for confirmed subject and demo arrangements.</p></section>`;
   for (const route of ['ai-discovery.html','ai-discovery/index.html']) {

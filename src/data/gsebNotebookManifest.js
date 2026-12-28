@@ -2352,5 +2352,93 @@ export const gsebNotebookManifest = [
     ],
     "description": "Free original GSEB Class 12 Statistics Part 2 Chapter 5: Differentiation. Detailed English-medium notebook notes, clear explanations, examples and practice aligned to the prescribed syllabus.",
     "numericalsIncluded": true
-  }
+  },
+  {
+    "notebookId": "stats12p1-01-gu",
+    "classLevel": 12,
+    "subject": "Statistics",
+    "part": 1,
+    "chapterNumber": 1,
+    "medium": "gujarati",
+    "title": "સૂચક આંક",
+    "slug": "index-number",
+    "fileUrl": "/materials/gseb/class-12/statistics/part-1/gujarati/chapter-01-index-number-notes.pdf",
+    "pages": 9,
+    "sha256": "f4b6f2931c8faf3fe507c0368beed3258e219e9cac44027234aef7637d89c117",
+    "updated": "2026-12-28",
+    "keyTopics": [
+      "સૂચક આંકનો અર્થ",
+      "અચલ અને પરંપરિત આધાર",
+      "ભારિત ભાવસૂચક આંક",
+      "જીવનનિર્વાહ ખર્ચ"
+    ],
+    "description": "GSEB ધોરણ 12 આંકડાશાસ્ત્ર ભાગ 1 પ્રકરણ 1 સૂચક આંક માટે મફત ગુજરાતી નોટ્સ. ઉકેલેલા દાખલા અને પરીક્ષાલક્ષી પ્રેક્ટિસ.",
+    "numericalsIncluded": true
+  },
+  {
+    "notebookId": "stats12p1-02-gu",
+    "classLevel": 12,
+    "subject": "Statistics",
+    "part": 1,
+    "chapterNumber": 2,
+    "medium": "gujarati",
+    "title": "સુરેખ સહસંબંધ",
+    "slug": "linear-correlation",
+    "fileUrl": "/materials/gseb/class-12/statistics/part-1/gujarati/chapter-02-linear-correlation-notes.pdf",
+    "pages": 9,
+    "sha256": "be821596bba93850e18aa713c1b798b43e77b3c04e977f5617abf53359f79a81",
+    "updated": "2026-12-28",
+    "keyTopics": [
+      "સહસંબંધ શું માપે છે?",
+      "કાર્લ પિયર્સનનો સહસંબંધાંક",
+      "ગુણધર્મો અને અર્થઘટન",
+      "સ્પીયરમેનનો ક્રમાંક સહસંબંધ"
+    ],
+    "description": "GSEB ધોરણ 12 આંકડાશાસ્ત્ર ભાગ 1 પ્રકરણ 2 સુરેખ સહસંબંધ માટે મફત ગુજરાતી નોટ્સ. ઉકેલેલા દાખલા અને પરીક્ષાલક્ષી પ્રેક્ટિસ.",
+    "numericalsIncluded": true
+  },
+  {
+    "notebookId": "stats12p1-03-gu",
+    "classLevel": 12,
+    "subject": "Statistics",
+    "part": 1,
+    "chapterNumber": 3,
+    "medium": "gujarati",
+    "title": "સુરેખ નિયતસંબંધ",
+    "slug": "linear-regression",
+    "fileUrl": "/materials/gseb/class-12/statistics/part-1/gujarati/chapter-03-linear-regression-notes.pdf",
+    "pages": 9,
+    "sha256": "85e724dad3ecf18f48fe3585103df8a0f287b942232169ff5b3c674e9ade5fcd",
+    "updated": "2026-12-28",
+    "keyTopics": [
+      "સહસંબંધથી આગાહી સુધી",
+      "ન્યૂનતમ વર્ગોની રીત",
+      "બે રેખા અને તેમના ગુણાંક",
+      "નિશ્ચાયકતાનો આંક અને મર્યાદા"
+    ],
+    "description": "GSEB ધોરણ 12 આંકડાશાસ્ત્ર ભાગ 1 પ્રકરણ 3 સુરેખ નિયતસંબંધ માટે મફત ગુજરાતી નોટ્સ. ઉકેલેલા દાખલા અને પરીક્ષાલક્ષી પ્રેક્ટિસ.",
+    "numericalsIncluded": true
+  },
+  {
+    "notebookId": "stats12p1-04-gu",
+    "classLevel": 12,
+    "subject": "Statistics",
+    "part": 1,
+    "chapterNumber": 4,
+    "medium": "gujarati",
+    "title": "સામયિક શ્રેણી",
+    "slug": "time-series",
+    "fileUrl": "/materials/gseb/class-12/statistics/part-1/gujarati/chapter-04-time-series-notes.pdf",
+    "pages": 9,
+    "sha256": "3120b4c9f62ff51325780087e84292c2453109ef032ba4d7f05e2620dddefaa5",
+    "updated": "2026-12-28",
+    "keyTopics": [
+      "સમયક્રમની માહિતી કેમ મહત્વની?",
+      "આલેખથી વલણ ઓળખવું",
+      "ન્યૂનતમ વર્ગોની વલણરેખા",
+      "ચલિત સરેરાશ"
+    ],
+    "description": "GSEB ધોરણ 12 આંકડાશાસ્ત્ર ભાગ 1 પ્રકરણ 4 સામયિક શ્રેણી માટે મફત ગુજરાતી નોટ્સ. ઉકેલેલા દાખલા અને પરીક્ષાલક્ષી પ્રેક્ટિસ.",
+    "numericalsIncluded": true
+  },
 ];

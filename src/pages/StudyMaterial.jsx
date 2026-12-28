@@ -164,7 +164,7 @@ export default function StudyMaterial() {
       {pdfCount === 0 && (!query || subjectGroups.length === 0 || groups.length > 0) && <section className="nl-empty section-light" aria-labelledby="library-empty-heading">
         <h2 id="library-empty-heading">{medium === 'gujarati' ? 'Gujarati free-PDF availability' : 'No free PDFs for this selection'}</h2>
         <p role="status">{medium === 'gujarati'
-          ? `No free Gujarati-medium PDFs are currently verified for ${board} Class ${classLevel}. The English resources below are separate; they are not Gujarati translations.`
+          ? `No free Gujarati-medium PDFs are currently available for this selection. Browse the English editions or choose a different subject or class.`
           : `No free PDFs are currently available for this selection. You can use the online guides below or choose another board, class or medium.`}</p>
         {englishGuides.length > 0 && <><h3>Free English online guides · {board} Class {classLevel}</h3><ul>{englishGuides.map(guide => <li key={guide.path}><Link to={guide.path}>{guide.title} <ArrowRight size={15} aria-hidden="true" /></Link></li>)}</ul></>}
         <div className="nl-empty-actions">

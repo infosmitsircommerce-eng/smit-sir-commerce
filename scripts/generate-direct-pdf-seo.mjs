@@ -106,7 +106,7 @@ for (const root of ORIGINAL_FREE_PDF_ROOTS) {
 for (const row of gsebNotebookManifest) {
   const oldGroup = groups.find(group => group.files.some(item => item.path === row.fileUrl));
   if (oldGroup) oldGroup.files = oldGroup.files.filter(item => item.path !== row.fileUrl);
-  const label = `GSEB Class ${row.classLevel} ${row.subject}${row.part ? ` Part ${row.part}` : ''}`;
+  const label = `GSEB Class ${row.classLevel} ${row.subject}${row.part ? ` Part ${row.part}` : ''}${row.medium === 'gujarati' ? ' · Gujarati Medium' : ''}`;
   let group = groups.find(item => item.label === label);
   if (!group) { group = {root: 'published-gseb-notebooks', label, files: []}; groups.push(group); }
   const info = await stat(join(publicDir.pathname, row.fileUrl));

@@ -18,6 +18,8 @@ function localGsebResource(pathname) {
     board: material.board,
     classLevel: material.class_level,
     subject: material.subject,
+    language: material.medium === 'gujarati' ? 'gu-IN' : 'en-IN',
+    part: material.part,
     resourceType: material.type || 'Notes & PDF',
     description: material.description || `Free ${material.board} Class ${material.class_level} ${material.subject} notes for ${material.chapter}.`,
     keyTopics: material.keyTopics || [],
@@ -34,6 +36,10 @@ function localGsebResource(pathname) {
 }
 
 function backPath(resource) {
+  if (resource?.board === 'GSEB' && resource.language === 'gu-IN') {
+    const subject = resource.part ? `${resource.subject} — Part ${resource.part}` : resource.subject;
+    return '/study-material?' + new URLSearchParams({ board: resource.board, class: resource.classLevel, medium: 'gujarati', subject });
+  }
   if (resource?.stage === 'college') {
     if (resource.degree === 'B.Com') return '/college-commerce/bcom';
     if (resource.degree === 'M.Com') return '/college-commerce/mcom';
@@ -206,6 +212,7 @@ export default function CommerceResourcePage() {
                 {resource.academicYear && <div><dt className="font-semibold" style={{ color: 'var(--ink)' }}>Academic year</dt><dd className="mt-1" style={{ color: 'var(--muted)' }}>{resource.academicYear}</dd></div>}
                 {resource.subjectCode && <div><dt className="font-semibold" style={{ color: 'var(--ink)' }}>Subject code</dt><dd className="mt-1" style={{ color: 'var(--muted)' }}>{resource.subjectCode}</dd></div>}
                 {resource.pages && <div><dt className="font-semibold" style={{ color: 'var(--ink)' }}>Pages</dt><dd className="mt-1" style={{ color: 'var(--muted)' }}>{resource.pages}</dd></div>}
+                {resource.language === 'gu-IN' && <div><dt className="font-semibold" style={{ color: 'var(--ink)' }}>Medium</dt><dd className="mt-1" style={{ color: 'var(--muted)' }}>Gujarati</dd></div>}
                 <div><dt className="font-semibold" style={{ color: 'var(--ink)' }}>Access</dt><dd className="mt-1" style={{ color: 'var(--muted)' }}>{resource.isFree === false ? 'Restricted' : 'Free'}</dd></div>
               </dl>
               {resource.board === 'GSEB' && Number(resource.classLevel) === 11 && resource.subject === 'Accountancy' && (

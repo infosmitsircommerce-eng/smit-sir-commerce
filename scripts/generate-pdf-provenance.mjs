@@ -21,7 +21,7 @@ async function walk(dir) {
 
 function classify(path) {
   const notebook = notebookPaths.get(path);
-  if (notebook) return {collection:`GSEB Class ${notebook.classLevel} ${notebook.subject}${notebook.part ? ` Part ${notebook.part}` : ''} original notebook notes`, provenance:"creator_resource", basis:"Original Smit Sir Commerce English-medium chapter notebook; prescribed GSSTB textbook consulted for syllabus alignment, with original explanations, examples and practice. No textbook scans published."};
+  if (notebook) return {collection:`GSEB Class ${notebook.classLevel} ${notebook.subject}${notebook.part ? ` Part ${notebook.part}` : ''} original notebook notes`, provenance:"creator_resource", basis:`Original Smit Sir Commerce ${notebook.medium === 'gujarati' ? 'Gujarati' : 'English'}-medium chapter notebook aligned to the prescribed GSSTB textbook, with independently written explanations, examples and practice.`};
   if (["admissions-assets/commerce-admissions-parent-poster.pdf", "admissions-assets/commerce-admissions-student-poster.pdf"].includes(path)) {
     return {collection:"2027–28 admissions outreach posters", provenance:"creator_resource", basis:"Original Smit Sir Commerce admissions artwork with campaign QR links; no third-party content."};
   }
