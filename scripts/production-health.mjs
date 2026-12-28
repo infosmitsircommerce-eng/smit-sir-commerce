@@ -40,6 +40,15 @@ if (!home.text.includes('https://www.smitsircommerce.in/')) {
   throw new Error('Homepage: canonical production domain is missing from rendered HTML');
 }
 console.log('✓ homepage canonical domain');
+if (!home.text.includes('href="/favicon-96.png"') || !home.text.includes('href="/favicon.ico"') || !home.text.includes('data-brand-mark="home-prerender"')) {
+  throw new Error('Homepage: crawlable brand icon or first-paint logo is missing');
+}
+const iconPng = await check('/favicon-96.png', { contentType: 'image/png' });
+const pngBytes = Buffer.from(await iconPng.response.arrayBuffer());
+if (pngBytes.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' || pngBytes.readUInt32BE(16) !== 96 || pngBytes.readUInt32BE(20) !== 96) throw new Error('Favicon PNG is invalid');
+const iconIco = await check('/favicon.ico', { contentType: 'image/' });
+const icoBytes = Buffer.from(await iconIco.response.arrayBuffer());
+if (icoBytes.readUInt16LE(0) !== 0 || icoBytes.readUInt16LE(2) !== 1 || icoBytes.readUInt16LE(4) < 4) throw new Error('Favicon ICO is invalid');
 
 await check('/study-material', { contentType: 'text/html' });
 await check('/quizzes', { contentType: 'text/html' });

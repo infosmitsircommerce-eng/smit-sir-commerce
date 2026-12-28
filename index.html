@@ -2,6 +2,8 @@
 <html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
+    <!-- Both favicon formats show the same official brand mark. Keep these URLs stable. -->
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 96x96" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
     <link rel="manifest" href="/manifest.json" />
@@ -40,6 +42,8 @@
         border: 1px solid #e5ddcf;
         border-radius: 12px;
       }
+      #app-startup-mask .startup-brand { display: flex; align-items: center; gap: 12px; font-weight: 800; margin-bottom: 12px; }
+      #app-startup-mask .startup-brand img { display: block; width: 56px; height: 56px; border-radius: 10px; flex: none; }
       #app-startup-mask a { color: #193d36; font-weight: 700; }
       #root:empty { min-height: 0; }
       #root:not(:empty) + #app-startup-mask { display: none; }
@@ -300,6 +304,7 @@
   <body>
     <div id="root"></div>
     <section id="app-startup-mask" aria-label="Smit Sir Commerce quick access">
+      <div class="startup-brand"><img src="/favicon-96.png" width="56" height="56" alt="" aria-hidden="true" /> <span>Smit Sir Commerce</span></div>
       <p><strong>Free Commerce study material</strong></p>
       <p>CBSE and GSEB Class 11 &amp; 12 notes, practice and study tools.</p>
       <p><a href="/study-material">Explore Free Notes</a> &middot; <a href="/quizzes">Practice</a> &middot; <a href="/premium">Premium</a></p>
