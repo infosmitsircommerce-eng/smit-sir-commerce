@@ -1,3 +1,4 @@
+import { WORKBOOK_TABLE, workbookWindowOpen, isStocked } from '../src/data/gsebWorkbooks.js';
 import {
   cashfreeConfig,
   cashfreeRequest,
@@ -24,8 +25,20 @@ export default async function handler(req, res) {
   const product = getProduct(req.body?.productId);
   if (!product) return res.status(404).json({ error: 'Pack not found.' });
 
-  if (await hasProductAccess(authorization, product.id)) {
+  if (product.workbook && !workbookWindowOpen()) {
+    return res.status(410).json({ error: 'The New Year offer has ended. Existing purchases remain accessible.' });
+  }
+  try {
+    if (product.workbook) {
+      const stock = await serviceRequest('/rest/v1/' + WORKBOOK_TABLE + '?select=product_id,content_hash,bytes,pages');
+      if (!isStocked(stock, product)) throw new Error('Incomplete set');
+    }
+    if (await hasProductAccess(authorization, product.id)) {
     return res.status(200).json({ alreadyOwned: true, product: publicProduct(product), accessPath: product.accessPath });
+  }
+
+  } catch {
+    return res.status(503).json({error:'We could not verify this pack. Please retry later. No payment was taken.'});
   }
 
   const phone = String(req.body?.phone || '').replace(/\D/g, '');
@@ -34,7 +47,7 @@ export default async function handler(req, res) {
   }
 
   const config = cashfreeConfig();
-  if (!config.ready) {
+  if (!config.ready || (product.workbook && !config.production)) {
     return res.status(503).json({
       error: 'Secure Cashfree checkout is being activated. No payment has been taken.',
       code: 'gateway_activation_pending',

@@ -1,3 +1,4 @@
+import { WORKBOOKS, BUNDLE, WORKBOOK_TABLE } from '../src/data/gsebWorkbooks.js';
 import { randomUUID, createHmac, timingSafeEqual } from 'node:crypto';
 import { BOARD_BOOSTER_PRODUCTS } from '../src/data/boardBoosterProducts.js';
 import {
@@ -10,7 +11,7 @@ export const SUPABASE_ANON_KEY = 'sb_publishable_9eybAsihq3-YNL1uGmGo3w_DWheWwRg
 export const CASHFREE_API_VERSION = '2025-01-01';
 
 const PRODUCTS = new Map(
-  [...BOARD_BOOSTER_PRODUCTS, PREMIUM_MEGA_PACK].map((product) => [product.id, product]),
+  [...BOARD_BOOSTER_PRODUCTS, PREMIUM_MEGA_PACK, ...WORKBOOKS].map((product) => [product.id, product]),
 );
 const MEGA_INCLUDED_PRODUCTS = new Set(PREMIUM_MEGA_INCLUDED_PRODUCT_IDS);
 
@@ -72,6 +73,15 @@ async function hasDirectProductAccess(authorization, productId) {
 }
 
 export async function hasProductAccess(authorization, productId) {
+  if (getProduct(productId)?.workbook) {
+    // Check exactly the same user-scoped row policy used by the PDF reader.
+    const q = productId === BUNDLE.id ? '' : '&product_id=eq.' + encodeURIComponent(productId);
+    const response = await fetch(SUPABASE_URL + '/rest/v1/' + WORKBOOK_TABLE + '?select=product_id' + q, {
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: authorization }, cache:'no-store'
+    });
+    if (!response.ok) throw new Error('Unable to confirm workbook ownership');
+    return (await response.json()).length >= (productId === BUNDLE.id ? WORKBOOKS.length - 1 : 1);
+  }
   const direct = await hasDirectProductAccess(authorization, productId);
   if (direct) return true;
 
@@ -208,6 +218,11 @@ export async function reconcileCashfreeOrder(providerOrderId, expectedUserId = n
   if (expectedUserId && order.user_id !== expectedUserId) return { found: false, status: 'unknown', paid: false };
 
   const provider = await cashfreeRequest(`/pg/orders/${encodeURIComponent(providerOrderId)}`);
+  const item = getProduct(order.product_id);
+  if (item?.workbook && (provider.order_id !== providerOrderId || provider.order_currency !== 'INR' ||
+    Number(provider.order_amount) !== item.price || Number(order.amount_paise) !== item.price * 100)) {
+    throw new Error('Workbook order details do not match');
+  }
   const providerStatus = String(provider?.order_status || 'ACTIVE').toUpperCase();
   const result = await markOrderAndGrant({ order, providerStatus, rawStatus: provider });
   return { found: true, ...result, order, provider };
