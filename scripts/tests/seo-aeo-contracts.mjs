@@ -7,6 +7,8 @@ import { calculatorStudyLinks } from '../../src/data/toolLearningLinks.js';
 import { commerceTools } from '../../src/data/allCommerceTools.js';
 import { validateCalculatorInputs } from '../../src/lib/calculatorInputs.js';
 import { seoMaterials } from '../../src/data/seoMaterials.js';
+import { searchPractice } from '../../src/data/searchPractice.js';
+import { prioritySearchSnippets } from '../../src/data/prioritySearchSnippets.js';
 const dist = new URL('../../dist/', import.meta.url);
 const pub = new URL('../../public/', import.meta.url);
 const load = name => readFile(new URL(name,dist),'utf8');
@@ -109,6 +111,29 @@ for (const slug of ['apc-aps-calculator', 'net-indirect-tax-calculator']) {
   assert(html.includes('CBSE Economics syllabus 2026–27'), slug);
 }
 console.log('December search sprint contracts PASS — original practice, source links and focused search metadata.');
+
+// The 29 December CTR sprint keeps learning material consistent in both public HTML variants.
+for (const slug of ['cost-curves-calculator', 'factor-cost-from-market-price-calculator', 'mpc-mps-calculator']) {
+  const path = '/tools/' + slug;
+  const pack = searchPractice[path];
+  assert.equal(pack?.questions.length, 5, slug);
+  assert.equal(pack.updated, '29 December 2026', slug);
+  for (const q of pack.questions) {
+    assert.equal(q.options.length, 4, slug);
+    assert(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4 && q.explanation.length > 20, slug);
+  }
+  for (const suffix of ['.html', '/index.html']) {
+    const html = await load(path.slice(1) + suffix);
+    assert.equal((html.match(/id="practice-check-/g) || []).length, 5, path + suffix);
+    assert(html.includes('Added 29 December 2026') && html.includes('CBSE Economics syllabus 2026–27'), path + suffix);
+    assert(html.includes(pack.next[0]), path + suffix);
+    assert(visibleLength(html.match(/<title>(.*?)<\/title>/)?.[1] || '') <= 64, path + suffix);
+    assert(visibleLength(html.match(/<meta name="description" content="([^"]*)"/)?.[1] || '') <= 160, path + suffix);
+    if (prioritySearchSnippets[path]) assert(html.includes(prioritySearchSnippets[path].title.replaceAll('&', '&amp;')), path + suffix);
+    assert(html.includes('https://www.smitsircommerce.in' + path), path + suffix);
+  }
+}
+console.log('Calculator CTR sprint contracts PASS — 15 original questions, both HTML variants, concise snippets and canonical URLs.');
 
 // Prevent the branded search and browser icon from reverting to a 404 or an HTML fallback.
 const brandedHome = await load('index.html');

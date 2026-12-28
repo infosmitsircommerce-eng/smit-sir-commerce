@@ -62,7 +62,7 @@ export const commerceToolsPhase2 = [
   },
   {
     slug: 'factor-cost-from-market-price-calculator', category: 'Economics', classLevel: 'Class 12', title: 'Market Price to Factor Cost Calculator', h1: 'Convert Market Price to Factor Cost — Economics Calculator',
-    description: 'Convert an aggregate measured at market price to factor cost using net indirect taxes.',
+    description: 'Convert market price to factor cost by subtracting net indirect taxes (NIT). If indirect taxes and subsidies are given separately, calculate NIT = indirect taxes − subsidies first.',
     keywords: ['market price to factor cost calculator', 'MP to FC calculator', 'net indirect taxes factor cost'],
     formula: 'Factor Cost = Market Price − Net Indirect Taxes',
     fields: [field('mp', 'Aggregate at Market Price', '1000'), field('nit', 'Net Indirect Taxes (NIT)', '80')],
@@ -107,7 +107,7 @@ export const commerceToolsPhase2 = [
   },
   {
     slug: 'cost-curves-calculator', category: 'Economics', classLevel: 'Class 11', title: 'Cost Curves Calculator', h1: 'TC, AFC, AVC, AC and MC Calculator for Class 11 Economics',
-    description: 'Calculate total cost, average fixed cost, average variable cost, average cost and marginal cost from cost data.',
+    description: 'Class 11 cost formulas: TC = TFC + TVC, TFC = TC − TVC and TVC = TC − TFC. Enter TFC and TVC to calculate total, average and marginal costs with working.',
     keywords: ['TC AFC AVC AC MC calculator', 'cost curves calculator economics', 'Class 11 cost calculator'],
     formula: 'TC = TFC + TVC; AFC = TFC/Q; AVC = TVC/Q; AC = TC/Q; MC = ΔTC/ΔQ',
     fields: [field('q', 'Current Output (Q)', '10'), field('tfc', 'Total Fixed Cost (TFC)', '100'), field('tvc', 'Total Variable Cost (TVC)', '400'), field('previousQ', 'Previous Output', '9'), field('previousTC', 'Previous Total Cost', '455')],
