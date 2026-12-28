@@ -12,7 +12,7 @@ import { getHubMaterials, getHubPresentation, hasPublishedPdf, seoHubs } from '.
 
 const PATH = '/cbse-notes';
 const TITLE = 'Free CBSE Commerce Notes Class 11 & 12';
-const DESCRIPTION = 'Free CBSE Class 11 and 12 Commerce notes with Microeconomics, Business Studies, Macroeconomics and Indian Economic Development PDFs and practice.';
+const DESCRIPTION = 'Free CBSE Class 11 and 12 Commerce notes: Accountancy, Microeconomics, Business Studies, Macroeconomics and Indian Economic Development PDFs.';
 
 const faqItems = [
   {
@@ -21,7 +21,7 @@ const faqItems = [
   },
   {
     question: 'Which Class 11 Commerce notes are available?',
-    answer: 'Class 11 includes detailed Microeconomics and Business Studies chapter notes, Accountancy and Statistics for Economics notebook editions are in preparation.',
+    answer: 'Class 11 includes 10 free Accountancy chapter notebooks, Microeconomics and Business Studies notes. Statistics for Economics notebook editions are in preparation.',
   },
   {
     question: 'Which Class 12 Commerce notes are available?',
@@ -53,6 +53,7 @@ const structuredData = {
         'CBSE Class 12 Commerce notes',
         'Economics notes',
         'Business Studies notes',
+        'Class 11 Accountancy notes',
         'Microeconomics notes',
         'Macroeconomics notes',
         'Indian Economic Development notes',
@@ -101,7 +102,7 @@ export default function CbseNotes() {
             <span className="eyebrow">Free study material • No registration</span>
             <h1 className="mt-5">Free CBSE Commerce Notes for Class 11 &amp; 12</h1>
             <p className="mt-5 text-lg leading-relaxed" style={{ color: 'var(--muted)' }}>
-              Find free CBSE Commerce notes for Class 11 and Class 12 in one organised library. Use published chapter notebooks, online chapter guides and practice. Class 12 Economics includes both Macroeconomics and Indian Economic Development.
+              Find free CBSE Commerce notes for Class 11 and Class 12 in one organised library. Use published chapter notebooks, online chapter guides and practice. Class 11 Accountancy has 10 free chapter notebooks. Class 12 Economics includes both Macroeconomics and Indian Economic Development.
             </p>
             <p className="mt-3 leading-7" style={{ color: 'var(--muted)' }}>
               The aim is simple: instead of searching for scattered PDFs, students can choose a class, subject and chapter, read the online guide or download a published PDF, then continue with practice and exam-preparation resources on the same website.
@@ -293,3 +294,4 @@ export default function CbseNotes() {
     </div>
   );
 }
+
