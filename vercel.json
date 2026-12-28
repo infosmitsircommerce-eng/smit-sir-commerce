@@ -504,6 +504,56 @@
       "source": "/downloads/commerce-workbooks/cbse-bst11-practice-mock-2026-27.pdf",
       "destination": "/cbse/class-11/business-studies-notes",
       "permanent": true
+    },
+    {
+      "source": "/college-commerce",
+      "destination": "/study-material",
+      "permanent": true
+    },
+    {
+      "source": "/college-commerce/bcom",
+      "destination": "/study-material",
+      "permanent": true
+    },
+    {
+      "source": "/college-commerce/mcom",
+      "destination": "/study-material",
+      "permanent": true
+    },
+    {
+      "source": "/commerce-exams",
+      "destination": "/net-gset-commerce",
+      "permanent": true
+    },
+    {
+      "source": "/ugc-net-commerce",
+      "destination": "/ugc-net-commerce-notes",
+      "permanent": true
+    },
+    {
+      "source": "/gset-commerce",
+      "destination": "/gset-commerce-code-17-notes",
+      "permanent": true
+    },
+    {
+      "source": "/lectures",
+      "destination": "/study-material",
+      "permanent": true
+    },
+    {
+      "source": "/courses",
+      "destination": "/study-material",
+      "permanent": true
+    },
+    {
+      "source": "/live-classes",
+      "destination": "/online-batch",
+      "permanent": true
+    },
+    {
+      "source": "/parent-info",
+      "destination": "/admissions-2027-28",
+      "permanent": true
     }
   ],
   "headers": [
@@ -716,66 +766,12 @@
       ]
     },
     {
-      "source": "/lectures",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
       "source": "/api/premium-study",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "private, no-store"
         },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, nosnippet"
-        }
-      ]
-    },
-    {
-      "source": "/college-commerce",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, nosnippet"
-        }
-      ]
-    },
-    {
-      "source": "/college-commerce/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, nosnippet"
-        }
-      ]
-    },
-    {
-      "source": "/commerce-exams",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, nosnippet"
-        }
-      ]
-    },
-    {
-      "source": "/ugc-net-commerce",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, nosnippet"
-        }
-      ]
-    },
-    {
-      "source": "/gset-commerce",
-      "headers": [
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow, nosnippet"
@@ -837,14 +833,6 @@
       "destination": "/api/premium-business-studies?demo=9"
     },
     {
-      "source": "/courses",
-      "destination": "/"
-    },
-    {
-      "source": "/lectures",
-      "destination": "/"
-    },
-    {
       "source": "/study-material",
       "destination": "/"
     },
@@ -901,10 +889,6 @@
       "destination": "/"
     },
     {
-      "source": "/live-classes",
-      "destination": "/"
-    },
-    {
       "source": "/online-batch",
       "destination": "/"
     },
@@ -926,10 +910,6 @@
     },
     {
       "source": "/demo-success",
-      "destination": "/"
-    },
-    {
-      "source": "/parent-info",
       "destination": "/"
     },
     {
