@@ -50,6 +50,29 @@ expect(!routes.includes('path="/test-series"'), 'Test Series must not return as 
 expect(!routes.includes('path="/commerce-city"'), 'Commerce Hub must not return to the student route table.');
 expect(!routes.includes('path="/exam-tomorrow"'), 'Exam Tomorrow must not return to the student route table.');
 
+
+// Retired placeholders must never return as independently rendered pages.
+const retiredPublicPages = {
+  "/college-commerce": "/study-material",
+  "/college-commerce/bcom": "/study-material",
+  "/college-commerce/mcom": "/study-material",
+  "/commerce-exams": "/net-gset-commerce",
+  "/ugc-net-commerce": "/ugc-net-commerce-notes",
+  "/gset-commerce": "/gset-commerce-code-17-notes",
+  "/lectures": "/study-material",
+  "/courses": "/study-material",
+  "/live-classes": "/online-batch",
+  "/parent-info": "/admissions-2027-28",
+  "/commerce-learning": "/study-material"
+};
+const sitemapXml = await read('public/sitemap.xml');
+const retiredRedirects = JSON.parse(vercel).redirects;
+for (const [source, destination] of Object.entries(retiredPublicPages)) {
+  expect(retiredRedirects.some(rule => rule.source === source && rule.destination === destination && rule.permanent === true), 'Missing permanent redirect for retired page: ' + source);
+  expect(routes.includes(`path="${source}" element={<RetiredPageRedirect to="${destination}" />}`), 'SPA must redirect retired page: ' + source);
+  expect(!sitemapXml.includes('https://www.smitsircommerce.in' + source + '</loc>'), 'Retired page must stay out of sitemap: ' + source);
+}
+
 // Verify all calculator examples and guard against silent blank-to-zero coercion.
 for (const tool of commerceTools) {
   const example = Object.fromEntries(tool.fields.map(field => [field.key, field.placeholder]));

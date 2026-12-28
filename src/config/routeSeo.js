@@ -4,59 +4,6 @@ export const ROUTE_SEO = {
     description:
       "Free and exam-focused Class 11 & 12 Commerce learning resources for CBSE and GSEB, including notes, quizzes, practice, tests and calculators.",
   },
-  "/courses": {
-    title: "Commerce Courses — Class 11 & 12",
-    description:
-      "Explore Class 11 and 12 Commerce learning resources, notes, practice and tests.",
-  },
-  "/commerce-learning": {
-    title: "Commerce Learning Hub — Archived Expansion Roadmap",
-    description:
-      "An archived roadmap page for future Commerce expansion. Current public learning resources focus on Class 11 & 12 CBSE and GSEB Commerce.",
-    noindex: true,
-  },
-  "/college-commerce": {
-    title: "College Commerce Roadmap — Not Yet Published",
-    description:
-      "This future-resource roadmap is not part of the currently published Class 11 & 12 learning library.",
-    noindex: true,
-  },
-  "/college-commerce/bcom": {
-    title: "B.Com Study Material Roadmap — Semesters 1–6",
-    description:
-      "B.Com semester-wise resource roadmap while university-specific material is being added.",
-    noindex: true,
-  },
-  "/college-commerce/mcom": {
-    title: "M.Com Study Material Roadmap — Semesters 1–4",
-    description:
-      "M.Com semester-wise resource roadmap while university-specific material is being added.",
-    noindex: true,
-  },
-  "/commerce-exams": {
-    title: "Commerce Competitive Exam Roadmap — Not Yet Published",
-    description:
-      "This future-resource roadmap is not part of the currently published Class 11 & 12 learning library.",
-    noindex: true,
-  },
-  "/ugc-net-commerce": {
-    title: "UGC NET Commerce Roadmap — Not Yet Published",
-    description:
-      "Future-resource roadmap only. Current indexed learning resources focus on Class 11 & 12 Commerce.",
-    noindex: true,
-  },
-  "/gset-commerce": {
-    title: "GSET Commerce Roadmap — Not Yet Published",
-    description:
-      "Future-resource roadmap only. Current indexed learning resources focus on Class 11 & 12 Commerce.",
-    noindex: true,
-  },
-  "/lectures": {
-    title: "CBSE Commerce Video Lectures — Coming Soon",
-    description:
-      "The video library is being prepared. Use the published PDF notes in the meantime.",
-    noindex: true,
-  },
   "/study-material": {
     title: "Free CBSE Commerce PDF Notes — Class 11 & 12",
     description: "Download and view free chapter-wise CBSE Commerce PDFs.",
@@ -129,10 +76,6 @@ export const ROUTE_SEO = {
     description: "Private study-progress controls.",
     noindex: true,
   },
-  "/live-classes": {
-    title: "CBSE Commerce Live Classes",
-    description: "Learn about live CBSE Commerce classes.",
-  },
   "/online-batch": {
     title: "Online CBSE Commerce Coaching",
     description: "Online CBSE Commerce coaching for Class 11 and 12.",
@@ -203,10 +146,6 @@ export const ROUTE_SEO = {
   "/ask": {
     title: "Ask a Commerce Doubt",
     description: "Ask questions about Commerce concepts.",
-  },
-  "/parent-info": {
-    title: "Information for Parents",
-    description: "Information for parents.",
   },
   "/login": {
     title: "Student Login",

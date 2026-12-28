@@ -18,8 +18,6 @@ const BoardExamDiagnostic = lazy(() => import("../pages/BoardExamDiagnostic"));
 const BoardBoosterPacks = lazy(() => import("../pages/BoardBoosterPacks"));
 const Login = lazy(() => import("../pages/Login"));
 const Onboarding = lazy(() => import("../pages/Onboarding"));
-const Courses = lazy(() => import("../pages/Courses"));
-const Lectures = lazy(() => import("../pages/Lectures"));
 const StudyMaterial = lazy(() => import("../pages/StudyMaterial"));
 const CommerceExtras = lazy(() => import("../pages/CommerceExtras"));
 const GsebClass11AccountancyNotes = lazy(
@@ -45,7 +43,6 @@ const ToolTopicCluster = lazy(() => import("../pages/ToolTopicCluster"));
 const MarksRecovery = lazy(() => import("../pages/MarksRecovery"));
 const LearningInsights = lazy(() => import("../pages/LearningInsights"));
 const DataCenter = lazy(() => import("../pages/DataCenter"));
-const LiveClasses = lazy(() => import("../pages/LiveClasses"));
 const BatchPage = lazy(() => import("../pages/BatchPage"));
 const StudentDashboard = lazy(() => import("../pages/StudentDashboard"));
 const OwnerHome = lazy(() => import("../pages/OwnerHome"));
@@ -63,7 +60,6 @@ const ConceptLab = lazy(() => import("../pages/ConceptLab"));
 const Flashcards = lazy(() => import("../pages/Flashcards"));
 const AskDoubt = lazy(() => import("../pages/AskDoubt"));
 const ReelGenerator = lazy(() => import("../pages/ReelGenerator"));
-const ParentInfo = lazy(() => import("../pages/ParentInfo"));
 const About = lazy(() => import("../pages/About"));
 const Contact = lazy(() => import("../pages/Contact"));
 const FAQ = lazy(() => import("../pages/FAQ"));
@@ -73,11 +69,18 @@ const CommerceCoachingMehsana = lazy(
 );
 const LocalSeoLanding = lazy(() => import("../pages/LocalSeoLanding"));
 const LocalizedPilotPage = lazy(() => import("../pages/LocalizedPilotPage"));
-const CommerceExpansion = lazy(() => import("../pages/CommerceExpansion"));
 const CommerceDiscoveryPage = lazy(
   () => import("../pages/CommerceDiscoveryPage"),
 );
 const CommerceResourcePage = lazy(() => import("../pages/CommerceResourcePage"));
+// Use document navigation so redirects to static NET/GSET pages also work from the SPA.
+function RetiredPageRedirect({ to }) {
+  const { search, hash } = useLocation();
+  useEffect(() => {
+    window.location.replace(to + search + hash);
+  }, [to, search, hash]);
+  return null;
+}
 function ScrollToTopOnNav() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -153,34 +156,13 @@ function AnimatedRoutes() {
         >
           <Route path="/" element={withPage(<Home />)} />
           <Route path="/onboarding" element={withPage(<Onboarding />)} />
-          <Route
-            path="/commerce-learning"
-            element={withPage(<CommerceExpansion />)}
-          />
-          <Route
-            path="/college-commerce"
-            element={withPage(<CommerceExpansion />)}
-          />
-          <Route
-            path="/college-commerce/bcom"
-            element={withPage(<CommerceExpansion />)}
-          />
-          <Route
-            path="/college-commerce/mcom"
-            element={withPage(<CommerceExpansion />)}
-          />
-          <Route
-            path="/commerce-exams"
-            element={withPage(<CommerceExpansion />)}
-          />
-          <Route
-            path="/ugc-net-commerce"
-            element={withPage(<CommerceExpansion />)}
-          />
-          <Route
-            path="/gset-commerce"
-            element={withPage(<CommerceExpansion />)}
-          />
+          <Route path="/commerce-learning" element={<RetiredPageRedirect to="/study-material" />} />
+          <Route path="/college-commerce" element={<RetiredPageRedirect to="/study-material" />} />
+          <Route path="/college-commerce/bcom" element={<RetiredPageRedirect to="/study-material" />} />
+          <Route path="/college-commerce/mcom" element={<RetiredPageRedirect to="/study-material" />} />
+          <Route path="/commerce-exams" element={<RetiredPageRedirect to="/net-gset-commerce" />} />
+          <Route path="/ugc-net-commerce" element={<RetiredPageRedirect to="/ugc-net-commerce-notes" />} />
+          <Route path="/gset-commerce" element={<RetiredPageRedirect to="/gset-commerce-code-17-notes" />} />
           <Route
             path="/college/:universitySlug/:degreeSlug"
             element={withPage(<CommerceDiscoveryPage />)}
@@ -209,8 +191,8 @@ function AnimatedRoutes() {
             path="/school-resource/:boardSlug/:classSlug/:subjectSlug/:resourceSlug"
             element={withPage(<CommerceResourcePage />)}
           />
-          <Route path="/courses" element={withPage(<Courses />)} />
-          <Route path="/lectures" element={withPage(<Lectures />)} />
+          <Route path="/courses" element={<RetiredPageRedirect to="/study-material" />} />
+          <Route path="/lectures" element={<RetiredPageRedirect to="/study-material" />} />
           <Route path="/study-material" element={withPage(<StudyMaterial />)} />
           <Route path="/extras-notes" element={withPage(<CommerceExtras />)} />
           <Route
@@ -413,7 +395,7 @@ function AnimatedRoutes() {
             element={withPage(<LearningInsights />)}
           />
           <Route path="/my-data" element={withPage(<DataCenter />)} />
-          <Route path="/live-classes" element={withPage(<LiveClasses />)} />
+          <Route path="/live-classes" element={<RetiredPageRedirect to="/online-batch" />} />
           <Route
             path="/commerce-coaching-mehsana"
             element={withPage(<CommerceCoachingMehsana />)}
@@ -460,7 +442,7 @@ function AnimatedRoutes() {
             element={withPage(<FreeStudyPack />)}
           />
           <Route path="/demo-success" element={withPage(<DemoSuccess />)} />
-          <Route path="/parent-info" element={withPage(<ParentInfo />)} />
+          <Route path="/parent-info" element={<RetiredPageRedirect to="/admissions-2027-28" />} />
           <Route path="/about" element={withPage(<About />)} />
           <Route path="/contact" element={withPage(<Contact />)} />
           <Route path="/faq" element={withPage(<FAQ />)} />
