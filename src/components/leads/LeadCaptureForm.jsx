@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Check, Loader2, Send, ShieldCheck } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { trackEvent } from '../../lib/analytics';
+import { emitLeadLifecycle } from '../../lib/leadLifecycle.js';
 import { captureAcquisition } from '../../lib/acquisition';
 import { useAuth } from '../../context/AuthContext';
 
@@ -40,6 +41,7 @@ export default function LeadCaptureForm({
     : ['Online', 'Offline', 'Either'].includes(queryParams.get('mode')) ? queryParams.get('mode') : 'Either';
   const startedAt = useRef(Date.now());
   const trackedStart = useRef(false);
+  const submitting = useRef(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [honeypot, setHoneypot] = useState('');
@@ -51,6 +53,7 @@ export default function LeadCaptureForm({
 
   useEffect(() => {
     trackEvent('lead_form_view', { intent, source: initialSource, landingContext, hasSlot: Boolean(demoSlot?.id) }, user?.id || null);
+    emitLeadLifecycle(window.gtag, 'view', { intent, classLevel: form.classLevel, board: form.board, mode: form.studyMode, hasSlot: Boolean(demoSlot?.id) });
   }, [intent, initialSource, user?.id, demoSlot?.id]);
 
   useEffect(() => {
@@ -68,6 +71,7 @@ export default function LeadCaptureForm({
     if (trackedStart.current) return;
     trackedStart.current = true;
     trackEvent('lead_form_start', { intent, source: form.source, landingContext, hasSlot: Boolean(demoSlot?.id) }, user?.id || null);
+    emitLeadLifecycle(window.gtag, 'start', { intent, classLevel: form.classLevel, board: form.board, mode: form.studyMode, hasSlot: Boolean(demoSlot?.id) });
   };
 
   const set = (key) => (event) => {
@@ -87,6 +91,7 @@ export default function LeadCaptureForm({
 
   const submit = async (event) => {
     event.preventDefault();
+    if (submitting.current) return;
     setError('');
 
     if (honeypot) {
@@ -116,7 +121,10 @@ export default function LeadCaptureForm({
       return;
     }
 
+    submitting.current = true;
     setBusy(true);
+    const lifecycleDetails = { intent, classLevel: form.classLevel, board: form.board, mode: demoSlot?.mode || form.studyMode, hasSlot: Boolean(demoSlot?.id), source: form.source };
+    emitLeadLifecycle(window.gtag, 'attempt', lifecycleDetails);
     trackEvent('lead_submit_attempt', { intent, source: form.source, landingContext, classLevel: Number(form.classLevel), board: form.board, mode: form.studyMode, hasSlot: Boolean(demoSlot?.id) }, user?.id || null);
 
     const payload = {
@@ -141,15 +149,28 @@ export default function LeadCaptureForm({
       landing_context: landingContext || null,
     };
 
-    const { error: submitError } = await supabase.from('lead_submissions').insert(payload);
+    let submitError;
+    try {
+      ({ error: submitError } = await supabase.from('lead_submissions').insert(payload));
+    } catch (error) {
+      submitError = error || new Error('Enquiry request failed');
+    }
 
     if (submitError) {
+      submitting.current = false;
       setBusy(false);
+      emitLeadLifecycle(window.gtag, 'error', lifecycleDetails);
       const slotProblem = /slot|full|available/i.test(submitError.message || '');
       setError(slotProblem ? 'That slot is no longer available. Refresh the slots and choose another time.' : 'We could not save the enquiry right now. Please try again or call Smit Sir on 63537 09585.');
       trackEvent('lead_submit_error', { intent, source: form.source, landingContext, hasSlot: Boolean(demoSlot?.id) }, user?.id || null);
       return;
     }
+
+    // A lead is counted only after the database confirms the insert, even if email later fails.
+    const successMetadata = { intent, source: form.source, landingContext, classLevel: Number(form.classLevel), board: form.board, mode: demoSlot?.mode || form.studyMode, bookedSlot: Boolean(demoSlot?.id) };
+    trackEvent('lead_submit_success', successMetadata, user?.id || null);
+    emitLeadLifecycle(window.gtag, 'saved', { ...lifecycleDetails, bookedSlot: Boolean(demoSlot?.id) });
+    if (intent === 'Free Demo') trackEvent('funnel_demo_submit', successMetadata, user?.id || null);
 
     try {
       const emailResponse = await fetch('/api/enquiry-email', {
@@ -184,25 +205,6 @@ export default function LeadCaptureForm({
 
     setBusy(false);
 
-    const successMetadata = { intent, source: form.source, landingContext, classLevel: Number(form.classLevel), board: form.board, mode: demoSlot?.mode || form.studyMode, bookedSlot: Boolean(demoSlot?.id) };
-    trackEvent('lead_submit_success', successMetadata, user?.id || null);
-
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'generate_lead', {
-        lead_source: form.source,
-        intent,
-        class_level: Number(form.classLevel),
-        board: form.board,
-        study_mode: demoSlot?.mode || form.studyMode,
-        booked_slot: Boolean(demoSlot?.id),
-        landing_context: landingContext || 'direct-demo',
-      });
-    }
-
-    if (intent === 'Free Demo') {
-      trackEvent('funnel_demo_submit', successMetadata, user?.id || null);
-      if (typeof window.gtag === 'function') window.gtag('event', 'funnel_demo_submit', successMetadata);
-    }
     navigate('/demo-success', { replace: true, state: { intent, booked: Boolean(demoSlot?.id), slot: demoSlot || null, demoSubject: form.demoSubject } });
   };
 

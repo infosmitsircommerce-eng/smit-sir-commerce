@@ -2,6 +2,21 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/practice/cbse/class-11/microeconomics/demand-mcqs",
+      "destination": "/practice/cbse/class-11/microeconomics/theory-of-demand-mcqs",
+      "permanent": true
+    },
+    {
+      "source": "/practice/cbse/class-11/microeconomics/demand-important-questions",
+      "destination": "/practice/cbse/class-11/microeconomics/theory-of-demand-important-questions",
+      "permanent": true
+    },
+    {
+      "source": "/cbse/class-11/microeconomics/demand-notes",
+      "destination": "/cbse/class-11/microeconomics/theory-of-demand-notes",
+      "permanent": true
+    },
+    {
       "source": "/gseb-class-11-accountancy-premium",
       "destination": "/premium/accountancy",
       "permanent": true

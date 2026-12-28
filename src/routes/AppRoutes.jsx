@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
-import { Routes, Route, useLocation, Link, Outlet } from "react-router-dom";
+import { Routes, Route, useLocation, Link, Outlet, Navigate } from "react-router-dom";
+import { LEGACY_STUDY_PATHS } from "../lib/legacyStudyPaths";
 import Layout from "../components/layout/Layout";
 
 const Premium = lazy(() => import("../pages/Premium"));
@@ -85,10 +86,15 @@ function ScrollToTopOnNav() {
   }, [pathname]);
   return null;
 }
+function LegacyStudyRedirect({ destination }) {
+  const { search, hash } = useLocation();
+  return <Navigate to={`${destination}${search}${hash}`} replace />;
+}
+
 function NotFound() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-12" style={{ background: "var(--bg-ivory)" }}>
-      <div className="card-paper w-full max-w-2xl p-7 sm:p-10 text-center">
+      <div className="card-paper w-full max-w-2xl p-6 sm:p-10 text-center">
         <span className="eyebrow">Smit Sir Commerce</span>
         <div className="text-7xl sm:text-8xl font-bold mt-5" style={{ color: "var(--gold)" }}>404</div>
         <h1 className="text-3xl sm:text-4xl mt-3" style={{ fontFamily: "var(--font-serif)", color: "var(--ink)" }}>This page could not be found.</h1>
@@ -98,7 +104,7 @@ function NotFound() {
         <div className="grid sm:grid-cols-3 gap-3 mt-7">
           <Link to="/study-material" className="btn-primary">Open Notes</Link>
           <Link to="/quizzes" className="btn-outline-ink">Take a Quiz</Link>
-          <Link to="/test-series" className="btn-outline-ink">View Tests</Link>
+          <Link to="/cbse-practice" className="btn-outline-ink">Find Practice</Link>
         </div>
         <Link to="/" className="inline-flex mt-6 text-sm font-bold" style={{ color: "var(--gold)" }}>
           Back to home
@@ -477,6 +483,9 @@ function AnimatedRoutes() {
           <Route path="/reel" element={withPage(<ReelGenerator />)} />
           <Route path="/hi/*" element={withPage(<LocalizedPilotPage />)} />
           <Route path="/gu/*" element={withPage(<LocalizedPilotPage />)} />
+          {Object.entries(LEGACY_STUDY_PATHS).map(([path, destination]) => (
+            <Route key={path} path={path} element={<LegacyStudyRedirect destination={destination} />} />
+          ))}
           <Route path="*" element={withPage(<NotFound />)} />
         </Route>
       </Routes>

@@ -42,7 +42,7 @@ export default function MobileHeader() {
   const navigationRef = useRef(null);
   const backdropRef = useRef(null);
   const { pathname, search } = useLocation();
-  const { user, initials, isAdmin } = useAuth();
+  const { user, isAdmin } = useAuth();
   const light = isLightRoute(pathname);
 
   useEffect(() => {
@@ -86,11 +86,9 @@ export default function MobileHeader() {
     <>
       <header
         ref={headerRef}
-        className="mobile-site-header lg:hidden sticky top-0 z-[60] flex items-center justify-between px-4 h-16"
+        className="mobile-site-header lg:hidden sticky top-0 z-[60] flex items-center justify-between gap-3 px-4 h-16"
         style={{
-          background: light ? "rgba(247,248,252,0.96)" : "rgba(16,24,40,0.96)",
-          backdropFilter: "blur(14px)",
-          WebkitBackdropFilter: "blur(14px)",
+          background: light ? "#F7F8FC" : "#101828",
           borderBottom: light
             ? "1px solid var(--border)"
             : "1px solid rgba(255,255,255,0.08)",
@@ -98,7 +96,7 @@ export default function MobileHeader() {
       >
         <Link
           to="/"
-          className="flex items-center gap-2.5 min-w-0"
+          className="flex items-center gap-2.5 min-w-0 flex-1"
           aria-label="Smit Sir Commerce home"
         >
           <img
@@ -111,36 +109,27 @@ export default function MobileHeader() {
           />
           <div className="min-w-0">
             <span
-              className="font-black text-sm leading-none block truncate"
+              className="font-black text-sm leading-none block whitespace-nowrap"
               style={{ color: text }}
             >
               Smit Sir
             </span>
             <span
-              className="font-bold text-[10px] block leading-none tracking-[0.16em] mt-1"
+              className="font-bold text-[10px] block leading-none tracking-[0.12em] mt-1 whitespace-nowrap"
               style={{ color: "var(--gold)" }}
             >
               COMMERCE
             </span>
           </div>
         </Link>
-        <div className="flex items-center gap-2">
-          <LanguageSwitcher tone={light ? "light" : "dark"} compact className="hidden min-[360px]:inline-flex" />
-          <Link
-            to="/study-material"
-            className="mobile-header-demo hidden min-[390px]:inline-flex items-center gap-1.5 min-h-10 px-3 rounded-xl text-[11px] font-black"
-            aria-label="Open free study material"
-          >
-            <BookOpen className="w-4 h-4" />
-            Notes
-          </Link>
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => {
               setOpen(false);
               window.dispatchEvent(new CustomEvent("ssc-open-resource-finder"));
             }}
-            className="w-10 h-10 rounded-xl flex items-center justify-center"
+            className="w-11 h-11 shrink-0 rounded-xl flex items-center justify-center"
             style={{
               color: text,
               background: light ? "var(--bg-ivory)" : "rgba(255,255,255,0.07)",
@@ -152,25 +141,11 @@ export default function MobileHeader() {
           >
             <Search className="w-4 h-4" />
           </button>
-          {user && (
-            <Link
-              to={isAdmin ? "/admin" : "/learning-insights"}
-              className="w-10 h-10 rounded-xl flex items-center justify-center text-xs font-black"
-              style={{
-                color: "#1E1812",
-                background: "var(--gold-bg)",
-                border: "1px solid rgba(184,135,47,0.28)",
-              }}
-              aria-label="Open learning insights"
-            >
-              {initials}
-            </Link>
-          )}
           <button
             ref={toggleRef}
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className="w-11 h-11 rounded-xl flex items-center justify-center"
+            className="w-11 h-11 shrink-0 rounded-xl flex items-center justify-center"
             style={{
               color: text,
               background: light ? "var(--bg-ivory)" : "rgba(255,255,255,0.07)",
@@ -211,6 +186,10 @@ export default function MobileHeader() {
             }}
           >
             <div className="px-4 py-4 space-y-4">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-sm font-semibold" style={{ color: text }}>Language</span>
+                <LanguageSwitcher tone={light ? "light" : "dark"} compact />
+              </div>
               <Link
                 to="/study-material"
                 className="mobile-menu-demo-cta flex items-center justify-between gap-3 rounded-2xl px-4 py-4 min-h-16"
@@ -295,6 +274,7 @@ export default function MobileHeader() {
                       Owner Panel
                     </Link>
                   )}
+                  <Link to="/learning-insights" className="btn-outline-ink w-full min-h-12">Learning Insights</Link>
                   <Link
                     to="/my-data"
                     className="btn-outline-ink w-full min-h-12"
