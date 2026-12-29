@@ -16,7 +16,17 @@ const visibleLength = value => value.replaceAll('&amp;','&').replaceAll('&quot;'
 const gseb12 = libraryGroups('GSEB',12), available=freeNotesLibrary.filter(item=>item.available!==false);
 const allStats=selectLibrarySubject(gseb12,'Statistics');
 assert.deepEqual(allStats.groups.map(group=>group.name),['Statistics — Part 1','Statistics — Part 2']);
-assert.equal(selectLibrarySubject(gseb12,'Accountancy — Part 2').groups[0].items.length,6);
+// The unfiltered library includes both media; verify each medium independently.
+assert.equal(selectLibrarySubject(gseb12,'Accountancy — Part 2').groups[0].items.length,12);
+const gseb12English = libraryGroups('GSEB',12,'english');
+const gseb12Gujarati = libraryGroups('GSEB',12,'gujarati');
+for (const [subject, count] of [['Accountancy — Part 1',7],['Accountancy — Part 2',6],['Statistics — Part 1',4],['Statistics — Part 2',5],['Economics',12],['Business Administration',12]]) {
+  for (const groups of [gseb12English,gseb12Gujarati]) {
+    const selected = selectLibrarySubject(groups,subject).groups.find(group => group.name === subject);
+    assert(selected, `Missing ${subject} medium group`);
+    assert.deepEqual(selected.items.map(item => item.chapterNumber).sort((a,b)=>a-b),Array.from({length:count},(_,i)=>i+1),subject);
+  }
+}
 assert.equal(selectLibrarySubject(libraryGroups('GSEB',11,'english'),'Economics').groups[0].items.length,12);
 const gseb11Gujarati = libraryGroups('GSEB',11,'gujarati');
 for (const subject of ['Economics','Business Administration','Accountancy — Part 1','Accountancy — Part 2','Statistics']) {
