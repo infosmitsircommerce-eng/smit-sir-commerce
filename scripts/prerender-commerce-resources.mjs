@@ -20,20 +20,18 @@ function esc(value) {
 
 function parentPath(resource) {
   if (resource.stage === 'college') {
-    if (resource.degree === 'B.Com') return '/college-commerce/bcom';
-    if (resource.degree === 'M.Com') return '/college-commerce/mcom';
-    return '/college-commerce';
+    return '/study-material';
   }
   if (resource.stage === 'competitive') {
-    if (resource.exam === 'UGC NET Commerce') return '/ugc-net-commerce';
-    if (resource.exam === 'GSET Commerce') return '/gset-commerce';
-    return '/commerce-exams';
+    if (resource.exam === 'UGC NET Commerce') return '/ugc-net-commerce-notes';
+    if (resource.exam === 'GSET Commerce') return '/gset-commerce-code-17-notes';
+    return '/net-gset-commerce';
   }
   return '/study-material';
 }
 
 function parentLabel(resource) {
-  if (resource.stage === 'college') return resource.degree || 'College Commerce';
+  if (resource.stage === 'college') return 'Study Material';
   if (resource.stage === 'competitive') return resource.exam || 'Commerce Exams';
   return 'Study Material';
 }
@@ -109,7 +107,7 @@ for (const resource of resources) {
     '<p>' + esc(description) + '</p>' +
     '<p><strong>Source:</strong> ' + esc(sourceLabel) + (resource.academicYear ? ' · <strong>Academic year:</strong> ' + esc(resource.academicYear) : '') + (resource.subjectCode ? ' · <strong>Subject code:</strong> ' + esc(resource.subjectCode) : '') + '</p>' +
     fileLink + topics + guidance +
-    '<h2>Continue learning</h2><p><a href="' + esc(parentPath(resource)) + '">Back to ' + esc(parentLabel(resource)) + '</a> · <a href="/commerce-learning">Commerce Learning Hub</a></p>' +
+    '<h2>Continue learning</h2><p><a href="' + esc(parentPath(resource)) + '">Back to ' + esc(parentLabel(resource)) + '</a> · <a href="/study-material">Notes & PDF Library</a></p>' +
     '</article></main>';
 
   const html = source

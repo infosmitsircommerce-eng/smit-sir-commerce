@@ -1,3 +1,4 @@
+import { RETIRED_PUBLIC_PATHS, LEGACY_CALCULATOR_PATHS, isKnownStudyRedirect } from '../../src/lib/legacyStudyPaths.js';
 import { retiredNotebookPdfs, retiredNotebookPaths } from '../../src/data/retiredNotebookPdfs.js';
 import { readFile, access } from 'node:fs/promises';
 import { freeNotesLibrary, libraryGroups, libraryPdfUrl } from '../../src/data/notesLibrary.js';
@@ -50,6 +51,26 @@ expect(!routes.includes('path="/test-series"'), 'Test Series must not return as 
 expect(!routes.includes('path="/commerce-city"'), 'Commerce Hub must not return to the student route table.');
 expect(!routes.includes('path="/exam-tomorrow"'), 'Exam Tomorrow must not return to the student route table.');
 
+
+// Retired placeholders must never return as independently rendered pages.
+const retiredPublicPages = RETIRED_PUBLIC_PATHS;
+expect(!isKnownStudyRedirect("/unrelated-missing-page"), "Unknown URLs must remain real 404s");
+const sitemapXml = await read('public/sitemap.xml');
+const retiredRedirects = JSON.parse(vercel).redirects;
+for (const [source, destination] of Object.entries(retiredPublicPages)) {
+  expect(retiredRedirects.some(rule => rule.source === source && rule.destination === destination && rule.permanent === true), 'Missing permanent redirect for retired page: ' + source);
+  expect(routes.includes("Object.entries(RETIRED_PUBLIC_PATHS).flatMap"), "SPA must redirect exact retired pages");
+  expect(isKnownStudyRedirect(source) && isKnownStudyRedirect(source + ".html"), "Known aliases must not briefly emit a 404 title: " + source);
+  expect(!sitemapXml.includes('https://www.smitsircommerce.in' + source + '</loc>'), 'Retired page must stay out of sitemap: ' + source);
+}
+
+// Legacy calculator links are fixed in both server and SPA; published calculators are retained.
+for (const [source, destination] of Object.entries(LEGACY_CALCULATOR_PATHS)) {
+  expect(retiredRedirects.some(rule => rule.source === source && rule.destination === destination && rule.permanent === true), 'Broken calculator alias must redirect: ' + source);
+  expect(isKnownStudyRedirect(source), 'SPA must resolve legacy calculator alias: ' + source);
+  expect(!sitemapXml.includes('https://www.smitsircommerce.in' + source + '</loc>'), 'Legacy calculator URL must stay out of sitemap: ' + source);
+  expect(!((await read('src/data/localizedPilot.js')) + (await read('src/data/teacherContentGuides.js'))).includes("'" + source + "'"), 'Direct study links must use the canonical destination: ' + source);
+}
 // Verify all calculator examples and guard against silent blank-to-zero coercion.
 for (const tool of commerceTools) {
   const example = Object.fromEntries(tool.fields.map(field => [field.key, field.placeholder]));
