@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { funnelEventForPath, isMehsanaLanding } from '../../src/lib/funnelPath.js';
+import { funnelEventForPath, isMehsanaLanding, isPdfResourceHref } from '../../src/lib/funnelPath.js';
 
 const cases = [
   ['/', 'funnel_home_view'],
@@ -40,3 +40,7 @@ assert.equal(isMehsanaLanding('/admissions-2027-28'), true);
 assert.equal(isMehsanaLanding('/mehsana-commerce-student-resources.html'), true);
 assert.equal(isMehsanaLanding('/book-demo'), false);
 console.log('Funnel path classification PASS — ' + (cases.length + 3) + ' assertions.');
+
+for (const href of ['/materials/chapter-notes.pdf','/materials/chapter-notes.pdf?v=20261229','/materials/chapter.PDF#page=2','/pdf-viewer?file=x']) assert.equal(isPdfResourceHref(href), true, href);
+for (const href of ['/study-material?search=pdf','/chapter-notes','/chapter-notes?file=example.pdf']) assert.equal(isPdfResourceHref(href), false, href);
+console.log('Versioned PDF link classification PASS — 7 assertions.');

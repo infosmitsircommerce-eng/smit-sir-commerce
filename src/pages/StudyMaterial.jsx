@@ -84,6 +84,14 @@ export default function StudyMaterial() {
   const enquiryTopic = [board, 'Class ' + classLevel, medium && medium + ' medium', subject, query && '“' + search.trim() + '”'].filter(Boolean).join(', ');
   const enquiryUrl = 'https://wa.me/' + localTuitionService.phone.replace(/\D/g, '') + '?text=' +
     encodeURIComponent('Hello Smit Sir, could you help me find notes for ' + enquiryTopic + '?');
+  const customNotesUrl = 'https://wa.me/' + localTuitionService.phone.replace(/\D/g, '') + '?text=' +
+    encodeURIComponent('Hello Smit Sir, I would like to enquire about personalised commerce notes for ' + [board, 'Class ' + classLevel, medium && medium + ' medium', subject].filter(Boolean).join(', ') + '. Please share the available options and quotation.');
+
+  function trackLibraryCta(action) {
+    const metadata = { action, board, classLevel, medium: medium || 'all', subject: subject || 'all', placement: 'notes-library-support' };
+    void trackEvent('notes_library_cta', metadata);
+    try { window.gtag?.('event', 'notes_library_cta', metadata); } catch { /* Learning links must still work. */ }
+  }
 
   function updateSearch(value) {
     const next = new URLSearchParams(params);
@@ -157,6 +165,14 @@ export default function StudyMaterial() {
           <MessageCircle size={17} aria-hidden="true" /> Ask Smit Sir on WhatsApp
         </a>
       </div>
+      <aside className="nl-support" aria-label="Optional additional study support">
+        <div><strong>Need more than free notes?</strong><p>Free downloads stay free. Explore optional premium resources, request customised PDFs, or enquire about a demo.</p></div>
+        <div className="nl-support-actions">
+          <Link to="/premium" onClick={() => trackLibraryCta('premium')}>Premium resources <ArrowRight size={15} aria-hidden="true" /></Link>
+          <a href={customNotesUrl} target="_blank" rel="noopener noreferrer" data-ssc-contact-tracked="true" onClick={() => { trackLibraryCta('personalised_notes'); trackWhatsAppEnquiry('notes-library-personalised', PATH); }}>Personalised PDF enquiry <MessageCircle size={15} aria-hidden="true" /></a>
+          <Link to="/book-demo" onClick={() => trackLibraryCta('demo')}>Request a free demo <ArrowRight size={15} aria-hidden="true" /></Link>
+        </div>
+      </aside>
       {query && subjectGroups.length > 0 && !groups.length && <section className="nl-empty section-light">
         <h2>No chapters match “{search.trim()}”</h2>
         <button type="button" className="nl-clear" onClick={() => updateSearch('')}>Show all chapters in this selection</button>

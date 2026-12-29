@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { trackEvent } from '../../lib/analytics';
 import { captureAcquisition } from '../../lib/acquisition';
 
-import { funnelEventForPath, isMehsanaLanding } from '../../lib/funnelPath.js';
+import { funnelEventForPath, isMehsanaLanding, isPdfResourceHref } from '../../lib/funnelPath.js';
 
 function sendGoogleEvent(name, metadata = {}) {
   if (typeof window.gtag === 'function') window.gtag('event', name, metadata);
@@ -91,7 +91,7 @@ export default function AnalyticsTracker() {
       }
 
       let eventName = '';
-      if (href.includes('/pdf-viewer') || href.toLowerCase().endsWith('.pdf')) eventName = 'funnel_pdf_click';
+      if (isPdfResourceHref(href)) eventName = 'funnel_pdf_click';
       else if (href === '/book-demo' || href.startsWith('/book-demo?')) eventName = 'funnel_demo_click';
       else if (href === '/marks-recovery' || href.startsWith('/marks-recovery?')) eventName = 'marks_recovery_click';
       else if (href === '/cbse-pyq' || href.startsWith('/cbse-pyq?')) eventName = 'funnel_exam_prep_click';
