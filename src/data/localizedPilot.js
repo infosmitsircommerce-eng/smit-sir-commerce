@@ -9,9 +9,9 @@ const pilotTopics = [
       ['/tools/gdp-deflator-calculator', 'GDP Deflator Calculator'],
       ['/tools/real-gdp-calculator', 'Real GDP Calculator'],
       ['/tools/gdp-to-ndp-calculator', 'GDP → NDP Calculator'],
-      ['/tools/gdp-gnp-ndp-nnp-calculator', 'GDP → GNP → NDP → NNP Calculator'],
+      ['/tools/topics/national-income-gdp', 'National Income Conversion Tools'],
       ['/tools/nfia-calculator', 'NFIA Calculator'],
-      ['/tools/net-indirect-taxes-calculator', 'Net Indirect Taxes Calculator'],
+      ['/tools/net-indirect-tax-calculator', 'Net Indirect Tax Calculator'],
     ],
   },
   {
@@ -32,7 +32,7 @@ const pilotTopics = [
       ['/tools/mpc-mps-calculator', 'MPC & MPS Calculator'],
       ['/tools/investment-multiplier-calculator', 'Investment Multiplier Calculator'],
       ['/tools/equilibrium-income-calculator', 'Equilibrium Income Calculator'],
-      ['/tools/change-in-income-calculator', 'Change in Income Calculator'],
+      ['/tools/multiplier-income-change-calculator', 'Change in Income Calculator'],
     ],
   },
   {

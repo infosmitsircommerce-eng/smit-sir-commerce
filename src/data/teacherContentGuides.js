@@ -47,7 +47,7 @@ export const teacherContentGuides = [
         ['/gseb/class-12/economics/money-and-inflation-notes','Chapter 3 Revision Page'],
       ]},
       { title: 'Mistake 2: forgetting purchasing power', text: 'When the general price level rises, the purchasing power of money falls, other things equal. Students should connect inflation with what the same amount of money can buy rather than only memorising a definition.', links: [
-        ['/tools/inflation-impact-calculator','Inflation Impact Calculator'],
+        ['/concept-lab', 'Inflation & Purchasing Power Lab'],
         ['/gseb/class-12/economics-formula-diagram-sheet','Economics Formula + Diagram Sheet'],
       ]},
       { title: 'Mistake 3: mixing causes, effects and control measures', text: 'Keep three columns in your notebook: why inflation happens, what inflation does, and what can be done about it. Mixing these categories is one of the easiest ways to make a long answer look unorganised.', links: [
@@ -226,7 +226,7 @@ export const teacherContentGuides = [
     sections: [
       { title: 'Step 1: identify what the question gives and asks', text: 'Circle whether the data is domestic or national, gross or net, market price or factor cost where those distinctions are relevant. Write the target aggregate before writing any formula.', links: [
         ['/cbse/class-12/economics-national-income-numericals','National Income Numerical Hub'],
-        ['/tools/national-income-calculator','National Income Calculator'],
+        ['/tools/topics/national-income-gdp', 'National Income Calculators'],
       ]},
       { title: 'Step 2: convert one distinction at a time', text: 'Do not jump across several conversions in your head. Write each bridge separately so you can see where depreciation, net factor income from abroad or net indirect taxes enter the calculation.', links: [
         ['/cbse/class-12/national-income-common-mistakes','10 National Income Mistakes'],
@@ -268,7 +268,7 @@ export const teacherContentGuides = [
         'Adding depreciation while moving from gross to net instead of subtracting it, or forgetting to add it when reversing the conversion.',
         'Using a component twice because you did not check whether the given aggregate already includes it.',
       ], links: [
-        ['/tools/national-income-calculator','National Income Calculator'],
+        ['/tools/topics/national-income-gdp', 'National Income Calculators'],
         ['/class-12-commerce-formula-sheet.html','Formula Sheet'],
       ]},
       { title: 'Mistakes 8-10: presentation errors', text: 'Skipping the formula, hiding working steps, and failing to write the final aggregate name make checking difficult. Show enough working that you can locate your own mistake in revision.', items: [

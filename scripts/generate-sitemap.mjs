@@ -1,3 +1,4 @@
+import { isKnownStudyRedirect } from "../src/lib/legacyStudyPaths.js";
 import { quizDiscovery } from "../src/data/quizDiscovery.js";
 import { writeFile } from "node:fs/promises";
 import { seoHubs, seoMaterials } from "../src/data/seoMaterials.js";
@@ -224,7 +225,7 @@ const entries = [
 
 const uniqueEntries = [
   ...new Map(
-    entries.map((entry) => [
+    entries.filter((entry) => !isKnownStudyRedirect(new URL(entry.match(/<loc>(.*?)<\/loc>/)?.[1] || BASE).pathname)).map((entry) => [
       entry.match(/<loc>(.*?)<\/loc>/)?.[1] || entry,
       entry,
     ]),

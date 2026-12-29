@@ -43,7 +43,6 @@ export const POSTBUILD_STAGES = [
     "scripts": [
       "scripts/prerender-core-pages.mjs",
       "scripts/prerender-bst-premium.mjs",
-      "scripts/prerender-commerce-expansion.mjs",
       "scripts/prerender-net-gset-seo.mjs",
       "scripts/prerender-commerce-discovery.mjs",
       "scripts/prerender-commerce-resources.mjs",

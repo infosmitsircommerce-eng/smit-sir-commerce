@@ -194,7 +194,7 @@ export default function StudyCoach() {
             <p className="mt-5 text-lg max-w-2xl" style={{ color: 'var(--muted)' }}>Choose what you need today. Your coach combines your practice history with a simple learn–recall–test flow, then keeps the whole session on one screen.</p>
             <div className="flex flex-wrap gap-3 mt-7">
               <a href="#today-mission" className="btn-primary inline-flex items-center gap-2"><Sparkles className="w-4 h-4" /> Build today’s mission</a>
-              <Link to="/test-series" className="btn-secondary inline-flex items-center gap-2">Take a test <ArrowRight className="w-4 h-4" /></Link>
+              <Link to="/quizzes" className="btn-secondary inline-flex items-center gap-2">Take a test <ArrowRight className="w-4 h-4" /></Link>
             </div>
           </div>
 

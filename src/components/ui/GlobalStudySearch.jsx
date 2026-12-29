@@ -17,18 +17,13 @@ const BOOKMARKS_KEY = 'ssc-bookmarks-v1';
 const RECENT_KEY = 'ssc-recent-learning-v1';
 
 const coreItems = [
-  { title: 'Commerce Learning Hub', subtitle: 'School → B.Com/M.Com → UGC NET/GSET', path: '/commerce-learning', type: 'Commerce Hub', keywords: 'commerce school college bcom mcom ugc net gset' },
-  { title: 'College Commerce', subtitle: 'B.Com semesters 1–6 and M.Com semesters 1–4', path: '/college-commerce', type: 'College', keywords: 'bcom mcom bachelor master commerce semester college' },
-  { title: 'B.Com Resource Roadmap', subtitle: 'Semester 1 to 6 — university-specific material coming soon', path: '/college-commerce/bcom', type: 'B.Com', keywords: 'bcom semester 1 2 3 4 5 6 notes subjects' },
-  { title: 'M.Com Resource Roadmap', subtitle: 'Semester 1 to 4 — university-specific material coming soon', path: '/college-commerce/mcom', type: 'M.Com', keywords: 'mcom semester 1 2 3 4 notes subjects' },
-  { title: 'UGC NET Commerce', subtitle: 'Subject 08/008 — syllabus, units, MCQs, PYQs and mocks', path: '/ugc-net-commerce', type: 'NET', keywords: 'ugc net nta commerce 08 008 syllabus mcq pyq' },
-  { title: 'GSET Commerce', subtitle: 'Subject Code 17 — syllabus, units, MCQs, PYQs and mocks', path: '/gset-commerce', type: 'GSET', keywords: 'gset gujarat set commerce code 17 syllabus mcq pyq' },
+  { title: 'UGC NET Commerce', subtitle: 'Subject 08/008 — free unit-wise notes', path: '/ugc-net-commerce-notes', staticDocument: true, type: 'NET', keywords: 'ugc net nta commerce 08 008 syllabus mcq pyq' },
+  { title: 'GSET Commerce', subtitle: 'Subject Code 17 — free unit-wise notes', path: '/gset-commerce-code-17-notes', staticDocument: true, type: 'GSET', keywords: 'gset gujarat set commerce code 17 syllabus mcq pyq' },
   { title: 'Free CBSE Notes', subtitle: 'Class 11 & 12 Commerce', path: '/cbse-notes', type: 'Notes' },
   { title: 'Free CBSE Practice', subtitle: 'MCQs, important questions, case studies, numericals and revision', path: '/cbse-practice', type: 'Practice Library' },
   { title: 'GSEB Class 12 Economics', subtitle: 'All 12 free chapter notebooks and linked practice', path: '/gseb-class-12-economics.html', type: 'GSEB Notes' },
   { title: 'Study Material', subtitle: 'CBSE + GSEB chapter-wise PDFs', path: '/study-material', type: 'Resource' },
   { title: 'Daily 10', subtitle: 'Daily Commerce practice', path: '/daily-practice', type: 'Practice' },
-  { title: 'Test Series', subtitle: 'Chapter and full syllabus tests', path: '/test-series', type: 'Tests' },
   { title: 'Advanced Exam Mode', subtitle: 'Timer, review palette, auto-submit and analysis', path: '/exam-mode', type: 'Exam' },
   { title: 'Learning Insights', subtitle: 'Unified weak-topic analysis from your practice', path: '/learning-insights', type: 'Progress' },
   { title: 'Study Coach', subtitle: 'Mastery and next study mission', path: '/study-coach', type: 'Coach' },
@@ -166,13 +161,13 @@ export default function GlobalStudySearch({ initialOpen = false, initialQuery = 
       <div role="dialog" aria-modal="true" aria-label="Search all study resources" className="max-w-3xl mx-auto mt-10 sm:mt-20 card-paper overflow-hidden">
         <div className="flex items-center gap-3 p-4 border-b" style={{ borderColor: 'var(--border)' }}>
           <Search aria-hidden="true" className="w-5 h-5" style={{ color: 'var(--gold)' }} />
-          <input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search school, B.Com, M.Com, NET, GSET, notes, tests…" className="flex-1 bg-transparent outline-none text-base" style={{ color: 'var(--ink)' }} />
+          <input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search notes, practice, tests, NET, GSET…" className="flex-1 bg-transparent outline-none text-base" style={{ color: 'var(--ink)' }} />
           <button onClick={() => setOpen(false)} aria-label="Close search" className="w-9 h-9 rounded-full flex items-center justify-center" style={{ background: 'var(--bg-ivory)' }}><X className="w-4 h-4" /></button>
         </div>
         <div className="p-3 sm:p-4 max-h-[65vh] overflow-y-auto">
           {results.length === 0 ? <div className="p-8 text-center text-sm" style={{ color: 'var(--muted)' }}>No matching study resource or practice question found.</div> : results.map((item) => {
             const saved = bookmarks.some((entry) => entry.path === item.path);
-            const isStaticDocument = item.path.split(/[?#]/)[0].endsWith('.html');
+            const isStaticDocument = item.staticDocument || item.path.split(/[?#]/)[0].endsWith('.html');
             const ResultLink = isStaticDocument ? 'a' : Link;
             const resultLinkProps = isStaticDocument ? { href: item.path } : { to: item.path };
             return <div key={`${item.id || item.type}-${item.path}-${item.title}`} className="flex items-center gap-2 rounded-xl hover:bg-black/[.025] transition-colors">

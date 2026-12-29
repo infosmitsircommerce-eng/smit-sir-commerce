@@ -41,14 +41,12 @@ function backPath(resource) {
     return '/study-material?' + new URLSearchParams({ board: resource.board, class: resource.classLevel, medium: 'gujarati', subject });
   }
   if (resource?.stage === 'college') {
-    if (resource.degree === 'B.Com') return '/college-commerce/bcom';
-    if (resource.degree === 'M.Com') return '/college-commerce/mcom';
-    return '/college-commerce';
+    return '/study-material';
   }
   if (resource?.stage === 'competitive') {
-    if (resource.exam === 'UGC NET Commerce') return '/ugc-net-commerce';
-    if (resource.exam === 'GSET Commerce') return '/gset-commerce';
-    return '/commerce-exams';
+    if (resource.exam === 'UGC NET Commerce') return '/ugc-net-commerce-notes';
+    if (resource.exam === 'GSET Commerce') return '/gset-commerce-code-17-notes';
+    return '/net-gset-commerce';
   }
   if (resource?.board === 'GSEB' && Number(resource?.classLevel) === 11 && resource?.subject === 'Accountancy') {
     return '/gseb-class-11-accountancy-notes';
@@ -102,7 +100,7 @@ export default function CommerceResourcePage() {
           <FileText className="w-9 h-9 mx-auto" style={{ color: 'var(--gold)' }} />
           <h1 className="text-2xl mt-4" style={{ color: 'var(--ink)' }}>This resource is not published yet.</h1>
           <p className="text-sm leading-6 mt-3" style={{ color: 'var(--muted)' }}>It may still be a draft, archived, or the link may be outdated.</p>
-          <Link to="/commerce-learning" className="btn-primary inline-flex mt-6">Open Commerce Learning Hub</Link>
+          <Link to="/study-material" className="btn-primary inline-flex mt-6">Open Notes & PDF Library</Link>
         </div>
       </div>
     );
@@ -161,8 +159,8 @@ export default function CommerceResourcePage() {
 
       <section className="page-hero">
         <div className="page-container">
-          <Link to={backPath(resource)} className="inline-flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--gold)' }}>
-            <ArrowLeft className="w-4 h-4" /> Back to {resource.stage === 'college' ? 'College Commerce' : resource.stage === 'competitive' ? 'Commerce Exams' : 'Study Material'}
+          <Link to={backPath(resource)} reloadDocument className="inline-flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--gold)' }}>
+            <ArrowLeft className="w-4 h-4" /> Back to {resource.stage === 'competitive' ? 'Commerce Exams' : 'Study Material'}
           </Link>
           <div className="flex flex-wrap gap-2 mt-5">
             <span className="eyebrow">{resource.resourceType}</span>
@@ -179,7 +177,7 @@ export default function CommerceResourcePage() {
                 {resource.fileUrl ? <Download className="w-4 h-4" /> : <ExternalLink className="w-4 h-4" />}
                 {resource.fileUrl ? 'Open / Download PDF' : 'Open verified source'}
               </a>
-              <Link to="/commerce-learning" className="btn-outline-ink inline-flex items-center gap-2"><BookOpen className="w-4 h-4" /> Explore Commerce Hub</Link>
+              <Link to="/study-material" className="btn-outline-ink inline-flex items-center gap-2"><BookOpen className="w-4 h-4" /> Explore Notes & PDFs</Link>
               <button type="button" onClick={shareResource} className="btn-outline-ink inline-flex items-center gap-2"><Share2 className="w-4 h-4" /> Share chapter</button>
             </div>
           )}

@@ -32,13 +32,13 @@ function parentFor(collection, matches) {
   const sample = matches[0];
   if (collection.type === 'college-subject') return collegeSemesterPath(sample);
   if (collection.type === 'college-semester') return `/college/${collection.path.split('/')[2]}/${collection.path.split('/')[3]}`;
-  if (collection.type === 'college-degree') return sample?.degree === 'B.Com' ? '/college-commerce/bcom' : '/college-commerce/mcom';
+  if (collection.type === 'college-degree') return '/study-material';
   if (collection.type === 'competitive-unit') {
-    if (collection.exam === 'UGC NET Commerce') return '/ugc-net-commerce';
-    if (collection.exam === 'GSET Commerce') return '/gset-commerce';
-    return '/commerce-exams';
+    if (collection.exam === 'UGC NET Commerce') return '/ugc-net-commerce-notes';
+    if (collection.exam === 'GSET Commerce') return '/gset-commerce-code-17-notes';
+    return '/net-gset-commerce';
   }
-  return '/commerce-learning';
+  return '/study-material';
 }
 
 function breadcrumbName(collection) {
@@ -96,7 +96,7 @@ for (const collection of collections) {
   const canonical = BASE + collection.path;
   const fullTitle = collection.title + ' | ' + SITE;
   const parent = parentFor(collection, matches);
-  const parentLabel = collection.type?.startsWith('college') ? 'College Commerce' : 'Commerce Exams';
+  const parentLabel = parent === '/study-material' ? 'Study Material' : collection.type?.startsWith('college') ? 'College Commerce' : 'Commerce Exams';
 
   const schema = {
     '@context': 'https://schema.org',
@@ -155,7 +155,7 @@ for (const collection of collections) {
     '<p><strong>' + matches.length + ' published resource' + (matches.length === 1 ? '' : 's') + '</strong> in this collection. Empty university, semester, subject and unit combinations are not published as search pages.</p>' +
     drilldown(collection, matches) +
     '<h2>Published resources</h2>' + resourceList(matches) +
-    '<h2>Explore more Commerce material</h2><p><a href="' + esc(parent) + '">Back to ' + esc(parentLabel) + '</a> · <a href="/commerce-learning">Commerce Learning Hub</a></p>' +
+    '<h2>Explore more Commerce material</h2><p><a href="' + esc(parent) + '">Back to ' + esc(parentLabel) + '</a> · <a href="/study-material">Notes & PDF Library</a></p>' +
     '</article></main>';
 
   const html = source

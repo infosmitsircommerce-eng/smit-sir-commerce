@@ -76,7 +76,7 @@ function CollegeDiscovery({ resources, params, pathname }) {
   const sample = matches[0];
 
   if (!sample) {
-    return <EmptyDiscovery pathname={pathname} back="/college-commerce" label="College Commerce" />;
+    return <EmptyDiscovery pathname={pathname} back="/study-material" label="Notes & PDF Library" />;
   }
 
   const isSubject = Boolean(subjectSlug);
@@ -118,7 +118,7 @@ function CollegeDiscovery({ resources, params, pathname }) {
     ? collegeSemesterPath(sample)
     : isSemester
       ? collegeDegreePath(sample)
-      : degree === 'B.Com' ? '/college-commerce/bcom' : '/college-commerce/mcom';
+      : '/study-material';
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--bg-ivory)' }}>
@@ -160,20 +160,20 @@ function CompetitiveDiscovery({ resources, params, pathname }) {
   const sample = matches[0];
 
   if (!sample) {
-    return <EmptyDiscovery pathname={pathname} back="/commerce-exams" label="Commerce Exams" />;
+    return <EmptyDiscovery pathname={pathname} back="/net-gset-commerce" label="Commerce Exams" />;
   }
 
   const unitLabel = syllabus ? 'Official Syllabus' : `Unit ${unit}`;
   const title = `${sample.exam} ${unitLabel} Resources`;
   const description = `Browse published ${sample.exam} ${unitLabel.toLowerCase()} material by resource type, including notes, MCQs, PYQs, syllabus and revision resources when available.`;
-  const parent = sample.exam === 'UGC NET Commerce' ? '/ugc-net-commerce' : sample.exam === 'GSET Commerce' ? '/gset-commerce' : '/commerce-exams';
+  const parent = sample.exam === 'UGC NET Commerce' ? '/ugc-net-commerce-notes' : sample.exam === 'GSET Commerce' ? '/gset-commerce-code-17-notes' : '/net-gset-commerce';
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--bg-ivory)' }}>
       <SEO title={title} description={description} path={pathname} />
       <section className="page-hero">
         <div className="page-container">
-          <Link to={parent} className="inline-flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--gold)' }}><ArrowLeft className="w-4 h-4" /> Back to {sample.exam}</Link>
+          <Link to={parent} reloadDocument className="inline-flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--gold)' }}><ArrowLeft className="w-4 h-4" /> Back to {sample.exam}</Link>
           <div className="mt-5 text-xs font-black uppercase tracking-widest" style={{ color: 'var(--gold)' }}>Competitive Commerce Discovery</div>
           <h1 className="mt-4 max-w-5xl">{title}</h1>
           <p className="mt-4 max-w-3xl text-lg leading-8" style={{ color: 'var(--muted)' }}>{description}</p>
@@ -193,7 +193,7 @@ function EmptyDiscovery({ pathname, back, label }) {
         <Search className="w-8 h-8 mx-auto" style={{ color: 'var(--gold)' }} />
         <h1 className="text-2xl mt-4" style={{ color: 'var(--ink)' }}>No published resources in this collection.</h1>
         <p className="text-sm leading-6 mt-3" style={{ color: 'var(--muted)' }}>Empty combinations are intentionally kept out of search. Try the parent library instead.</p>
-        <Link to={back} className="btn-primary inline-flex mt-6">{label}</Link>
+        <Link to={back} reloadDocument className="btn-primary inline-flex mt-6">{label}</Link>
       </div>
     </div>
   );
@@ -223,5 +223,5 @@ export default function CommerceDiscoveryPage() {
 
   if (pathname.startsWith('/college/')) return <CollegeDiscovery resources={resources} params={params} pathname={pathname} />;
   if (pathname.startsWith('/competitive/')) return <CompetitiveDiscovery resources={resources} params={params} pathname={pathname} />;
-  return <EmptyDiscovery pathname={pathname} back="/commerce-learning" label="Commerce Learning Hub" />;
+  return <EmptyDiscovery pathname={pathname} back="/study-material" label="Notes & PDF Library" />;
 }
