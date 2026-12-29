@@ -29,10 +29,14 @@ for (const [subject, count] of [['Accountancy — Part 1',7],['Accountancy — P
 }
 assert.equal(selectLibrarySubject(libraryGroups('GSEB',11,'english'),'Economics').groups[0].items.length,12);
 const gseb11Gujarati = libraryGroups('GSEB',11,'gujarati');
-for (const subject of ['Economics','Business Administration','Accountancy — Part 1','Accountancy — Part 2','Statistics']) {
+for (const [subject, count] of [['Economics',12],['Business Administration',11],['Accountancy — Part 1',11],['Accountancy — Part 2',11],['Statistics',9]]) {
   const { groups } = selectLibrarySubject(gseb11Gujarati, subject);
-  assert(groups.some(group => group.name === subject && group.items.some(item => item.chapterNumber === 1)));
+  const chosen = groups.find(group => group.name === subject);
+  assert(chosen, 'Missing Gujarati Class 11 group: '+subject);
+  assert.deepEqual(chosen.items.map(item => item.chapterNumber).sort((a,b)=>a-b),Array.from({length:count},(_,i)=>i+1),subject);
 }
+const naturalFarming = gsebNotebookManifest.find(row => row.notebookId === 'eco11-12-gu');
+assert(naturalFarming?.supplementary && naturalFarming.title.includes('પૂરક'), 'Natural farming must be labelled supplementary until the revised textbook is verified');
 assert.equal(selectLibrarySubject(gseb12,'invalid').subject,'');
 assert.equal(selectLibrarySubject(gseb12,'invalid').groups.length,gseb12.length);
 for(const value of ['Statistics','Statistics — Part 2','Accountancy — Part 1']) {

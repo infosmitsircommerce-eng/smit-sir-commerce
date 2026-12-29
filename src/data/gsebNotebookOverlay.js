@@ -20,7 +20,7 @@ export function overlayGsebNotebooks(legacy, matches, aliases = [], manifest = g
       part: row.part, section: notebookGroup(row.subject, row.part),
       chapterNumber: row.chapterNumber, chapter: row.title, title,
       type: 'Original Notebook Notes', collectionKey: 'gseb-original-notebooks',
-      medium, collectionLabel: `Original Notebook Notes · ${mediumLabel} Medium`,
+      medium, collectionLabel: row.supplementary ? `Supplementary Notes · ${mediumLabel} Medium` : `Original Notebook Notes · ${mediumLabel} Medium`,
       pages: row.pages, is_free: true, available: true,
       ...(typeof row.numericalsIncluded === 'boolean' ? { numericalsIncluded: row.numericalsIncluded } : {}),
       file_url: row.fileUrl,
@@ -28,7 +28,7 @@ export function overlayGsebNotebooks(legacy, matches, aliases = [], manifest = g
       practice_path: base.practice_path || alias?.practice_path,
       description: row.description, keyTopics: row.keyTopics,
       updated: row.updated, cacheVersion: row.sha256.slice(0, 12),
-      provenance: `Original ${mediumLabel}-medium chapter notes aligned to the prescribed GSSTB textbook, with independently written examples and practice.`,
+      provenance: row.supplementary ? `Supplementary ${mediumLabel}-medium notes based on the publicly listed chapter topic and agricultural extension guidance; exact alignment with the revised textbook remains unverified.` : `Original ${mediumLabel}-medium chapter notes aligned to the prescribed GSSTB textbook, with independently written examples and practice.`,
     };
   };
   const result = legacy.map(item => {
