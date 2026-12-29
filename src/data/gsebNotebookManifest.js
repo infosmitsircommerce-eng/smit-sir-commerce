@@ -2501,8 +2501,8 @@ export const gsebNotebookManifest = [
     "title": "હિસાબી પદ્ધતિ અને તેના પારિભાષિક શબ્દો",
     "slug": "accounting-and-its-terminology",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-1/gujarati/chapter-01-accounting-and-its-terminology-notes.pdf",
-    "pages": 16,
-    "sha256": "2d0da8065f535958fe6a3efa49d95e96a8acbdd9239f5ea1ef943cf8719cc381",
+    "pages": 10,
+    "sha256": "68dbe9389c6c87ed8c2e7d9395b7362118b321aef83951c4f757be4293056ca9",
     "updated": "2026-12-29",
     "keyTopics": [
       "ધંધામાં હિસાબ શા માટે?",
@@ -2515,7 +2515,7 @@ export const gsebNotebookManifest = [
       "હિસાબી શબ્દકોશ: ખાસ તફાવતો",
       "પદ્ધતિના પ્રકાર અને આધારો"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · હિસાબી પદ્ધતિ અને તેના પારિભાષિક શબ્દો. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · હિસાબી પદ્ધતિ અને તેના પારિભાષિક શબ્દો. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -2528,8 +2528,8 @@ export const gsebNotebookManifest = [
     "title": "વ્યવહારોની દ્વિ-અસર અને ખાતાના પ્રકાર",
     "slug": "dual-effect-and-types-of-accounts",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-1/gujarati/chapter-02-dual-effect-and-types-of-accounts-notes.pdf",
-    "pages": 15,
-    "sha256": "c5d1dffbc03d1703ea4db8010e5b26942cc5469f060de6b9c09f38b2e6c7d382",
+    "pages": 9,
+    "sha256": "de3510d7d9e7989aa11a94b929eb1fd1f9fbfd60638e77ea295395606a6ad568",
     "updated": "2026-12-29",
     "keyTopics": [
       "ધંધાકીય વ્યવહાર ઓળખો",
@@ -2541,7 +2541,7 @@ export const gsebNotebookManifest = [
       "ઉધાર-જમા નક્કી કરવાની ચાર પગલાં",
       "સંયુક્ત અસર અને ખાસ સ્થિતિ"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · વ્યવહારોની દ્વિ-અસર અને ખાતાના પ્રકાર. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · વ્યવહારોની દ્વિ-અસર અને ખાતાના પ્રકાર. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -2554,8 +2554,8 @@ export const gsebNotebookManifest = [
     "title": "વસ્તુઓ અને સેવાઓ કર : પરિચય",
     "slug": "introduction-to-gst",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-1/gujarati/chapter-03-introduction-to-gst-notes.pdf",
-    "pages": 12,
-    "sha256": "1f660d5948bdbe80d75c8054c640479a0b21afd078846f32c17ec05911b821a6",
+    "pages": 6,
+    "sha256": "4c32800d09b3041080a8799f5b4470badf583bf95d365378904ddf3457ca3c4d",
     "updated": "2026-12-29",
     "keyTopics": [
       "GST શા માટે?",
@@ -2564,7 +2564,7 @@ export const gsebNotebookManifest = [
       "કર દર અને ગણતરી",
       "મુખ્ય શબ્દો અને ફાયદા"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · વસ્તુઓ અને સેવાઓ કર : પરિચય. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · વસ્તુઓ અને સેવાઓ કર : પરિચય. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -2577,8 +2577,8 @@ export const gsebNotebookManifest = [
     "title": "આમનોંધ",
     "slug": "journal",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-1/gujarati/chapter-04-journal-notes.pdf",
-    "pages": 16,
-    "sha256": "cea52c1094557623a2b768596a8c7dc47f6449495e8c63e7397bd8c51249b78f",
+    "pages": 15,
+    "sha256": "ecb90ed0df2abae7228480f1ac6bdb3448b4146c5046680d8b5c4edbd609fa56",
     "updated": "2026-12-29",
     "keyTopics": [
       "આમનોંધનો અર્થ અને ઉપયોગ",
@@ -2591,7 +2591,7 @@ export const gsebNotebookManifest = [
       "ખાસ વ્યવહાર અને માલનો ઉપયોગ",
       "મિલકત, મૂડી ખર્ચ અને સુધારાઓ"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · આમનોંધ. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · આમનોંધ. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -2604,8 +2604,8 @@ export const gsebNotebookManifest = [
     "title": "હિસાબી સમીકરણ અને ધંધાના વ્યવહારો",
     "slug": "accounting-equation",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-1/gujarati/chapter-05-accounting-equation-notes.pdf",
-    "pages": 13,
-    "sha256": "cda010a099749ac02ce8bec5dc282a942b1ffde452c200c01ca12061126f13a2",
+    "pages": 8,
+    "sha256": "68f2ddfce91e6263fc29e28e49fff47a22b0e273c14ce1a88817f07310f614be",
     "updated": "2026-12-29",
     "keyTopics": [
       "સમીકરણનો આધાર",
@@ -2615,7 +2615,7 @@ export const gsebNotebookManifest = [
       "સમીકરણનો સંપૂર્ણ દાખલો",
       "વટાવ, ઘાલખાધ, પરત અને બાકી ખર્ચ"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · હિસાબી સમીકરણ અને ધંધાના વ્યવહારો. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · હિસાબી સમીકરણ અને ધંધાના વ્યવહારો. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -2628,8 +2628,8 @@ export const gsebNotebookManifest = [
     "title": "પેટાનોંધો",
     "slug": "subsidiary-books",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-1/gujarati/chapter-06-subsidiary-books-notes.pdf",
-    "pages": 13,
-    "sha256": "acef6c8d710acaeb6c10291dc80e16c3a79436bacf4e94bb8bbba3f99de4b247",
+    "pages": 7,
+    "sha256": "fb7fe9d394e7211214abf06cd7cdaf4db50d2cf4498c3e441add3b2b2fd09b56",
     "updated": "2026-12-29",
     "keyTopics": [
       "શા માટે પેટાનોંધ?",
@@ -2639,7 +2639,7 @@ export const gsebNotebookManifest = [
       "હૂંડીની પેટાનોંધ અને ખાતવણી",
       "મિશ્ર ઉદાહરણ અને નિયંત્રણ"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · પેટાનોંધો. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · પેટાનોંધો. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -2652,8 +2652,8 @@ export const gsebNotebookManifest = [
     "title": "રોકડમેળ અને તેના પ્રકારો",
     "slug": "cash-book",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-1/gujarati/chapter-07-cash-book-notes.pdf",
-    "pages": 14,
-    "sha256": "13204133e8c62138b1c3b5c6da941607572ebfd3e7d53376eaed9cec6ba7ad15",
+    "pages": 11,
+    "sha256": "5015ce0abc4dc639a9d00f8cf43a901f3b36e9fe376d452b34122e8016380b61",
     "updated": "2026-12-29",
     "keyTopics": [
       "રોકડમેળનું કામ",
@@ -2664,7 +2664,7 @@ export const gsebNotebookManifest = [
       "પેટા રોકડમેળ અને ઇમ્પ્રેસ્ટ",
       "પ્રકારો અને મુખ્ય તફાવતો"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · રોકડમેળ અને તેના પ્રકારો. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · રોકડમેળ અને તેના પ્રકારો. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -2677,8 +2677,8 @@ export const gsebNotebookManifest = [
     "title": "ખાસ આમનોંધ",
     "slug": "journal-proper",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-1/gujarati/chapter-08-journal-proper-notes.pdf",
-    "pages": 12,
-    "sha256": "d405d5ad976d7e5b9e097459dab6a261072633308e8e4bbd1cad99b2114294db",
+    "pages": 8,
+    "sha256": "4b44bec1ed26bf587970d3a35ef4561d971922c0a68100db78650aee16b44675",
     "updated": "2026-12-29",
     "keyTopics": [
       "ખાસ આમનોંધ શું છે?",
@@ -2687,7 +2687,7 @@ export const gsebNotebookManifest = [
       "હવાલા અને સમાયોજન નોંધ",
       "ભૂલ સુધારણા અને અન્ય નોંધ"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · ખાસ આમનોંધ. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · ખાસ આમનોંધ. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -2700,8 +2700,8 @@ export const gsebNotebookManifest = [
     "title": "ખાતાવહી–ખતવણી",
     "slug": "ledger-posting",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-1/gujarati/chapter-09-ledger-posting-notes.pdf",
-    "pages": 14,
-    "sha256": "52458767056e745f05fa41ccc7b4c3a11c1fe3540dfa6a10ba979e3533e96df3",
+    "pages": 23,
+    "sha256": "91f27ebc0de4a714fcc2eec884cb84b4a7af9ab01f96375fcc5006d0af46cb81",
     "updated": "2026-12-29",
     "keyTopics": [
       "ખાતાવહીનું મહત્વ",
@@ -2712,7 +2712,7 @@ export const gsebNotebookManifest = [
       "દેવાદાર-લેણદારનો સંપૂર્ણ દાખલો",
       "ખતવણીમાં ચકાસણી"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · ખાતાવહી–ખતવણી. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · ખાતાવહી–ખતવણી. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -2725,8 +2725,8 @@ export const gsebNotebookManifest = [
     "title": "કાચું સરવૈયું",
     "slug": "trial-balance",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-1/gujarati/chapter-10-trial-balance-notes.pdf",
-    "pages": 13,
-    "sha256": "d56e23a443239dc867becce933d0099ee286a1c2cfe6c6d1a0fad3c26e822ff5",
+    "pages": 10,
+    "sha256": "23e45bcaaf754b371f2604be75837643ed39fd371ffd3321cab72139cfc0d500",
     "updated": "2026-12-29",
     "keyTopics": [
       "સાચો અને વાજબી ખ્યાલ",
@@ -2736,7 +2736,7 @@ export const gsebNotebookManifest = [
       "ગાણિતિક રીતે ન મળતું સરવૈયું",
       "પૂર્ણ પ્રેક્ટિસ ઉદાહરણ"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · કાચું સરવૈયું. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · કાચું સરવૈયું. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -2749,8 +2749,8 @@ export const gsebNotebookManifest = [
     "title": "બેંક સિલકમેળ",
     "slug": "bank-reconciliation-statement",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-1/gujarati/chapter-11-bank-reconciliation-statement-notes.pdf",
-    "pages": 14,
-    "sha256": "7149f455215ee096c32600ffd54c668fd79a81f3ea63b5bdc602a3f12997b41d",
+    "pages": 9,
+    "sha256": "5b2c5bc15debb3fcb753f989d526681353f695cd9d2aed2c4e95ee11a4dd0d81",
     "updated": "2026-12-29",
     "keyTopics": [
       "રોકડમેળ અને પાસબુક",
@@ -2761,7 +2761,7 @@ export const gsebNotebookManifest = [
       "સુધારેલ રોકડમેળ",
       "તારીખ, ભૂલ અને અંતિમ તપાસ"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · બેંક સિલકમેળ. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 1 · બેંક સિલકમેળ. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -2774,8 +2774,8 @@ export const gsebNotebookManifest = [
     "title": "ભૂલ-સુધારણા",
     "slug": "rectification-of-errors",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-2/gujarati/chapter-01-rectification-of-errors-notes.pdf",
-    "pages": 14,
-    "sha256": "28ab6837c51f599d252ca9352f8fb5edf00cbd416508bae77011e3c95deb5351",
+    "pages": 9,
+    "sha256": "e23b97d6098edd81af2a69e76e015ccfad84ab04059ce06109b519743d8d6077",
     "updated": "2026-12-29",
     "keyTopics": [
       "ભૂલ એટલે શું?",
@@ -2786,7 +2786,7 @@ export const gsebNotebookManifest = [
       "નફા પર ભૂલની અસર",
       "મિશ્ર દાખલો પગલાંવાર"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · ભૂલ-સુધારણા. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · ભૂલ-સુધારણા. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -2799,8 +2799,8 @@ export const gsebNotebookManifest = [
     "title": "ઘસારાના હિસાબો",
     "slug": "depreciation-accounts",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-2/gujarati/chapter-02-depreciation-accounts-notes.pdf",
-    "pages": 15,
-    "sha256": "8c30f399bc1c898de817cb7f474c316aa539048b1030105004d238579dd72ddd",
+    "pages": 12,
+    "sha256": "41f32db4a2aede7c44beaad1d83330d310bad255e86e3d7c4a4d01cd89ba765a",
     "updated": "2026-12-29",
     "keyTopics": [
       "ઘસારો: સરળ અર્થ",
@@ -2812,7 +2812,7 @@ export const gsebNotebookManifest = [
       "ખાતાવહી નોંધ: સીધી ઘટાડા રીત",
       "વર્ષ દરમિયાન ખરીદી અને વેચાણ"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · ઘસારાના હિસાબો. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · ઘસારાના હિસાબો. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -2825,8 +2825,8 @@ export const gsebNotebookManifest = [
     "title": "જોગવાઈઓ અને અનામતો",
     "slug": "provisions-and-reserves",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-2/gujarati/chapter-03-provisions-and-reserves-notes.pdf",
-    "pages": 12,
-    "sha256": "d3eb09aeecc09acd2507a8b482fb53a2f4012900edb0087a4d28a89264ffa5ff",
+    "pages": 9,
+    "sha256": "ff93161a9791bae793a2eb835d7cae128ad0941e6245bdd3d8ca768b876990c4",
     "updated": "2026-12-29",
     "keyTopics": [
       "જોગવાઈનો અર્થ",
@@ -2835,8 +2835,8 @@ export const gsebNotebookManifest = [
       "મૂડી અને મહેસૂલી અનામતો",
       "ઘટનાઓ ઓળખો અને નોંધ"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · જોગવાઈઓ અને અનામતો. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
-    "numericalsIncluded": false
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · જોગવાઈઓ અને અનામતો. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
+    "numericalsIncluded": true
   },
   {
     "notebookId": "acc211-04-gu",
@@ -2848,8 +2848,8 @@ export const gsebNotebookManifest = [
     "title": "હૂંડીઓ",
     "slug": "bills-of-exchange",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-2/gujarati/chapter-04-bills-of-exchange-notes.pdf",
-    "pages": 14,
-    "sha256": "eb280d42f00dc03d5df8f866c4f72556b1351a14ad3aaf54aa22a3523bd7116e",
+    "pages": 18,
+    "sha256": "7e04550a08a0ee3421e578c9ed3ea8ae817aef601cb47e2dd2c4bf651b836ac3",
     "updated": "2026-12-29",
     "keyTopics": [
       "હૂંડીનું સ્વરૂપ અને પક્ષકાર",
@@ -2860,7 +2860,7 @@ export const gsebNotebookManifest = [
       "મુદ્દત વધારવી અને નિવૃત્તિ",
       "સંપૂર્ણ જીવન-ચક્ર: બંને પક્ષ"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · હૂંડીઓ. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · હૂંડીઓ. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -2873,8 +2873,8 @@ export const gsebNotebookManifest = [
     "title": "ધંધાકીય એકમોનાં નાણાકીય (હિસાબી) પત્રકો",
     "slug": "financial-statements-of-business-organisations",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-2/gujarati/chapter-05-financial-statements-of-business-organisations-notes.pdf",
-    "pages": 17,
-    "sha256": "0c6d4076ee7c6adc103f598bdfa5b6471daefa268f71952d0786fe6b1efeb747",
+    "pages": 25,
+    "sha256": "fa94b758136ac04ff495e394f1306d27866c697ccf35221892228e86b8a08d69",
     "updated": "2026-12-29",
     "keyTopics": [
       "નાણાકીય પત્રકો શા માટે?",
@@ -2888,7 +2888,7 @@ export const gsebNotebookManifest = [
       "એક પૂર્ણ સમાયોજિત દાખલો",
       "પત્રકની તપાસ અને સામાન્ય ભૂલો"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · ધંધાકીય એકમોનાં નાણાકીય (હિસાબી) પત્રકો. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · ધંધાકીય એકમોનાં નાણાકીય (હિસાબી) પત્રકો. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -2901,8 +2901,8 @@ export const gsebNotebookManifest = [
     "title": "હિસાબી પદ્ધતિની પ્રણાલિકાઓ–ધારણાઓ, ખ્યાલો અને સિદ્ધાંતો",
     "slug": "conventions-assumption-concepts-and-principles-of-accounting",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-2/gujarati/chapter-06-conventions-assumption-concepts-and-principles-of-accounting-notes.pdf",
-    "pages": 15,
-    "sha256": "a2d2453e663e50b11420e13b0fe9c4862fa71e562f6a8a8afdb0998ff680a6fc",
+    "pages": 7,
+    "sha256": "d8fd6a340093691ed9fe1ea51ddba05ee5a3df8b6d5a0b76bca9d51a3c5442e1",
     "updated": "2026-12-29",
     "keyTopics": [
       "હિસાબી પ્રણાલિકાનો અર્થ",
@@ -2914,7 +2914,7 @@ export const gsebNotebookManifest = [
       "સાવધાની અને મહત્ત્વ",
       "ધારણાઓને દાખલામાં જોડો"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · હિસાબી પદ્ધતિની પ્રણાલિકાઓ–ધારણાઓ, ખ્યાલો અને સિદ્ધાંતો. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · હિસાબી પદ્ધતિની પ્રણાલિકાઓ–ધારણાઓ, ખ્યાલો અને સિદ્ધાંતો. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": false
   },
   {
@@ -2927,8 +2927,8 @@ export const gsebNotebookManifest = [
     "title": "હિસાબી ધોરણો : ખ્યાલ અને ઉદ્દેશો",
     "slug": "accounting-standards-concept-and-objectives",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-2/gujarati/chapter-07-accounting-standards-concept-and-objectives-notes.pdf",
-    "pages": 12,
-    "sha256": "857fa066513af607ed014a87a5e87b029cf6c1484dc2e809014182d42960d555",
+    "pages": 6,
+    "sha256": "17d1fc4c372a6dc3d9e408e347eb769028cf236e4865c286d97845e9c3531aea",
     "updated": "2026-12-29",
     "keyTopics": [
       "ધોરણોનો અર્થ",
@@ -2937,7 +2937,7 @@ export const gsebNotebookManifest = [
       "લાભ અને મર્યાદાઓ",
       "ખ્યાલ અને ધોરણનો તફાવત"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · હિસાબી ધોરણો : ખ્યાલ અને ઉદ્દેશો. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · હિસાબી ધોરણો : ખ્યાલ અને ઉદ્દેશો. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": false
   },
   {
@@ -2950,8 +2950,8 @@ export const gsebNotebookManifest = [
     "title": "દેશી નામાપદ્ધતિ : પરિચય",
     "slug": "introduction-of-deshi-nama-system",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-2/gujarati/chapter-08-introduction-of-deshi-nama-system-notes.pdf",
-    "pages": 16,
-    "sha256": "742c5d1a7d1fe117fea7d4c96b3c54e8bc6c9cc6a3ce5c11012c4f4bbc265ca2",
+    "pages": 10,
+    "sha256": "480064c32b790828112c5c0b5daf27eda930d88816e4ac08e4c4afe6ba8b33a9",
     "updated": "2026-12-29",
     "keyTopics": [
       "દેશી નામાપદ્ધતિનો પરિચય",
@@ -2964,7 +2964,7 @@ export const gsebNotebookManifest = [
       "દેશી શબ્દો અને પેટાનોંધો",
       "વ્યવહારથી અંતિમ બાકી: અભ્યાસ"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · દેશી નામાપદ્ધતિ : પરિચય. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · દેશી નામાપદ્ધતિ : પરિચય. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -2977,8 +2977,8 @@ export const gsebNotebookManifest = [
     "title": "બિનવેપારી સંસ્થાના હિસાબો",
     "slug": "accounts-of-non-trading-concerns",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-2/gujarati/chapter-09-accounts-of-non-trading-concerns-notes.pdf",
-    "pages": 15,
-    "sha256": "c965e5602b8f001fbeeb9cbad52045bf7491b60127f74852489762b2a1b303e7",
+    "pages": 12,
+    "sha256": "38b14f0ded918b175397f543de71f7b33625a2d39e643698b9939f58b8fecf56",
     "updated": "2026-12-29",
     "keyTopics": [
       "બિનવેપારી સંસ્થા શું?",
@@ -2990,7 +2990,7 @@ export const gsebNotebookManifest = [
       "પાકું સરવૈયું અને મૂડી ભંડોળ",
       "પૂર્ણ ઉદાહરણ: ત્રણ પત્રકો"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · બિનવેપારી સંસ્થાના હિસાબો. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · બિનવેપારી સંસ્થાના હિસાબો. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -3003,8 +3003,8 @@ export const gsebNotebookManifest = [
     "title": "અપૂર્ણ (અધૂરી) માહિતી પરથી હિસાબો",
     "slug": "accounts-from-incomplete-records",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-2/gujarati/chapter-10-accounts-from-incomplete-records-notes.pdf",
-    "pages": 13,
-    "sha256": "a733773adc753eb0b10a07947ab404add7aed9085e6ec6b5cdf0de8c5e3613bd",
+    "pages": 12,
+    "sha256": "6b4a417fb32ec054dc4b28a09b2b95329c1e688286099de8fbed725c9e5a038b",
     "updated": "2026-12-29",
     "keyTopics": [
       "અપૂર્ણ માહિતી અને મર્યાદાઓ",
@@ -3014,7 +3014,7 @@ export const gsebNotebookManifest = [
       "અધૂરી રકમ મેળવવા કુલ દેવાદાર/લેણદાર",
       "પૂર્ણ દાખલો: બંને સ્થિતિ પત્રક"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · અપૂર્ણ (અધૂરી) માહિતી પરથી હિસાબો. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · અપૂર્ણ (અધૂરી) માહિતી પરથી હિસાબો. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": true
   },
   {
@@ -3027,8 +3027,8 @@ export const gsebNotebookManifest = [
     "title": "હિસાબી પદ્ધતિ અને કમ્પ્યૂટર",
     "slug": "computers-and-accounting",
     "fileUrl": "/materials/gseb/class-11/accountancy/part-2/gujarati/chapter-11-computers-and-accounting-notes.pdf",
-    "pages": 13,
-    "sha256": "bff9ccd44e07fe4678367c4821baa3049a71e96698632bb1cae75257f5828a2f",
+    "pages": 6,
+    "sha256": "257a09646897e242587d162b76cbfe5b2e138f44f5a279837fabdb3871852617",
     "updated": "2026-12-29",
     "keyTopics": [
       "કમ્પ્યૂટર અને હિસાબનો સંબંધ",
@@ -3038,7 +3038,7 @@ export const gsebNotebookManifest = [
       "કમ્પ્યૂટર આધારિત હિસાબી પદ્ધતિ",
       "હસ્તલિખિત અને કમ્પ્યૂટર પદ્ધતિ"
     ],
-    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · હિસાબી પદ્ધતિ અને કમ્પ્યૂટર. સરળ ગુજરાતી નોટ્સ, ઉદાહરણો, દૃશ્ય ચાર્ટ, ગુણવાર પ્રશ્નો અને ઉકેલ.",
+    "description": "GSEB ધોરણ 11 · નામાનાં મૂળતત્ત્વો · ભાગ 2 · હિસાબી પદ્ધતિ અને કમ્પ્યૂટર. વિગતવાર ગુજરાતી નોટ્સ, પગલાંવાર ઉદાહરણો અને સ્વાધ્યાય સાથે મોડેલ જવાબો.",
     "numericalsIncluded": false
   },
   {
