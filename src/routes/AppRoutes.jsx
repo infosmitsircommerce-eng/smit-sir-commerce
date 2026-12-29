@@ -458,10 +458,12 @@ function AnimatedRoutes() {
             <Route key={path} path={path} element={<RetiredPageRedirect to={to} />} />,
             <Route key={path + ".html"} path={path + ".html"} element={<RetiredPageRedirect to={to} />} />,
           ])}
-          {Object.entries(LEGACY_STUDY_PATHS).flatMap(([path, destination]) => [
-            <Route key={path} path={path} element={<LegacyStudyRedirect destination={destination} />} />,
-            ...(!path.includes(":") ? [<Route key={path + ".html"} path={path + ".html"} element={<LegacyStudyRedirect destination={destination} />} />] : []),
-          ])}
+          {Object.entries(LEGACY_STUDY_PATHS).map(([path, destination]) => (
+            <Route key={path} path={path} element={<LegacyStudyRedirect destination={destination} />} />
+          ))}
+          {Object.entries(LEGACY_STUDY_PATHS).filter(([path]) => !path.includes(":")).map(([path, destination]) => (
+            <Route key={path + ".html"} path={path + ".html"} element={<LegacyStudyRedirect destination={destination} />} />
+          ))}
           <Route path="*" element={withPage(<NotFound />)} />
         </Route>
       </Routes>
