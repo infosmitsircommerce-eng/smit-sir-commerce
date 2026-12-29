@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { quizPageById } from "../data/quizDiscovery";
 import BoosterInlineCTA from "../components/growth/BoosterInlineCTA";
+import StudyRevenueBridge from "../components/leads/StudyRevenueBridge";
 import SearchTeachingGuide from "../components/growth/SearchTeachingGuide";
 import SEO from "../components/ui/SEO";
 import {
@@ -209,6 +210,7 @@ export default function SeoMaterialChapter() {
                   <BstWorkbookLink chapter={material.chapterNumber} />}
                 <Link to="/book-demo">Request a free demo with Smit Sir</Link>
               </div>
+              <StudyRevenueBridge subject={material.subject} classLevel={Number(material.class_level)} routeAware />
               {material.notebook && presentation.hasPdf && (
                 <div className="mt-6 max-w-3xl">
                   <p className="text-sm leading-6" style={{ color: 'var(--muted)' }}>

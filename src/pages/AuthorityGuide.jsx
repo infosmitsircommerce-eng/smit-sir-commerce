@@ -13,6 +13,7 @@ import SEO from "../components/ui/SEO";
 import { authorityGuideByPath } from "../data/authorityGuides";
 import { authorityEnhancements } from "../data/highIntentEnhancements";
 import BoosterInlineCTA from "../components/growth/BoosterInlineCTA";
+import StudyRevenueBridge from "../components/leads/StudyRevenueBridge";
 import SearchTeachingGuide from "../components/growth/SearchTeachingGuide";
 
 import SearchPractice from "../components/growth/SearchPractice";
@@ -160,7 +161,7 @@ export default function AuthorityGuide() {
             <SearchTeachingGuide path={guide.path} />
             {guide.path.includes("business-studies") && (
               <Link
-                to="/exam-tomorrow"
+                to="/quizzes"
                 className="card-paper p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 onClick={() => void 0}
               >
@@ -170,11 +171,11 @@ export default function AuthorityGuide() {
                   </span>
                   <div>
                     <div className="text-xs font-black tracking-wide" style={{ color: "var(--gold)" }}>EXAM TOMORROW?</div>
-                    <strong className="block mt-1" style={{ color: "var(--ink)" }}>Open the 60-second Business Studies rescue desk</strong>
-                    <span className="text-sm mt-1 block" style={{ color: "var(--muted)" }}>Chapter summaries, high-value questions, instant MCQ explanations, score, streak and XP.</span>
+                    <strong className="block mt-1" style={{ color: "var(--ink)" }}>Open Business Studies practice</strong>
+                    <span className="text-sm mt-1 block" style={{ color: "var(--muted)" }}>Choose chapter-wise quizzes and practise your weak topics.</span>
                   </div>
                 </div>
-                <span className="text-sm font-bold inline-flex items-center gap-1 shrink-0" style={{ color: "var(--gold)" }}>Start rescue <ArrowRight className="w-4 h-4" /></span>
+                <span className="text-sm font-bold inline-flex items-center gap-1 shrink-0" style={{ color: "var(--gold)" }}>Start practice <ArrowRight className="w-4 h-4" /></span>
               </Link>
             )}
             {guide.path === "/cbse/class-12/business-studies-case-study-questions" && (
@@ -193,10 +194,10 @@ export default function AuthorityGuide() {
                     </p>
                   </div>
                   <Link
-                    to="/exam-tomorrow"
+                    to="/quizzes"
                     className="btn-secondary inline-flex items-center gap-2"
                   >
-                    <Flame className="w-4 h-4" /> Exam Tomorrow
+                    <Flame className="w-4 h-4" /> Practice quizzes
                   </Link>
                 </div>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-6">
@@ -218,6 +219,7 @@ export default function AuthorityGuide() {
                 </div>
               </section>
             )}
+            <StudyRevenueBridge routeAware />
             <BoosterInlineCTA
               placement={`authority:${guide.shortTitle}`}
               compact

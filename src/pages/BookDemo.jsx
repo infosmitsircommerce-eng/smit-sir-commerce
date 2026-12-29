@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { CalendarCheck2, CheckCircle2, FileSearch, ShieldCheck, Sparkles, Target } from 'lucide-react';
 import SEO from '../components/ui/SEO';
 import LeadCaptureForm from '../components/leads/LeadCaptureForm';
@@ -6,6 +7,12 @@ import DemoSlotPicker from '../components/leads/DemoSlotPicker';
 
 export default function BookDemo() {
   const [selectedSlot, setSelectedSlot] = useState(null);
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash !== "#demo-enquiry-form") return undefined;
+    const frame = window.requestAnimationFrame(() => document.getElementById("demo-enquiry-form")?.scrollIntoView({ block: "start" }));
+    return () => window.cancelAnimationFrame(frame);
+  }, [hash]);
 
   const chooseSlot = (slot) => {
     setSelectedSlot(slot);
@@ -41,7 +48,7 @@ export default function BookDemo() {
 
       <main className="page-container section-padding">
         <div className="grid lg:grid-cols-[.78fr_1.22fr] gap-8 items-start">
-          <aside className="space-y-4 lg:sticky lg:top-28">
+          <aside className="order-2 lg:order-1 space-y-4 lg:sticky lg:top-28">
             <div className="card-paper p-6">
               <FileSearch className="w-6 h-6" style={{ color: 'var(--gold)' }} />
               <h2 className="text-2xl mt-4" style={{ fontFamily: 'var(--font-serif)', color: 'var(--ink)' }}>Your free starting point</h2>
@@ -78,7 +85,7 @@ export default function BookDemo() {
             </div>
           </aside>
 
-          <div className="space-y-5">
+          <div className="order-1 lg:order-2 space-y-5">
             <section id="demo-enquiry-form" className="card-paper p-6 sm:p-8 scroll-mt-28">
               <LeadCaptureForm intent="Free Demo" heading={selectedSlot ? 'Reserve your free analysis + demo' : 'Request your free analysis + demo'} demoSlot={selectedSlot} />
             </section>

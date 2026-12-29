@@ -117,7 +117,7 @@ export const authorityGuides = [
         ['/practice/cbse/class-11/microeconomics/economics-and-economy-important-questions','Economics and Economy - Important Questions'],
         ['/practice/cbse/class-11/microeconomics/central-problems-of-economy-important-questions','Central Problems - Important Questions'],
         ['/practice/cbse/class-11/microeconomics/consumers-equilibrium-utility-analysis-important-questions','Consumer Equilibrium - Important Questions'],
-        ['/practice/cbse/class-11/microeconomics/demand-important-questions','Demand - Important Questions'],
+        ['/practice/cbse/class-11/microeconomics/theory-of-demand-important-questions','Demand - Important Questions'],
         ['/practice/cbse/class-11/microeconomics/price-elasticity-of-demand-important-questions','Price Elasticity of Demand - Important Questions'],
       ]},
       { title: 'Production, cost and revenue', text: 'Revise production relationships, cost concepts and revenue measures with clear tables, curves and formula-based reasoning.', links: [
@@ -275,11 +275,11 @@ export const authorityGuides = [
     updated: '2026-09-04',
     sections: [
       { title: 'Demand is the relationship; quantity demanded is one point', text: 'Think of the demand schedule or demand curve as the full relationship. One row in the schedule - for example, the quantity bought at one given price - is the quantity demanded at that price.', links: [
-        ['/cbse/class-11/microeconomics/demand-notes','Read Class 11 Demand Notes'],
-        ['/practice/cbse/class-11/microeconomics/demand-important-questions','Demand Important Questions'],
+        ['/cbse/class-11/microeconomics/theory-of-demand-notes','Read Class 11 Demand Notes'],
+        ['/practice/cbse/class-11/microeconomics/theory-of-demand-important-questions','Demand Important Questions'],
       ]},
       { title: 'Price change usually causes movement along the same demand curve', text: 'When only the good\'s own price changes and other determinants stay constant, quantity demanded changes. This is represented by movement along the existing demand curve rather than a new demand curve.', links: [
-        ['/practice/cbse/class-11/microeconomics/demand-mcqs','Demand MCQ Practice'],
+        ['/practice/cbse/class-11/microeconomics/theory-of-demand-mcqs','Demand MCQ Practice'],
         ['/tools/topics/price-elasticity-demand','Price Elasticity Learning Hub'],
       ]},
       { title: 'Other determinants can shift demand', text: 'Changes in income, tastes and preferences, prices of related goods, expectations or number of consumers can change demand itself, depending on the situation. That is shown as a shift of the demand curve.', links: [
