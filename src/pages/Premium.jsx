@@ -17,6 +17,8 @@ import {
   X,
 } from 'lucide-react';
 import SEO from '../components/ui/SEO';
+import PremiumInterestForm from '../components/premium/PremiumInterestForm';
+import useCheckoutAvailability from '../lib/useCheckoutAvailability';
 import AccountancyPremiumPreview from '../components/premium/AccountancyPremiumPreview';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
@@ -174,6 +176,7 @@ const CATALOG = [
 ];
 
 function CheckoutDialog({ user, onClose }) {
+  const availability = useCheckoutAvailability();
   const ref = useRef(null);
   const [mobile, setMobile] = useState('');
   const [busy, setBusy] = useState(false);
@@ -193,7 +196,7 @@ function CheckoutDialog({ user, onClose }) {
 
   async function submit(event) {
     event.preventDefault();
-    if (!user) return;
+    if (!user || busy || availability.status !== 'available') return;
     const phone = mobile.replace(/\D/g, '');
     if (!/^[6-9]\d{9}$/.test(phone)) {
       setMessage('Enter a valid 10-digit Indian mobile number.');
@@ -221,6 +224,7 @@ function CheckoutDialog({ user, onClose }) {
         return;
       }
       if (!response.ok) {
+        if (body.code === 'gateway_activation_pending') availability.markUnavailable();
         throw new Error(body.error || 'Unable to start secure checkout.');
       }
       if (!body.paymentSessionId) throw new Error('Secure checkout session was not created.');
@@ -245,12 +249,14 @@ function CheckoutDialog({ user, onClose }) {
       className="rounded-[1.75rem] p-0 border-0"
       style={{
         width: 'min(560px, calc(100vw - 20px))',
+        maxHeight: 'calc(100dvh - 24px)',
+        overflowY: 'auto',
         background: '#fffdf8',
         color: '#172033',
         boxShadow: '0 28px 100px rgba(8,18,40,.32)',
       }}
     >
-      <form onSubmit={submit} className="p-6 sm:p-8">
+      <div className="p-4 sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div>
             <span className="eyebrow">SECURE CHECKOUT</span>
@@ -273,7 +279,7 @@ function CheckoutDialog({ user, onClose }) {
 
         <p className="rounded-xl p-4 mt-4 text-sm leading-6" style={{ background: '#fff3cd', color: '#60430c' }}>{PREMIUM_PURCHASE_DISCLOSURE}</p>
 
-        {!user ? (
+        {availability.status !== 'available' ? <PremiumInterestForm product={PREMIUM_MEGA_PACK} status={availability.status} retry={availability.retry} /> : !user ? (
           <div className="mt-5">
             <p className="text-sm leading-6" style={{ color: 'var(--muted)' }}>
               Sign in first so the verified payment unlocks the correct student account.
@@ -283,7 +289,7 @@ function CheckoutDialog({ user, onClose }) {
             </Link>
           </div>
         ) : (
-          <>
+          <form onSubmit={submit}>
             <label className="block text-sm font-bold mt-5">
               Mobile number
               <input
@@ -300,7 +306,7 @@ function CheckoutDialog({ user, onClose }) {
             <button disabled={busy} className="btn-primary w-full mt-5 inline-flex items-center justify-center gap-2">
               {busy ? <><Loader2 className="w-4 h-4 animate-spin" /> Preparing secure checkout…</> : <><CreditCard className="w-4 h-4" /> Continue securely for ₹{PREMIUM_MEGA_PACK.price}</>}
             </button>
-          </>
+          </form>
         )}
 
         {message ? <p role="status" className="text-sm font-semibold leading-6 mt-4">{message}</p> : null}
@@ -309,7 +315,7 @@ function CheckoutDialog({ user, onClose }) {
           <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
           <span>Payment is verified server-side before access is granted. Never share a UPI PIN or OTP.</span>
         </div>
-      </form>
+      </div>
     </dialog>
   );
 }

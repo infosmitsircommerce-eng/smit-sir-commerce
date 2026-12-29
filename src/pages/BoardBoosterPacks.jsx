@@ -18,6 +18,8 @@ import {
   Zap,
 } from "lucide-react";
 import SEO from "../components/ui/SEO";
+import PremiumInterestForm from "../components/premium/PremiumInterestForm";
+import useCheckoutAvailability from "../lib/useCheckoutAvailability";
 import { useAuth } from "../context/AuthContext";
 import { supabase } from "../lib/supabase";
 import { trackEvent } from "../lib/analytics";
@@ -86,7 +88,8 @@ function PaidPackContents({ product, compact = false }) {
 
 function PurchasePanel({ selected, onSelect }) {
   const { user, displayName } = useAuth();
-  const [form, setForm] = useState({ name: displayName === "Student" ? "" : displayName, mobile: "", consent: false, website: "" });
+  const availability = useCheckoutAvailability();
+  const [form, setForm] = useState({ name: displayName === "Student" ? "" : displayName, mobile: "", website: "" });
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const started = useRef(false);
@@ -103,34 +106,9 @@ function PurchasePanel({ selected, onSelect }) {
     }
   }
 
-  async function saveReservation(mobile) {
-    if (!form.consent) return false;
-    const params = new URLSearchParams(window.location.search);
-    const payload = {
-      full_name: form.name.trim() || displayName || "Student",
-      mobile: `+91${mobile}`,
-      class_level: selected.classLevel,
-      board: selected.board,
-      subjects: [selected.subject],
-      study_mode: "Online",
-      preferred_contact_time: "Any time",
-      source: params.get("utm_source") ? "Other" : document.referrer.includes("google.") ? "Google" : "Direct",
-      intent: "General Enquiry",
-      message: `BOARD BOOSTER ₹${selected.price} RESERVATION | ${selected.name} | Cashfree activation pending; no payment collected.`,
-      consent: true,
-      first_path: PATH,
-      utm_source: params.get("utm_source") || "direct",
-      utm_medium: params.get("utm_medium") || "product-page",
-      utm_campaign: params.get("utm_campaign") || "board_booster_catalog",
-      landing_context: `board-booster:${selected.id}`,
-    };
-    const { error } = await supabase.from("lead_submissions").insert(payload);
-    return !error;
-  }
-
   async function submit(event) {
     event.preventDefault();
-    if (form.website) return;
+    if (form.website || availability.status !== "available" || busy) return;
     const mobile = form.mobile.replace(/\D/g, "");
     if (!/^[6-9]\d{9}$/.test(mobile)) {
       setMessage("Enter a valid 10-digit Indian mobile number.");
@@ -160,8 +138,8 @@ function PurchasePanel({ selected, onSelect }) {
       }
       if (!response.ok) {
         if (body.code === "gateway_activation_pending") {
-          const reserved = await saveReservation(mobile);
-          setMessage(reserved ? "Cashfree is still activating. No money was taken; your request has been reserved." : "Cashfree is still activating. No money was taken. Tick the contact box if you want us to save your reservation.");
+          availability.markUnavailable();
+          setMessage("Secure checkout is unavailable. No payment was taken.");
           return;
         }
         throw new Error(body.error || "Unable to start checkout.");
@@ -180,23 +158,24 @@ function PurchasePanel({ selected, onSelect }) {
   }
 
   return (
-    <form onSubmit={submit} className="card-paper p-5 sm:p-7" id="reserve-pack">
+    <div className="card-paper p-5 sm:p-7 scroll-mt-28 order-1 lg:order-2 min-w-0" id="reserve-pack">
       <div className="flex items-center justify-between gap-3"><span className="eyebrow">Secure pack access</span><span className="text-sm font-black" style={{ color: "var(--gold)" }}>₹{selected.price}</span></div>
       <h2 className="text-2xl sm:text-3xl mt-3" style={{ fontFamily: "var(--font-serif)" }}>Get {selected.shortName}</h2>
-      <p className="text-sm leading-6 mt-3" style={{ color: "var(--muted)" }}>Your purchase is tied to your signed-in account. Cashfree checkout will open only after the gateway credentials are active; until then this page cannot take money.</p>
+      <p className="text-sm leading-6 mt-3" style={{ color: "var(--muted)" }}>Your purchase is tied to your signed-in account. Check whether secure checkout is available, or request an availability update without payment.</p>
 
       <label className="block text-sm font-bold mt-5">Pack<select value={selected.id} onChange={(event) => onSelect(event.target.value)} className="input-field w-full mt-2">{BOARD_BOOSTER_PRODUCTS.map((product) => <option key={product.id} value={product.id}>{product.shortName} · ₹{product.price}</option>)}</select></label>
-      <div className="sr-only" aria-hidden="true"><label htmlFor="booster-site">Website</label><input id="booster-site" tabIndex={-1} autoComplete="off" value={form.website} onChange={(event) => update("website", event.target.value)} /></div>
+      {availability.status !== "available" ? <PremiumInterestForm key={selected.id} product={selected} status={availability.status} retry={availability.retry} /> : <form onSubmit={submit}>
+       <div className="sr-only" aria-hidden="true"><label htmlFor="booster-site">Website</label><input id="booster-site" tabIndex={-1} autoComplete="off" value={form.website} onChange={(event) => update("website", event.target.value)} /></div>
       <div className="grid sm:grid-cols-2 gap-4 mt-4">
         <label className="text-sm font-bold">Student name<input minLength={2} maxLength={80} value={form.name} onChange={(event) => update("name", event.target.value)} className="input-field w-full mt-2" placeholder="Student name" /></label>
-        <label className="text-sm font-bold">Mobile number<input required inputMode="numeric" maxLength={10} value={form.mobile} onChange={(event) => update("mobile", event.target.value.replace(/\D/g, "").slice(0, 10))} className="input-field w-full mt-2" placeholder="10-digit mobile" /></label>
+        <label className="text-sm font-bold">Mobile number<input required inputMode="numeric" maxLength={10} value={form.mobile} onChange={(event) => update("mobile", event.target.value.replace(/\D/g, "").slice(0, 10))} className="input-field w-full mt-2" placeholder="10-digit mobile" autoComplete="tel" /></label>
       </div>
-      {!user ? <div className="rounded-xl p-4 mt-4 text-sm" style={{ background: "#fff6df", border: "1px solid #ead4a4" }}>Login is required so payment can unlock the correct student account. <Link to="/login" className="font-black underline">Sign in / create account</Link></div> : null}
-      <label className="flex items-start gap-3 text-sm leading-6 mt-4"><input type="checkbox" checked={form.consent} onChange={(event) => update("consent", event.target.checked)} className="mt-1 w-4 h-4" /><span>If Cashfree is still pending, save my request and allow Smit Sir Commerce to contact me about this pack.</span></label>
-      <button disabled={busy || !user} className="btn-primary w-full mt-5 inline-flex items-center justify-center gap-2">{busy ? <><Loader2 className="w-4 h-4 animate-spin" /> Preparing secure checkout…</> : <><CreditCard className="w-4 h-4" /> Continue for ₹{selected.price}</>}</button>
-      <a href="/my-purchases.html" className="btn-secondary w-full mt-3 inline-flex items-center justify-center">My Purchases</a>
+      {!user ? <div className="rounded-xl p-4 mt-4 text-sm" style={{ background: "#fff6df", border: "1px solid #ead4a4" }}>Login is required so payment can unlock the correct student account. <Link to={`/login?next=${encodeURIComponent(PATH + "?pack=" + selected.id + "#reserve-pack")}`} className="font-black underline">Sign in / create account</Link></div> : null}
+       <button disabled={busy || !user} className="btn-primary w-full mt-5 inline-flex items-center justify-center gap-2">{busy ? <><Loader2 className="w-4 h-4 animate-spin" /> Preparing secure checkout…</> : <><CreditCard className="w-4 h-4" /> Continue for ₹{selected.price}</>}</button>
+      </form>}
+       <a href="/my-purchases.html" className="btn-secondary w-full mt-3 inline-flex items-center justify-center">My Purchases</a>
       {message ? <p role="status" className="text-sm font-semibold leading-6 mt-4">{message}</p> : null}
-    </form>
+    </div>
   );
 }
 
@@ -232,14 +211,14 @@ export default function BoardBoosterPacks() {
     const product = BOARD_BOOSTER_PRODUCTS.find((item) => item.id === id);
     if (product) { setBoard(product.board); setClassLevel(String(product.classLevel)); }
     trackEvent("board_booster_product_select", { productId: id });
-    if (scroll) requestAnimationFrame(() => document.getElementById("reserve-pack")?.scrollIntoView({ behavior: "smooth", block: "center" }));
+    if (scroll) requestAnimationFrame(() => document.getElementById("reserve-pack")?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }
 
   useEffect(() => { const requested = searchParams.get("pack"); if (BOARD_BOOSTER_PRODUCTS.some((product) => product.id === requested)) selectPack(requested, false); }, [searchParams]);
   useEffect(() => {
-    if (hash !== "#free-library" && hash !== "#catalog") return undefined;
+    if (hash !== "#free-library" && hash !== "#catalog" && hash !== "#reserve-pack") return undefined;
     if (hash === "#free-library") setView("free");
-    const frame = requestAnimationFrame(() => document.getElementById("catalog")?.scrollIntoView({ behavior: "auto", block: "start" }));
+    const frame = requestAnimationFrame(() => document.getElementById(hash === "#reserve-pack" ? "reserve-pack" : "catalog")?.scrollIntoView({ behavior: "auto", block: "start" }));
     return () => cancelAnimationFrame(frame);
   }, [hash]);
   useEffect(() => { trackEvent("board_booster_catalog_view", { source: searchParams.get("from") || "direct" }); }, [searchParams]);
@@ -253,7 +232,7 @@ export default function BoardBoosterPacks() {
       <section className="section-padding" style={{ background: "linear-gradient(145deg,#0f172a 0%,#16233f 54%,#2e2618 100%)", color: "#fff" }}>
         <div className="page-container grid lg:grid-cols-[1.08fr_.92fr] gap-8 lg:gap-12 items-center">
           <div><span className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-black tracking-widest" style={{ background: "rgba(255,255,255,.09)", border: "1px solid rgba(255,255,255,.14)", color: "#f6d37d" }}><Sparkles className="w-4 h-4" /> SMIT SIR COMMERCE STUDY STORE</span><h1 className="text-4xl sm:text-6xl mt-5 leading-tight" style={{ fontFamily: "var(--font-serif)", letterSpacing: "-.04em" }}>Know exactly what you get <span style={{ color: "#f0c866" }}>before you pay.</span></h1><p className="text-base sm:text-lg leading-8 mt-5 max-w-2xl" style={{ color: "#d2d9e6" }}>Free notes stay free. Premium packs add deeper explanations, harder practice and focused revision. Every pack shows its real paid resources and a working preview before checkout.</p><div className="flex flex-wrap gap-3 mt-7"><a href="#catalog" className="btn-primary inline-flex items-center gap-2">Browse premium packs <ArrowRight className="w-4 h-4" /></a><button onClick={() => { setView("free"); requestAnimationFrame(() => document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" })); }} className="btn-secondary">See what stays free</button><a href="/my-purchases.html" className="btn-secondary">My Purchases</a></div><div className="grid grid-cols-3 gap-3 mt-8 max-w-xl">{[["₹199", "per focused pack"], ["3", "paid packs ready"], ["6", "free collections mapped"]].map(([value, label]) => <div key={label} className="rounded-2xl p-3 sm:p-4" style={{ background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.10)" }}><div className="text-xl sm:text-2xl font-black">{value}</div><div className="text-[11px] sm:text-xs mt-1" style={{ color: "#bdc8da" }}>{label}</div></div>)}</div></div>
-          <div className="rounded-3xl p-5 sm:p-7" style={{ background: "rgba(255,255,255,.96)", color: "var(--ink)", boxShadow: "0 30px 70px rgba(0,0,0,.28)" }}><span className="eyebrow">Featured pack</span><div className="flex items-start justify-between gap-4 mt-3"><div><h2 className="text-2xl sm:text-3xl" style={{ fontFamily: "var(--font-serif)" }}>GSEB Class 12 Economics</h2><p className="text-sm mt-2" style={{ color: "var(--muted)" }}>Premium revision + harder chapter practice</p></div><BadgeCheck className="w-8 h-8 shrink-0" style={{ color: "#21663a" }} /></div><div className="grid grid-cols-3 gap-2 mt-5">{BOARD_BOOSTER_PRODUCTS[0].inventory.map((item) => <div key={item.label} className="rounded-xl p-3 text-center" style={{ background: "#f7f8fc", border: "1px solid var(--border)" }}><div className="text-xl font-black">{item.value}</div><div className="text-[10px] sm:text-xs mt-1 leading-4">{item.label}</div></div>)}</div><PaidPackContents product={BOARD_BOOSTER_PRODUCTS[0]} compact /><ResourceLink to={BOARD_BOOSTER_PRODUCTS[0].previewPath} onClick={() => trackEvent("board_booster_preview_click", { productId: BOARD_BOOSTER_PRODUCTS[0].id, placement: "featured" })} className="btn-secondary w-full mt-5 inline-flex items-center justify-center gap-2"><Eye className="w-4 h-4" /> Preview free material</ResourceLink><button onClick={() => selectPack(BOARD_BOOSTER_PRODUCTS[0].id, true)} className="btn-primary w-full mt-3">Get ₹199 pack</button><p className="text-xs text-center mt-3" style={{ color: "var(--muted)" }}>Checkout is already wired; it stays payment-disabled until Cashfree credentials are active.</p></div>
+          <div className="rounded-3xl p-5 sm:p-7" style={{ background: "rgba(255,255,255,.96)", color: "var(--ink)", boxShadow: "0 30px 70px rgba(0,0,0,.28)" }}><span className="eyebrow">Featured pack</span><div className="flex items-start justify-between gap-4 mt-3"><div><h2 className="text-2xl sm:text-3xl" style={{ fontFamily: "var(--font-serif)" }}>GSEB Class 12 Economics</h2><p className="text-sm mt-2" style={{ color: "var(--muted)" }}>Premium revision + harder chapter practice</p></div><BadgeCheck className="w-8 h-8 shrink-0" style={{ color: "#21663a" }} /></div><div className="grid grid-cols-3 gap-2 mt-5">{BOARD_BOOSTER_PRODUCTS[0].inventory.map((item) => <div key={item.label} className="rounded-xl p-3 text-center" style={{ background: "#f7f8fc", border: "1px solid var(--border)" }}><div className="text-xl font-black">{item.value}</div><div className="text-[10px] sm:text-xs mt-1 leading-4">{item.label}</div></div>)}</div><PaidPackContents product={BOARD_BOOSTER_PRODUCTS[0]} compact /><ResourceLink to={BOARD_BOOSTER_PRODUCTS[0].previewPath} onClick={() => trackEvent("board_booster_preview_click", { productId: BOARD_BOOSTER_PRODUCTS[0].id, placement: "featured" })} className="btn-secondary w-full mt-5 inline-flex items-center justify-center gap-2"><Eye className="w-4 h-4" /> Preview free material</ResourceLink><button onClick={() => selectPack(BOARD_BOOSTER_PRODUCTS[0].id, true)} className="btn-primary w-full mt-3">Get ₹199 pack</button><p className="text-xs text-center mt-3" style={{ color: "var(--muted)" }}>Check secure checkout availability or request an update without payment.</p></div>
         </div>
       </section>
 
@@ -261,7 +240,7 @@ export default function BoardBoosterPacks() {
 
       <section id="catalog" className="page-container section-padding scroll-mt-24"><div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5"><div><span className="eyebrow">Organized catalogue</span><h2 className="text-3xl sm:text-5xl mt-3" style={{ fontFamily: "var(--font-serif)" }}>Board → Class → Subject → Pack</h2><p className="mt-3 max-w-2xl leading-7" style={{ color: "var(--muted)" }}>No random PDF wall. Filter once and see the exact paid resources or free collection you need.</p></div><div className="inline-flex rounded-xl p-1 self-start" style={{ background: "#fff", border: "1px solid var(--border)" }}><button onClick={() => setView("premium")} className={view === "premium" ? "btn-primary" : "px-4 py-2 text-sm font-black"}>Premium Packs</button><button onClick={() => setView("free")} className={view === "free" ? "btn-primary" : "px-4 py-2 text-sm font-black"}>Free Library</button></div></div><div className="flex flex-wrap gap-3 mt-7"><div className="flex items-center gap-2 flex-wrap"><span className="text-xs font-black uppercase tracking-wider" style={{ color: "var(--muted)" }}>Board</span>{boardOptions.map((option) => <button key={option} onClick={() => setBoard(option)} className={board === option ? "btn-primary" : "btn-secondary"}>{option}</button>)}</div><div className="flex items-center gap-2 flex-wrap ml-0 sm:ml-3"><span className="text-xs font-black uppercase tracking-wider" style={{ color: "var(--muted)" }}>Class</span>{classOptions.map((option) => <button key={option} onClick={() => setClassLevel(option)} className={classLevel === option ? "btn-primary" : "btn-secondary"}>{option === "All" ? "All" : `Class ${option}`}</button>)}</div></div>{view === "premium" ? <div className="grid lg:grid-cols-3 gap-5 mt-7">{filteredPremium.map((product) => <ProductCard key={product.id} product={product} selected={selectedId === product.id} onSelect={selectPack} />)}{!filteredPremium.length ? <div className="card-paper p-8 lg:col-span-3 text-center"><Layers3 className="w-8 h-8 mx-auto" style={{ color: "var(--gold)" }} /><h3 className="text-xl font-black mt-3">No paid pack in this filter yet</h3><p className="mt-2" style={{ color: "var(--muted)" }}>We will not charge for a collection until it has a genuinely different premium layer.</p></div> : null}</div> : <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4 mt-7" id="free-library">{filteredFree.map((collection) => <article key={collection.id} className="card-paper p-5 sm:p-6"><div className="flex items-center justify-between gap-3"><span className="eyebrow">{collection.board} · Class {collection.classLevel}</span><span className="rounded-full px-3 py-1 text-xs font-black" style={{ background: "#edf9f0", color: "#21663a" }}>FREE</span></div><h3 className="text-xl font-black mt-4">{collection.subject}</h3><div className="text-2xl font-black mt-3" style={{ color: "var(--gold)" }}>{collection.count}</div><p className="text-sm leading-6 mt-3" style={{ color: "var(--muted)" }}>{collection.note}</p><ResourceLink to={collection.path} className="btn-secondary w-full mt-5 inline-flex items-center justify-center gap-2">Open free resources <ChevronRight className="w-4 h-4" /></ResourceLink></article>)}</div>}</section>
 
-      <section className="section-padding" style={{ background: "#fff" }}><div className="page-container grid lg:grid-cols-[1fr_.9fr] gap-8 items-start"><div><span className="eyebrow">Purchase clarity</span><h2 className="text-3xl sm:text-4xl mt-4" style={{ fontFamily: "var(--font-serif)" }}>One payment unlocks one clearly defined pack.</h2><p className="mt-4 max-w-2xl leading-7" style={{ color: "var(--muted)" }}>Each ₹199 order is stored against a product ID. A GSEB Economics buyer does not automatically receive CBSE packs. Existing older lifetime-Premium accounts continue as legacy access.</p><div className="grid sm:grid-cols-2 gap-3 mt-6">{BOARD_BOOSTER_INCLUSIONS.map((item) => <div key={item} className="tile-paper p-4 flex gap-3 text-sm font-semibold leading-6"><ShieldCheck className="w-5 h-5 shrink-0 mt-0.5" style={{ color: "var(--gold)" }} />{item}</div>)}</div><div className="card-paper p-5 mt-6"><div className="flex items-center gap-3"><Target className="w-6 h-6" style={{ color: "var(--gold)" }} /><h3 className="text-xl font-black">Purchase flow</h3></div><div className="grid sm:grid-cols-4 gap-3 mt-5 text-sm">{["Choose pack", "Preview", "Cashfree checkout", "Verified unlock"].map((step, index) => <div key={step} className="rounded-xl p-3" style={{ background: "var(--bg-ivory)", border: "1px solid var(--border)" }}><div className="text-xs font-black" style={{ color: "var(--gold)" }}>0{index + 1}</div><div className="font-black mt-1">{step}</div></div>)}</div></div></div><PurchasePanel selected={selected} onSelect={(id) => selectPack(id, false)} /></div></section>
+      <section className="section-padding" style={{ background: "#fff" }}><div className="page-container grid lg:grid-cols-[1fr_.9fr] gap-8 items-start"><div className="order-2 lg:order-1 min-w-0"><span className="eyebrow">Purchase clarity</span><h2 className="text-3xl sm:text-4xl mt-4" style={{ fontFamily: "var(--font-serif)" }}>One payment unlocks one clearly defined pack.</h2><p className="mt-4 max-w-2xl leading-7" style={{ color: "var(--muted)" }}>Each ₹199 order is stored against a product ID. A GSEB Economics buyer does not automatically receive CBSE packs. Existing older lifetime-Premium accounts continue as legacy access.</p><div className="grid sm:grid-cols-2 gap-3 mt-6">{BOARD_BOOSTER_INCLUSIONS.map((item) => <div key={item} className="tile-paper p-4 flex gap-3 text-sm font-semibold leading-6"><ShieldCheck className="w-5 h-5 shrink-0 mt-0.5" style={{ color: "var(--gold)" }} />{item}</div>)}</div><div className="card-paper p-5 mt-6"><div className="flex items-center gap-3"><Target className="w-6 h-6" style={{ color: "var(--gold)" }} /><h3 className="text-xl font-black">Purchase flow</h3></div><div className="grid sm:grid-cols-4 gap-3 mt-5 text-sm">{["Choose pack", "Preview", "Cashfree checkout", "Verified unlock"].map((step, index) => <div key={step} className="rounded-xl p-3" style={{ background: "var(--bg-ivory)", border: "1px solid var(--border)" }}><div className="text-xs font-black" style={{ color: "var(--gold)" }}>0{index + 1}</div><div className="font-black mt-1">{step}</div></div>)}</div></div></div><PurchasePanel selected={selected} onSelect={(id) => selectPack(id, false)} /></div></section>
 
       <section className="page-container section-padding"><div className="card-paper p-6 sm:p-8 text-center max-w-4xl mx-auto"><Zap className="w-8 h-8 mx-auto" style={{ color: "var(--gold)" }} /><h2 className="text-3xl mt-4" style={{ fontFamily: "var(--font-serif)" }}>Not sure whether you need Premium?</h2><p className="mt-3 leading-7" style={{ color: "var(--muted)" }}>Start with the free notes and quizzes. Upgrade only when you want deeper revision guides and harder practice.</p><div className="flex flex-wrap justify-center gap-3 mt-6"><Link to="/study-material" className="btn-secondary inline-flex items-center gap-2"><FileText className="w-4 h-4" /> Free Study Material</Link><Link to="/quizzes" className="btn-secondary">Free Quizzes</Link><Link to="/board-exam-diagnostic" className="btn-primary">Take Free Diagnostic</Link></div></div></section>
 

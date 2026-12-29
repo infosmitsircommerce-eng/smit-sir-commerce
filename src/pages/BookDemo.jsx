@@ -38,6 +38,7 @@ export default function BookDemo() {
           <p className="mt-5 max-w-3xl mx-auto text-lg leading-relaxed" style={{ color: 'var(--muted)' }}>
             Already enrolled in another tuition? That is completely fine. Start with a free academic analysis and demo. The goal is to understand your weak areas first — not to pressure you into changing classes.
           </p>
+          <div className="mt-5"><a href="#demo-enquiry-form" className="btn-primary inline-flex items-center justify-center py-3 px-5">Request free demo</a><p className="text-xs mt-2" style={{ color: 'var(--muted)' }}>No payment — we confirm the time separately.</p></div>
           <div className="flex flex-wrap justify-center gap-2 mt-6 text-sm" style={{ color: 'var(--muted)' }}>
             {['Economics', 'Business Studies', 'Entrepreneurship', 'Physical Education'].map((subject) => (
               <span key={subject} className="tile-paper px-3 py-2">{subject}</span>
@@ -87,7 +88,7 @@ export default function BookDemo() {
 
           <div className="order-1 lg:order-2 space-y-5">
             <section id="demo-enquiry-form" className="card-paper p-6 sm:p-8 scroll-mt-28">
-              <LeadCaptureForm intent="Free Demo" heading={selectedSlot ? 'Reserve your free analysis + demo' : 'Request your free analysis + demo'} demoSlot={selectedSlot} />
+              <LeadCaptureForm intent="Free Demo" heading={selectedSlot ? 'Reserve your free analysis + demo' : 'Request your free analysis + demo'} demoSlot={selectedSlot} compact={!selectedSlot} />
             </section>
 
             <section className="card-paper p-6 sm:p-8">

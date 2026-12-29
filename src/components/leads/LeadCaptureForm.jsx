@@ -8,7 +8,7 @@ import { captureAcquisition } from '../../lib/acquisition';
 import { useAuth } from '../../context/AuthContext';
 
 const SUBJECTS = ['Economics', 'Business Studies', 'Entrepreneurship', 'Physical Education'];
-const DEMO_SUBJECTS = [...SUBJECTS, 'Any taught subject'];
+const DEMO_SUBJECTS = [...SUBJECTS, 'Any Commerce Subject'];
 
 export default function LeadCaptureForm({
   intent = 'Free Demo',
@@ -24,7 +24,7 @@ export default function LeadCaptureForm({
   const navigate = useNavigate();
   const attribution = captureAcquisition(location.pathname, location.search);
   const firstTouch = parentFirst && attribution?.last?.utmCampaign === 'admissions-2027-28' ? attribution.last : (attribution?.first || {});
-  const initialSource = firstTouch.source || 'Direct';
+  const initialSource = ['Google','Instagram','WhatsApp','Referral','Direct','Other'].includes(firstTouch.source) ? firstTouch.source : 'Direct';
   const queryParams = new URLSearchParams(location.search);
   const landingContext = (landingContextOverride || queryParams.get('from') || '').trim().slice(0, 160);
   const requestedBoard = ['CBSE', 'GSEB', 'Other'].includes(defaults.board)
@@ -112,6 +112,10 @@ export default function LeadCaptureForm({
       setError('Please enter a valid parent or guardian mobile number.');
       return;
     }
+    if (form.fullName.trim().length < 2) {
+      setError('Enter the student name (at least two characters).');
+      return;
+    }
     if (!form.subjects.length) {
       setError('Choose at least one subject.');
       return;
@@ -139,14 +143,14 @@ export default function LeadCaptureForm({
       source: form.source,
       intent,
       demo_slot_id: demoSlot?.id || null,
-      demo_subject: intent === 'Free Demo' ? form.demoSubject : null,
-      message: form.message.trim() || null,
+      demo_subject: intent === 'Free Demo' ? (form.demoSubject === 'Any taught subject' ? 'Any Commerce Subject' : form.demoSubject) : null,
+      // Public insert roles cannot write landing_context; preserve context in the permitted message field.
+      message: ([(landingContext ? 'Context: ' + landingContext : ''), form.message.trim()].filter(Boolean).join('\n').slice(0,1000)) || null,
       consent: true,
       first_path: firstTouch.path || location.pathname,
       utm_source: firstTouch.utmSource || null,
       utm_medium: firstTouch.utmMedium || null,
       utm_campaign: firstTouch.utmCampaign || null,
-      landing_context: landingContext || null,
     };
 
     let submitError;
