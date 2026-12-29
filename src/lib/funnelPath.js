@@ -42,3 +42,9 @@ export function funnelEventForPath(pathname) {
   if (/^\/tools\/[^/]+$/.test(path)) return 'calculator_view';
   return null;
 }
+
+// Versioned PDF links and viewer links must be classified as PDF actions, not notes-page links.
+export function isPdfResourceHref(href) {
+  const path = String(href || '').split(/[?#]/)[0];
+  return path.includes('/pdf-viewer') || /\.pdf$/i.test(path);
+}

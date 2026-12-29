@@ -76,3 +76,12 @@
 .nl-chapter-search input:focus-visible, .nl-clear:focus-visible { outline:3px solid #bc812a; outline-offset:3px; }
 .nl-results { flex-wrap:wrap; }
 .nl-ask, .nl-clear { display:inline-flex; align-items:center; gap:7px; min-height:44px; color:#12685d; text-decoration:underline; text-underline-offset:3px; font-size:14px; font-weight:750; }
+
+/* Compact optional support links; chapter downloads remain immediately available. */
+.nl-support { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 14px; margin-bottom:16px; border:1px solid #dbe6df; border-radius:12px; background:#eef6f0; }
+.nl-support strong { color:#173632; font-size:14px; font-weight:800; }
+.nl-support p { margin:3px 0 0; color:#526561; font-size:12px; line-height:1.5; }
+.nl-support-actions { display:flex; align-items:center; flex-wrap:wrap; gap:7px; }
+.nl-support-actions a { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px; padding:7px 10px; border:1px solid #adcbbf; border-radius:8px; background:#fff; color:#14645a; font-size:12px; font-weight:750; text-decoration:none; }
+.nl-support-actions a:hover { background:#e3f1e8; }
+@media(max-width:760px) { .nl-support { align-items:flex-start; } .nl-support-actions { width:100%; } .nl-support-actions a { flex:1 1 auto; } }
