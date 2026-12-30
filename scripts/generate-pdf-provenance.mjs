@@ -20,6 +20,13 @@ async function walk(dir) {
 }
 
 function classify(path) {
+  if (path === "premium/demos/cbse-11-microeconomics-chapter-01.pdf") {
+    return {
+      collection: "CBSE Class 11 Microeconomics PremiumBooks demo",
+      provenance: "creator_resource",
+      basis: "Full Chapter 1, Economics and Economy. Original Smit Sir Commerce explanations, diagrams, practice questions and illustrations, approved for free public access."
+    };
+  }
   const notebook = notebookPaths.get(path);
   if (notebook) return {collection:`GSEB Class ${notebook.classLevel} ${notebook.subject}${notebook.part ? ` Part ${notebook.part}` : ''} original notebook notes`, provenance:"creator_resource", basis:`Original Smit Sir Commerce ${notebook.medium === 'gujarati' ? 'Gujarati' : 'English'}-medium chapter notebook aligned to the prescribed GSSTB textbook, with independently written explanations, examples and practice.`};
   if (["admissions-assets/commerce-admissions-parent-poster.pdf", "admissions-assets/commerce-admissions-student-poster.pdf"].includes(path)) {
