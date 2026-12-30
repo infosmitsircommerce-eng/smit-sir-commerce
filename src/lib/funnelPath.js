@@ -46,5 +46,5 @@ export function funnelEventForPath(pathname) {
 // Versioned PDF links and viewer links must be classified as PDF actions, not notes-page links.
 export function isPdfResourceHref(href) {
   const path = String(href || '').split(/[?#]/)[0];
-  return path.includes('/pdf-viewer') || /\.pdf$/i.test(path);
+  return /^\/pdf-viewer\/?$/.test(path.replace(/^https?:\/\/[^/]+/i, '')) || /\.pdf$/i.test(path);
 }

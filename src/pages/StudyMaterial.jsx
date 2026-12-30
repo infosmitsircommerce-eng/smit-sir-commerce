@@ -1,3 +1,4 @@
+import { chapterHint, libraryDemoLink, NOTES_CONTEXT } from '../lib/notesEnquiry.js';
 import SpccPremiumCatalogue from '../components/premium/SpccPremiumCatalogue';
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -55,7 +56,7 @@ function PdfCard({ item }) {
       {item.label && item.label !== 'Complete workbook' && <p>{item.label}</p>}
       {href ? <div className="nl-actions">
         <a className="nl-open" href={href} target="_blank" rel="noopener noreferrer" aria-label={'Open ' + chapter + ': ' + item.title} onClick={() => remember(item, 'pdf_open')}><Eye size={16} aria-hidden="true" /> Open PDF</a>
-        <a className="nl-download" href={href} download={!remote ? true : undefined} target={remote ? '_blank' : undefined} rel={remote ? 'noopener noreferrer' : undefined} title={remote ? 'Open hosted PDF and use its download button' : 'Download PDF'} aria-label={remote ? 'Open and save ' + item.title : 'Download ' + item.title} onClick={() => remember(item, 'pdf_download')}><Download size={16} aria-hidden="true" /> {remote ? 'Save PDF' : 'Download PDF'}</a>
+        <a className="nl-download" data-pdf-action="pdf_download" href={href} download={!remote ? true : undefined} target={remote ? '_blank' : undefined} rel={remote ? 'noopener noreferrer' : undefined} title={remote ? 'Open hosted PDF and use its download button' : 'Download PDF'} aria-label={remote ? 'Open and save ' + item.title : 'Download ' + item.title} onClick={() => remember(item, 'pdf_download')}><Download size={16} aria-hidden="true" /> {remote ? 'Save PDF' : 'Download PDF'}</a>
       {item.path !== item.pdf && item.path.startsWith('/') && <Link to={item.path} reloadDocument={item.path.includes('.html')} className="nl-guide" onClick={() => remember(item, 'guide_open')}><BookOpen size={16} aria-hidden="true" /> Study guide</Link>}
       </div> : <p className="nl-unavailable"><strong>PDF temporarily unavailable.</strong> This chapter is retained in the library while its file is restored.</p>}
     </div>
@@ -84,11 +85,14 @@ export default function StudyMaterial() {
   const enquiryTopic = [board, 'Class ' + classLevel, medium && medium + ' medium', subject, query && '“' + search.trim() + '”'].filter(Boolean).join(', ');
   const enquiryUrl = 'https://wa.me/' + localTuitionService.phone.replace(/\D/g, '') + '?text=' +
     encodeURIComponent('Hello Smit Sir, could you help me find notes for ' + enquiryTopic + '?');
+  const selectedSubject = subject || (query && groups.length === 1 ? groups[0].name : '');
+  const demoUrl = libraryDemoLink({ board, classLevel, medium, subject: selectedSubject });
+  const customTopic = [board, 'Class ' + classLevel, medium && medium + ' medium', selectedSubject, chapterHint(groups, search)].filter(Boolean).join(', ');
   const customNotesUrl = 'https://wa.me/' + localTuitionService.phone.replace(/\D/g, '') + '?text=' +
-    encodeURIComponent('Hello Smit Sir, I would like to enquire about personalised commerce notes for ' + [board, 'Class ' + classLevel, medium && medium + ' medium', subject].filter(Boolean).join(', ') + '. Please share the available options and quotation.');
+    encodeURIComponent('Hello Smit Sir, I would like to enquire about personalised commerce notes for ' + customTopic + '. Please share the available options and quotation.');
 
   function trackLibraryCta(action) {
-    const metadata = { action, board, classLevel, medium: medium || 'all', subject: subject || 'all', placement: 'notes-library-support' };
+    const metadata = { action, board, classLevel, medium: medium || 'all', subject: selectedSubject || 'all', placement: NOTES_CONTEXT };
     void trackEvent('notes_library_cta', metadata);
     try { window.gtag?.('event', 'notes_library_cta', metadata); } catch { /* Learning links must still work. */ }
   }
@@ -160,7 +164,7 @@ export default function StudyMaterial() {
       </section>
 
       <div className="nl-results" id="chapter-finder">
-        <div><h2>{board} · Class {classLevel}{subject ? " · " + subject : ""}</h2><p aria-live="polite">{mediumLabel} · {pdfCount} free PDFs available{unavailableCount > 0 && ` · ${unavailableCount} temporarily unavailable`}</p></div>
+        <div><h2>{board} · Class {classLevel}{subject ? " · " + subject : ""}</h2><p aria-live="polite">{mediumLabel} · {pdfCount} free {pdfCount === 1 ? 'PDF' : 'PDFs'} available{unavailableCount > 0 && ` · ${unavailableCount} temporarily unavailable`}</p></div>
         <a className="nl-ask" href={enquiryUrl} target="_blank" rel="noopener noreferrer" data-ssc-contact-tracked="true" onClick={() => trackWhatsAppEnquiry('notes-library', PATH)}>
           <MessageCircle size={17} aria-hidden="true" /> Ask Smit Sir on WhatsApp
         </a>
@@ -168,9 +172,9 @@ export default function StudyMaterial() {
       <aside className="nl-support" aria-label="Optional additional study support">
         <div><strong>Need more than free notes?</strong><p>Free downloads stay free. Explore optional premium resources, request customised PDFs, or enquire about a demo.</p></div>
         <div className="nl-support-actions">
-          <Link to="/premium" onClick={() => trackLibraryCta('premium')}>Premium resources <ArrowRight size={15} aria-hidden="true" /></Link>
-          <a href={customNotesUrl} target="_blank" rel="noopener noreferrer" data-ssc-contact-tracked="true" onClick={() => { trackLibraryCta('personalised_notes'); trackWhatsAppEnquiry('notes-library-personalised', PATH); }}>Personalised PDF enquiry <MessageCircle size={15} aria-hidden="true" /></a>
-          <Link to="/book-demo" onClick={() => trackLibraryCta('demo')}>Request a free demo <ArrowRight size={15} aria-hidden="true" /></Link>
+          <Link to={`/premium?from=${NOTES_CONTEXT}`} onClick={() => trackLibraryCta('premium')}>Premium resources <ArrowRight size={15} aria-hidden="true" /></Link>
+          <a href={customNotesUrl} target="_blank" rel="noopener noreferrer" data-ssc-contact-tracked="true" onClick={() => { trackLibraryCta('personalised_notes'); trackWhatsAppEnquiry('notes-library-personalised', PATH); }}>Personalised PDF enquiry on WhatsApp <MessageCircle size={15} aria-hidden="true" /></a>
+          <Link to={demoUrl} onClick={() => trackLibraryCta('demo')}>Request a free demo <ArrowRight size={15} aria-hidden="true" /></Link>
         </div>
       </aside>
       {query && subjectGroups.length > 0 && !groups.length && <section className="nl-empty section-light">
@@ -191,7 +195,7 @@ export default function StudyMaterial() {
         {board === 'GSEB' && medium === 'gujarati' && <p className="nl-empty-premium">Gujarati SPCC Premium notes are a separate paid option. See the clearly labelled collection below for samples, price and access enquiries.</p>}
       </section>}
       {groups.map(group => <section className="nl-subject section-light" key={group.name} aria-label={group.name}>
-        <header className="nl-subject-heading"><div><h2>{group.name}</h2><p>{group.items.filter(item => item.available).length} PDFs available{group.items.some(item => !item.available) && ` · ${group.items.filter(item => !item.available).length} temporarily unavailable`}</p></div>{group.items.some(item => item.isNew) && <span className="nl-new">New notebook notes</span>}</header>
+        <header className="nl-subject-heading"><div><h2>{group.name}</h2><p>{group.items.filter(item => item.available).length} {group.items.filter(item => item.available).length === 1 ? 'PDF' : 'PDFs'} available{group.items.some(item => !item.available) && ` · ${group.items.filter(item => !item.available).length} temporarily unavailable`}</p></div>{group.items.some(item => item.isNew) && <span className="nl-new">New notebook notes</span>}</header>
         <div className="nl-grid">{group.items.map(item => <PdfCard key={item.id} item={item} />)}</div>
       </section>)}
       {board === 'GSEB' && <SpccPremiumCatalogue classLevel={classLevel} placement="study-material" pathname={PATH} />}

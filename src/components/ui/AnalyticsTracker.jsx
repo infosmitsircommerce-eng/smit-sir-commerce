@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { trackEvent } from '../../lib/analytics';
@@ -13,17 +13,23 @@ function sendGoogleEvent(name, metadata = {}) {
 export default function AnalyticsTracker() {
   const { pathname, search } = useLocation();
   const { user } = useAuth();
+  const previousRoute = useRef(null);
 
   useEffect(() => {
     const attribution = captureAcquisition(pathname, search);
+    // Filtering the library changes the query string without a new visit.
+    const library = pathname === '/study-material';
+    const repeatedLibrary = library && previousRoute.current === pathname;
+    previousRoute.current = pathname;
+    if (repeatedLibrary) return;
     const source = attribution?.first?.source || 'Direct';
-    const pagePath = `${pathname}${search || ''}`;
+    const pagePath = library ? pathname : `${pathname}${search || ''}`;
     const baseMetadata = { route: pathname, source };
 
     trackEvent('page_view', { ...baseMetadata, page_path: pagePath }, user?.id || null);
     sendGoogleEvent('page_view', {
       page_path: pagePath,
-      page_location: window.location.href,
+      page_location: library ? window.location.origin + pathname : window.location.href,
       page_title: document.title,
       route: pathname,
       source,
@@ -91,8 +97,11 @@ export default function AnalyticsTracker() {
       }
 
       let eventName = '';
-      if (isPdfResourceHref(href)) eventName = 'funnel_pdf_click';
-      else if (href === '/book-demo' || href.startsWith('/book-demo?')) eventName = 'funnel_demo_click';
+      if (isPdfResourceHref(href)) {
+        eventName = 'funnel_pdf_click';
+        metadata.destination = href.split(/[?#]/)[0].slice(0, 160);
+        metadata.action = link.dataset.pdfAction || (link.hasAttribute('download') ? 'pdf_download' : 'pdf_open');
+      } else if (href === '/book-demo' || href.startsWith('/book-demo?')) eventName = 'funnel_demo_click';
       else if (href === '/marks-recovery' || href.startsWith('/marks-recovery?')) eventName = 'marks_recovery_click';
       else if (href === '/cbse-pyq' || href.startsWith('/cbse-pyq?')) eventName = 'funnel_exam_prep_click';
       else if (href === '/cbse-notes' || href.includes('-notes')) eventName = 'funnel_notes_click';
@@ -109,9 +118,14 @@ export default function AnalyticsTracker() {
       emit('calculator_used', { tool_path: window.location.pathname });
     };
 
+    const onAuxClick = event => {
+      if (event.button === 1 && isPdfResourceHref(event.target.closest('a[href]')?.getAttribute('href'))) onClick(event);
+    };
+    document.addEventListener('auxclick', onAuxClick, true);
     document.addEventListener('click', onClick, { capture: true });
     document.addEventListener('submit', onSubmit, { capture: true });
     return () => {
+      document.removeEventListener('auxclick', onAuxClick, true);
       document.removeEventListener('click', onClick, { capture: true });
       document.removeEventListener('submit', onSubmit, { capture: true });
     };

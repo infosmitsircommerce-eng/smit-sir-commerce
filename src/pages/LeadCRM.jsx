@@ -19,6 +19,9 @@ import { useAuth } from "../context/AuthContext";
 import { supabase } from "../lib/supabase";
 import { trackEvent } from "../lib/analytics";
 
+import NotesReport from "../components/leads/NotesReport";
+import { enquiryKind, libraryCounts, localContext, readHistory } from "../lib/notesReport.js";
+
 const STATUSES = [
   "New",
   "Contacted",
@@ -105,6 +108,9 @@ function Restricted({ loggedIn }) {
 export default function LeadCRM() {
   const { user, isAdmin, loading } = useAuth();
   const [leads, setLeads] = useState([]);
+  const [clicks, setClicks] = useState(null);
+  const [history, setHistory] = useState(null);
+  const [kindFilter, setKindFilter] = useState("all");
   const [events, setEvents] = useState([]);
   const [busy, setBusy] = useState(true);
   const [actionId, setActionId] = useState(null);
@@ -118,7 +124,10 @@ export default function LeadCRM() {
     setBusy(true);
     setMessage("");
     const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-    const [leadsRes, eventsRes] = await Promise.all([
+    const until = new Date().toISOString();
+    const [clickTotals, activity, leadsRes, eventsRes] = await Promise.all([
+      libraryCounts(supabase, since, until).catch(() => null),
+      readHistory(supabase, since, until).catch(() => null),
       supabase
         .from("leads")
         .select("*")
@@ -178,6 +187,8 @@ export default function LeadCRM() {
       setMessage(
         `Some CRM data could not be loaded: ${(leadsRes.error || eventsRes.error)?.message}`,
       );
+    setClicks(clickTotals);
+    setHistory(activity);
     setLeads(leadsRes.data || []);
     setEvents(eventsRes.data || []);
     setBusy(false);
@@ -186,6 +197,11 @@ export default function LeadCRM() {
   useEffect(() => {
     refresh();
   }, [isAdmin]);
+
+  const kindOf = (lead) => history?.mixed.has(lead.id) ? "mixed" : enquiryKind(lead);
+  const tuition = useMemo(() => leads.filter(lead =>
+    history && !history.mixed.has(lead.id) && enquiryKind(lead) === "tuition"
+  ), [leads, history]);
 
   const funnel = useMemo(() => {
     const count = (name) =>
@@ -215,14 +231,12 @@ export default function LeadCRM() {
     const enquiries = events.filter(
       (event) =>
         event.event_name === "lead_submit_success" &&
-        event.metadata?.landingContext &&
-        !String(event.metadata.landingContext).startsWith("teacher-service:"),
+        localContext(event.metadata?.landingContext),
     ).length;
-    const joinedLocal = leads.filter(
+    const joinedLocal = tuition.filter(
       (lead) =>
         lead.status === "Joined" &&
-        lead.landing_context &&
-        !String(lead.landing_context).startsWith("teacher-service:"),
+        localContext(lead.landing_context),
     ).length;
     const actionClicks = demoClicks + contactClicks;
     return {
@@ -235,7 +249,7 @@ export default function LeadCRM() {
       clickRate: localViews ? Math.round((actionClicks / localViews) * 100) : 0,
       enquiryRate: demoClicks ? Math.round((enquiries / demoClicks) * 100) : 0,
     };
-  }, [events, leads]);
+  }, [events, tuition]);
 
   const premiumFunnel = useMemo(() => {
     const count = (name) =>
@@ -291,12 +305,12 @@ export default function LeadCRM() {
 
   const localContextCounts = useMemo(() => {
     const map = new Map();
-    leads.forEach((lead) => {
-      if (!lead.landing_context) return;
+    tuition.forEach((lead) => {
+      if (!localContext(lead.landing_context)) return;
       map.set(lead.landing_context, (map.get(lead.landing_context) || 0) + 1);
     });
     return [...map.entries()].sort((a, b) => b[1] - a[1]);
-  }, [leads]);
+  }, [tuition]);
 
   const sourceCounts = useMemo(() => {
     const map = new Map();
@@ -315,18 +329,19 @@ export default function LeadCRM() {
       new Date(lead.next_follow_up) <= new Date() &&
       !["Joined", "Lost"].includes(lead.status),
   ).length;
-  const joined = leads.filter((lead) => lead.status === "Joined").length;
+  const joined = tuition.filter((lead) => lead.status === "Joined").length;
   const newLeads = leads.filter((lead) => lead.status === "New").length;
-  const demoBooked = leads.filter(
+  const demoBooked = tuition.filter(
     (lead) => lead.status === "Demo Booked",
   ).length;
-  const conversion = leads.length
-    ? Math.round((joined / leads.length) * 100)
-    : 0;
+  const conversion = tuition.length
+    ? Math.round((joined / tuition.length) * 100) + "%"
+    : "—";
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return leads.filter((lead) => {
+      if (kindFilter !== "all" && kindOf(lead) !== kindFilter) return false;
       if (statusFilter !== "All" && lead.status !== statusFilter) return false;
       if (sourceFilter !== "All" && lead.source !== sourceFilter) return false;
       if (!q) return true;
@@ -334,7 +349,7 @@ export default function LeadCRM() {
         .toLowerCase()
         .includes(q);
     });
-  }, [leads, query, statusFilter, sourceFilter]);
+  }, [leads, history, kindFilter, query, statusFilter, sourceFilter]);
 
   const patchLead = async (leadId, patch, successText = "Lead updated.") => {
     setActionId(leadId);
@@ -345,8 +360,8 @@ export default function LeadCRM() {
       .eq("id", leadId);
     if (error) setMessage(`Could not update lead: ${error.message}`);
     else {
-      if (patch.status === "Joined") {
-        const joinedLead = leads.find((lead) => lead.id === leadId);
+      const joinedLead = leads.find((lead) => lead.id === leadId);
+      if (patch.status === "Joined" && joinedLead && joinedLead.status !== "Joined" && history && !history.everJoined.has(leadId) && kindOf(joinedLead) === "tuition") {
         const joinedMetadata = {
           source: joinedLead?.source || "Direct",
           landingContext: joinedLead?.landing_context || "",
@@ -354,8 +369,13 @@ export default function LeadCRM() {
           classLevel: joinedLead?.class_level || null,
         };
         trackEvent("lead_joined", joinedMetadata, user?.id || null);
-        if (typeof window.gtag === "function")
-          window.gtag("event", "lead_joined", joinedMetadata);
+        if (typeof window.gtag === "function") {
+          try { window.gtag("event", "lead_joined", joinedMetadata); } catch { /* Already saved. */ }
+        }
+      }
+      if (patch.status === "Joined") {
+        const since = new Date(Date.now() - 30 * 86400000).toISOString();
+        setHistory(await readHistory(supabase, since, new Date().toISOString()).catch(() => null));
       }
       setMessage(successText);
       setLeads((current) =>
@@ -381,6 +401,7 @@ export default function LeadCRM() {
       "Source",
       "Landing context",
       "First page",
+      "Enquiry type",
       "Intent",
       "Status",
       "Enquiries",
@@ -399,6 +420,7 @@ export default function LeadCRM() {
       lead.source,
       lead.landing_context,
       lead.first_path,
+      kindOf(lead),
       lead.intent,
       lead.status,
       lead.enquiries_count,
@@ -509,14 +531,17 @@ export default function LeadCRM() {
           </div>
         )}
 
+        <p className="text-xs" style={{ color: "var(--muted)" }}>
+          Current status of loaded contacts. Tuition figures exclude orders, general enquiries and mixed contacts.
+        </p>
         <section className="grid grid-cols-2 lg:grid-cols-6 gap-3">
           {[
             ["Total leads", leads.length, Users],
             ["New", newLeads, MessageCircle],
-            ["Demo booked", demoBooked, CalendarClock],
-            ["Joined", joined, CheckCircle2],
+            ["Demo booked", history ? demoBooked : "—", CalendarClock],
+            ["Tuition joined", history ? joined : "—", CheckCircle2],
             ["Follow-ups due", dueFollowUps, CalendarClock],
-            ["Lead→Joined", `${conversion}%`, BarChart3],
+            ["Tuition → Joined", conversion, BarChart3],
           ].map(([label, value, Icon]) => (
             <div key={label} className="card-paper p-4">
               <Icon className="w-5 h-5" style={{ color: "var(--gold)" }} />
@@ -532,6 +557,8 @@ export default function LeadCRM() {
             </div>
           ))}
         </section>
+
+        <NotesReport clicks={clicks} history={history} busy={busy} />
 
         <section className="grid lg:grid-cols-[1fr_.7fr] gap-5">
           <div className="card-paper p-5 sm:p-6">
@@ -851,7 +878,7 @@ export default function LeadCRM() {
                 className="text-3xl mt-2"
                 style={{ fontFamily: "var(--font-serif)", color: "var(--ink)" }}
               >
-                Admissions + Teacher Studio
+                Tuition and other enquiries
               </h2>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -867,6 +894,13 @@ export default function LeadCRM() {
                   placeholder="Search leads…"
                 />
               </label>
+              <select aria-label="Enquiry type" className="input-field w-auto" value={kindFilter} onChange={e => setKindFilter(e.target.value)}>
+                <option value="all">All enquiry types</option>
+                <option value="tuition">Tuition</option>
+                <option value="order">PDFs and services</option>
+                <option value="mixed">Mixed · review</option>
+                <option value="other">Other enquiries</option>
+              </select>
               <label className="relative">
                 <Filter
                   className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2"
@@ -943,6 +977,7 @@ export default function LeadCRM() {
                           >
                             {lead.full_name}
                           </h3>
+                          {kindOf(lead) === "mixed" && <span className="text-xs font-semibold">Mixed · review</span>}
                           {isTeacherProject && (
                             <span
                               className="text-[11px] font-black rounded-full px-2 py-1"
@@ -1035,7 +1070,7 @@ export default function LeadCRM() {
                       </div>
                       <div>
                         <span style={{ color: "var(--subtle)" }}>
-                          Local landing
+                          Enquiry origin
                         </span>
                         <div
                           className="font-semibold mt-1 break-all"

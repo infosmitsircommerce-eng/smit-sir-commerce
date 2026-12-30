@@ -6,9 +6,9 @@ import { trackEvent } from '../../lib/analytics';
 import { emitLeadLifecycle } from '../../lib/leadLifecycle.js';
 import { captureAcquisition } from '../../lib/acquisition';
 import { useAuth } from '../../context/AuthContext';
+import { ANY_SUBJECT, TAUGHT_SUBJECTS as SUBJECTS, NOTES_CONTEXT, demoPreference, demoSubjectFor } from '../../lib/notesEnquiry.js';
 
-const SUBJECTS = ['Economics', 'Business Studies', 'Entrepreneurship', 'Physical Education'];
-const DEMO_SUBJECTS = [...SUBJECTS, 'Any taught subject'];
+const DEMO_SUBJECTS = [...SUBJECTS, ANY_SUBJECT];
 
 export default function LeadCaptureForm({
   intent = 'Free Demo',
@@ -33,8 +33,10 @@ export default function LeadCaptureForm({
   const requestedClass = ['11', '12'].includes(String(defaults.classLevel))
     ? String(defaults.classLevel)
     : ['11', '12'].includes(queryParams.get('class')) ? queryParams.get('class') : '12';
+  const fromLibrary = !compact && intent === 'Free Demo' && landingContext === NOTES_CONTEXT;
   const requestedSubject = SUBJECTS.includes(defaults.subject)
     ? defaults.subject
+    : fromLibrary ? demoSubjectFor(queryParams.get('subject'))
     : SUBJECTS.includes(queryParams.get('subject')) ? queryParams.get('subject') : 'Economics';
   const requestedMode = ['Online', 'Offline', 'Either'].includes(defaults.studyMode)
     ? defaults.studyMode
@@ -46,9 +48,9 @@ export default function LeadCaptureForm({
   const [error, setError] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [form, setForm] = useState({
-    fullName: '', mobile: '', parentMobile: '', classLevel: requestedClass, board: requestedBoard, subjects: [requestedSubject],
-    studyMode: requestedMode, preferredTime: 'Any time', source: initialSource, demoSubject: requestedSubject,
-    message: '', consent: false,
+    fullName: '', mobile: '', parentMobile: '', classLevel: requestedClass, board: requestedBoard, subjects: requestedSubject ? [requestedSubject] : [],
+    studyMode: requestedMode, preferredTime: 'Any time', source: initialSource, demoSubject: requestedSubject || ANY_SUBJECT,
+    message: fromLibrary ? demoPreference(queryParams) : '', consent: false,
   });
 
   useEffect(() => {
@@ -58,12 +60,12 @@ export default function LeadCaptureForm({
 
   useEffect(() => {
     if (!demoSlot) return;
+    const focus = SUBJECTS.includes(demoSlot.subject_focus) ? demoSlot.subject_focus : null;
     setForm((previous) => ({
       ...previous,
       studyMode: demoSlot.mode || previous.studyMode,
-      demoSubject: demoSlot.subject_focus && !['Any Commerce Subject', 'Any taught subject'].includes(demoSlot.subject_focus)
-        ? demoSlot.subject_focus
-        : previous.demoSubject,
+      demoSubject: focus || previous.demoSubject,
+      subjects: focus ? [...new Set([...previous.subjects, focus])] : previous.subjects,
     }));
   }, [demoSlot?.id]);
 
@@ -79,10 +81,22 @@ export default function LeadCaptureForm({
     setForm((previous) => ({ ...previous, [key]: event.target.value }));
   };
 
+  const chooseDemoSubject = (event) => {
+    startTracking();
+    const demoSubject = event.target.value;
+    setForm(previous => {
+      const others = previous.subjects.filter(item => item !== previous.demoSubject);
+      const subjects = SUBJECTS.includes(demoSubject)
+        ? [...new Set([...others, demoSubject])] : previous.subjects;
+      return { ...previous, demoSubject, subjects };
+    });
+  };
+
   const toggleSubject = (subject) => {
     startTracking();
     setForm((previous) => ({
       ...previous,
+      demoSubject: previous.demoSubject === subject ? ANY_SUBJECT : previous.demoSubject,
       subjects: previous.subjects.includes(subject)
         ? previous.subjects.filter((item) => item !== subject)
         : [...previous.subjects, subject],
@@ -218,6 +232,9 @@ export default function LeadCaptureForm({
 
       {demoSlot && <div className="rounded-xl p-3 text-sm" style={{ background: 'var(--gold-bg)', border: '1px solid rgba(184,135,47,.28)', color: 'var(--charcoal)' }}><strong>Selected:</strong> {new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: '2-digit', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(demoSlot.starts_at))} IST · {demoSlot.mode} · {demoSlot.duration_minutes} min</div>}
 
+      {fromLibrary && !requestedSubject && <p className="text-sm" role="note">
+        Choose a subject below for your demo. The available tuition subjects may differ from your free notes.
+      </p>}
       <div className="grid sm:grid-cols-2 gap-4">
         <label className="block sm:col-span-2"><span className="text-xs font-semibold" style={{ color: 'var(--muted)' }}>Student name *</span><input required maxLength={80} value={form.fullName} onChange={set('fullName')} className="input-field w-full mt-1.5" placeholder="Your name" autoComplete="name" /></label>
         <label className="block"><span className="text-xs font-semibold" style={{ color: 'var(--muted)' }}>{parentFirst ? "Parent / guardian contact number *" : "Mobile number *"}</span><input required value={form.mobile} onChange={set('mobile')} className="input-field w-full mt-1.5" placeholder="+91 XXXXX XXXXX" inputMode="tel" autoComplete="tel" /></label>
@@ -225,7 +242,7 @@ export default function LeadCaptureForm({
         <label className="block"><span className="text-xs font-semibold" style={{ color: 'var(--muted)' }}>Class *</span><select value={form.classLevel} onChange={set('classLevel')} className="input-field w-full mt-1.5"><option value="11">Class 11</option><option value="12">Class 12</option></select></label>
         <label className="block"><span className="text-xs font-semibold" style={{ color: 'var(--muted)' }}>Board *</span><select value={form.board} onChange={set('board')} className="input-field w-full mt-1.5"><option>CBSE</option><option>GSEB</option><option>Other</option></select></label>
         {!compact && <label className="block"><span className="text-xs font-semibold" style={{ color: 'var(--muted)' }}>Learning mode</span><select disabled={Boolean(demoSlot)} value={demoSlot?.mode || form.studyMode} onChange={set('studyMode')} className="input-field w-full mt-1.5"><option>Either</option><option>Online</option><option>Offline</option></select></label>}
-        {!compact && intent === 'Free Demo' && <label className="block"><span className="text-xs font-semibold" style={{ color: 'var(--muted)' }}>Demo subject</span><select value={form.demoSubject} onChange={set('demoSubject')} className="input-field w-full mt-1.5">{DEMO_SUBJECTS.map((subject) => <option key={subject}>{subject}</option>)}</select></label>}
+        {!compact && intent === 'Free Demo' && <label className="block"><span className="text-xs font-semibold" style={{ color: 'var(--muted)' }}>Demo subject</span><select value={form.demoSubject} onChange={chooseDemoSubject} className="input-field w-full mt-1.5">{DEMO_SUBJECTS.map((subject) => <option key={subject} value={subject}>{subject === ANY_SUBJECT ? 'Any taught subject' : subject}</option>)}</select></label>}
       </div>
 
       {compact && intent === "Free Demo" && <label className="block"><span className="text-xs font-semibold" style={{ color: "var(--muted)" }}>Subject for demo *</span><select value={form.demoSubject} onChange={(event) => { startTracking(); const subject = event.target.value; setForm(previous => ({...previous, demoSubject: subject, subjects: [subject]})); }} className="input-field w-full mt-1.5">{SUBJECTS.map(subject => <option key={subject}>{subject}</option>)}</select></label>}
