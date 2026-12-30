@@ -112,7 +112,13 @@ async function serveMicroBook(res, authorization, chapter) {
     return res.status(403).json({ error: 'This chapter requires the Class 11 Microeconomics pack or Complete Commerce.' });
   }
 
-  const rows = await serviceRequest('/rest/v1/premium_cbse_11_microeconomics?chapter=eq.' + chapter + '&select=chunk_index,payload&order=chunk_index.asc');
+  // Preserve the reader's identity so database RLS enforces the entitlement independently.
+  const response = await fetch(SUPABASE_URL + '/rest/v1/premium_cbse_11_microeconomics?chapter=eq.' + chapter + '&select=chunk_index,payload&order=chunk_index.asc', {
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: authorization },
+    cache: 'no-store',
+  });
+  if (!response.ok) return res.status(503).json({ error: 'This chapter is temporarily unavailable.' });
+  const rows = await response.json();
   if (!Array.isArray(rows) || !rows.length || rows.some((row, i) => row.chunk_index !== i)) {
     return res.status(503).json({ error: 'This chapter is temporarily unavailable.' });
   }

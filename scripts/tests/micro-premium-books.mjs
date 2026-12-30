@@ -9,8 +9,6 @@ assert.equal(demo.subarray(0,5).toString(), '%PDF-');
 assert.equal(microBooks.length, 13);
 assert.equal(microBooks.reduce((s, x) => s + x.pages, 0), 515);
 const originalFetch = globalThis.fetch;
-const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-only';
 const localFiles = process.env.MICRO_TEST_PDF_DIR;
 const fixture = Buffer.from('%PDF-1.4\nfixture\n%%EOF');
 
@@ -24,7 +22,8 @@ async function test(chapter, status, mode = 'direct', bytes = fixture) {
       return Response.json(id === MICRO_PRODUCT ? mode === 'direct' : mode === 'mega');
     }
     assert.ok(url.includes('/premium_cbse_11_microeconomics?chapter=eq.' + chapter + '&'));
-    assert.equal(opts.headers.apikey, 'test-only');
+    assert.equal(opts.headers.Authorization, 'Bearer test');
+    assert.equal(opts.cache, 'no-store');
     reads++;
     return Response.json(bytes.toString('base64').match(/.{1,200000}/g).map((payload, chunk_index) => ({ chunk_index, payload })));
   };
@@ -55,6 +54,4 @@ try {
   console.log('Microeconomics demo and protected access checks passed.');
 } finally {
   globalThis.fetch = originalFetch;
-  if (serviceKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
-  else process.env.SUPABASE_SERVICE_ROLE_KEY = serviceKey;
 }
