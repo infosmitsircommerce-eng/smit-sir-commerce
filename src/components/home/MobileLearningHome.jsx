@@ -70,6 +70,11 @@ export default function MobileLearningHome() {
           </aside>
         )}
 
+        <aside className="ssc-home-update" aria-label="Mehsana tuition admissions">
+          <p><strong>Mehsana Commerce tuition · 2027–28</strong><span>Class 11–12 Economics and Business Studies. Request a free demo; timing confirmed separately.</span></p>
+          <Link to="/admissions-2027-28?from=mobile-home#admission-enquiry" onClick={() => void trackEvent("admissions_demo_click", { campaign: "admissions-2027-28", placement: "mobile-home" })}>Request free demo <ArrowRight size={17} aria-hidden="true" /></Link>
+        </aside>
+
         <section className="ssc-home-next section-light" aria-labelledby="home-next-heading">
           <h2 id="home-next-heading">Practice and exam resources</h2>
           <div className="ssc-home-next-grid">
