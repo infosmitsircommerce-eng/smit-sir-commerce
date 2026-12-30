@@ -1,3 +1,4 @@
+import { WORKBOOKS } from '../data/gsebWorkbooks';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Clock3, CreditCard, Loader2, LockKeyhole, RefreshCw } from 'lucide-react';
@@ -7,7 +8,7 @@ import { supabase } from '../lib/supabase';
 import { BOARD_BOOSTER_PRODUCTS } from '../data/boardBoosterProducts';
 import { PREMIUM_MEGA_PACK } from '../data/premiumMegaPack';
 
-const products = new Map([...BOARD_BOOSTER_PRODUCTS, PREMIUM_MEGA_PACK].map((product) => [product.id, product]));
+const products = new Map([...BOARD_BOOSTER_PRODUCTS, PREMIUM_MEGA_PACK, ...WORKBOOKS].map((product) => [product.id, product]));
 
 function productFor(id) {
   return products.get(id) || {
@@ -149,7 +150,7 @@ export default function MyPurchases() {
                   <h3 className="text-xl font-black mt-4">{product.name}</h3>
                   <p className="text-sm mt-2" style={{ color: 'var(--muted)' }}>Purchased access · {new Date(item.granted_at).toLocaleDateString('en-IN')}</p>
                   <Link to={product.accessPath} className="btn-primary w-full mt-6 text-center">{isMega ? 'Open Premium home' : 'Open purchased pack'}</Link>
-                  <Link to={isMega ? '/premium' : `/board-booster-packs?pack=${product.id}`} className="btn-secondary w-full mt-2 text-center">{isMega ? 'See everything included' : 'See pack contents'}</Link>
+                  <Link to={product.workbook ? product.previewPath : isMega ? '/premium' : `/board-booster-packs?pack=${product.id}`} className="btn-secondary w-full mt-2 text-center">{isMega ? 'See everything included' : 'See pack contents'}</Link>
                 </article>
               );
             })}

@@ -1,3 +1,4 @@
+import { WORKBOOK_TABLE, workbookWindowOpen, isStocked } from '../src/data/gsebWorkbooks.js';
 import {
   cashfreeConfig,
   cashfreeRequest,
@@ -15,6 +16,10 @@ const SITE = 'https://www.smitsircommerce.in';
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'private, no-store');
   res.setHeader('Vary', 'Authorization');
+  if (req.method === 'GET' && req.query?.workbookStatus === '1') {
+    const config = cashfreeConfig();
+    return res.status(200).json({ available: Boolean(config.ready && config.production && workbookWindowOpen()) });
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   const authorization = getAuthorization(req);
@@ -24,8 +29,19 @@ export default async function handler(req, res) {
   const product = getProduct(req.body?.productId);
   if (!product) return res.status(404).json({ error: 'Pack not found.' });
 
-  if (await hasProductAccess(authorization, product.id)) {
-    return res.status(200).json({ alreadyOwned: true, product: publicProduct(product), accessPath: product.accessPath });
+  if (product.workbook && !workbookWindowOpen()) {
+    return res.status(410).json({ error: 'The New Year offer has ended. Existing purchases remain accessible.' });
+  }
+  try {
+    if (product.workbook) {
+      const stock = await serviceRequest('/rest/v1/' + WORKBOOK_TABLE + '?select=product_id,content_hash,bytes,pages');
+      if (!isStocked(stock, product)) throw new Error('Incomplete set');
+    }
+    if (await hasProductAccess(authorization, product.id)) {
+      return res.status(200).json({ alreadyOwned: true, product: publicProduct(product), accessPath: product.accessPath });
+    }
+  } catch {
+    return res.status(503).json({error:'We could not verify this pack. Please retry later. No payment was taken.'});
   }
 
   const phone = String(req.body?.phone || '').replace(/\D/g, '');
@@ -34,7 +50,7 @@ export default async function handler(req, res) {
   }
 
   const config = cashfreeConfig();
-  if (!config.ready) {
+  if (!config.ready || (product.workbook && !config.production)) {
     return res.status(503).json({
       error: 'Secure Cashfree checkout is being activated. No payment has been taken.',
       code: 'gateway_activation_pending',

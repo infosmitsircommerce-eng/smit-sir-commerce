@@ -1,3 +1,17 @@
+import { Link } from 'react-router-dom';
+import { workbookWindowOpen } from '../data/gsebWorkbooks';
+function WorkbookNotice() {
+  const [live, setLive] = useState(workbookWindowOpen);
+  useEffect(() => {
+    if (!live) return;
+    const poll = setInterval(() => { if (!workbookWindowOpen()) setLive(false); }, 1000);
+    return () => clearInterval(poll);
+  },[live]);
+  if (!live) return null;
+  return <Link to="/premium?section=gseb-workbooks" style={{display:'block',background:'linear-gradient(105deg,#103446,#126c5a)',color:'white',fontSize:14,lineHeight:1.55,padding:'11px 16px',textAlign:'center',fontWeight:700}}>
+    <span style={{color:'#ffe37b'}}>New Year · GSEB 11 + 12</span> &nbsp; 10 exam workbooks for ₹799 · Singles ₹199 &nbsp; <u>See inside →</u>
+  </Link>;
+}
 import { useEffect, useState } from "react";
 import SEO from "../components/ui/SEO";
 import MobileLearningHome from "../components/home/MobileLearningHome";
@@ -82,6 +96,7 @@ export default function Home() {
         path="/"
         structuredData={structuredData}
       />
+      <WorkbookNotice />
       <MobileLearningHome />
       <StableHomeBelowFold />
     </>

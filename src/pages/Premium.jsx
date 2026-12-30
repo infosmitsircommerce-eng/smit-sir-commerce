@@ -1,3 +1,5 @@
+import { GsebWorkbooks } from '../components/premium/GsebWorkbooks';
+import { WORKBOOKS, BUNDLE, workbookWindowOpen } from '../data/gsebWorkbooks';
 import SpccPremiumCatalogue from '../components/premium/SpccPremiumCatalogue';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -173,7 +175,8 @@ const CATALOG = [
   },
 ];
 
-function CheckoutDialog({ user, onClose }) {
+function CheckoutDialog({ user, onClose, selected }) {
+  const product = selected || PREMIUM_MEGA_PACK;
   const ref = useRef(null);
   const [mobile, setMobile] = useState('');
   const [busy, setBusy] = useState(false);
@@ -184,7 +187,7 @@ function CheckoutDialog({ user, onClose }) {
     const previous = document.body.style.overflow;
     dialog?.showModal();
     document.body.style.overflow = 'hidden';
-    void trackEvent('premium_checkout_view', { productId: PREMIUM_MEGA_PACK.id, value: PREMIUM_MEGA_PACK.price }, user?.id || null);
+    void trackEvent('premium_checkout_view', { productId: product.id, value: product.price }, user?.id || null);
     return () => {
       dialog?.close();
       document.body.style.overflow = previous;
@@ -202,7 +205,7 @@ function CheckoutDialog({ user, onClose }) {
 
     setBusy(true);
     setMessage('');
-    void trackEvent('premium_checkout_start', { productId: PREMIUM_MEGA_PACK.id, value: PREMIUM_MEGA_PACK.price }, user.id);
+    void trackEvent('premium_checkout_start', { productId: product.id, value: product.price }, user.id);
 
     try {
       const { data } = await supabase.auth.getSession();
@@ -212,7 +215,7 @@ function CheckoutDialog({ user, onClose }) {
       const response = await fetch('/api/create-checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ productId: PREMIUM_MEGA_PACK.id, phone }),
+        body: JSON.stringify({ productId: product.id, phone }),
       });
       const body = await response.json();
 
@@ -227,11 +230,11 @@ function CheckoutDialog({ user, onClose }) {
 
       const Cashfree = await loadCashfreeSdk();
       const cashfree = Cashfree({ mode: body.environment === 'production' ? 'production' : 'sandbox' });
-      void trackEvent('premium_cashfree_open', { productId: PREMIUM_MEGA_PACK.id, value: PREMIUM_MEGA_PACK.price }, user.id);
+      void trackEvent('premium_cashfree_open', { productId: product.id, value: product.price }, user.id);
       await cashfree.checkout({ paymentSessionId: body.paymentSessionId, redirectTarget: '_self' });
     } catch (error) {
       setMessage(error.message || 'Unable to start secure checkout. Please try again.');
-      void trackEvent('premium_checkout_error', { productId: PREMIUM_MEGA_PACK.id }, user?.id || null);
+      void trackEvent('premium_checkout_error', { productId: product.id }, user?.id || null);
     } finally {
       setBusy(false);
     }
@@ -255,7 +258,7 @@ function CheckoutDialog({ user, onClose }) {
           <div>
             <span className="eyebrow">SECURE CHECKOUT</span>
             <h2 className="text-3xl sm:text-4xl mt-3" style={{ fontFamily: 'var(--font-serif)' }}>
-              Complete Commerce
+              {selected ? product.name : "Complete Commerce"}
             </h2>
           </div>
           <button type="button" onClick={onClose} aria-label="Close checkout" className="btn-secondary">
@@ -265,20 +268,20 @@ function CheckoutDialog({ user, onClose }) {
 
         <div className="rounded-2xl p-5 mt-5" style={{ background: '#14213d', color: '#fff' }}>
           <div className="text-xs font-black tracking-[.14em]" style={{ color: '#f2c75b' }}>ONE-TIME ACCESS</div>
-          <div className="text-4xl font-black mt-2">₹{PREMIUM_MEGA_PACK.price}</div>
+          <div className="text-4xl font-black mt-2">₹{product.price}</div>
           <p className="text-sm mt-2 leading-6" style={{ color: '#d7deea' }}>
-            Published Premium Economics guides, Extra Notes PDFs and advanced practice included in this plan.
+            {selected ? (product.id === BUNDLE.id ? 'Ten GSEB exam workbooks for both classes.' : 'One PDF for the chosen class and subject.') : 'Published Premium Economics guides, Extra Notes PDFs and advanced practice included in this plan.'}
           </p>
         </div>
 
-        <p className="rounded-xl p-4 mt-4 text-sm leading-6" style={{ background: '#fff3cd', color: '#60430c' }}>{PREMIUM_PURCHASE_DISCLOSURE}</p>
+        <p className="rounded-xl p-4 mt-4 text-sm leading-6" style={{ background: '#fff3cd', color: '#60430c' }}>{selected ? 'English solutions with Gujarati explanations. Separate from the ₹999 plan. Access from My Purchases after successful payment. Order before 8 Jan 2027 IST.' : PREMIUM_PURCHASE_DISCLOSURE}</p>
 
         {!user ? (
           <div className="mt-5">
             <p className="text-sm leading-6" style={{ color: 'var(--muted)' }}>
               Sign in first so the verified payment unlocks the correct student account.
             </p>
-            <Link to={`/login?next=${encodeURIComponent('/premium?plan=999')}`} className="btn-primary w-full mt-4 text-center">
+            <Link to={`/login?next=${encodeURIComponent(selected ? '/premium?workbook='+selected.id : '/premium?plan=999')}`} className="btn-primary w-full mt-4 text-center">
               Sign in / create account
             </Link>
           </div>
@@ -298,7 +301,7 @@ function CheckoutDialog({ user, onClose }) {
               />
             </label>
             <button disabled={busy} className="btn-primary w-full mt-5 inline-flex items-center justify-center gap-2">
-              {busy ? <><Loader2 className="w-4 h-4 animate-spin" /> Preparing secure checkout…</> : <><CreditCard className="w-4 h-4" /> Continue securely for ₹{PREMIUM_MEGA_PACK.price}</>}
+              {busy ? <><Loader2 className="w-4 h-4 animate-spin" /> Preparing secure checkout…</> : <><CreditCard className="w-4 h-4" /> Continue securely for ₹{product.price}</>}
             </button>
           </>
         )}
@@ -381,6 +384,7 @@ function PlanCard({ title, eyebrow, price, note, features, featured, href, onCho
 export default function Premium() {
   const { user, isPremium, legacyPremium, hasMegaPremium, isAdmin, loading } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
+  const [workbook, chooseWorkbook] = useState(null);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const fullAccess = isPremium || legacyPremium || hasMegaPremium || isAdmin;
 
@@ -390,6 +394,8 @@ export default function Premium() {
 
   useEffect(() => {
     if (searchParams.get('plan') === '999') setCheckoutOpen(true);
+    const selected = WORKBOOKS.find(item => item.id === searchParams.get('workbook'));
+    if (selected && workbookWindowOpen()) chooseWorkbook(selected);
   }, [searchParams]);
 
   function openCheckout() {
@@ -412,6 +418,7 @@ export default function Premium() {
         path={PATH}
       />
 
+      <div className="pt-6"><GsebWorkbooks user={user} loading={loading} buy={chooseWorkbook} /></div>
       <section className="page-container pt-10 pb-8 sm:pt-14 max-w-6xl">
         <div className="flex items-center justify-between gap-3 mb-7">
           <span className="eyebrow inline-flex items-center gap-2"><Sparkles className="w-4 h-4" /> Premium</span>
@@ -576,7 +583,7 @@ export default function Premium() {
         </div>
       </section>
 
-      {checkoutOpen ? <CheckoutDialog user={user} onClose={closeCheckout} /> : null}
+      {workbook ? <CheckoutDialog user={user} selected={workbook} onClose={() => { chooseWorkbook(null); setSearchParams({section:'gseb-workbooks'},{replace:true}); }} /> : checkoutOpen ? <CheckoutDialog user={user} onClose={closeCheckout} /> : null}
     </main>
   );
 }
