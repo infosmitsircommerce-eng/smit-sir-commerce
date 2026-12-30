@@ -1,3 +1,4 @@
+import { MICRO_DEMO, MICRO_LIBRARY } from '../data/microPremiumBooks';
 import { chapterHint, libraryDemoLink, NOTES_CONTEXT } from '../lib/notesEnquiry.js';
 import SpccPremiumCatalogue from '../components/premium/SpccPremiumCatalogue';
 import { useMemo } from 'react';
@@ -196,6 +197,13 @@ export default function StudyMaterial() {
       </section>}
       {groups.map(group => <section className="nl-subject section-light" key={group.name} aria-label={group.name}>
         <header className="nl-subject-heading"><div><h2>{group.name}</h2><p>{group.items.filter(item => item.available).length} {group.items.filter(item => item.available).length === 1 ? 'PDF' : 'PDFs'} available{group.items.some(item => !item.available) && ` · ${group.items.filter(item => !item.available).length} temporarily unavailable`}</p></div>{group.items.some(item => item.isNew) && <span className="nl-new">New notebook notes</span>}</header>
+        {board === 'CBSE' && classLevel === '11' && group.name === 'Microeconomics' && !query && (
+          <aside className="rounded-2xl p-4 mb-5" style={{ background: '#e4f3eb', color: '#123f38' }}>
+            <strong>PremiumBooks · Free sample</strong>
+            <p className="my-2">Try the full 35-page illustrated first chapter with a workbook and solutions. The regular notes below remain free.</p>
+            <div className="flex gap-4 flex-wrap font-bold"><a className="underline" href={MICRO_DEMO} target="_blank" rel="noopener noreferrer">Read Chapter 1 free</a><Link className="underline" to={MICRO_LIBRARY}>All 13 PremiumBooks chapters</Link></div>
+          </aside>
+        )}
         <div className="nl-grid">{group.items.map(item => <PdfCard key={item.id} item={item} />)}</div>
       </section>)}
       {board === 'GSEB' && <SpccPremiumCatalogue classLevel={classLevel} placement="study-material" pathname={PATH} />}

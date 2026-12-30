@@ -37,7 +37,7 @@ const classOptions = ["All", "11", "12"];
 let cashfreeScriptPromise;
 
 function ResourceLink({ to, children, ...props }) {
-  const isStaticDocument = /\.html(?:$|[?#])/.test(to || "");
+  const isStaticDocument = /\.(?:html|pdf)(?:$|[?#])/i.test(to || "");
   if (isStaticDocument) return <a href={to} {...props}>{children}</a>;
   return <Link to={to} {...props}>{children}</Link>;
 }
@@ -188,7 +188,7 @@ function ProductCard({ product, selected, onSelect }) {
       <div className="grid grid-cols-3 gap-2 mt-5">{product.inventory.map((item) => <div key={item.label} className="rounded-xl p-3" style={{ background: "var(--bg-ivory)", border: "1px solid var(--border)" }} title={item.detail}><div className="text-xl sm:text-2xl font-black" style={{ color: "var(--ink)" }}>{item.value}</div><div className="text-[11px] sm:text-xs font-bold mt-1 leading-4">{item.label}</div><div className="text-[10px] mt-1 leading-4" style={{ color: "var(--muted)" }}>{item.detail}</div></div>)}</div>
       <PaidPackContents product={product} />
       <details className="mt-4 rounded-xl" style={{ border: "1px solid var(--border)", background: "#fff" }}><summary className="cursor-pointer p-4 font-black text-sm">Pack benefits & access details</summary><div className="px-4 pb-4 space-y-3">{product.included.map((item) => <div key={item} className="flex gap-2 text-sm leading-6"><Check className="w-4 h-4 mt-1 shrink-0" style={{ color: "#21663a" }} /><span>{item}</span></div>)}</div></details>
-      <div className="mt-5 grid gap-2"><ResourceLink to={product.previewPath} onClick={() => trackEvent("board_booster_preview_click", { productId: product.id })} className="btn-secondary w-full inline-flex items-center justify-center gap-2"><Eye className="w-4 h-4" /> Preview free material</ResourceLink>{product.diagnosticPath ? <Link to={product.diagnosticPath} className="text-center text-sm font-bold py-2" style={{ color: "var(--gold)" }}>Take free diagnostic →</Link> : null}</div>
+      <div className="mt-5 grid gap-2"><ResourceLink to={product.previewPath} onClick={() => trackEvent("board_booster_preview_click", { productId: product.id })} className="btn-secondary w-full inline-flex items-center justify-center gap-2"><Eye className="w-4 h-4" /> {product.id === "cbse-11-microeconomics" ? "Read Chapter 1 free · PDF" : "Preview free material"}</ResourceLink>{product.diagnosticPath ? <Link to={product.diagnosticPath} className="text-center text-sm font-bold py-2" style={{ color: "var(--gold)" }}>Take free diagnostic →</Link> : null}</div>
       <div className="mt-auto pt-4 flex items-end justify-between gap-4"><div><div className="text-3xl font-black">₹{product.price}</div><div className="text-xs mt-1" style={{ color: "var(--muted)" }}>one-time pack price</div></div><button onClick={() => onSelect(product.id, true)} className="btn-primary inline-flex items-center gap-2">Get pack <ArrowRight className="w-4 h-4" /></button></div>
     </article>
   );

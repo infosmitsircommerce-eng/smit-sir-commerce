@@ -61,6 +61,7 @@ function premiumBody() {
     <ul>${preparingSections}</ul>
     <h2>Secure account-based access</h2>
     <p>Students can inspect public catalogues and free previews before buying. Complete Commerce checkout uses Cashfree, and Premium access is granted only after the server verifies a successful payment for the signed-in student account. Never share a UPI PIN or OTP with anyone.</p>
+    <p><a href="/premium/demos/cbse-11-microeconomics-chapter-01.pdf">Free PDF · Class 11 Microeconomics Chapter 1 · 35 pages</a> · <a href="/premium/economics?board=CBSE">All 13 PremiumBooks chapters</a></p>
     <p><a href="/premium/cbse-12-business-studies">CBSE Class 12 Business Studies Premium · 2 free demos</a> · <a href="/premium/cbse-12-accountancy">CBSE Class 12 Accountancy Premium</a> · <a href="/premium/accountancy">GSEB Class 11 Accountancy Premium</a> · <a href="/my-purchases">My Purchases</a> · <a href="/study-material">Free study material</a></p>
   </article></main>`;
 }

@@ -1,3 +1,4 @@
+import MicroPremiumBooks from '../components/premium/MicroPremiumBooks';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpenCheck, Crown, Loader2, LockKeyhole } from 'lucide-react';
@@ -64,6 +65,7 @@ export default function PremiumEconomics() {
 
   return <main className="page-container py-10 max-w-6xl"><SEO title="Economics Board Booster Library" description="Protected Economics Board Booster study guides." path="/premium/economics" noindex /><span className="eyebrow">Purchased learning library</span><h1 className="text-4xl mt-4">Economics Board Booster library</h1><p className="mt-4 max-w-3xl leading-7">This library now uses pack-specific access. GSEB Class 12, CBSE Class 12 and CBSE Class 11 are separate products. Older lifetime-Premium accounts continue to work as legacy access, while new ₹199 purchases unlock only the matching pack.</p><div className="flex flex-wrap gap-2 mt-6">{[['micro', 'Class 11 Micro'], ['macro', 'Class 12 Macro'], ['ied', 'Class 12 IED'], ['gseb', 'GSEB Class 12 PDFs']].map(([id, label]) => <button key={id} onClick={() => setGroup(id)} className={group === id ? 'btn-primary' : 'btn-secondary'}>{label}</button>)}</div>
 
+    {group === 'micro' && <MicroPremiumBooks key={user?.id || 'guest'} />}
     {error ? <div className="card-paper p-5 mt-5"><div className="flex gap-3"><LockKeyhole className="w-6 h-6 shrink-0" style={{ color: 'var(--gold)' }} /><div><p role="alert" className="font-semibold">{error}</p>{lockedProduct ? <div className="flex flex-wrap gap-3 mt-4"><Link to={`/board-booster-packs?pack=${lockedProduct}`} className="btn-primary">See {labelForProduct(lockedProduct)} · ₹199</Link><a href="/my-purchases.html" className="btn-secondary">My Purchases</a>{!user ? <Link to="/login" className="btn-secondary">Sign in</Link> : null}</div> : null}</div></div></div> : null}
 
     {group === 'gseb' ? <PremiumGsebEconomics /> : <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4 mt-7">{packs.map((pack) => <article key={pack.id} className="card-paper p-5"><BookOpenCheck className="w-6 h-6" style={{ color: 'var(--gold)' }} /><h2 className="text-xl mt-3">{pack.title}</h2><p className="text-sm mt-2">20 concepts · 20 worked challenges</p><button onClick={() => open(pack)} disabled={busy === pack.id} className="btn-primary w-full mt-5">{busy === pack.id ? 'Checking access…' : 'Open / check access'}</button></article>)}</div>}

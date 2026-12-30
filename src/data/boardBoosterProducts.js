@@ -128,15 +128,15 @@ export const BOARD_BOOSTER_PRODUCTS = [
     badge: "FOUNDATION",
     status: "ready",
     diagnosticPath: null,
-    previewPath: "/study-material",
+    previewPath: "/premium/demos/cbse-11-microeconomics-chapter-01.pdf",
     accessPath: "/premium/economics?board=CBSE",
     focus:
-      "A deeper practice layer for Class 11 students who want to move beyond the 13 published chapter PDFs into explanation-led premium study.",
+      "Read the full 35-page first chapter free. The pack unlocks PremiumBooks Chapters 2–13 plus interactive guides and practice. All regular notes remain free.",
     inventory: [
       {
         value: "13",
-        label: "Published chapter PDFs",
-        detail: "These core chapter notes remain free",
+        label: "PremiumBooks PDFs",
+        detail: "515 pages · Chapter 1 free · Chapters 2–13 Premium",
       },
       {
         value: "260",
@@ -150,17 +150,18 @@ export const BOARD_BOOSTER_PRODUCTS = [
       },
     ],
     premiumItems: [
+      { title: "12 protected PremiumBooks PDFs", meta: "Chapters 2–13 · 480 pages of notes, examples and solved practice" },
       { title: "13 Microeconomics chapter deep-dives", meta: "One Premium deep-dive for every published chapter pack" },
       { title: "260 focused concept explanations", meta: "20 Premium explanations across each of 13 chapters" },
       { title: "260 worked Hard + Extreme challenges", meta: "20 worked higher-level challenges per chapter" },
     ],
     premiumPractice: [
       "The 13 published chapter PDFs remain free",
-      "The paid layer adds deeper explanation and Hard/Extreme practice",
+      "The pack adds 12 PremiumBooks chapters and Hard/Extreme practice",
       "Premium material is clearly separated from the free foundation notes",
     ],
     included: [
-      "Premium deep-dives for all 13 Microeconomics chapters",
+      "PremiumBooks Chapters 2–13 and interactive guides for all 13 chapters",
       "260 focused concept explanations",
       "260 worked Hard + Extreme challenges with reasoning",
       "13 published chapter PDFs stay available in the free library",
@@ -169,7 +170,7 @@ export const BOARD_BOOSTER_PRODUCTS = [
     freePreview: [
       "Open the 13 free Microeconomics chapter PDFs",
       "Use the free notes before deciding whether you need deeper practice",
-      "Preview the premium study style from the Board Booster page",
+      "Read the full 35-page Chapter 1 of PremiumBooks free",
     ],
   },
 ];

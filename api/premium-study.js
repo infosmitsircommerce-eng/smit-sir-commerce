@@ -1,3 +1,4 @@
+import { microBooks, MICRO_PRODUCT } from '../src/data/microPremiumBooks.js';
 import { verifiedQuizPacks } from '../src/data/quizzes.js';
 import { applyPremiumUpgrades } from '../src/data/quizPremiumUpgrades.js';
 import { createHash } from 'node:crypto';
@@ -103,6 +104,29 @@ async function serveCommerceExtra(res, authorization, user, resourceKey) {
   return res.status(200).send(pdf);
 }
 
+async function serveMicroBook(res, authorization, chapter) {
+  // Chapter 1 is a separate static demo. Never use an arbitrary client-supplied resource path.
+  const book = microBooks.find(item => item.chapter === chapter && item.sha256);
+  if (!book) return res.status(404).json({ error: 'Chapter not found.' });
+  if (!(await hasProductAccess(authorization, MICRO_PRODUCT))) {
+    return res.status(403).json({ error: 'This chapter requires the Class 11 Microeconomics pack or Complete Commerce.' });
+  }
+
+  const rows = await serviceRequest('/rest/v1/premium_cbse_11_microeconomics?chapter=eq.' + chapter + '&select=chunk_index,payload&order=chunk_index.asc');
+  if (!Array.isArray(rows) || !rows.length || rows.some((row, i) => row.chunk_index !== i)) {
+    return res.status(503).json({ error: 'This chapter is temporarily unavailable.' });
+  }
+  const pdf = Buffer.from(rows.map(row => row.payload).join(''), 'base64');
+  if (pdf.subarray(0, 5).toString() !== '%PDF-' || createHash('sha256').update(pdf).digest('hex') !== book.sha256) {
+    return res.status(503).json({ error: 'Unable to verify this PDF.' });
+  }
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Content-Disposition', 'attachment; filename="PremiumBooks-Microeconomics-Ch' + String(chapter).padStart(2, '0') + '.pdf"');
+  res.setHeader('Content-Length', String(pdf.length));
+  return res.status(200).send(pdf);
+}
+
 async function serveGsetPdf(req, res) {
   const key = String(req.query?.gset || '').trim();
   const item = Object.prototype.hasOwnProperty.call(GSET_PDFS, key) ? GSET_PDFS[key] : null;
@@ -131,6 +155,7 @@ export default async function handler(req, res) {
     const user = await verifyUser(authorization);
     if (!user) return res.status(401).json({ error: 'Unable to verify your sign-in.' });
     const headers = { apikey: SUPABASE_ANON_KEY, Authorization: authorization };
+    if (req.body?.microChapter !== undefined) return await serveMicroBook(res, authorization, req.body.microChapter);
     if (req.body?.commerceExtraKey !== undefined) return await serveCommerceExtra(res, authorization, user, String(req.body.commerceExtraKey || '').trim());
 
     if (req.body?.gsebChapter !== undefined) {

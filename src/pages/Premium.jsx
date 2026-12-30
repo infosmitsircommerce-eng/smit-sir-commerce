@@ -1,3 +1,4 @@
+import { MICRO_DEMO, MICRO_LIBRARY } from '../data/microPremiumBooks';
 import SpccPremiumCatalogue from '../components/premium/SpccPremiumCatalogue';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -75,8 +76,8 @@ const CATALOG = [
         subjects: [
           {
             name: 'Economics — Microeconomics',
-            type: 'Premium guides + advanced quizzes',
-            href: '/premium/economics?board=CBSE',
+            type: '13 PremiumBooks PDFs · 515 pages · Chapter 1 free',
+            href: MICRO_LIBRARY,
             status: 'LIVE',
             items: cbse11Economics.map((pack) => ({
               title: pack.title,
@@ -503,6 +504,7 @@ export default function Premium() {
             <span className="text-xs font-black tracking-[.13em]" style={{ color: '#8b6418' }}>THE CATALOGUE</span>
             <h2 className="text-3xl sm:text-4xl font-black mt-2">See what is live, what is free, and what is being upgraded.</h2>
             <p className="mt-3 max-w-3xl" style={{ color: 'var(--muted)' }}>
+              <a className="font-bold underline" href={MICRO_DEMO} target="_blank" rel="noopener noreferrer">Read Class 11 Microeconomics Chapter 1 free</a> (35 pages) or <Link className="font-bold underline" to={MICRO_LIBRARY}>browse all 13 PremiumBooks chapters</Link>.{' '}
               Read <Link to="/premium/cbse-12-business-studies" className="font-bold underline">two complete Class 12 Business Studies Premium demos</Link> without signing in. The other ten workbooks are open for enquiries. Accountancy PDFs are in preparation.
             </p>
           </div>

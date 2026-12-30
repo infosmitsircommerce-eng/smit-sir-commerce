@@ -59,8 +59,8 @@ export const PREMIUM_MEGA_SECTIONS = [
   },
   {
     title: 'CBSE Class 11 Microeconomics Premium',
-    meta: '13 chapter deep-dives · 260 concept explanations · 260 worked challenges',
-    detail: 'Concept-first Microeconomics learning with advanced solved practice.',
+    meta: '13 PremiumBooks PDFs · 515 pages · 260 concept explanations · 260 worked challenges',
+    detail: 'Read Chapter 1 free. Chapters 2–13 include illustrated notes, worked examples, practice and solutions.',
     href: '/premium/economics?board=CBSE',
   },
   {
