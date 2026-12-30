@@ -15,6 +15,11 @@ const SITE = 'https://www.smitsircommerce.in';
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'private, no-store');
   res.setHeader('Vary', 'Authorization');
+  // Read only: no order, user lookup or provider calls.
+  if (req.method === 'GET') {
+    const config = cashfreeConfig();
+    return res.status(200).json({ available: Boolean(config.ready && config.production) });
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   const authorization = getAuthorization(req);

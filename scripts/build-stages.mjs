@@ -144,6 +144,8 @@ export const POSTBUILD_STAGES = [
       "scripts/tests/architecture-contracts.mjs",
       "scripts/tests/critical-journeys.mjs",
       "scripts/tests/student-journeys.mjs",
+      "scripts/tests/revenue-journeys.mjs",
+      "scripts/tests/notes-enquiries.mjs",
       "scripts/verify-free-pdf-deployment.mjs"
     ]
   }
