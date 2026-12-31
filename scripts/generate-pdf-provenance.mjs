@@ -20,6 +20,14 @@ async function walk(dir) {
 }
 
 function classify(path) {
+  if (path === "premium/demos/bst-principles-of-management.pdf" ||
+      path === "premium/demos/bst-financial-management.pdf") {
+    return {
+      collection: "CBSE Class 12 Business Studies PremiumBooks demos",
+      provenance: "creator_resource",
+      basis: "Smit Sir Commerce, 2026–27. Chapters 2 and 9 approved for public download. Original chapter explanations, illustrations, cases, tests and model answers. No textbook files included."
+    };
+  }
   if (path === "premium/demos/cbse-11-microeconomics-chapter-01.pdf") {
     return {
       collection: "CBSE Class 11 Microeconomics PremiumBooks demo",
