@@ -1,3 +1,4 @@
+import CommerceMark from "../ui/CommerceMark";
 import { Link } from "react-router-dom";
 import {
   Instagram,
@@ -83,15 +84,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
             <Link to="/" className="flex items-center gap-3 mb-5">
-              <img
-                src="/brand-logo.webp"
-                alt=""
-                aria-hidden="true"
-                width="48"
-                height="48"
-                className="w-12 h-12 rounded-xl object-contain shrink-0"
-                style={{ boxShadow: "0 4px 18px rgba(184,135,47,0.3)" }}
-              />
+              <CommerceMark size={46} />
               <div>
                 <div className="text-lg leading-tight" style={headingStyle}>
                   Smit Sir
@@ -110,9 +103,8 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-sm leading-relaxed mb-3" style={mutedLink}>
-              A student-first Class 11 &amp; 12 Commerce learning platform with
-              CBSE and GSEB notes, practice, quizzes, tools and exam-focused
-              support created around currently published resources.
+              Commerce, but make it interesting.
+              Free chapter notes, practice and classes for CBSE and GSEB students in Classes 11 and 12.
             </p>
             <a
               href="mailto:infosmitsircommerce@gmail.com"

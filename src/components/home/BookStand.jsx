@@ -46,8 +46,9 @@ export default function BookStand({ gu, books, index, onChange }) {
     <figcaption>
       <button type="button" onClick={()=>move(-1)} aria-label={gu?'પાછલું પ્રકરણ':'Previous chapter'}><ChevronLeft size={21}/></button>
       <div aria-live="polite" aria-atomic="true">
+        <strong>{current.title}</strong>
         <a href={current.demo} target="_blank" rel="noopener noreferrer" onClick={logOpen}>{label} <ArrowUpRight size={17} aria-hidden="true"/></a>
-        <span><span className="sr-only">{current.title} · </span>{index+1} / {books.length} &nbsp; · &nbsp; {current.pages} {gu?'પાનાં':'pages'}</span>
+        <span>{index+1} / {books.length} &nbsp; · &nbsp; {current.pages} {gu?'પાનાં':'pages'}</span>
       </div>
       <button type="button" onClick={()=>move(1)} aria-label={gu?'આગલું પ્રકરણ':'Next chapter'}><ChevronRight size={21}/></button>
     </figcaption>

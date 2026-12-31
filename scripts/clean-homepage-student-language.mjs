@@ -1,7 +1,6 @@
 import { demos, shelf, totalPages } from '../src/data/premiumShelf.js';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { verifiedFreePdfStats as stats } from '../src/data/verifiedFreePdfStats.js';
-import { netGsetLiveUnitCount } from '../src/data/netGsetStats.js';
 import { localTuitionService } from '../src/data/localTuitionService.js';
 
 const file = new URL('../dist/index.html', import.meta.url);
@@ -38,19 +37,19 @@ const homeBody = `<main data-prerendered="home-refined" class="ssc-home-refined 
       <div class="notebook-start">
         <header><p class="ssc-home-eyebrow"><span class="ink-stroke"></span>CBSE &amp; GSEB / Classes 11 &amp; 12</p>
           <h1>Commerce, but<br><em>make it interesting.</em></h1>
-          <p class="ssc-home-lead">Free English-medium notes, worked examples and practice questions. Pick your class to start without signing in.</p></header>
+          <p class="ssc-home-lead">Pick your class for free English-medium notes, worked examples and practice. No login needed.</p></header>
         <div class="board-launch">${boardLinks}</div>
         <a class="ssc-home-search" style="height:56px;color:#104d42" href="/study-material">Find a subject or chapter →</a>
-        <div class="notebook-mini"><a href="#minute-class" class="try-story">Try a 60-second class ↓</a><a href="/study-material">All free notes</a><a href="#gujarati-medium">ગુજરાતી માધ્યમ ↓</a></div>
+        <div class="notebook-mini"><a href="#minute-class" class="try-story">Try a 60-second class ↓</a><a href="#meet-smit">Meet Smit Sir ↓</a><a href="#gujarati-medium">ગુજરાતી માધ્યમ ↓</a></div>
       </div>
       <figure class="ss-stand">
         <div class="ss-display"><div class="ss-stack">${backCovers}
           <a class="ss-book" href="${escape(book.demo)}"><img fetchpriority="high" src="${escape(book.cover)}" width="816" height="1154" alt="${escape(book.title)}"><span class="ss-bookmark"></span></a>
         </div></div>
-        <figcaption><div><a href="${escape(book.demo)}">Read free PDF ↗</a><span>1 / 3 · ${book.pages} pages</span></div></figcaption>
+        <figcaption><div><strong>${escape(book.title)}</strong><a href="${escape(book.demo)}">Read free PDF ↗</a><span>1 / 3 · ${book.pages} pages</span></div></figcaption>
       </figure>
     </div>
-    <div class="library-facts"><span><strong>${number(stats.total)}</strong> free PDFs</span><span><strong>${number(stats.school)}</strong> school notes &amp; workbooks</span><span><strong>${number(stats.mocks)}</strong> practice papers</span><span><strong>${number(stats.net)}</strong> NET/GSET</span></div>
+    <div class="library-facts"><span><strong>${number(stats.total)}</strong> free PDFs</span><span><strong>${number(stats.school)}</strong> school notes &amp; workbooks</span><span><strong>${number(stats.mocks)}</strong> practice papers</span><a href="/net-gset-commerce"><strong>${number(stats.net)}</strong> NET/GSET ↗</a></div>
     <section class="ssc-minute section-light" id="minute-class">
       <div class="minute-head"><div><p class="ssc-home-eyebrow">Smit Sir explains</p><h2>Try a 60-second class</h2></div></div>
       <div class="minute-sheet"><div class="minute-story">
@@ -63,28 +62,32 @@ const homeBody = `<main data-prerendered="home-refined" class="ssc-home-refined 
         </div>
       </div>
     </section>
-    <div class="ss-paths">
-      <aside class="notebook-demo"><div><h2>Study with Smit Sir</h2><p>Commerce tuition in Mehsana and online</p></div><a href="/book-demo">Request a free demo</a><a href="/admissions-2027-28">2027–28 admissions</a></aside>
-      <div id="gujarati-medium" class="ssc-home-medium"><p><strong>Gujarati-medium resources</strong>Choose your GSEB class or explore SPCC.</p><div><a href="/study-material?board=GSEB&amp;class=11&amp;medium=gujarati">ધોરણ 11</a><a href="/study-material?board=GSEB&amp;class=12&amp;medium=gujarati">ધોરણ 12</a><a href="/premium#spcc-premium">SPCC Premium</a></div></div>
-    </div>
-    <p class="ssc-home-support-links"><a href="/premium/cbse-12-business-studies">2 free BST Premium demos</a> <a href="/materials/cbse/class-12/business-studies/2026-27/chapter-02-principles-of-management.pdf#page=3">Open the free Principles of Management PDF</a></p>
-    <section class="ssc-home-next section-light" aria-labelledby="home-next-heading"><h2 id="home-next-heading">Practice and exam resources</h2><div class="ssc-home-next-grid">
-      <article class="ssc-home-resource"><h3>Practise your chapter</h3><p>Try free questions and quizzes. Review the explanations before moving on.</p><a href="/quizzes">Open practice →</a></article>
-      <article class="ssc-home-resource"><h3>Try a Premium chapter</h3><p>Read a full Business Studies chapter with worked cases and answers before choosing a book.</p><a href="/premium?book=bst-2">Preview Chapter 2 →</a></article>
-      <article class="ssc-home-resource"><h3>NET / GSET Commerce</h3><p>${number(stats.net)} free PDFs across ${netGsetLiveUnitCount} units, with a dedicated library for Commerce candidates.</p><a href="/net-gset-commerce">Open NET / GSET notes →</a></article>
-    </div><div class="ssc-home-support-links"><a href="/tools">Check a numerical with a calculator</a><a href="/board-exam-diagnostic">Try the free board diagnostic</a><a href="/board-booster-packs">See Board Booster packs</a></div></section>
-    <aside class="ssc-home-update" aria-label="New free notes"><p><strong>CBSE Class 11 Microeconomics</strong><span>All 13 chapters are available as individual free PDFs.</span></p><a href="/cbse/class-11/microeconomics-notes">Browse 13 chapters →</a><a href="/materials/cbse/class-11/microeconomics/chapter-01-economics-and-economy.pdf?v=20261224" target="_blank" rel="noopener noreferrer">Open Chapter 1 PDF →</a></aside>
-    <section class="ss-editions">
-      <div class="edition-art">${['micro-5','bst-4','micro-6'].map(id=>`<img width="816" height="1154" src="/bookshelf/${id}.webp" loading="lazy" alt="">`).join('')}</div>
-      <div class="edition-copy"><p class="ssc-home-eyebrow">PremiumBooks · CBSE · English</p><h2>From the first example to the exam answer.</h2>
-        <p>Use the free notes for a quick recap. For a closer look, follow a worked example, try a case study and check your answer against the solution.</p>
-        <p>Class 11 Microeconomics and Class 12 Business Studies · ${totalPages} pages across ${shelf.length} books</p>
-        <div class="edition-links"><a href="/premium">Explore PremiumBooks</a><a href="${escape(book.demo)}">Read a full chapter free ↗</a></div></div>
+    <nav class="study-shelf" aria-label="Study shortcuts">
+      <div><h2>CBSE notes</h2><a href="/cbse/class-11/microeconomics-notes">Class 11 Microeconomics</a><a href="/cbse/class-12/business-studies-notes">Class 12 Business Studies</a><a href="/study-material">All boards and subjects</a></div>
+      <div id="gujarati-medium"><h2>GSEB · ગુજરાતી માધ્યમ</h2><a href="/study-material?board=GSEB&amp;class=11&amp;medium=gujarati">ધોરણ 11 નોટ્સ</a><a href="/study-material?board=GSEB&amp;class=12&amp;medium=gujarati">ધોરણ 12 નોટ્સ</a><a href="/premium#spcc-premium">SPCC Premium</a></div>
+      <div><h2>Exam practice</h2><a href="/quizzes">Chapter quizzes</a><a href="/board-exam-diagnostic">Free board diagnostic</a><a href="/tools">Commerce calculators</a></div>
+    </nav>
+    <details class="ss-notes"><summary>Inside the free notes <span>Mind map &amp; worked example</span></summary>
+      <a href="/materials/cbse/class-12/business-studies/2026-27/chapter-02-principles-of-management.pdf#page=3">Open the free Principles of Management PDF ↗</a></details>
+    <section id="compare-books" class="ss-editions">
+      <div class="edition-copy"><p class="ssc-home-eyebrow">PremiumBooks · CBSE · English</p><h2>One chapter. Two ways to study.</h2>
+        <p>Use the free notes for a quick revision. Open the full PremiumBook to work through examples, practise questions and check the solutions.</p>
+        <div class="edition-demo"><strong>${escape(book.title)}</strong><div class="edition-links"><a href="/materials/cbse/class-11/microeconomics/chapter-01-economics-and-economy.pdf?v=20261224">Free notes ↗</a><a href="${escape(book.demo)}">Free Premium sample · ${book.pages} pages ↗</a></div></div>
+      </div>
+      <div class="edition-art">${['micro-5','bst-4',book.id].map(id=>`<img width="816" height="1154" src="/bookshelf/${id}.webp" loading="lazy" alt="">`).join('')}</div>
+      <div class="edition-decision"><p>Class 11 Microeconomics + Class 12 Business Studies · ${totalPages} pages across ${shelf.length} books, including ${demos.length} free samples</p><a href="/premium">Explore PremiumBooks →</a></div>
     </section>
   </div>
   <div class="ssc-home-below"><div class="ssc-home-shell">
-    <section class="ssc-home-teacher section-light" aria-labelledby="home-teacher-heading"><div class="ss-portrait"><img src="${escape(teacherPhotoPath)}" alt="Smit Thaker, Commerce teacher in Mehsana" width="594" height="700" loading="lazy" decoding="async"><div><p class="ssc-home-eyebrow">YOUR COMMERCE TEACHER</p><h2 id="home-teacher-heading">Meet Smit Sir</h2><p>What does a ₹40 decision at the market have to do with Economics? That’s how Smit Thaker teaches. Start with a choice you recognise, name the concept, then put it into exam language.</p><p>For Class 11 and 12 Economics, Business Studies and Entrepreneurship, try a demo lesson and ask about timings and fees before you enrol.</p><div class="ssc-home-teacher-actions"><a class="ssc-home-primary" href="/book-demo">Request a free demo →</a><a class="ss-watch" href="https://www.instagram.com/reel/DhSweCgS2KI/">Watch an Economics lesson</a><a href="/about">About Smit Sir →</a></div></div></section>
-    <section class="ssc-home-help section-light" aria-labelledby="home-help-heading"><div><h2 id="home-help-heading">Need help choosing a resource?</h2><p>Share your board, class, medium and subject so we can point you to the right material.</p><a href="/contact">Contact Smit Sir →</a><a href="tel:${escape(localTuitionService.phone)}">${escape(localTuitionService.phoneLabel)}</a></div><div><h3>Before you start</h3><p>Free PDFs open without an account. You can read three complete PremiumBooks chapters before buying. Ask us separately about Gujarati SPCC notes.</p><a href="/faq">Read common questions →</a></div></section>
+    <section id="meet-smit" class="ssc-home-teacher section-light" aria-labelledby="home-teacher-heading">
+      <div class="ss-portrait"><img src="${escape(teacherPhotoPath)}" alt="Smit Thaker, Commerce teacher in Mehsana" width="594" height="700" loading="lazy" decoding="async" /></div>
+      <div><p class="ssc-home-eyebrow">Mehsana · In person &amp; online</p><h2 id="home-teacher-heading">Meet Smit Sir</h2>
+      <p>Bring one question you’re stuck on to a free demo. Ask Smit Thaker how to explain it with an everyday example and turn that example into an exam answer.</p>
+      <p>Classes 11 &amp; 12 · Economics, Business Studies and Entrepreneurship</p>
+      <div class="ssc-home-teacher-actions"><a class="ssc-home-primary" href="/book-demo">Request a free demo →</a><a class="ss-watch" href="https://www.instagram.com/reel/DhSweCgS2KI/">Watch a lesson</a></div></div>
+      <aside class="ss-reviews"><div><strong>4.9</strong> / 5</div><b>9 Google reviews of the classes</b><small>Checked 31 Dec 2026</small><a href="${escape(localTuitionService.mapsUrl)}">Read reviews on Google ↗</a></aside>
+    </section>
+    <nav class="ssc-home-support-links ss-info" aria-label="Tuition and help"><a href="/about">About Smit Sir</a><a href="/commerce-coaching-mehsana">Tuition in Mehsana</a><a href="/admissions-2027-28">2027–28 admissions</a><a href="/faq">Common questions</a><a href="/contact">Contact</a><a href="tel:${escape(localTuitionService.phone)}">${escape(localTuitionService.phoneLabel)}</a></nav>
     <footer class="ssc-home-support-links"><a href="/about">About</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/disclaimer">Disclaimer &amp; Content Originality</a></footer>
   </div></div>
 </main>`;

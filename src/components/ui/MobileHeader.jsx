@@ -1,3 +1,4 @@
+import CommerceMark from "../ui/CommerceMark";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -99,14 +100,7 @@ export default function MobileHeader() {
           className="flex items-center gap-2.5 min-w-0 flex-1"
           aria-label="Smit Sir Commerce home"
         >
-          <img
-            src="/brand-logo.webp"
-            alt=""
-            aria-hidden="true"
-            width="40"
-            height="40"
-            className="w-10 h-10 object-contain rounded-xl flex-shrink-0"
-          />
+          <CommerceMark size={40} />
           <div className="min-w-0">
             <span
               className="font-black text-sm leading-none block whitespace-nowrap"

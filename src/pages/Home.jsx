@@ -6,7 +6,7 @@ import "../components/home/HomeRefined.css";
 
 function StableHomeBelowFold() {
   const [ready, setReady] = useState(() => {
-    if (typeof window === "undefined") return true;
+    if (typeof window === "undefined" || window.location.hash === "#meet-smit") return true;
     return window.matchMedia("(min-width: 1024px)").matches;
   });
 
@@ -45,6 +45,12 @@ function StableHomeBelowFold() {
       window.removeEventListener("pointerdown", mount);
       window.removeEventListener("touchstart", mount);
     };
+  }, [ready]);
+
+  useEffect(() => {
+    if (!ready || window.location.hash !== "#meet-smit") return;
+    const frame = requestAnimationFrame(() => document.getElementById("meet-smit")?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
   }, [ready]);
 
   if (!ready) {

@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, BookOpen, FileQuestion, GraduationCap } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import HomeEditions from "./HomeEditions";
 import FreeLibraryShowcase from "./FreeLibraryShowcase";
 import { readStudentPreferences, studyPath } from "../../lib/studentPreferences";
 import { trackEvent } from "../../lib/analytics";
-import { netGsetFreePdfCount, netGsetLiveUnitCount } from "../../data/netGsetStats.js";
 
 function readArray(key) {
   try {
@@ -62,7 +61,7 @@ export default function MobileLearningHome() {
   return (
     <section className="ssc-home-refined section-light" aria-label="Commerce study resources">
       <div className="ssc-home-shell">
-        <FreeLibraryShowcase search={search} setSearch={setSearch} submitSearch={submitSearch} />
+        <FreeLibraryShowcase search={search} setSearch={setSearch} submitSearch={submitSearch} practicePath={studyPath("/quizzes", preferences)} />
 
         {recent && (
           <aside className="ssc-home-recent" aria-label="Continue learning">
@@ -71,43 +70,6 @@ export default function MobileLearningHome() {
           </aside>
         )}
 
-        <section className="ssc-home-next section-light" aria-labelledby="home-next-heading">
-          <p className="ssc-home-eyebrow"><span className="ink-stroke" /> STUDY DESK</p>
-          <h2 id="home-next-heading">Practice and exam resources</h2>
-          <div className="ssc-home-next-grid">
-            <article className="ssc-home-resource">
-              <FileQuestion size={24} aria-hidden="true" />
-              <h3>Practise your chapter</h3>
-              <p>Start with ten questions. Read the explanation after each answer.</p>
-              <Link to={studyPath("/quizzes", preferences)}>Open practice <ArrowRight size={17} aria-hidden="true" /></Link>
-            </article>
-            <article className="ssc-home-resource">
-              <BookOpen size={24} aria-hidden="true" />
-              <h3>Try a Premium chapter</h3>
-              <p>Read a full Business Studies chapter with worked cases and answers before choosing a book.</p>
-              <Link to="/premium?book=bst-2">Preview Chapter 2 <ArrowRight size={17} aria-hidden="true" /></Link>
-            </article>
-            <article className="ssc-home-resource">
-              <GraduationCap size={24} aria-hidden="true" />
-              <h3>NET / GSET Commerce</h3>
-              <p>{netGsetFreePdfCount} free PDFs across {netGsetLiveUnitCount} units. Choose the topic you want to revise.</p>
-              <a href="/net-gset-commerce" onClick={() => void trackEvent("home_net_gset_click", { source: "homepage_exam_library" })}>Open NET / GSET notes <ArrowRight size={17} aria-hidden="true" /></a>
-            </article>
-          </div>
-          <div className="ssc-home-support-links">
-            <Link to="/cbse/class-12/business-studies-notes">Class 12 BST notes</Link>
-            <Link to="/premium/cbse-12-business-studies">2 free BST Premium demos</Link>
-            <Link to="/tools">Check a numerical with a calculator</Link>
-            <Link to="/board-exam-diagnostic">Try the free board diagnostic</Link>
-            <Link to="/board-booster-packs">See Board Booster packs</Link>
-          </div>
-        </section>
-
-        <aside className="ssc-home-update" aria-label="Microeconomics notes">
-          <p><strong>CBSE Class 11 Microeconomics</strong><span>All 13 chapters are available as individual free PDFs.</span></p>
-          <Link to="/cbse/class-11/microeconomics-notes">Browse 13 chapters <ArrowRight size={17} aria-hidden="true" /></Link>
-          <a href="/materials/cbse/class-11/microeconomics/chapter-01-economics-and-economy.pdf?v=20261224" target="_blank" rel="noopener noreferrer">Open Chapter 1 PDF <ArrowRight size={17} aria-hidden="true" /></a>
-        </aside>
         <HomeEditions />
       </div>
     </section>

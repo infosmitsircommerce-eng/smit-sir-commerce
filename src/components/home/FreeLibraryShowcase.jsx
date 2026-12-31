@@ -1,9 +1,10 @@
+import CommerceMark from "../ui/CommerceMark";
 import MinuteClass from './MinuteClass';
 import { demos } from '../../data/premiumShelf';
 import BookStand from "./BookStand";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Search, BookOpen, PencilLine, Languages } from "lucide-react";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { trackEvent } from "../../lib/analytics";
 import { verifiedFreePdfStats as stats } from "../../data/verifiedFreePdfStats.js";
@@ -15,7 +16,7 @@ const previews = [
 ];
 const chapter = "/materials/cbse/class-12/business-studies/2026-27/chapter-02-principles-of-management.pdf";
 
-export default function FreeLibraryShowcase({ search, setSearch, submitSearch }) {
+export default function FreeLibraryShowcase({ search, setSearch, submitSearch, practicePath }) {
   const { isGujarati: gu } = useLanguage();
   const [example, setExample] = useState(0);
   const [index, pick] = useState(0);
@@ -27,12 +28,13 @@ export default function FreeLibraryShowcase({ search, setSearch, submitSearch })
       <div className="notebook-start">
         <header>
           <div className="ssc-home-brand ssc-home-mobile-brand" data-brand-mark="home-mobile">
-            <img src="/favicon-96.png" width="48" height="48" alt="" aria-hidden="true" />
+            <CommerceMark size={39} />
             <span>Smit Sir Commerce</span>
+            <Link className="mobile-demo-link" to="/book-demo" onClick={()=>event("home_demo_click")}>{choose("Free demo","મફત ડેમો")}</Link>
           </div>
           <p className="ssc-home-eyebrow"><span className="ink-stroke" />{choose("CBSE & GSEB   /   Classes 11 & 12", "CBSE અને GSEB   /   ધોરણ 11 અને 12")}</p>
           <h1>{choose("Commerce, but", "કોમર્સ શીખો,")}<br /><em>{choose("make it interesting.", "રસ પડે એવી રીતે.")}</em></h1>
-          <p className="ssc-home-lead">{choose("Free English-medium notes, worked examples and practice questions. Pick your class to start without signing in.", "અંગ્રેજી માધ્યમની મફત નોટ્સ, દાખલા અને પ્રશ્નો માટે તમારું ધોરણ પસંદ કરો. લૉગિન જરૂરી નથી.")}</p>
+          <p className="ssc-home-lead">{choose("Pick your class for free English-medium notes, worked examples and practice. No login needed.", "અંગ્રેજી માધ્યમની મફત નોટ્સ, દાખલા અને પ્રશ્નો માટે તમારું ધોરણ પસંદ કરો. લૉગિન જરૂરી નથી.")}</p>
         </header>
         <div className="board-launch" role="group" aria-label={choose("English-medium notes", "અંગ્રેજી માધ્યમની નોટ્સ")}>
           {["CBSE","GSEB"].map(board => <div key={board}>
@@ -52,7 +54,7 @@ export default function FreeLibraryShowcase({ search, setSearch, submitSearch })
         </form>
         <div className="notebook-mini">
           <a className="try-story" href="#minute-class" onClick={()=>event('home_lesson_start',{chapter:books[index]?.id})}>{choose("Try a 60-second class", "૬૦ સેકન્ડનો ક્લાસ")} ↓</a>
-          <Link to="/study-material">{choose("All free notes", "બધી મફત નોટ્સ")} <ArrowRight size={15} aria-hidden="true" /></Link>
+          <a href="#meet-smit">{choose("Meet Smit Sir","સ્મિત સર વિશે")} ↓</a>
 
           <a href="#gujarati-medium">ગુજરાતી માધ્યમ ↓</a>
         </div>
@@ -60,26 +62,31 @@ export default function FreeLibraryShowcase({ search, setSearch, submitSearch })
       <BookStand gu={gu} books={books} index={index} onChange={pick} />
     </div>
     {stats && <div className="library-facts" aria-label={choose("PDF library","PDF લાઇબ્રેરી")}>
-      <span><strong>{stats.total}</strong> {choose("free PDFs", "મફત PDF")}</span>
+      <Link to="/study-material"><strong>{stats.total}</strong> {choose("free PDFs", "મફત PDF")} <ArrowUpRight size={15}/></Link>
       <span><strong>{stats.school}</strong> {choose("school notes & workbooks", "નોટ્સ અને વર્કબુક")}</span>
       <span><strong>{stats.mocks}</strong> {choose("practice papers","પ્રેક્ટિસ પેપર")}</span>
-      <span><strong>{stats.net}</strong> NET/GSET</span>
+      <a href="/net-gset-commerce" onClick={()=>event("home_net_gset_click")}><strong>{stats.net}</strong> NET/GSET <ArrowUpRight size={15}/></a>
     </div>}
     <MinuteClass books={books} index={index} onChange={pick} gu={gu} />
-    <div className="ss-paths">
-
-      <aside className="notebook-demo">
-        <div><h2>{choose("Study with Smit Sir", "સ્મિત સર સાથે ભણો")}</h2>
-          <p>{choose("Commerce tuition in Mehsana and online", "મહેસાણા અને ઑનલાઇન કોમર્સ ટ્યુશન")}</p></div>
-        <Link to="/book-demo" onClick={() => event("home_demo_click")}>{choose("Request a free demo", "મફત ડેમો માગો")} <ArrowRight size={17} aria-hidden="true" /></Link>
-        <Link to="/admissions-2027-28">{choose("2027–28 admissions", "પ્રવેશ 2027–28")}</Link>
-      </aside>
-    <section className="ssc-home-medium" id="gujarati-medium" aria-label="Gujarati medium">
-      <p><strong>{choose("Gujarati-medium resources", "ગુજરાતી માધ્યમના અભ્યાસ માટે")}</strong>{choose("Choose your GSEB class or explore SPCC.", "તમારા ધોરણ પ્રમાણે ઉપલબ્ધતા જુઓ.")}</p>
-      <div>{["11","12"].map(level=><Link key={level} to={"/study-material?board=GSEB&class="+level+"&medium=gujarati"}>ધોરણ {level}</Link>)}
-        <Link to="/premium#spcc-premium">SPCC Premium</Link></div>
-    </section>
-    </div>
+    <nav className="study-shelf" aria-label={choose("Study shortcuts", "અભ્યાસ માટે")}>
+      <div>
+        <h2><BookOpen size={21}/>{choose("CBSE notes","CBSE નોટ્સ")}</h2>
+        <Link to="/cbse/class-11/microeconomics-notes">{choose("Class 11 Microeconomics","ધોરણ 11 સૂક્ષ્મ અર્થશાસ્ત્ર")} <ArrowRight size={16}/></Link>
+        <Link to="/cbse/class-12/business-studies-notes">{choose("Class 12 Business Studies","ધોરણ 12 બિઝનેસ સ્ટડીઝ")} <ArrowRight size={16}/></Link>
+        <Link to="/study-material">{choose("All boards and subjects","બધાં બોર્ડ અને વિષયો")} <ArrowRight size={16}/></Link>
+      </div>
+      <div id="gujarati-medium">
+        <h2><Languages size={22}/>GSEB · ગુજરાતી માધ્યમ</h2>
+        {["11","12"].map(level=><Link key={level} to={"/study-material?board=GSEB&class="+level+"&medium=gujarati"}>ધોરણ {level} નોટ્સ <ArrowRight size={16}/></Link>)}
+        <Link to="/premium#spcc-premium">SPCC Premium <ArrowRight size={16}/></Link>
+      </div>
+      <div>
+        <h2><PencilLine size={21}/>{choose("Exam practice","પરીક્ષાની તૈયારી")}</h2>
+        <Link to={practicePath}>{choose("Chapter quizzes","પ્રકરણ મુજબ ક્વિઝ")} <ArrowRight size={16}/></Link>
+        <Link to="/board-exam-diagnostic">{choose("Free board diagnostic","તૈયારીની મફત કસોટી")} <ArrowRight size={16}/></Link>
+        <Link to="/tools">{choose("Commerce calculators","કોમર્સ કેલ્ક્યુલેટર")} <ArrowRight size={16}/></Link>
+      </div>
+    </nav>
     <details className="ss-notes">
       <summary>{choose("Inside the free notes", "મફત નોટ્સની ઝલક")} <span>{choose("Mind map & worked example", "માઇન્ડ મૅપ અને ઉદાહરણ")}</span></summary>
       <figure className="notebook-display">

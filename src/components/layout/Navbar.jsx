@@ -1,3 +1,4 @@
+import CommerceMark from "../ui/CommerceMark";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
@@ -133,15 +134,7 @@ export default function Navbar() {
       <div className="page-container">
         <div className="flex items-center justify-between h-16 lg:h-20 gap-4">
           <Link to="/" className="flex items-center gap-3 group shrink-0">
-            <img
-              src="/brand-logo.webp"
-              alt=""
-              aria-hidden="true"
-              width="56"
-              height="56"
-              className="w-14 h-14 object-contain rounded-xl shrink-0 group-hover:scale-105 transition-transform"
-              style={{ boxShadow: "0 4px 12px rgba(184,135,47,0.18)" }}
-            />
+            <CommerceMark size={51} />
             <div>
               <div
                 className="leading-tight"
