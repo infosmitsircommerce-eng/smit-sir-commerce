@@ -96,7 +96,7 @@ const CATALOG = [
             status: '2 FREE DEMOS',
             items: cbse12BusinessStudiesPremiumMaterials.map(item => ({
               title: item.title,
-              meta: (item.demoPdf ? 'Earlier demo · ' : '') + item.pages + ' pages · ' + item.questions + ' MCQs · ' + item.caseTitle,
+              meta: (item.demoPdf ? 'Free demo · ' : '') + item.pages + ' pages · ' + item.questions + ' MCQs · ' + item.caseTitle,
             })),
           },
           {
@@ -505,7 +505,7 @@ export default function Premium() {
             <h2 className="text-3xl sm:text-4xl font-black mt-2">See what is live, what is free, and what is being upgraded.</h2>
             <p className="mt-3 max-w-3xl" style={{ color: 'var(--muted)' }}>
               <a className="font-bold underline" href={MICRO_DEMO} target="_blank" rel="noopener noreferrer">Read Class 11 Microeconomics Chapter 1 free</a> (35 pages) or <Link className="font-bold underline" to={MICRO_LIBRARY}>browse all 13 PremiumBooks chapters</Link>.{' '}
-              Read <Link to="/premium/cbse-12-business-studies" className="font-bold underline">two Class 12 Business Studies samples from the earlier edition</Link> without signing in. The new PremiumBooks edition is open for enquiries. Accountancy PDFs are in preparation.
+              Read <Link to="/premium/cbse-12-business-studies" className="font-bold underline">two complete Class 12 Business Studies Premium demos</Link> without signing in. The other ten workbooks are open for enquiries. Accountancy PDFs are in preparation.
             </p>
           </div>
           <div className="inline-flex items-center gap-2 text-sm font-bold"><LockKeyhole className="w-4 h-4" style={{ color: 'var(--gold)' }} /> Verified access only</div>
