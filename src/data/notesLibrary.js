@@ -1,3 +1,4 @@
+import { revisionGuides } from './revisionGuides.js';
 import { isRetiredNotebookPdf } from './retiredNotebookPdfs.js';
 import { seoMaterials, seoHubs } from './seoMaterials.js';
 import { gsebMaterials } from './gsebMaterials.js';
@@ -53,7 +54,7 @@ export const completeNotebooks = seoHubs.filter(hub => hub.fullNotebook).map(hub
   group: groupNames[hub.id], chapterNumber: null, formatLabel: 'Complete notebook',
   path: hub.path, available: true, medium: 'english',
 }));
-export const freeNotesLibrary = [...chapterNotes, ...completeNotebooks, ...workbookNotes].filter((item, index, all) =>
+export const freeNotesLibrary = [...chapterNotes, ...revisionGuides, ...completeNotebooks, ...workbookNotes].filter((item, index, all) =>
   !isRetiredNotebookPdf(item.pdf) && ['CBSE','GSEB'].includes(item.board) && [11,12].includes(item.classLevel) &&
   all.findIndex(other => other.board === item.board && other.classLevel === item.classLevel && other.pdf === item.pdf) === index
 );
