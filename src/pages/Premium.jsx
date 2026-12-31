@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, BookOpen, ChevronLeft, ChevronRight, LockKeyhole, Search, X, ZoomIn } from 'lucide-react';
 import SEO from '../components/ui/SEO';
 import { useAuth } from '../context/AuthContext';
@@ -145,7 +145,20 @@ export default function Premium(){
   const [filter,setFilter]=useState('');
   const [expanded,expand]=useState(false);
   const [selected,select]=useState(initial&&!initial.demo?initial:shelf[4]);
-  const [showLegacy,setLegacy]=useState(false);
+  const {hash,key}=useLocation();
+  const legacy = useRef(null);
+  const [showLegacy,setLegacy]=useState(hash==='#spcc-premium');
+  useEffect(()=>{
+    if(hash!=='#spcc-premium')return;
+    legacy.current.open=true;
+    setLegacy(true);
+    const frame=requestAnimationFrame(()=>{
+      const target=document.getElementById('spcc-premium');
+      target?.scrollIntoView({block:'start'});
+      target?.focus({preventScroll:true});
+    });
+    return ()=>cancelAnimationFrame(frame);
+  },[hash,key]);
   const book=findBook(params.get('book'));
   const requested = params.get('checkout');
   const checkout = requested === 'collection' || shelf.some(b => !b.demo && b.id === requested) ? requested : null;
@@ -214,7 +227,7 @@ export default function Premium(){
       {demos.map(b=><article key={b.id} className="pb-sample"><Cover book={b}/><div><div className="pb-small">{subjects[b.subject]} · Ch {number(b.n)}</div>
         <h3>{b.title}</h3><p>{b.question}</p></div><DemoLink book={b}/></article>)}
       <div className="pb-row"><Link className="pb-link" to="/my-purchases">My purchases</Link><Link className="pb-link" to="/study-material">Free study material</Link></div>
-      <details className="pb-other" onToggle={e=>setLegacy(e.currentTarget.open)}><summary>Other subjects, SPCC and existing packs</summary>{showLegacy&&<ExistingCatalogue/>}</details>
+      <details ref={legacy} className="pb-other" onToggle={e=>setLegacy(e.currentTarget.open)}><summary>Other subjects, SPCC and existing packs</summary>{showLegacy&&<ExistingCatalogue/>}</details>
     </section>
     {checkout && <PremiumBookCheckout key={(user?.id || 'guest') + checkout} item={checkout} user={user} close={()=>buy(null)}/>}
     {book&&!checkout&&<BookDialog key={book.id} book={book} close={close} choose={choose}/>}

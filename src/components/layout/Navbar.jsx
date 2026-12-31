@@ -79,14 +79,14 @@ export default function Navbar() {
   const T = light
     ? {
         bg: {
-          background: "rgba(247,248,252,0.985)",
-          borderBottom: "1px solid rgba(225,230,239,0.98)",
+          background: "#fffaf0",
+          borderBottom: "1px solid #e3dac4",
           boxShadow: "0 2px 10px rgba(16,24,40,0.035)",
         },
-        linkColor: "var(--charcoal)",
-        linkActive: "#805414",
+        linkColor: "#183932",
+        linkActive: "#855019",
         linkHoverBg: "rgba(184,135,47,0.07)",
-        brandTop: "var(--ink)",
+        brandTop: "#0a493e",
         dropdownBg: {
           background: "#FFFFFF",
           border: "1px solid var(--border)",
@@ -97,7 +97,7 @@ export default function Navbar() {
       }
     : {
         bg: {
-          background: "rgba(10,15,44,0.985)",
+          background: "#082c31",
           borderBottom: "1px solid rgba(212,175,55,0.12)",
           boxShadow: "0 2px 12px rgba(0,0,0,0.16)",
         },
@@ -374,9 +374,9 @@ export default function Navbar() {
                 style={
                   light
                     ? {
-                        color: "var(--ink)",
-                        border: "1px solid var(--border)",
-                        background: "var(--bg-white)",
+                        color: "#fffaf0",
+                        border: "1px solid #104d42",
+                        background: "#104d42",
                       }
                     : {
                         color: "#fff",

@@ -183,3 +183,5 @@ main.pb .pb-hero {border-bottom:3px solid #bc9656}
 .pb-orders {padding-top:32px}
 .pb-orders article {display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule);padding-block:12px}
 main.pb .pb-orders p {color:#364c45!important}
+
+.pb #spcc-premium{scroll-margin-top:96px}

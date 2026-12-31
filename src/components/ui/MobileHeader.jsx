@@ -88,7 +88,7 @@ export default function MobileHeader() {
         ref={headerRef}
         className="mobile-site-header lg:hidden sticky top-0 z-[60] flex items-center justify-between gap-3 px-4 h-16"
         style={{
-          background: light ? "#F7F8FC" : "#101828",
+          background: light ? "#fffaf0" : "#082c31",
           borderBottom: light
             ? "1px solid var(--border)"
             : "1px solid rgba(255,255,255,0.08)",

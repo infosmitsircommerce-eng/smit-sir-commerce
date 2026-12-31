@@ -71,24 +71,25 @@ export default function MobileLearningHome() {
         )}
 
         <section className="ssc-home-next section-light" aria-labelledby="home-next-heading">
+          <p className="ssc-home-eyebrow"><span className="ink-stroke" /> STUDY DESK</p>
           <h2 id="home-next-heading">Practice and exam resources</h2>
           <div className="ssc-home-next-grid">
             <article className="ssc-home-resource">
               <FileQuestion size={24} aria-hidden="true" />
               <h3>Practise your chapter</h3>
-              <p>Try free questions and quizzes. Review the explanations before moving on.</p>
+              <p>Start with ten questions. Read the explanation after each answer.</p>
               <Link to={studyPath("/quizzes", preferences)}>Open practice <ArrowRight size={17} aria-hidden="true" /></Link>
             </article>
             <article className="ssc-home-resource">
               <BookOpen size={24} aria-hidden="true" />
               <h3>Explore Premium PDFs</h3>
-              <p>Check samples, published resources and access details. GSEB SPCC notes have English and Gujarati options.</p>
+              <p>Browse illustrated chapters, try a sample question and compare the books.</p>
               <Link to="/premium">View Premium options <ArrowRight size={17} aria-hidden="true" /></Link>
             </article>
             <article className="ssc-home-resource">
               <GraduationCap size={24} aria-hidden="true" />
               <h3>NET / GSET Commerce</h3>
-              <p>{netGsetFreePdfCount} free PDFs across {netGsetLiveUnitCount} units, with a dedicated library for Commerce candidates.</p>
+              <p>{netGsetFreePdfCount} free PDFs across {netGsetLiveUnitCount} units. Choose the topic you want to revise.</p>
               <a href="/net-gset-commerce" onClick={() => void trackEvent("home_net_gset_click", { source: "homepage_exam_library" })}>Open NET / GSET notes <ArrowRight size={17} aria-hidden="true" /></a>
             </article>
           </div>

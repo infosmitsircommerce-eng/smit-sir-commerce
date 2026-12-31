@@ -1,7 +1,7 @@
 import { access, constants, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
-  BOARD_BOOSTER_PRODUCTS,
+  STORE_PACKS as BOARD_BOOSTER_PRODUCTS,
   FREE_RESOURCE_COLLECTIONS,
 } from "../src/data/boardBoosterProducts.js";
 import {
@@ -73,10 +73,12 @@ function staticBody() {
     <article>
       <p><strong>Smit Sir Commerce Study Store · preview before you buy</strong></p>
       <h1>Premium Commerce Board Boosters</h1>
-      <p>Free notes stay free. Premium packs add deeper explanations, harder practice and focused revision. Every paid pack below has a defined board, class, subject, ₹199 one-time pack price, exact paid-resource list and a free preview route.</p>
+      <p>Free notes stay free. Premium packs add deeper explanations, harder practice and focused revision. Every paid pack below has a defined board, class, subject, ₹199 one-time Class 12 pack price, exact paid-resource list and a free preview route.</p>
       <h2>How the catalogue works</h2>
-      <ol><li>Choose your board.</li><li>Choose Class 11 or 12.</li><li>Choose the subject pack.</li><li>See the exact paid PDFs, deep-dives and practice included.</li><li>Preview free material before deciding.</li><li>Sign in so any future payment unlocks the correct student account.</li><li>Secure Cashfree checkout opens only when approved gateway credentials are active; until then the site cannot collect payment.</li><li>After a verified payment, only the purchased product is unlocked and appears in My Purchases.</li></ol>
-      <h2>Premium packs currently mapped</h2>
+      <ol><li>Choose your board.</li><li>Select a class.</li><li>Choose the subject pack.</li><li>See the exact paid PDFs, deep-dives and practice included.</li><li>Preview free material before deciding.</li><li>Sign in so any future payment unlocks the correct student account.</li><li>Secure Cashfree checkout opens only when approved gateway credentials are active; until then the site cannot collect payment.</li><li>After a verified payment, only the purchased product is unlocked and appears in My Purchases.</li></ol>
+      <h2>Class 11 Microeconomics</h2>
+      <p><a href="/premium?subject=micro">Preview the illustrated PremiumBooks and check current prices</a> · <a href="/cbse/class-11/microeconomics-notes">Read the free notes</a></p>
+      <h2>Class 12 subject packs</h2>
       ${renderProducts()}
       <h2>What remains free</h2>
       <ul>${renderFreeCollections()}</ul>

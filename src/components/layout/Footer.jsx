@@ -57,7 +57,9 @@ export default function Footer() {
   return (
     <footer
       style={{
-        background: "var(--ink-bg)",
+        background: "linear-gradient(120deg,#062f30,#0c2835)",
+        "--muted-on-ink": "#c5ded6",
+        "--gold-bright": "#ffd57b",
         borderTop: "1px solid rgba(201,160,80,0.2)",
       }}
     >

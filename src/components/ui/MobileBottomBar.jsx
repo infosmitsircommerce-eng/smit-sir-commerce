@@ -1,3 +1,4 @@
+import "../../styles/bookNavigation.css";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Home, BookOpen, CircleHelp, Crown, UserRound } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";

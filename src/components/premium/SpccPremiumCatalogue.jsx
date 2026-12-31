@@ -16,7 +16,7 @@ export default function SpccPremiumCatalogue({ classLevel, placement = 'premium'
   const visible = classLevel ? packs.filter(pack => pack.classLevel === String(classLevel)) : packs;
   const bundleClass = classLevel ? 'Class ' + classLevel : 'Class 11 + 12';
   return (
-    <section id="spcc-premium" aria-label="GSEB SPCC premium notes" className="rounded-[1.75rem] p-5 sm:p-7 my-7" style={{ background: '#fffaf0', border: '1px solid #e5ddcf' }}>
+    <section id="spcc-premium" tabIndex={-1} aria-label="GSEB SPCC premium notes" className="rounded-[1.75rem] p-5 sm:p-7 my-7" style={{ background: '#fffaf0', border: '1px solid #e5ddcf' }}>
       <span className="inline-flex items-center gap-2 text-xs font-black tracking-wider" style={{ color: '#805a14' }}><LockKeyhole size={15} aria-hidden="true" /> PREMIUM PDF COLLECTION</span>
       <h2 className="text-2xl sm:text-3xl font-black mt-2" style={{ color: '#14213d' }}>GSEB SPCC — {bundleClass}</h2>
       <p className="mt-2 text-sm leading-6" style={{ color: 'var(--muted)' }}>Secretarial Practice &amp; Commercial Correspondence. Chapter-wise premium notebook notes in English and Gujarati, with detailed theory, model letters, exam-oriented questions and revision support.</p>

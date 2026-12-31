@@ -1,0 +1,9 @@
+/* Match the public site navigation to the colours on our book covers. */
+@media(max-width:1023px){
+  .mobile-bottom-shell .mobile-bottom-surface{background:#fffcf4;border-color:#e2dbc7}
+  .mobile-bottom-shell .mobile-bottom-item .mobile-bottom-label,
+  .mobile-bottom-shell .mobile-bottom-item svg{color:#38524c!important}
+  .mobile-bottom-shell .mobile-tab-active{background:#0c5246;box-shadow:0 2px 5px #0729221a}
+  .mobile-bottom-shell .mobile-bottom-item[aria-current="page"] svg{color:#ffda80!important}
+  .mobile-bottom-shell .mobile-bottom-item[aria-current="page"] .mobile-bottom-label{color:#0c5246!important}
+}

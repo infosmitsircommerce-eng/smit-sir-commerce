@@ -175,6 +175,10 @@ export const BOARD_BOOSTER_PRODUCTS = [
   },
 ];
 
+// Existing learners still resolve the original Microeconomics product and entitlement.
+// The public catalogue links new readers to the current PremiumBooks offers.
+export const STORE_PACKS = BOARD_BOOSTER_PRODUCTS.filter(p => p.id !== 'cbse-11-microeconomics');
+
 export const FREE_RESOURCE_COLLECTIONS = [
   {
     id: "cbse-12-business-studies-free",

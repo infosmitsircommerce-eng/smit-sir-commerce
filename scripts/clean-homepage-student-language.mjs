@@ -1,3 +1,4 @@
+import { demos } from '../src/data/premiumShelf.js';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { verifiedFreePdfStats as stats } from '../src/data/verifiedFreePdfStats.js';
 import { netGsetLiveUnitCount } from '../src/data/netGsetStats.js';
@@ -28,26 +29,33 @@ const teacherPhotoPath = teacherPhoto ? '/assets/' + teacherPhoto : '/teacher.jp
 // FreeLibraryShowcase and HomeBelowFold. Use the same verified build input for
 // the public count; never keep an old deployment's count in static HTML.
 const boardLinks = ['CBSE','GSEB'].map(board => `<div><h2>${board}</h2>${['11','12'].map(level=>`<a href="/study-material?board=${board}&amp;class=${level}&amp;medium=english" aria-label="${board} Class ${level} English-medium free notes">Class ${level} →</a>`).join('')}</div>`).join('');
+const book = demos.find(b=>b.id==='micro-1');
+const backCovers = ['bst-2','bst-9'].map((id,i)=>`<img alt="" class="ss-leaf leaf-${i}" width="816" height="1154" src="/bookshelf/${id}.webp">`).join('');
 const homeBody = `<main data-prerendered="home-refined" class="ssc-home-refined section-light">
   <div class="ssc-home-shell">
     <nav class="ssc-home-support-links" aria-label="Primary navigation"><a href="/" class="ssc-home-brand" data-brand-mark="home-prerender"><img src="/favicon-96.png" width="48" height="48" alt="" aria-hidden="true" /> Smit Sir Commerce</a><a href="/study-material">Notes</a><a href="/quizzes">Practice</a><a href="/premium">Premium</a><a href="/commerce-coaching-mehsana">Tuition in Mehsana</a><a href="/contact">Contact</a></nav>
     <div class="notebook-front">
       <div class="notebook-start">
-        <header><p class="ssc-home-eyebrow">CBSE &amp; GSEB / English medium</p>
+        <header><p class="ssc-home-eyebrow"><span class="ink-stroke"></span>CBSE &amp; GSEB / English medium</p>
           <h1>Free Commerce notes<br>for <em>Classes 11 &amp; 12</em></h1>
-          <p class="ssc-home-lead">Choose your board and class. Read a chapter online or download the PDF without signing in.</p></header>
+          <p class="ssc-home-lead">Choose your board and class. Read online or download the chapter PDF without signing in.</p></header>
         <div class="board-launch">${boardLinks}</div>
+        <a class="ssc-home-search" style="height:56px;color:#104d42" href="/study-material">Find a subject or chapter →</a>
         <div class="notebook-mini"><a href="/study-material">All free notes</a><a href="/net-gset-commerce">NET / GSET</a><a href="#gujarati-medium">ગુજરાતી માધ્યમ ↓</a></div>
       </div>
-      <figure class="notebook-display">
-        <a class="printed-note" href="/materials/cbse/class-12/business-studies/2026-27/chapter-02-principles-of-management.pdf#page=3"><img src="/notebook-samples/principles.webp" width="714" height="1011" alt="Open the free Principles of Management PDF, page 3"></a>
-        <figcaption><a href="/cbse/class-12/business-studies-notes">Class 12 Business Studies</a></figcaption>
+      <figure class="ss-stand">
+        <div class="ss-display"><div class="ss-stack">${backCovers}
+          <a class="ss-book" href="${escape(book.demo)}"><img fetchpriority="high" src="${escape(book.cover)}" width="816" height="1154" alt="${escape(book.title)}"><span class="ss-bookmark"></span></a>
+        </div></div>
+        <figcaption><div><a href="${escape(book.demo)}">Read free PDF ↗</a><span>1 / 3 · ${book.pages} pages</span></div></figcaption>
       </figure>
-      <aside class="notebook-demo"><div><h2>Study with Smit Sir</h2><p>Commerce tuition in Mehsana and online</p></div><a href="/book-demo">Request a free demo</a><a href="/admissions-2027-28">2027–28 admissions</a></aside>
     </div>
-      <div id="gujarati-medium" class="ssc-home-medium"><p><strong>Gujarati-medium resources</strong><span>Check current free-PDF availability or view the separate SPCC Premium collection.</span></p><div><a href="/study-material?board=GSEB&amp;class=11&amp;medium=gujarati">Class 11 availability</a><a href="/study-material?board=GSEB&amp;class=12&amp;medium=gujarati">Class 12 availability</a><a href="/premium#spcc-premium">Gujarati SPCC Premium</a></div></div>
-    <p class="library-facts"><strong>${number(stats.total)} free PDFs</strong> · ${number(stats.school)} school notes &amp; workbooks · ${number(stats.mocks)} practice papers · ${number(stats.net)} NET/GSET</p>
-    <p class="ssc-home-support-links"><a href="/premium/cbse-12-business-studies">2 free BST Premium demos</a></p>
+    <div class="library-facts"><span><strong>${number(stats.total)}</strong> free PDFs</span><span><strong>${number(stats.school)}</strong> school notes &amp; workbooks</span><span><strong>${number(stats.mocks)}</strong> practice papers</span><span><strong>${number(stats.net)}</strong> NET/GSET</span></div>
+    <div class="ss-paths">
+      <aside class="notebook-demo"><div><h2>Study with Smit Sir</h2><p>Commerce tuition in Mehsana and online</p></div><a href="/book-demo">Request a free demo</a><a href="/admissions-2027-28">2027–28 admissions</a></aside>
+      <div id="gujarati-medium" class="ssc-home-medium"><p><strong>Gujarati-medium resources</strong>Choose your GSEB class or explore SPCC.</p><div><a href="/study-material?board=GSEB&amp;class=11&amp;medium=gujarati">ધોરણ 11</a><a href="/study-material?board=GSEB&amp;class=12&amp;medium=gujarati">ધોરણ 12</a><a href="/premium#spcc-premium">SPCC Premium</a></div></div>
+    </div>
+    <p class="ssc-home-support-links"><a href="/premium/cbse-12-business-studies">2 free BST Premium demos</a> <a href="/materials/cbse/class-12/business-studies/2026-27/chapter-02-principles-of-management.pdf#page=3">Open the free Principles of Management PDF</a></p>
     <section class="ssc-home-next section-light" aria-labelledby="home-next-heading"><h2 id="home-next-heading">Practice and exam resources</h2><div class="ssc-home-next-grid">
       <article class="ssc-home-resource"><h3>Practise your chapter</h3><p>Try free questions and quizzes. Review the explanations before moving on.</p><a href="/quizzes">Open practice →</a></article>
       <article class="ssc-home-resource"><h3>Explore Premium PDFs</h3><p>Check samples, published resources and access details. GSEB SPCC notes have English and Gujarati options.</p><a href="/premium">View Premium options →</a></article>

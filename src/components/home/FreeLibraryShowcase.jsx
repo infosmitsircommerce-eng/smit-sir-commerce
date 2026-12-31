@@ -1,3 +1,4 @@
+import BookStand from "./BookStand";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
@@ -27,7 +28,7 @@ export default function FreeLibraryShowcase({ search, setSearch, submitSearch })
           </div>
           <p className="ssc-home-eyebrow"><span className="ink-stroke" />{choose("CBSE & GSEB   /   English medium", "CBSE અને GSEB   /   અંગ્રેજી માધ્યમ")}</p>
           <h1>{choose("Free Commerce notes", "કોમર્સની મફત નોટ્સ")}<br />{choose("for ", "")}<em>{choose("Classes 11 & 12", "ધોરણ 11 અને 12")}</em></h1>
-          <p className="ssc-home-lead">{choose("Choose your board and class. Read a chapter online or download the PDF without signing in.", "બોર્ડ અને ધોરણ પસંદ કરો. લૉગિન કર્યા વિના પ્રકરણ વાંચો અથવા PDF ડાઉનલોડ કરો.")}</p>
+          <p className="ssc-home-lead">{choose("Choose your board and class. Read online or download the chapter PDF without signing in.", "બોર્ડ અને ધોરણ પસંદ કરો. લૉગિન કર્યા વિના પ્રકરણ વાંચો અથવા PDF ડાઉનલોડ કરો.")}</p>
         </header>
         <div className="board-launch" role="group" aria-label={choose("English-medium notes", "અંગ્રેજી માધ્યમની નોટ્સ")}>
           {["CBSE","GSEB"].map(board => <div key={board}>
@@ -51,6 +52,30 @@ export default function FreeLibraryShowcase({ search, setSearch, submitSearch })
           <a href="#gujarati-medium">ગુજરાતી માધ્યમ ↓</a>
         </div>
       </div>
+      <BookStand gu={gu} />
+    </div>
+    {stats && <div className="library-facts" aria-label={choose("PDF library","PDF લાઇબ્રેરી")}>
+      <span><strong>{stats.total}</strong> {choose("free PDFs", "મફત PDF")}</span>
+      <span><strong>{stats.school}</strong> {choose("school notes & workbooks", "નોટ્સ અને વર્કબુક")}</span>
+      <span><strong>{stats.mocks}</strong> {choose("practice papers","પ્રેક્ટિસ પેપર")}</span>
+      <span><strong>{stats.net}</strong> NET/GSET</span>
+    </div>}
+    <div className="ss-paths">
+
+      <aside className="notebook-demo">
+        <div><h2>{choose("Study with Smit Sir", "સ્મિત સર સાથે ભણો")}</h2>
+          <p>{choose("Commerce tuition in Mehsana and online", "મહેસાણા અને ઑનલાઇન કોમર્સ ટ્યુશન")}</p></div>
+        <Link to="/book-demo" onClick={() => event("home_demo_click")}>{choose("Request a free demo", "મફત ડેમો માગો")} <ArrowRight size={17} aria-hidden="true" /></Link>
+        <Link to="/admissions-2027-28">{choose("2027–28 admissions", "પ્રવેશ 2027–28")}</Link>
+      </aside>
+    <section className="ssc-home-medium" id="gujarati-medium" aria-label="Gujarati medium">
+      <p><strong>{choose("Gujarati-medium resources", "ગુજરાતી માધ્યમના અભ્યાસ માટે")}</strong>{choose("Choose your GSEB class or explore SPCC.", "તમારા ધોરણ પ્રમાણે ઉપલબ્ધતા જુઓ.")}</p>
+      <div>{["11","12"].map(level=><Link key={level} to={"/study-material?board=GSEB&class="+level+"&medium=gujarati"}>ધોરણ {level}</Link>)}
+        <Link to="/premium#spcc-premium">SPCC Premium</Link></div>
+    </section>
+    </div>
+    <details className="ss-notes">
+      <summary>{choose("Inside the free notes", "મફત નોટ્સની ઝલક")} <span>{choose("Mind map & worked example", "માઇન્ડ મૅપ અને ઉદાહરણ")}</span></summary>
       <figure className="notebook-display">
         <div className="note-switch" role="group" aria-label={choose("Preview a notebook page","નોટબુકનું પાનું જુઓ")}>
           {previews.map((p,i) => <button type="button" key={p.page} aria-pressed={example===i} onClick={() => setExample(i)}>{choose(p.title,p.gu)}</button>)}
@@ -66,18 +91,6 @@ export default function FreeLibraryShowcase({ search, setSearch, submitSearch })
           <span>{choose("Class 12 BST", "ધોરણ 12 BST")} · {choose("Page", "પાનું")} {sample.page}</span>
         </figcaption>
       </figure>
-      <aside className="notebook-demo">
-        <div><h2>{choose("Study with Smit Sir", "સ્મિત સર સાથે ભણો")}</h2>
-          <p>{choose("Commerce tuition in Mehsana and online", "મહેસાણા અને ઑનલાઇન કોમર્સ ટ્યુશન")}</p></div>
-        <Link to="/book-demo" onClick={() => event("home_demo_click")}>{choose("Request a free demo", "મફત ડેમો માગો")} <ArrowRight size={17} aria-hidden="true" /></Link>
-        <Link to="/admissions-2027-28">{choose("2027–28 admissions", "પ્રવેશ 2027–28")}</Link>
-      </aside>
-    </div>
-    <section className="ssc-home-medium" id="gujarati-medium" aria-label="Gujarati medium">
-      <p><strong>{choose("Gujarati-medium resources", "ગુજરાતી માધ્યમના અભ્યાસ માટે")}</strong>{choose("Check availability for your class.", "તમારા ધોરણ પ્રમાણે ઉપલબ્ધતા જુઓ.")}</p>
-      <div>{["11","12"].map(level=><Link key={level} to={"/study-material?board=GSEB&class="+level+"&medium=gujarati"}>ધોરણ {level}</Link>)}
-        <Link to="/premium#spcc-premium">SPCC Premium</Link></div>
-    </section>
-    {stats && <p className="library-facts"><strong>{stats.total} {choose("free PDFs", "મફત PDF")}</strong> · {stats.school} {choose("school notes & workbooks", "નોટ્સ અને વર્કબુક")} · {stats.mocks} {choose("practice papers","પ્રેક્ટિસ પેપર")} · {stats.net} NET/GSET</p>}
+    </details>
   </div>;
 }
