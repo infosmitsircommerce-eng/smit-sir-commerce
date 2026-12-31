@@ -61,7 +61,7 @@ export default function MicroPremiumBooks() {
       <h3 className="text-xl font-bold">Chapters 2–13 · Premium</h3>
       <p className="mt-2 leading-6">Included in the Class 11 Microeconomics Foundation Pack and Complete Commerce.</p>
       {!owned && <div className="flex flex-wrap gap-4 mt-3">
-        <Link to={packPath} className="font-bold underline">View the Microeconomics pack</Link>
+        <Link to="/premium?subject=micro" className="font-bold underline">Preview the illustrated chapters and prices</Link>
         {!user && <Link to={signIn} className="font-bold underline">Already purchased? Sign in</Link>}
       </div>}
       <ol start={2} className="mt-4">
@@ -69,9 +69,9 @@ export default function MicroPremiumBooks() {
           <div className="flex gap-3 items-center">
             <span className="text-sm font-bold" style={{ color: '#175248' }}>{String(chapter).padStart(2, '0')}</span>
             <div className="flex-1 min-w-0"><p className="font-bold">{title}</p><p className="text-sm">{pages} pages</p></div>
-            {user ? <button type="button" disabled={pending !== null} className="btn-secondary text-sm" onClick={() => download(chapter)} aria-label={'Download or check access for chapter ' + chapter}>
+            {!owned ? <Link className="font-bold underline" to={'/premium?book=micro-'+chapter}>Page 1</Link> : null} {user ? <button type="button" disabled={pending !== null} className="btn-secondary text-sm" onClick={() => download(chapter)} aria-label={'Download or check access for chapter ' + chapter}>
               {pending === chapter ? 'Checking…' : owned ? 'Download' : 'Check access'}
-            </button> : <Link to={packPath} className="inline-flex gap-1 items-center font-bold text-sm" aria-label={'Premium access for chapter ' + chapter}><LockKeyhole size={15} /> Premium</Link>}
+            </button> : null}
           </div>
           {error?.chapter === chapter && <p role="alert" className="mt-2 text-sm" style={{ color: '#922b15' }}>{error.message} <Link className="underline" to={packPath}>View pack</Link></p>}
         </li>)}
@@ -80,3 +80,4 @@ export default function MicroPremiumBooks() {
     <h2 className="mt-8 text-2xl font-bold">Interactive study guides</h2>
   </section>;
 }
+

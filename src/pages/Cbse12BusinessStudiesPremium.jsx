@@ -164,17 +164,9 @@ function NotebookCatalogue() {
     return () => cancelAnimationFrame(id);
   }, [chapters]);
   const shown = chapters.filter(c => [c.chapterNumber, c.title, c.caseTitle, ...c.highlights].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
-  const enquiry = (chapter) => {
-    const choice = chapter ? 'Chapter ' + chapter.chapterNumber + ' (' + chapter.title + ')' : 'the full set';
-    return 'https://wa.me/916353709585?text=' + encodeURIComponent('Hi Smit Sir, I am interested in ' + choice + ' of the CBSE Class 12 Business Studies PremiumBooks. Please let me know when access and pricing are available.');
-  };
-  const action = (c) => (
-    <a className="bst-enquiry" href={enquiry(c)} target="_blank" rel="noopener noreferrer"
-       aria-label={c ? 'Ask about ' + c.title + ' on WhatsApp' : 'Ask about the full set on WhatsApp'}
-       onClick={() => void trackEvent('bst_notebook_enquiry_click', { chapter: c?.chapterNumber || 'full_set' })}>
-      {c ? 'Ask about this chapter' : 'Enquire on WhatsApp'} <ArrowRight size={17} aria-hidden="true" />
-    </a>
-  );
+  const action = c => <Link className="bst-enquiry" to={c ? '/premium?book=bst-'+c.chapterNumber : '/premium?subject=bst'}>
+    {c ? 'Preview page 1' : 'See previews and prices'} <ArrowRight size={17} aria-hidden="true" />
+  </Link>;
   return <div style={{background:"#fbfaf7"}}><div className="page-container bst-release">
     <SEO title="CBSE Class 12 Business Studies PremiumBooks" description="Read the full Principles of Management and Financial Management Premium PDF demos for free. Explore all 12 CBSE Class 12 BST workbooks." path={PATH} structuredData={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'CBSE Class 12 Business Studies PremiumBooks', url: BASE + PATH, isAccessibleForFree: false }} />
     <style>{`
@@ -220,7 +212,7 @@ function NotebookCatalogue() {
       <h2 className="bst-demo-title" id="bst-demos-title">Read two full Premium chapters for free</h2>
       <p>No sign-in needed. Each PDF opens in a new tab.</p>
       <div className="bst-demos" role="group" aria-labelledby="bst-demos-title">{demos.map(c => demoLink(c, true))}</div>
-      <p><strong>The other {chapters.length - demos.length} chapters are open for enquiries.</strong> Pricing is pending. No current purchase, including Complete Commerce, unlocks them.</p>
+      <p><strong>Preview page 1 of the other {chapters.length - demos.length} chapters.</strong> ₹299 per paid chapter or ₹999 for the PremiumBooks collection. Purchases are paused.</p>
       <div className="bst-controls">{action()}<Link to="/cbse/class-12/business-studies-notes">Browse the free notes for all 12 chapters</Link></div>
     </header>
     <p className="mt-6 leading-relaxed">PremiumBooks includes {chapters.reduce((a,c) => a+c.questions,0)} MCQs with explanations across 12 illustrated chapters. Each chapter includes a mind map, worked cases and a six-mark model answer.</p>
@@ -458,3 +450,4 @@ function PublishedCbse12BusinessStudiesPremium() {
     </main>
   );
 }
+

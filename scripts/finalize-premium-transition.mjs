@@ -1,6 +1,6 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import { BOARD_BOOSTER_PRODUCTS } from '../src/data/boardBoosterProducts.js';
+import { shelf, demos, totalPages, chapterPrice, subjects } from '../src/data/premiumShelf.js';
 import { PREMIUM_MEGA_PACK, PREMIUM_MEGA_SECTIONS } from '../src/data/premiumMegaPack.js';
 import { PREPARING_PREMIUM_LIBRARIES, PREMIUM_PURCHASE_DISCLOSURE } from '../src/data/premiumPublication.js';
 import { gseb11AccountancyPremiumMaterials } from '../src/data/gsebAccountancyPremium.js';
@@ -11,7 +11,7 @@ const DIST = new URL('../dist/', import.meta.url).pathname;
 const BASE = 'https://www.smitsircommerce.in';
 const PREMIUM_PATH = '/premium';
 const TITLE = 'Premium Commerce Notes, PDFs & Quizzes | Smit Sir Commerce';
-const DESCRIPTION = `Compare free resources, focused ₹199 study packs and ₹${PREMIUM_MEGA_PACK.price} Complete Commerce access with protected notes, advanced practice and Premium study tools.`;
+const DESCRIPTION = `Preview ${shelf.length} CBSE PremiumBooks and read three full chapters free. ₹${chapterPrice} per paid chapter or ₹${PREMIUM_MEGA_PACK.price} for the collection. Purchases paused.`;
 
 function esc(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
@@ -35,34 +35,16 @@ function replaceMeta(html, key, value, attribute = 'name') {
 }
 
 function premiumBody() {
-  const focusedPacks = BOARD_BOOSTER_PRODUCTS
-    .map((product) => `<li><a href="${esc(product.previewPath || '/board-booster-packs')}">${esc(product.name)}</a> — ₹${product.price} one time.</li>`)
-    .join('');
-  const completeSections = PREMIUM_MEGA_SECTIONS
-    .filter(section => section.status !== 'preparing')
-    .map((section) => `<li><a href="${esc(section.href)}"><strong>${esc(section.title)}</strong></a> — ${esc(section.meta)}. ${esc(section.detail)}</li>`)
-    .join('');
-  const preparingSections = PREMIUM_MEGA_SECTIONS.filter(section => section.status === 'preparing')
-    .map(section => `<li><a href="${esc(section.href)}">${esc(section.title)}</a> — ${esc(section.meta)}. ${esc(section.detail)}</li>`).join('');
-
+  // Cashfree belongs to the legacy product flow. Keep the preview page read-only.
   return `<main class="page-container section-padding" data-prerendered="core-page"><article>
-    <p><strong>Smit Sir Commerce Premium</strong></p>
-    <h1>Choose the Premium study access that matches your need.</h1>
-    <p>Browse the exact published resources before paying. Focused packs are available for selected Economics courses. ₹${PREMIUM_MEGA_PACK.price} Complete Commerce includes the published resources listed below, tied to your student account.</p>
-    <h2>GSEB SPCC Premium PDF packs</h2>
-    <p>Class 11 and 12 Secretarial Practice and Commercial Correspondence notes are offered in English and Gujarati through a separate WhatsApp purchase. Request a price, sample and delivery details before paying. <a href="/contact">Contact Smit Sir</a>.</p>
-    <p><strong>${esc(PREMIUM_PURCHASE_DISCLOSURE)}</strong></p>
-    <h2>Focused ₹199 study packs currently published</h2>
-    <ul>${focusedPacks}</ul>
-    <p><a href="/board-booster-packs">Compare all focused packs and their exact included resources</a>.</p>
-    <h2>Currently included in ₹${PREMIUM_MEGA_PACK.price} Complete Commerce</h2>
-    <ul>${completeSections}</ul>
-    <h2>Upcoming libraries and enquiries</h2>
-    <ul>${preparingSections}</ul>
-    <h2>Secure account-based access</h2>
-    <p>Students can inspect public catalogues and free previews before buying. Complete Commerce checkout uses Cashfree, and Premium access is granted only after the server verifies a successful payment for the signed-in student account. Never share a UPI PIN or OTP with anyone.</p>
-    <p><a href="/premium/demos/cbse-11-microeconomics-chapter-01.pdf">Free PDF · Class 11 Microeconomics Chapter 1 · 35 pages</a> · <a href="/premium/economics?board=CBSE">All 13 PremiumBooks chapters</a></p>
-    <p><a href="/premium/cbse-12-business-studies">CBSE Class 12 Business Studies Premium · 2 free demos</a> · <a href="/premium/cbse-12-accountancy">CBSE Class 12 Accountancy Premium</a> · <a href="/premium/accountancy">GSEB Class 11 Accountancy Premium</a> · <a href="/my-purchases">My Purchases</a> · <a href="/study-material">Free study material</a></p>
+    <h1>Why Premium?</h1>
+    <p>“There’s no such thing as a free lunch.” If waiting for a free sandwich means missing your cricket game, the game is your opportunity cost.</p>
+    <p>${esc(DESCRIPTION)} ${totalPages} pages across Class 11 Microeconomics and Class 12 Business Studies.</p>
+    <h2>Read a complete chapter</h2>
+    <ul>${demos.map(b=>`<li><a href="${b.demo}">${esc(b.title)} · ${b.pages} pages</a></li>`).join('')}</ul>
+    <h2>First-page previews</h2>
+    <ul>${shelf.map(b=>`<li><a href="${b.cover}">${esc(subjects[b.subject])} · ${b.n}. ${esc(b.title)}</a></li>`).join('')}</ul>
+    <p><a href="/premium/cbse-12-business-studies">Business Studies</a> · <a href="/premium/economics?board=CBSE">Economics</a> · <a href="/my-purchases">My purchases</a> · <a href="/study-material">Free study material</a></p>
   </article></main>`;
 }
 
@@ -84,14 +66,14 @@ function premiumSchema() {
       {
         '@type': 'Product',
         '@id': `${BASE}${PREMIUM_PATH}#complete-commerce`,
-        name: PREMIUM_MEGA_PACK.name,
-        description: PREMIUM_MEGA_PACK.focus,
+        name: 'PremiumBooks collection',
+        description: DESCRIPTION,
         brand: { '@type': 'Brand', name: 'Smit Sir Commerce' },
         offers: {
           '@type': 'Offer',
           priceCurrency: 'INR',
           price: String(PREMIUM_MEGA_PACK.price),
-          availability: 'https://schema.org/InStock',
+          availability: 'https://schema.org/OutOfStock',
           url: `${BASE}${PREMIUM_PATH}`,
         },
       },
@@ -151,8 +133,8 @@ for (const [productId, library] of Object.entries(PREPARING_PREMIUM_LIBRARIES)) 
     <h2>Read two full Premium demos for free</h2>
     <p>No sign-in needed. Each PDF opens in a new tab.</p>
     <ul>${chapters.filter(c => c.demoPdf).map(c => `<li><a href="${esc(c.demoPdf)}" target="_blank" rel="noopener noreferrer">Chapter ${c.chapterNumber} · ${esc(c.title)} · ${c.pages} pages</a></li>`).join('')}</ul>
-    <p>The other 10 chapters are open for enquiries only. Pricing is pending. No current purchase unlocks them.</p>
-    <p><a href="https://wa.me/916353709585?text=Class%2012%20Business%20Studies%20Premium%20enquiry">Enquire on WhatsApp</a> · <a href="/cbse/class-12/business-studies-notes">Read the free chapters</a></p>
+    <p>Preview the first page of every chapter. ₹${chapterPrice} per paid chapter or ₹${PREMIUM_MEGA_PACK.price} for the PremiumBooks collection. Purchases are paused.</p>
+    <p><a href="/premium?subject=bst">Preview the collection</a> · <a href="/cbse/class-12/business-studies-notes">Read the free chapters</a></p>
     <ol>${chapters.map(c => `<li id="${esc(c.resourceKey)}"><strong>${c.chapterNumber}. ${esc(c.title)}</strong> · ${c.pages} pages · ${c.questions} MCQs · ${esc(c.caseTitle)}</li>`).join('')}</ol>
     </article></main>` : `<main class="page-container section-padding" data-prerendered="premium-preparation"><article>
     <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/premium">Premium</a> / ${esc(library.title)}</nav>
@@ -189,3 +171,4 @@ for (const [productId, library] of Object.entries(PREPARING_PREMIUM_LIBRARIES)) 
 }
 
 console.log(`Finalized Premium publication status and checkout copy in ${changed} static HTML files.`);
+
