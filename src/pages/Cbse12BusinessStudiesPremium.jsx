@@ -146,14 +146,14 @@ function NotebookCatalogue() {
   const demos = chapters.filter(c => c.demoPdf);
   const demoLink = (c, featured = false) => (
     <a key={c.resourceKey} href={c.demoPdf} className={featured ? 'bst-demo-card' : 'bst-enquiry bst-sample-link'}
-       target="_blank" rel="noopener noreferrer" aria-label={`Read ${c.title} · full ${c.pages}-page Premium demo PDF (opens in a new tab)`}
+       target="_blank" rel="noopener noreferrer" aria-label={`Read ${c.title} · full ${c.demoPages}-page earlier edition demo PDF (opens in a new tab)`}
        onClick={() => void trackEvent('bst_premium_demo_open', { chapter: c.chapterNumber, source: featured ? 'featured' : 'catalogue' })}>
       {featured && <>
-        <span className="bst-demo-kicker">CHAPTER {String(c.chapterNumber).padStart(2, '0')} · {c.pages} PAGES</span>
+        <span className="bst-demo-kicker">CHAPTER {String(c.chapterNumber).padStart(2, '0')} · {c.demoPages} PAGES</span>
         <strong>{c.title}</strong>
         <span className="bst-demo-prompt">{c.demoPrompt}</span>
       </>}
-      <span className="bst-demo-cta"><BookOpen size={17} aria-hidden="true" /> {featured ? 'Read full PDF' : 'Read free Premium demo'} <ArrowRight size={16} aria-hidden="true" /></span>
+      <span className="bst-demo-cta"><BookOpen size={17} aria-hidden="true" /> {featured ? 'Read full PDF' : 'Read earlier demo'} <ArrowRight size={16} aria-hidden="true" /></span>
       {featured && <span className="bst-demo-pg">Solved case · p. {c.casePage}</span>}
     </a>
   );
@@ -166,7 +166,7 @@ function NotebookCatalogue() {
   const shown = chapters.filter(c => [c.chapterNumber, c.title, c.caseTitle, ...c.highlights].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
   const enquiry = (chapter) => {
     const choice = chapter ? 'Chapter ' + chapter.chapterNumber + ' (' + chapter.title + ')' : 'the full set';
-    return 'https://wa.me/916353709585?text=' + encodeURIComponent('Hi Smit Sir, I am interested in ' + choice + ' of the CBSE Class 12 Business Studies Premium notebooks. Please let me know when access and pricing are available.');
+    return 'https://wa.me/916353709585?text=' + encodeURIComponent('Hi Smit Sir, I am interested in ' + choice + ' of the CBSE Class 12 Business Studies PremiumBooks. Please let me know when access and pricing are available.');
   };
   const action = (c) => (
     <a className="bst-enquiry" href={enquiry(c)} target="_blank" rel="noopener noreferrer"
@@ -176,7 +176,7 @@ function NotebookCatalogue() {
     </a>
   );
   return <div style={{background:"#fbfaf7"}}><div className="page-container bst-release">
-    <SEO title="CBSE Class 12 Business Studies Premium Notebooks" description="Read the full Principles of Management and Financial Management Premium PDF demos for free. Explore all 12 CBSE Class 12 BST workbooks." path={PATH} structuredData={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'CBSE Class 12 Business Studies Premium Notebooks', url: BASE + PATH, isAccessibleForFree: false }} />
+    <SEO title="CBSE Class 12 Business Studies PremiumBooks" description="Read the full Principles of Management and Financial Management Premium PDF demos for free. Explore all 12 CBSE Class 12 BST workbooks." path={PATH} structuredData={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'CBSE Class 12 Business Studies PremiumBooks', url: BASE + PATH, isAccessibleForFree: false }} />
     <style>{`
       .bst-release{max-width:1120px;padding-block:clamp(24px,5vw,64px) 120px;color:#192844}
       .bst-release nav,.bst-release nav a,.bst-release h2,.bst-release [role=status]{color:#193f36}
@@ -214,16 +214,16 @@ function NotebookCatalogue() {
     `}</style>
     <nav aria-label="Breadcrumb" className="mb-5 font-semibold text-sm"><Link to="/premium">Premium</Link> / CBSE Class 12</nav>
     <header>
-      <small>PREMIUM NOTEBOOKS  ·  CBSE 054  ·  2026–27</small>
+      <small>PREMIUMBOOKS  ·  CBSE 054  ·  2026–27</small>
       <h1>Class 12 Business Studies</h1>
       <p><strong>{chapters.length} chapter PDFs · {CBSE_12_BST_TOTAL_PAGES} pages · English medium</strong></p>
-      <h2 className="bst-demo-title" id="bst-demos-title">Read two full Premium chapters for free</h2>
-      <p>No sign-in needed. Each PDF opens in a new tab.</p>
+      <h2 className="bst-demo-title" id="bst-demos-title">Read two full samples from the previous edition</h2>
+      <p>The 427-page PremiumBooks edition is listed below for enquiries. These two sample PDFs are from the earlier edition.</p>
       <div className="bst-demos" role="group" aria-labelledby="bst-demos-title">{demos.map(c => demoLink(c, true))}</div>
-      <p><strong>The other {chapters.length - demos.length} chapters are open for enquiries.</strong> Pricing is pending. No current purchase, including Complete Commerce, unlocks them.</p>
+      <p><strong>All 12 new chapters are available by enquiry.</strong> Pricing is pending. No current purchase, including Complete Commerce, unlocks them.</p>
       <div className="bst-controls">{action()}<Link to="/cbse/class-12/business-studies-notes">Browse the free notes for all 12 chapters</Link></div>
     </header>
-    <p className="mt-6 leading-relaxed">The Premium edition builds on the free notes with paired examples, common mistakes, {chapters.reduce((a,c) => a+c.questions,0)} new MCQs with explanations and a longer solved case in every chapter.</p>
+    <p className="mt-6 leading-relaxed">PremiumBooks includes {chapters.reduce((a,c) => a+c.questions,0)} MCQs with explanations across 12 illustrated chapters. Each chapter includes a mind map, worked cases and a six-mark model answer.</p>
     <div className="bst-controls justify-between mb-5">
       <h2 className="font-bold text-2xl">Inside the workbooks</h2>
       <input type="search" className="bst-search" aria-label="Find a workbook by chapter or topic" placeholder="Search a chapter or topic" value={query} onChange={e => setQuery(e.target.value)} />
@@ -231,12 +231,12 @@ function NotebookCatalogue() {
     <div role="status" className={shown.length ? 'sr-only' : ''}>{shown.length ? shown.length+' chapters shown' : 'No matching chapters. '} {!shown.length && <button type="button" className="underline font-bold" onClick={()=>setQuery('')}>Show all chapters</button>}</div>
     <div className="bst-catalog">{shown.map(c =>
       <article key={c.resourceKey} id={c.resourceKey} data-demo={Boolean(c.demoPdf)} data-selected={selected===String(c.chapterNumber)}>
-        <small>CHAPTER {String(c.chapterNumber).padStart(2,'0')}  /  {c.pages} PAGES  /  {c.demoPdf ? 'FREE DEMO' : 'PREMIUM'}</small>
+        <small>CHAPTER {String(c.chapterNumber).padStart(2,'0')}  /  {c.pages} PAGES  /  {c.demoPdf ? 'EARLIER DEMO' : 'PREMIUM'}</small>
         <h3>{c.title}</h3>
         <p>{c.highlights[0]} · {c.highlights[1]}</p>
         <p><strong>Case study</strong>  ·  {c.caseTitle}</p>
-        <p>{c.questions/2} concept comparisons · {c.questions} MCQs · 14-mark test</p>
-        {c.demoPdf ? demoLink(c) : action(c)}
+        <p>{c.questions} MCQs · 3 case studies · 20-mark test</p>
+        {c.demoPdf && demoLink(c)}{action(c)}
       </article>)}</div>
   </div></div>;
 }
