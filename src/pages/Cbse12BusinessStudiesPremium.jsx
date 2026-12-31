@@ -212,7 +212,7 @@ function NotebookCatalogue() {
       <h2 className="bst-demo-title" id="bst-demos-title">Read two full Premium chapters for free</h2>
       <p>No sign-in needed. Each PDF opens in a new tab.</p>
       <div className="bst-demos" role="group" aria-labelledby="bst-demos-title">{demos.map(c => demoLink(c, true))}</div>
-      <p><strong>Preview page 1 of the other {chapters.length - demos.length} chapters.</strong> ₹299 per paid chapter or ₹999 for the PremiumBooks collection. Purchases are paused.</p>
+      <p><strong>Preview page 1 of the other {chapters.length - demos.length} chapters.</strong> <Link to="/premium?plan=999">See current prices and order a chapter or the collection.</Link></p>
       <div className="bst-controls">{action()}<Link to="/cbse/class-12/business-studies-notes">Browse the free notes for all 12 chapters</Link></div>
     </header>
     <p className="mt-6 leading-relaxed">PremiumBooks includes {chapters.reduce((a,c) => a+c.questions,0)} MCQs with explanations across 12 illustrated chapters. Each chapter includes a mind map, worked cases and a six-mark model answer.</p>
@@ -450,4 +450,5 @@ function PublishedCbse12BusinessStudiesPremium() {
     </main>
   );
 }
+
 

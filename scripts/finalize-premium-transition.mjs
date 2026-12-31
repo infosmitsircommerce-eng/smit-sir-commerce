@@ -1,6 +1,6 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import { shelf, demos, totalPages, chapterPrice, subjects } from '../src/data/premiumShelf.js';
+import { shelf, demos, totalPages, subjects } from '../src/data/premiumShelf.js';
 import { PREMIUM_MEGA_PACK, PREMIUM_MEGA_SECTIONS } from '../src/data/premiumMegaPack.js';
 import { PREPARING_PREMIUM_LIBRARIES, PREMIUM_PURCHASE_DISCLOSURE } from '../src/data/premiumPublication.js';
 import { gseb11AccountancyPremiumMaterials } from '../src/data/gsebAccountancyPremium.js';
@@ -11,7 +11,7 @@ const DIST = new URL('../dist/', import.meta.url).pathname;
 const BASE = 'https://www.smitsircommerce.in';
 const PREMIUM_PATH = '/premium';
 const TITLE = 'Premium Commerce Notes, PDFs & Quizzes | Smit Sir Commerce';
-const DESCRIPTION = `Preview ${shelf.length} CBSE PremiumBooks and read three full chapters free. ₹${chapterPrice} per paid chapter or ₹${PREMIUM_MEGA_PACK.price} for the collection. Purchases paused.`;
+const DESCRIPTION = `Preview ${shelf.length} CBSE PremiumBooks and read three full chapters free. Choose one chapter or the full collection with verified PhonePe payment.`;
 
 function esc(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
@@ -37,7 +37,7 @@ function replaceMeta(html, key, value, attribute = 'name') {
 function premiumBody() {
   // Cashfree belongs to the legacy product flow. Keep the preview page read-only.
   return `<main class="page-container section-padding" data-prerendered="core-page"><article>
-    <h1>Why Premium?</h1>
+    <h1>The PremiumBooks Collection</h1>
     <p>“There’s no such thing as a free lunch.” If waiting for a free sandwich means missing your cricket game, the game is your opportunity cost.</p>
     <p>${esc(DESCRIPTION)} ${totalPages} pages across Class 11 Microeconomics and Class 12 Business Studies.</p>
     <h2>Read a complete chapter</h2>
@@ -69,13 +69,18 @@ function premiumSchema() {
         name: 'PremiumBooks collection',
         description: DESCRIPTION,
         brand: { '@type': 'Brand', name: 'Smit Sir Commerce' },
-        offers: {
+        offers: [{
           '@type': 'Offer',
           priceCurrency: 'INR',
-          price: String(PREMIUM_MEGA_PACK.price),
-          availability: 'https://schema.org/OutOfStock',
+          price: '999',
+          priceValidUntil: '2027-01-10',
+          availability: 'https://schema.org/InStock',
           url: `${BASE}${PREMIUM_PATH}`,
-        },
+        }, {
+          '@type': 'Offer', priceCurrency: 'INR', price: '3223',
+          validFrom: '2027-01-11T00:00:00+05:30',
+          availability: 'https://schema.org/InStock', url: `${BASE}${PREMIUM_PATH}`,
+        }],
       },
       {
         '@type': 'BreadcrumbList',
@@ -133,7 +138,7 @@ for (const [productId, library] of Object.entries(PREPARING_PREMIUM_LIBRARIES)) 
     <h2>Read two full Premium demos for free</h2>
     <p>No sign-in needed. Each PDF opens in a new tab.</p>
     <ul>${chapters.filter(c => c.demoPdf).map(c => `<li><a href="${esc(c.demoPdf)}" target="_blank" rel="noopener noreferrer">Chapter ${c.chapterNumber} · ${esc(c.title)} · ${c.pages} pages</a></li>`).join('')}</ul>
-    <p>Preview the first page of every chapter. ₹${chapterPrice} per paid chapter or ₹${PREMIUM_MEGA_PACK.price} for the PremiumBooks collection. Purchases are paused.</p>
+    <p>Preview the first page of every chapter. Visit the PremiumBooks collection for current prices and checkout.</p>
     <p><a href="/premium?subject=bst">Preview the collection</a> · <a href="/cbse/class-12/business-studies-notes">Read the free chapters</a></p>
     <ol>${chapters.map(c => `<li id="${esc(c.resourceKey)}"><strong>${c.chapterNumber}. ${esc(c.title)}</strong> · ${c.pages} pages · ${c.questions} MCQs · ${esc(c.caseTitle)}</li>`).join('')}</ol>
     </article></main>` : `<main class="page-container section-padding" data-prerendered="premium-preparation"><article>
@@ -171,4 +176,5 @@ for (const [productId, library] of Object.entries(PREPARING_PREMIUM_LIBRARIES)) 
 }
 
 console.log(`Finalized Premium publication status and checkout copy in ${changed} static HTML files.`);
+
 

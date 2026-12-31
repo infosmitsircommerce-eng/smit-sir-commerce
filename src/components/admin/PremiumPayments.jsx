@@ -1,3 +1,4 @@
+import PremiumBookReviews from './PremiumBookReviews';
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 
@@ -55,7 +56,7 @@ export default function PremiumPayments({ students, onVerified }) {
   };
   const pending = claims.filter((claim) => claim.status === 'pending');
 
-  return <section className="card-paper p-6 mt-6">
+  return <><PremiumBookReviews studentName={studentName}/><section className="card-paper p-6 mt-6">
     <h2 className="text-2xl">Premium payment register</h2>
     <p className="mt-3 text-sm leading-6">Approve only after checking that ₹999 reached your bank or payment app. Approval records the reference and grants lifetime Premium together.</p>
     <p role="status" className="mt-4 text-sm font-semibold">{message}</p>
@@ -69,5 +70,6 @@ export default function PremiumPayments({ students, onVerified }) {
     </form></details>
     <h3 className="font-bold mt-7">Latest verified payments</h3>
     {records.length === 0 ? <p className="mt-3 text-sm">No verified payments recorded yet.</p> : <div className="overflow-x-auto mt-3"><table className="w-full text-sm text-left"><thead><tr><th className="p-2">Student</th><th className="p-2">Reference</th><th className="p-2">Amount</th><th className="p-2">Verified</th></tr></thead><tbody>{records.map((record) => <tr key={record.id}><td className="p-2">{studentName(record.student_id)}</td><td className="p-2">{record.transaction_reference}</td><td className="p-2">₹{record.amount_inr}</td><td className="p-2">{new Date(record.verified_at).toLocaleString('en-IN')}</td></tr>)}</tbody></table></div>}
-  </section>;
+  </section></>;
 }
+

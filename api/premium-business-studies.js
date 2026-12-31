@@ -1,3 +1,4 @@
+import { ownsPremiumBook } from './_premiumbook-access.js';
 import { createHash } from 'node:crypto';
 import {
   getAuthorization,
@@ -77,7 +78,7 @@ export default async function handler(req, res) {
     if (!user) return res.status(401).json({ error: 'Unable to verify your sign-in.', productId: CBSE_12_BST_PRODUCT_ID });
 
     const allowed = await hasProductAccess(authorization, CBSE_12_BST_PRODUCT_ID);
-    if (!allowed) {
+    if (!allowed && !(await ownsPremiumBook(authorization, resourceKey.replace('chapter-', 'bst-')))) {
       return res.status(403).json({
         error: 'This Detailed Premium Master requires Commerce Mega Premium access.',
         productId: CBSE_12_BST_PRODUCT_ID,
@@ -123,3 +124,4 @@ export default async function handler(req, res) {
     return res.status(503).json({ error: 'Unable to load this Premium resource right now. Please try again.' });
   }
 }
+

@@ -1,3 +1,4 @@
+import { ownsPremiumBook } from './_premiumbook-access.js';
 import { microBooks, MICRO_PRODUCT } from '../src/data/microPremiumBooks.js';
 import { verifiedQuizPacks } from '../src/data/quizzes.js';
 import { applyPremiumUpgrades } from '../src/data/quizPremiumUpgrades.js';
@@ -108,7 +109,7 @@ async function serveMicroBook(res, authorization, chapter) {
   // Chapter 1 is a separate static demo. Never use an arbitrary client-supplied resource path.
   const book = microBooks.find(item => item.chapter === chapter && item.sha256);
   if (!book) return res.status(404).json({ error: 'Chapter not found.' });
-  if (!(await hasProductAccess(authorization, MICRO_PRODUCT))) {
+  if (!(await hasProductAccess(authorization, MICRO_PRODUCT)) && !(await ownsPremiumBook(authorization, 'micro-' + chapter))) {
     return res.status(403).json({ error: 'This chapter requires the Class 11 Microeconomics pack or Complete Commerce.' });
   }
 
@@ -198,3 +199,4 @@ export default async function handler(req, res) {
     return res.status(503).json({ error: 'Unable to load this guide. Please try again.' });
   }
 }
+

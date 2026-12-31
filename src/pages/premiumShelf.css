@@ -122,3 +122,64 @@
 .pb-zoom{max-height:58dvh}.pb .pb-zoom button{width:min(100%,36dvh);margin:auto}.pb .pb-zoom button.large{width:200%}.pb-lesson{padding:20px}
 }
 @media(prefers-reduced-motion:reduce){.pb *,.pb *:before,.pb *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.pb .pb-card:hover img,.pb .pb-button:hover{transform:none}}
+
+
+/* This collection uses paper and ink in both site themes. */
+main.pb {color-scheme:light;--ink:#142e30;--muted:#384f48;--rule:#cbd4c8}
+main.pb :is(.pb-section,.pb-pricing,.pb-dialog,.pb-excerpt) p {color:#364c45!important}
+main.pb .pb-hero p,main.pb .pb-plans article.pb-full p {color:#e6f1e9!important}
+main.pb .pb-full h3,main.pb .pb-full li,main.pb .pb-full li b {color:#fff7df!important}
+main.pb .pb-hero h1 {font-size:clamp(45px,5.6vw,83px);line-height:1;margin:20px 0 22px}
+main.pb .pb-hero h1 em {font-weight:500}
+main.pb .pb-hero h1 em:after {display:none}
+main.pb .pb-hero {border-bottom:3px solid #bc9656}
+.pb-hero:before {background:radial-gradient(ellipse at 80% 38%,#346758 0%,transparent 46%),linear-gradient(105deg,#062e29,#12473b)}
+.pb-hero-offer {display:grid;text-align:left;gap:4px;margin-top:30px;padding:12px 0 5px 15px;border-left:2px solid #e8bd6b}
+.pb-hero-offer span {color:#ffdc91;font-size:12px;font-weight:750;letter-spacing:.055em}
+.pb-hero-offer strong {color:#fff8e8;font-size:16px}
+.pb-hero-offer i {color:#e1be75;padding-inline:6px}
+.pb-stage {isolation:isolate}
+.pb-display {position:absolute;inset:8% 0 21%;display:flex;justify-content:center;align-items:center;pointer-events:none;z-index:-1}
+.pb-display img {width:41%;height:auto;box-shadow:5px 12px 24px #041e1ab3;border:1px solid #e7d8ad}
+.pb-display img:first-child {transform:rotate(-14deg) translateX(-4%)}
+.pb-display img:last-child {transform:rotate(14deg) translateX(4%)}
+.pb .pb-hardback {width:min(61%,294px);transform:rotate(-2deg)}
+.pb-hardback:before,.pb-hardback:after {display:none}
+.pb-stage:before {border:1px solid #dfc58650}
+.pb-section .pb-sample:last-of-type {margin-bottom:16px}
+.pb-section .pb-sample .pb-button {white-space:normal}
+.pb-excerpt {padding:clamp(24px,4vw,48px) 0;background:#eaf0e4;border-block:1px solid #cedac7}
+.pb-excerpt blockquote {font:500 clamp(24px,3vw,39px)/1.18 var(--serif);max-width:29ch;margin:12px 0}
+.pb-excerpt p {max-width:63ch}
+.pb-discount {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.pb-discount span {font-weight:800;background:#f2dfac;color:#302708;border-radius:4px;padding:4px 10px}
+.pb-discount small {font-weight:550}
+.pb-plan-select,.pb-order-body label {display:block;font-size:14px;font-weight:700;margin:14px 0 0;width:100%}
+.pb-plan-select select,.pb-order-body :is(select,input) {display:block;width:100%;margin:6px 0 10px;padding:10px 12px;min-height:44px;border:1px solid #829487;background:#fffdf7;color:#163c32;border-radius:6px;font-size:16px}
+.pb-plans .pb-choice {margin:3px 0 16px}
+.pb-plans .pb-buy {margin-top:auto}
+.pb-plans article {box-shadow:0 9px 26px #223b2710;border-top:3px solid #a37e42}
+.pb-plans article.pb-full {border-top:3px solid #d4ac65;background:linear-gradient(145deg,#10352f,#165045)}
+.pb .pb-checkout {width:min(720px,94vw)}
+.pb-order-body {padding:clamp(18px,4vw,36px)}
+.pb-order-body h2 {font-size:clamp(26px,3.5vw,42px)}
+.pb-order-body .pb-button,.pb-order-body [role=alert] {margin-top:14px}
+.pb-pay-grid {display:grid;grid-template-columns:minmax(125px,190px) minmax(0,1fr);align-items:start;gap:22px;margin-top:18px}
+.pb-qr {width:100%;height:auto;background:white;border:1px solid #bdc8bb;border-radius:8px}
+.pb-order-body .pb-fine {margin-top:10px}
+.pb .pb-tools input[type=search] {width:22ch;max-width:100%}
+@media(max-width:700px){
+  main.pb .pb-hero h1 {font-size:clamp(38px,10vw,66px);margin:14px 0 16px}
+  .pb-display {inset:7% 10% 23%}
+  .pb-display img {width:39%;max-width:145px}
+  .pb .pb-hardback {width:min(52%,198px)}
+  .pb-hero-offer {margin-top:18px}
+  .pb-hero-offer strong {font-size:14px}
+  .pb-sample .pb-button {width:max-content;max-width:100%;justify-self:start;margin-left:0}
+  .pb-pay-grid {grid-template-columns:1fr}
+  .pb-pay-grid>div {text-align:center}
+  .pb-pay-grid .pb-qr {display:block;max-width:175px;margin:auto}
+}
+.pb-orders {padding-top:32px}
+.pb-orders article {display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule);padding-block:12px}
+main.pb .pb-orders p {color:#364c45!important}
