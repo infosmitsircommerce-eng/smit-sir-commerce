@@ -39,4 +39,4 @@ try{
  }
  console.log('QA completed three correct answers. Check widths',JSON.stringify(errors));
  if(errors.length) process.exitCode=1;
-}finally{await browser.close();await server.close()}
+}finally{await browser.close();await server.httpServer.close()}

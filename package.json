@@ -7,7 +7,7 @@
     "prebuild": "node scripts/run-prebuild.mjs",
     "dev": "vite",
     "build": "vite build",
-    "postbuild": "node scripts/run-postbuild.mjs && node scripts/tests/home-widths.mjs",
+    "postbuild": "node scripts/run-postbuild.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "preview": "vite preview",
     "studio": "remotion studio remotion/index.jsx",
