@@ -181,8 +181,11 @@ export default function Premium(){
   const list=expanded||query?visible:visible.slice(0,4);
   useEffect(()=>{
     void trackEvent('premium_page_view',{source:params.get('from')||'direct'},user?.id||null);
-    if(params.get('plan')==='999')jump('prices');
-    else if(params.has('subject')&&!params.has('book'))jump('chapters');
+    if(hash==='#spcc-premium')return;
+    const section=params.get('plan')==='999'?'prices':params.has('subject')&&!params.has('book')?'chapters':null;
+    if(!section)return;
+    const frame=requestAnimationFrame(()=>jump(section));
+    return ()=>cancelAnimationFrame(frame);
   },[user?.id]);
   function open(b){
     void trackEvent('premium_preview_open',{chapter:b.id});
