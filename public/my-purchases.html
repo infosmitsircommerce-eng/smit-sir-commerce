@@ -13,14 +13,17 @@
 <body>
   <header class="top"><div class="wrap topin"><a class="brand" href="/">Smit Sir Commerce</a><a class="btn" href="/board-booster-packs">Board Boosters</a></div></header>
   <main class="wrap">
-    <section class="hero"><span class="eyebrow">Private student library</span><h1>My Purchases</h1><p class="lead">Every ₹199 purchase unlocks only the pack you bought. Payments are verified server-side before access is granted.</p></section>
+    <section class="hero"><span class="eyebrow">Private student library</span><h1>My Purchases</h1><p class="lead">Use the account you paid with. You can check a pending payment here and download verified PremiumBooks.</p></section>
     <div id="message"></div>
     <div id="loading" class="loader"></div>
-    <section id="signed-out" class="card empty hidden"><h2>Sign in to see your purchases</h2><p class="muted">Use the same student account you use on Smit Sir Commerce.</p><a class="btn gold" href="/login">Sign in</a></section>
+    <section id="signed-out" class="card empty hidden"><h2>Sign in to see your purchases</h2><p class="muted">Use the same student account you use on Smit Sir Commerce.</p><a class="btn gold" href="/login?next=%2Fmy-purchases">Sign in</a></section>
     <section id="content" class="hidden">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 16px"><h2>Unlocked packs</h2><button id="refresh" class="btn">Refresh</button></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 16px"><h2>PremiumBooks · PhonePe</h2><button id="refresh" class="btn">Refresh</button></div>
+      <div class="card history" id="book-orders" aria-live="polite">Checking your PremiumBooks…</div>
+      <p><a class="btn" href="/premium#chapters">Find a chapter</a> <a class="btn" href="https://wa.me/916353709585?text=Hello%20Smit%20Sir%2C%20please%20help%20me%20check%20a%20PremiumBooks%20order." target="_blank" rel="noopener noreferrer">Get order help</a></p>
+      <h2>Other digital packs</h2>
       <div id="packs" class="grid"></div>
-      <h2 style="margin:34px 0 12px">Payment history</h2>
+      <h2 style="margin:34px 0 12px">Other pack payments</h2>
       <div id="orders" class="card history"></div>
     </section>
   </main>
@@ -42,20 +45,44 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function setMessage(text){document.getElementById('message').innerHTML=text?'<div class="msg">'+esc(text)+'</div>':''}
 async function rest(path){const r=await fetch(SUPABASE_URL+path,{headers:headers()});if(!r.ok)throw new Error('Unable to load purchase data.');return r.json()}
 async function verify(orderId){const t=token();if(!t)return;setMessage('Checking Cashfree payment status…');const r=await fetch('/api/purchase-status',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({orderId})});const b=await r.json();if(!r.ok)throw new Error(b.error||'Unable to verify payment.');setMessage(b.paid?'Payment verified. Your pack is unlocked.':'Payment is not confirmed yet. Do not pay again; refresh in a moment.');await load(false)}
+let latestLookup = 0;
+async function checkBooks() {
+  const panel = document.getElementById('book-orders');
+  const request = ++latestLookup;
+  const session = token();
+  panel.textContent = 'Checking your PremiumBooks…';
+  try {
+    const owner = await rest('/auth/v1/user');
+    if (!owner?.id || session !== token()) throw new Error('Sign in again.');
+    const rows = await rest('/rest/v1/premiumbook_orders?student_id=eq.' + encodeURIComponent(owner.id) + '&select=item,status,amount_inr&status=in.(approved,pending,rejected)&order=created_at.desc');
+    if (request !== latestLookup || session !== token()) return;
+    const labels = {approved:'Verified and ready',pending:'Awaiting verification. Please don’t pay again.',rejected:'Reference rejected. Contact Smit Sir if you paid.'};
+    panel.innerHTML = rows.map(row=>{
+      if (!/^(collection|micro-([2-9]|1[0-3])|bst-([13-8]|1[0-2]))$/.test(row.item)) return '';
+      const title = row.item === 'collection' ? 'Complete PremiumBooks collection' : row.item.replace('micro-','Microeconomics · Ch ').replace('bst-','Business Studies · Ch ');
+      const link = row.status === 'rejected' ? '' : '<a class="btn gold" href="/premium?checkout='+encodeURIComponent(row.item)+'">'+(row.status==='approved'?'Open downloads':'Check payment status')+'</a>';
+      return '<div class="row"><div><strong>'+esc(title)+'</strong><p>₹'+esc(row.amount_inr)+' · '+esc(labels[row.status])+'</p></div>'+link+'</div>';
+    }).join('') || '<p>No submitted orders for this account. Already paid? Open the same chapter or collection to submit your reference once.</p>';
+  } catch {
+    if (request === latestLookup) panel.innerHTML='Could not check orders. <a href="/premium">Sign in and check PremiumBooks</a> before paying again.';
+  }
+}
 async function load(showLoader=true){
   const t=token();
   if(showLoader)document.getElementById('loading').classList.remove('hidden');
   if(!t){document.getElementById('loading').classList.add('hidden');document.getElementById('signed-out').classList.remove('hidden');return}
   try{
+    document.getElementById('content').classList.remove('hidden');
+    void checkBooks();
     const [ents,orders]=await Promise.all([
       rest('/rest/v1/product_entitlements?select=id,product_id,granted_at,expires_at,revoked_at&revoked_at=is.null&order=granted_at.desc'),
       rest('/rest/v1/payment_orders?select=id,product_id,provider_order_id,status,amount_paise,created_at,updated_at&order=created_at.desc&limit=30')
     ]);
     document.getElementById('loading').classList.add('hidden');document.getElementById('content').classList.remove('hidden');
     const packs=document.getElementById('packs');
-    packs.innerHTML=ents.length?ents.map(e=>{const p=product(e.product_id);return '<article class="card pack"><span class="status paid">Unlocked</span><h3>'+esc(p.name)+'</h3><div class="muted">Access granted '+esc(date(e.granted_at))+'</div><a class="btn gold" href="'+esc(p.access)+'">Open purchased pack</a><a class="btn" href="/board-booster-packs?pack='+encodeURIComponent(e.product_id)+'">See pack contents</a></article>'}).join(''):'<div class="card empty" style="grid-column:1/-1"><h3>No pack purchase yet</h3><p class="muted">Preview the packs first and buy only what you need.</p><a class="btn gold" href="/board-booster-packs">Browse Board Boosters</a></div>';
+    packs.innerHTML=ents.length?ents.map(e=>{const p=product(e.product_id);return '<article class="card pack"><span class="status paid">Unlocked</span><h3>'+esc(p.name)+'</h3><div class="muted">Access granted '+esc(date(e.granted_at))+'</div><a class="btn gold" href="'+esc(p.access)+'">Open purchased pack</a><a class="btn" href="/board-booster-packs?pack='+encodeURIComponent(e.product_id)+'">See pack contents</a></article>'}).join(''):'<div class="card empty" style="grid-column:1/-1"><h3>No other packs unlocked</h3><p class="muted">Preview the packs first and buy only what you need.</p><a class="btn gold" href="/board-booster-packs">Browse Board Boosters</a></div>';
     const box=document.getElementById('orders');
-    box.innerHTML=orders.length?orders.map(o=>{const p=product(o.product_id);const cls=o.status==='paid'?'paid':(['failed','cancelled','refunded'].includes(o.status)?'failed':'pending');const action=o.status==='paid'?'':'<button class="btn verify" data-order="'+esc(o.provider_order_id)+'">Verify payment</button>';return '<div class="row"><div><strong>'+esc(p.short)+'</strong><div class="muted" style="font-size:13px;margin-top:4px">'+money(o.amount_paise)+' · '+esc(date(o.created_at))+'</div><span class="status '+cls+'" style="margin-top:8px">'+esc(o.status)+'</span></div>'+action+'</div>'}).join(''):'<div class="empty muted">No online payment orders yet.</div>';
+    box.innerHTML=orders.length?orders.map(o=>{const p=product(o.product_id);const cls=o.status==='paid'?'paid':(['failed','cancelled','refunded'].includes(o.status)?'failed':'pending');const action=o.status==='paid'?'':'<button class="btn verify" data-order="'+esc(o.provider_order_id)+'">Verify payment</button>';return '<div class="row"><div><strong>'+esc(p.short)+'</strong><div class="muted" style="font-size:13px;margin-top:4px">'+money(o.amount_paise)+' · '+esc(date(o.created_at))+'</div><span class="status '+cls+'" style="margin-top:8px">'+esc(o.status)+'</span></div>'+action+'</div>'}).join(''):'<div class="empty muted">No other pack orders yet.</div>';
     document.querySelectorAll('.verify').forEach(btn=>btn.addEventListener('click',()=>verify(btn.dataset.order).catch(e=>setMessage(e.message))));
   }catch(e){document.getElementById('loading').classList.add('hidden');setMessage(e.message)}
 }
