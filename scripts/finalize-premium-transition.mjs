@@ -148,10 +148,10 @@ for (const [productId, library] of Object.entries(PREPARING_PREMIUM_LIBRARIES)) 
   const body = library.enquiryOnly ? `<main class="page-container section-padding" data-prerendered="premium-preparation"><article>
     <h1>${esc(library.title)} PremiumBooks</h1>
     <p>${chapters.length} chapter PDFs · ${chapters.reduce((sum,c) => sum + c.pages, 0)} pages · English medium</p>
-    <h2>Free samples from the previous edition</h2>
+    <h2>Read two full Premium demos for free</h2>
     <p>No sign-in needed. Each PDF opens in a new tab.</p>
-    <ul>${chapters.filter(c => c.demoPdf).map(c => `<li><a href="${esc(c.demoPdf)}" target="_blank" rel="noopener noreferrer">Chapter ${c.chapterNumber} · ${esc(c.title)} · ${c.demoPages} pages</a></li>`).join('')}</ul>
-    <p>All 12 new chapters are available by enquiry. Pricing is pending. No current purchase unlocks them.</p>
+    <ul>${chapters.filter(c => c.demoPdf).map(c => `<li><a href="${esc(c.demoPdf)}" target="_blank" rel="noopener noreferrer">Chapter ${c.chapterNumber} · ${esc(c.title)} · ${c.pages} pages</a></li>`).join('')}</ul>
+    <p>The other 10 chapters are open for enquiries only. Pricing is pending. No current purchase unlocks them.</p>
     <p><a href="https://wa.me/916353709585?text=Class%2012%20Business%20Studies%20Premium%20enquiry">Enquire on WhatsApp</a> · <a href="/cbse/class-12/business-studies-notes">Read the free chapters</a></p>
     <ol>${chapters.map(c => `<li id="${esc(c.resourceKey)}"><strong>${c.chapterNumber}. ${esc(c.title)}</strong> · ${c.pages} pages · ${c.questions} MCQs · ${esc(c.caseTitle)}</li>`).join('')}</ol>
     </article></main>` : `<main class="page-container section-padding" data-prerendered="premium-preparation"><article>

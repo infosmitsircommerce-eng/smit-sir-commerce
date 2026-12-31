@@ -1,5 +1,4 @@
 import { createHash } from 'node:crypto';
-import { inflateSync } from 'node:zlib';
 import {
   getAuthorization,
   hasProductAccess,
@@ -14,13 +13,13 @@ import {
   cbse12BusinessStudiesPremiumMaterials,
 } from '../src/data/cbse12BusinessStudiesPremium.js';
 
-const RESOURCES = new Set(cbse12BusinessStudiesPremiumMaterials.map((item) => item.resourceKey));
+const RESOURCES = new Map(cbse12BusinessStudiesPremiumMaterials.map((item) => [item.resourceKey, item.storageKey]));
 
 // Only these reviewed editions may be read anonymously. A replacement
 // workbook needs an explicit update before it can become a public demo.
 const DEMOS = new Map([
-  ['2', { chapter: '2', name: 'bst-principles-of-management.pdf', sha256: 'b134d130f1f7e1b97a866c7a5c3fde9659a1f31c37b788972ca748fece13184d' }],
-  ['9', { chapter: '9', name: 'bst-financial-management.pdf', sha256: '5e6aa5f7e1fd24ba094657277e0cfcf9dd69b45336d244e9756db696d2b48b05' }],
+  ['2', { chapter: '2', name: 'bst-principles-of-management.pdf', sha256: 'a48f907741f49e4325c87bda9ed399e216551a323980c67bc8c717a7ae8a191c' }],
+  ['9', { chapter: '9', name: 'bst-financial-management.pdf', sha256: '6bfa09338b962f5aa8df4f5b2aa301d9dce31524d20ad6f91f90d82fe7f2b1e5' }],
 ]);
 
 async function serveDemo(req, res) {
@@ -30,11 +29,11 @@ async function serveDemo(req, res) {
     // This dedicated reader knows only the two reviewed samples. No paid
     // resource identifier or student credential is forwarded with this request.
     const origin = await fetch(
-      SUPABASE_URL + '/functions/v1/bst-notebook-demos?chapter=' + demo.chapter,
+      SUPABASE_URL + '/functions/v1/bst-notebook-demos?edition=premiumbooks-2026-27&chapter=' + demo.chapter,
       { headers: { apikey: SUPABASE_ANON_KEY }, signal: AbortSignal.timeout(12000) },
     );
     if (!origin.ok) throw new Error('Demo origin ' + origin.status);
-    const pdf = inflateSync(Buffer.from(await origin.text(), 'base64'), { maxOutputLength: 1000000 });
+    const pdf = Buffer.from(await origin.text(), 'base64');
     if (createHash('sha256').update(pdf).digest('hex') !== demo.sha256) throw new Error('Demo integrity');
     res.removeHeader('Pragma');
     res.setHeader('Cache-Control', 'public, max-age=120, s-maxage=600');
@@ -95,19 +94,19 @@ export default async function handler(req, res) {
       });
     }
 
+    const storageKey = RESOURCES.get(resourceKey);
     const metadataRows = await serviceRequest(
-      `/rest/v1/premium_cbse_12_bst_notes?resource_key=eq.${encodeURIComponent(resourceKey)}&select=resource_key,chapter,title,pages,sha256`,
+      `/rest/v1/premium_cbse_12_bst_notes?resource_key=eq.${encodeURIComponent(storageKey)}&select=resource_key,chapter,title,pages,sha256`,
     );
     const metadata = Array.isArray(metadataRows) ? metadataRows[0] : null;
     if (!metadata) return res.status(404).json({ error: 'This Premium PDF is being synced. Please try again shortly.' });
 
     const chunks = await serviceRequest(
-      `/rest/v1/premium_cbse_12_bst_chunks?resource_key=eq.${encodeURIComponent(resourceKey)}&select=chunk_index,payload&order=chunk_index.asc`,
+      `/rest/v1/premium_cbse_12_bst_chunks?resource_key=eq.${encodeURIComponent(storageKey)}&select=chunk_index,payload&order=chunk_index.asc`,
     );
     if (!Array.isArray(chunks) || !chunks.length) return res.status(404).json({ error: 'This Premium PDF is being synced. Please try again shortly.' });
 
-    const compressed = Buffer.from(chunks.map((item) => item.payload).join(''), 'base64');
-    const pdf = inflateSync(compressed);
+    const pdf = Buffer.from(chunks.map((item) => item.payload).join(''), 'base64');
     const validHeader = pdf.subarray(0, 5).toString() === '%PDF-';
     const validHash = createHash('sha256').update(pdf).digest('hex') === metadata.sha256;
     if (!validHeader || !validHash) {
