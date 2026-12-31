@@ -11,12 +11,19 @@ execFileSync('npm',['install','--ignore-scripts','--no-audit','--no-fund','--no-
 const req=createRequire(join(scratch,'runner.cjs'));
 const pw=req('playwright-core');
 const chromium=req('@sparticuz/chromium');
+import {readFileSync,readdirSync,existsSync} from 'node:fs';
+import {brotliDecompressSync} from 'node:zlib';
+const bin=join(scratch,'node_modules/@sparticuz/chromium/bin');
+const libs=['al2023.tar.br','al2.tar.br'].find(n=>existsSync(join(bin,n)));
+if(libs) execFileSync('tar',['-xf','-','-C',scratch],{input:brotliDecompressSync(readFileSync(join(bin,libs)))});
+const dirs=readdirSync(scratch,{recursive:true}).filter(name=>String(name).endsWith('libnss3.so')).map(name=>join(scratch,name,'..'));
+console.log('QA library paths located',dirs.length);
 const server=await preview({configFile:false,preview:{host:'127.0.0.1',port:4188,strictPort:true}});
-const browser=await pw.chromium.launch({executablePath:await chromium.executablePath(),args:chromium.args,headless:true,env:{PATH:process.env.PATH,HOME:scratch,TMPDIR:tmpdir(),LD_LIBRARY_PATH:process.env.LD_LIBRARY_PATH||''}});
+const browser=await pw.chromium.launch({executablePath:await chromium.executablePath(),args:chromium.args,headless:true,env:{PATH:process.env.PATH,HOME:scratch,TMPDIR:tmpdir(),LD_LIBRARY_PATH:dirs.join(':'),FONTCONFIG_PATH:process.env.FONTCONFIG_PATH||'/tmp/fonts'}});
 try{
  const p=await browser.newPage({hasTouch:true,serviceWorkers:'block'});
  await p.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:4188/')?r.continue():r.abort());
- await p.goto('http://127.0.0.1:4188/');
+ p.on('pageerror',er=>console.log('QA error',er.message.slice(0,95)));await p.goto('http://127.0.0.1:4188/');
  await p.locator('.minute-options').waitFor({timeout:12000});
  await p.evaluate(()=>document.fonts.ready);
  const errors=[];
