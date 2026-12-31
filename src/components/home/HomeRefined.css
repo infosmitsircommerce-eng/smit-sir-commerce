@@ -86,6 +86,7 @@
 .notebook-demo{background:linear-gradient(110deg,#ffe3ca,#ffdbbe);color:#642516}
 .ssc-home-medium{background:linear-gradient(100deg,#d0ecd9,#c3e9da);color:#104d41;scroll-margin-top:100px}
 .notebook-demo>div,.ssc-home-medium p{flex:1 0 100%}
+.ssc-home-refined .ss-paths .ssc-home-medium>p{color:#104d41}
 .notebook-demo h2,.ssc-home-medium strong{display:block;font:700 27px/1.2 var(--book-font);letter-spacing:-.028em;margin-bottom:6px}
 .ss-paths:lang(gu) :is(h2,strong){font:750 23px/1.45 var(--font-sans,system-ui);letter-spacing:0}
 .notebook-demo a:first-of-type{background:#912f1a;color:white}
@@ -95,9 +96,9 @@
 .ss-notes,.ssc-home-recent{margin-top:18px;border-block:1px solid #dbd5bf}
 .ss-notes summary,.ssc-home-recent{display:flex;align-items:center;gap:12px;padding:16px 8px;font-weight:750;color:#154a3f}
 .ss-notes summary::-webkit-details-marker{display:none}
-.ss-notes summary span{margin-left:auto;font-size:14px;font-weight:600}
-.ss-notes summary:after{content:'+';font-size:24px}
-.ss-notes[open] summary:after{content:'−'}
+.ss-notes summary span{font-size:14px;font-weight:600;color:#426257}
+.ss-notes summary:before{content:'+';font-size:24px}
+.ss-notes[open] summary:before{content:'−'}
 .ss-notes figure{margin:16px auto 26px;max-width:500px}
 .notebook-display { display:flex; align-items:center; flex-direction:column; position:relative; margin:0; isolation:isolate; min-width:0; padding-block:3px; }
 .notebook-display::before { content:""; position:absolute; z-index:-1; inset:4% 1% 6%; border-radius:36% 60% 50% 55%; background:radial-gradient(#46694c2b 1px,transparent 1.5px) 0 0/14px 14px,#ebf1e7; }
@@ -195,8 +196,8 @@
   .notebook-demo h2,.ssc-home-medium strong{font-size:24px}
   .notebook-demo a,.ssc-home-medium a{font-size:14px;padding:9px 13px}
   .ssc-home-medium>div{gap:4px 10px}
-  .ss-notes summary{font-size:15px;line-height:1.4;padding-inline:0}
-  .ss-notes summary span{font-size:12px;max-width:42%}
+  .ss-notes summary{font-size:15px;line-height:1.4;padding-inline:0;gap:8px}
+  .ss-notes summary span{font-size:12px;max-width:42%;margin-left:auto}
   .ss-notes .printed-note{max-width:84%}
   .note-switch button{font-size:13px;padding-inline:12px}
   .ssc-home-refined .ssc-home-next{margin-top:32px}
