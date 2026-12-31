@@ -16,6 +16,11 @@ function classify(search = '') {
   const utmSource = (params.get('utm_source') || '').toLowerCase();
   let ref = '';
   try { ref = new URL(document.referrer).hostname.toLowerCase(); } catch { ref = ''; }
+  // A tagged family invitation stays a referral even inside an Instagram browser.
+  if (utmSource === 'referral') return 'Referral';
+  if (utmSource === 'instagram') return 'Instagram';
+  if (utmSource === 'whatsapp') return 'WhatsApp';
+  if (utmSource === 'google') return 'Google';
   const combined = `${explicit || ''} ${utmSource} ${ref}`.toLowerCase();
   if (combined.includes('google')) return 'Google';
   if (combined.includes('instagram') || combined.includes('l.instagram') || combined.includes('ig')) return 'Instagram';

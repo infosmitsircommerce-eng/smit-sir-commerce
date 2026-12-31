@@ -296,6 +296,10 @@ export default function LeadCaptureForm({
 
       {!compact && <label className="block"><span className="text-xs font-semibold" style={{ color: 'var(--muted)' }}>Anything you want help with? <span className="font-normal">(optional)</span></span><textarea maxLength={1000} rows={3} value={form.message} onChange={set('message')} className="input-field w-full mt-1.5 resize-none" placeholder="Example: I scored 38/80 in Economics and struggle with National Income numericals." /></label>}
 
+      {compact && parentFirst && <label className="block"><span className="text-xs font-semibold">Best time for a callback</span>
+        <select className="input-field w-full mt-1.5" value={form.preferredTime} onChange={set('preferredTime')}>
+          {['Any time','Morning','Afternoon','Evening'].map(time=><option key={time}>{time}</option>)}
+        </select></label>}
       {compact && <details className="rounded-xl p-3" style={{ background: 'var(--bg-ivory)', border: '1px solid var(--border)' }}>
         <summary className="cursor-pointer text-sm font-semibold" style={{ color: 'var(--ink)' }}>Add study preferences <span className="font-normal" style={{ color: 'var(--muted)' }}>(optional)</span></summary>
         <div className="grid sm:grid-cols-2 gap-4 mt-4">

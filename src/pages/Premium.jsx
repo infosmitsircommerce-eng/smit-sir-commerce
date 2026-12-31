@@ -9,6 +9,7 @@ import SpccPremiumCatalogue from '../components/premium/SpccPremiumCatalogue';
 import PremiumInterestForm from '../components/premium/PremiumInterestForm';
 import useCheckoutAvailability from '../lib/useCheckoutAvailability';
 import { PREMIUM_MEGA_PACK } from '../data/premiumMegaPack';
+import SubjectSampler from '../components/premium/SubjectSampler';
 import PremiumBookOrders from '../components/premium/PremiumBookOrders';
 import PremiumBookCheckout from '../components/premium/PremiumBookCheckout';
 import { bookPrices, offerEnds } from '../data/premiumBookOffer';
@@ -182,7 +183,7 @@ export default function Premium(){
   useEffect(()=>{
     void trackEvent('premium_page_view',{source:params.get('from')||'direct'},user?.id||null);
     if(hash==='#spcc-premium')return;
-    const section=params.get('plan')==='999'?'prices':params.has('subject')&&!params.has('book')?'chapters':null;
+    const section=['#samples','#subject-preview','#chapters'].includes(hash)?hash.slice(1):params.get('plan')==='999'?'prices':params.has('subject')&&!params.has('book')?'chapters':null;
     if(!section)return;
     const frame=requestAnimationFrame(()=>jump(section));
     return ()=>cancelAnimationFrame(frame);
@@ -204,6 +205,12 @@ export default function Premium(){
     <SEO title="PremiumBooks • CBSE Commerce previews and prices" description="Preview 25 illustrated chapters in Class 11 Microeconomics and Class 12 Business Studies. Read three complete PDFs free. Choose one chapter or the full collection with verified PhonePe payment." path="/premium"/>
     <Introduction open={open} pricing={pricing}/>
     <div className="pb-ribbon"><span>{shelf.length} illustrated chapters</span><i/><span>{totalPages} pages</span><i/><span>3 full demos</span></div>
+    <aside className="pb-shell" style={{paddingTop:20}}>
+      <details className="pb-other"><summary>Already paid? Find your order or download</summary>
+        <p className="pb-muted">Sign in with the same account. If you have paid but have not submitted your 12-digit reference, reopen that chapter or collection and enter it once. A pending order needs manual verification. Please don’t pay again.</p>
+        <Link className="pb-link" to="/my-purchases">Check My Purchases →</Link>
+      </details>
+    </aside>
     {user && <PremiumBookOrders key={user.id} userId={user.id} open={buy} revision={checkout}/>}
     <section className="pb-shell pb-section" id="chapters">
       <div className="pb-small">01 &nbsp; / &nbsp; The bookshelf</div>
@@ -232,6 +239,7 @@ export default function Premium(){
       <div className="pb-row"><Link className="pb-link" to="/my-purchases">My purchases</Link><Link className="pb-link" to="/study-material">Free study material</Link></div>
       <details ref={legacy} className="pb-other" onToggle={e=>setLegacy(e.currentTarget.open)}><summary>Other subjects, SPCC and existing packs</summary>{showLegacy&&<ExistingCatalogue/>}</details>
     </section>
+    <SubjectSampler/>
     {checkout && <PremiumBookCheckout key={(user?.id || 'guest') + checkout} item={checkout} user={user} close={()=>buy(null)}/>}
     {book&&!checkout&&<BookDialog key={book.id} book={book} close={close} choose={choose}/>}
   </main>;

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import PremiumBookOrders from '../components/premium/PremiumBookOrders';
+import { Link, useNavigate } from 'react-router-dom';
 import { CheckCircle2, Clock3, CreditCard, Loader2, LockKeyhole, RefreshCw } from 'lucide-react';
 import SEO from '../components/ui/SEO';
 import { useAuth } from '../context/AuthContext';
@@ -23,6 +24,8 @@ function productFor(id) {
 export default function MyPurchases() {
   const { user, loading, isPremium, hasMegaPremium, legacyPremium } = useAuth();
   const [entitlements, setEntitlements] = useState([]);
+  const navigate = useNavigate();
+  const [revision, setRevision] = useState(0);
   const [orders, setOrders] = useState([]);
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState('');
@@ -97,7 +100,7 @@ export default function MyPurchases() {
           <LockKeyhole className="w-10 h-10 mx-auto" style={{ color: 'var(--gold)' }} />
           <h1 className="text-3xl mt-4">My Purchases</h1>
           <p className="mt-3 leading-7">Sign in with the student account used for payment to see unlocked Premium and Board Booster purchases.</p>
-          <Link to="/login" className="btn-primary inline-flex mt-6">Sign in</Link>
+          <Link to="/login?next=%2Fmy-purchases" className="btn-primary inline-flex mt-6">Sign in</Link>
         </section>
       </main>
     );
@@ -111,10 +114,13 @@ export default function MyPurchases() {
         <div>
           <span className="eyebrow">Private student library</span>
           <h1 className="text-4xl sm:text-5xl mt-3" style={{ fontFamily: 'var(--font-serif)' }}>My Purchases</h1>
-          <p className="mt-3 max-w-2xl leading-7" style={{ color: 'var(--muted)' }}>Focused ₹199 purchases unlock only the matching subject pack. The ₹999 Complete Commerce purchase unlocks the full current Premium ecosystem.</p>
+          <p className="mt-3 max-w-2xl leading-7" style={{ color: 'var(--muted)' }}>Sign in with the account you used to order. Check the status below before paying again.</p>
         </div>
-        <button onClick={() => void load()} disabled={busy} className="btn-secondary inline-flex items-center justify-center gap-2"><RefreshCw className={`w-4 h-4 ${busy ? 'animate-spin' : ''}`} /> Refresh</button>
+        <button onClick={() => {setRevision(x=>x+1); void load();}} disabled={busy} className="btn-secondary inline-flex items-center justify-center gap-2"><RefreshCw className={`w-4 h-4 ${busy ? 'animate-spin' : ''}`} /> Refresh</button>
       </div>
+
+      <PremiumBookOrders key={user.id} userId={user.id} revision={revision} library
+        open={item=>navigate('/premium?checkout='+encodeURIComponent(item))}/>
 
       {hasMegaPremium ? (
         <div className="card-paper p-5 mt-7" style={{ borderColor: 'rgba(184,135,47,.35)', background: 'linear-gradient(135deg,#fffaf0,#fff3c8)' }}>
@@ -129,14 +135,14 @@ export default function MyPurchases() {
       {message ? <p role="status" className="card-paper p-4 mt-5 text-sm font-semibold">{message}</p> : null}
 
       <section className="mt-8">
-        <h2 className="text-2xl font-black">Unlocked purchases</h2>
+        <h2 className="text-2xl font-black">Other digital packs</h2>
         {busy && !activeEntitlements.length ? <div className="mt-5 flex items-center gap-2"><Loader2 className="w-5 h-5 animate-spin" /> Loading purchases…</div> : null}
         {!busy && !activeEntitlements.length ? (
           <div className="card-paper p-7 mt-5 text-center">
             <CreditCard className="w-8 h-8 mx-auto" style={{ color: 'var(--gold)' }} />
-            <h3 className="text-xl font-black mt-3">No tracked purchase yet</h3>
-            <p className="mt-2" style={{ color: 'var(--muted)' }}>Choose full Mega Premium access or preview a focused subject pack first.</p>
-            <div className="flex flex-wrap justify-center gap-3 mt-5"><Link to="/premium" className="btn-primary">See ₹999 Complete Commerce</Link><Link to="/board-booster-packs" className="btn-secondary">Browse ₹199 packs</Link></div>
+            <h3 className="text-xl font-black mt-3">No other packs unlocked</h3>
+            <p className="mt-2" style={{ color: 'var(--muted)' }}>PhonePe chapter and collection orders appear separately above.</p>
+            <div className="flex flex-wrap justify-center gap-3 mt-5"><Link to="/premium" className="btn-primary">Browse PremiumBooks</Link><Link to="/board-booster-packs" className="btn-secondary">Browse ₹199 packs</Link></div>
           </div>
         ) : (
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4 mt-5">
@@ -158,8 +164,8 @@ export default function MyPurchases() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-black">Payment history</h2>
-        {!orders.length && !busy ? <p className="mt-3" style={{ color: 'var(--muted)' }}>No online payment orders yet.</p> : null}
+        <h2 className="text-2xl font-black">Other pack payments</h2>
+        {!orders.length && !busy ? <p className="mt-3" style={{ color: 'var(--muted)' }}>No orders for other packs.</p> : null}
         <div className="space-y-3 mt-5">
           {orders.map((order) => {
             const product = productFor(order.product_id);

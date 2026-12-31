@@ -3,6 +3,7 @@ export const localTuitionService = {
   description: 'Class 11–12 Commerce tuition in Mehsana: Economics, Business Studies and Entrepreneurship. Request a free demo; home or online options subject to availability.',
   phone: '+916353709585',
   phoneLabel: '+91 63537 09585',
+  profileUrl: 'https://www.google.com/maps/search/?api=1&query=Smit%20Sir%20Commerce%20Classes%20Mehsana&query_place_id=ChIJi5UEOONDXDkR12ORAMCNWNk',
   mapsUrl: 'https://maps.app.goo.gl/T5t5Mw2jKiqbozgi8?g_st=ac',
   heading: 'Classes in Mehsana for Class 11 & 12 Commerce',
   intro: 'Looking for classes in Mehsana, coaching classes in Mehsana or tuition for Class 11 and 12 Commerce? Students can enquire about home tuition at the student’s location in Mehsana or online learning support. Support is available for Economics, Business Studies and Entrepreneurship. Share your class, board, subject and area so travel availability, timing and the suitable learning format can be confirmed before you join.',

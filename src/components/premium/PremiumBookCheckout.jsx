@@ -20,6 +20,7 @@ export default function PremiumBookCheckout({ item, user, close }) {
     try { window.gtag?.('event', 'pb_' + step, meta); } catch { /* optional */ }
   }
   const dialog = useRef(null);
+  const [received, setReceived] = useState(false);
   const [order, setOrder] = useState(null);
   const [reference, setReference] = useState('');
   const [busy, setBusy] = useState(false);
@@ -65,6 +66,7 @@ export default function PremiumBookCheckout({ item, user, close }) {
   }
 
   async function downloadBook() {
+    setReceived(false);
     const book = paid.find(b => b.id === downloadId);
     setBusy(true);
     setError('');
@@ -87,6 +89,7 @@ export default function PremiumBookCheckout({ item, user, close }) {
       document.body.append(link);
       link.click();
       link.remove();
+      setReceived(true);
       stage('pdf_received');
       setTimeout(() => URL.revokeObjectURL(url), 60000);
     } catch (problem) { stage('pdf_error'); setError(problem.message); }
@@ -103,14 +106,15 @@ export default function PremiumBookCheckout({ item, user, close }) {
       </> : !order ? <>{!error && <p role="status">Loading your order…</p>}<button className="pb-link" onClick={() => retry(attempt + 1)}>Retry order lookup</button></> :
       order.status === 'approved' ? <>
         <p>Your payment is verified. Your PDF is ready.</p>
-        {item === 'collection' && <label>Choose a paid chapter<select value={downloadId} onChange={e => selectDownload(e.target.value)}>{paid.map(book => <option key={book.id} value={book.id}>{title(book)}</option>)}</select></label>}
+        {item === 'collection' && <label>Choose a paid chapter<select value={downloadId} disabled={busy} onChange={e => {setReceived(false);selectDownload(e.target.value);}}>{paid.map(book => <option key={book.id} value={book.id}>{title(book)}</option>)}</select></label>}
         <button className="pb-button" disabled={busy} onClick={downloadBook}>{busy ? 'Opening…' : 'Download chapter PDF'}</button>
+        {received && <p role="status">The PDF reached your browser. Check Downloads or your browser’s save prompt. You can reopen it from My Purchases.</p>}
       </> : order.status === 'pending' ? <>
         <p role="status"><strong>Payment reference received.</strong> Smit Sir will match your ₹{order.amount_inr} credit in PhonePe. Please don’t pay again. After approval, sign in with the same account and open Your PremiumBooks to download.</p>
         <button className="pb-button" onClick={() => retry(attempt + 1)}>Refresh payment status</button>
       </> : order.status === 'rejected' ? (
         <p role="status">This reference was rejected. If you paid, contact Smit Sir before trying again.</p>
-      ) : <>
+      ) : order.status !== 'quoted' ? <p role="alert">We couldn’t verify this order status. Open My Purchases before paying.</p> : <>
         <p>Pay <strong>₹{order.amount_inr.toLocaleString('en-IN')}</strong> once to Smit Sir Commerce. This is the amount reserved for this order.</p>
         <div className="pb-pay-grid"><div><img className="pb-qr" src={qr} width="720" height="960" alt="Smit Sir Commerce PhonePe merchant payment QR" />
         <a className="pb-link" href={qr} download="Smit-Sir-Commerce-PhonePe.png">Save QR for this phone</a></div>
@@ -121,6 +125,10 @@ export default function PremiumBookCheckout({ item, user, close }) {
         </form></div>
       </>}
       {error && <p role="alert">{error}</p>}
+      {user && <div className="pb-row" style={{marginTop:18}}>
+        <Link className="pb-link" to="/my-purchases">My Purchases</Link>
+        <a href="https://wa.me/916353709585?text=Hello%20Smit%20Sir%2C%20I%20need%20help%20with%20my%20PremiumBooks%20order." className="pb-link" target="_blank" rel="noopener noreferrer">Ask for help</a>
+      </div>}
     </div>
   </dialog>;
 }
