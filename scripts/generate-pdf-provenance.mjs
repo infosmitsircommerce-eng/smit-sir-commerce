@@ -1,3 +1,4 @@
+import { revisionGuides } from '../src/data/revisionGuides.js';
 import { readdir, writeFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,6 +21,12 @@ async function walk(dir) {
 }
 
 function classify(path) {
+  const guide = revisionGuides.find(item => item.pdf === '/' + path);
+  if (guide) return {
+    collection: 'CBSE Class ' + guide.classLevel + ' ' + guide.group + ' revision guides',
+    provenance: 'creator_resource',
+    basis: 'Original Smit Sir Commerce summaries, tables, worked examples and questions for the CBSE 2026-27 syllabus. No textbook or paid pages reproduced.',
+  };
   if (path === "premium/demos/cbse-11-microeconomics-chapter-01.pdf") {
     return {
       collection: "CBSE Class 11 Microeconomics PremiumBooks demo",
