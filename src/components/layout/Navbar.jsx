@@ -137,16 +137,18 @@ export default function Navbar() {
               src="/brand-logo.webp"
               alt=""
               aria-hidden="true"
-              width="48"
-              height="48"
-              className="w-12 h-12 object-contain rounded-xl shrink-0 group-hover:scale-105 transition-transform"
+              width="56"
+              height="56"
+              className="w-14 h-14 object-contain rounded-xl shrink-0 group-hover:scale-105 transition-transform"
               style={{ boxShadow: "0 4px 12px rgba(184,135,47,0.18)" }}
             />
             <div>
               <div
-                className="text-sm leading-tight"
+                className="leading-tight"
                 style={{
-                  fontFamily: "var(--font-serif)",
+                  fontFamily: "Georgia, serif",
+                  fontSize: 23,
+                  letterSpacing: "-.04em",
                   fontWeight: 800,
                   color: T.brandTop,
                 }}

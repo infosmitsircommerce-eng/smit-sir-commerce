@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, BookOpen, FileQuestion, GraduationCap } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import HomeEditions from "./HomeEditions";
 import FreeLibraryShowcase from "./FreeLibraryShowcase";
 import { readStudentPreferences, studyPath } from "../../lib/studentPreferences";
 import { trackEvent } from "../../lib/analytics";
@@ -82,9 +83,9 @@ export default function MobileLearningHome() {
             </article>
             <article className="ssc-home-resource">
               <BookOpen size={24} aria-hidden="true" />
-              <h3>Explore Premium PDFs</h3>
-              <p>Browse illustrated chapters, try a sample question and compare the books.</p>
-              <Link to="/premium">View Premium options <ArrowRight size={17} aria-hidden="true" /></Link>
+              <h3>Try a Premium chapter</h3>
+              <p>Read a full Business Studies chapter with worked cases and answers before choosing a book.</p>
+              <Link to="/premium?book=bst-2">Preview Chapter 2 <ArrowRight size={17} aria-hidden="true" /></Link>
             </article>
             <article className="ssc-home-resource">
               <GraduationCap size={24} aria-hidden="true" />
@@ -107,6 +108,7 @@ export default function MobileLearningHome() {
           <Link to="/cbse/class-11/microeconomics-notes">Browse 13 chapters <ArrowRight size={17} aria-hidden="true" /></Link>
           <a href="/materials/cbse/class-11/microeconomics/chapter-01-economics-and-economy.pdf?v=20261224" target="_blank" rel="noopener noreferrer">Open Chapter 1 PDF <ArrowRight size={17} aria-hidden="true" /></a>
         </aside>
+        <HomeEditions />
       </div>
     </section>
   );

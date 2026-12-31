@@ -1,3 +1,5 @@
+import MinuteClass from './MinuteClass';
+import { demos } from '../../data/premiumShelf';
 import BookStand from "./BookStand";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -6,6 +8,7 @@ import { useLanguage } from "../../i18n/LanguageContext";
 import { trackEvent } from "../../lib/analytics";
 import { verifiedFreePdfStats as stats } from "../../data/verifiedFreePdfStats.js";
 
+const books = ['micro-1','bst-2','bst-9'].map(id => demos.find(b=>b.id===id)).filter(Boolean);
 const previews = [
   { title: "Mind map", gu: "માઇન્ડ મૅપ", page: 3, image: "/notebook-samples/principles.webp" },
   { title: "Worked example", gu: "ઉદાહરણ", page: 14, image: "/notebook-samples/gang-plank.webp" },
@@ -15,6 +18,7 @@ const chapter = "/materials/cbse/class-12/business-studies/2026-27/chapter-02-pr
 export default function FreeLibraryShowcase({ search, setSearch, submitSearch }) {
   const { isGujarati: gu } = useLanguage();
   const [example, setExample] = useState(0);
+  const [index, pick] = useState(0);
   const sample = previews[example];
   const choose = (en, gj) => gu ? gj : en;
   const event = (action, data={}) => { void trackEvent(action, { placement: "home", ...data }); };
@@ -26,9 +30,9 @@ export default function FreeLibraryShowcase({ search, setSearch, submitSearch })
             <img src="/favicon-96.png" width="48" height="48" alt="" aria-hidden="true" />
             <span>Smit Sir Commerce</span>
           </div>
-          <p className="ssc-home-eyebrow"><span className="ink-stroke" />{choose("CBSE & GSEB   /   English medium", "CBSE અને GSEB   /   અંગ્રેજી માધ્યમ")}</p>
-          <h1>{choose("Free Commerce notes", "કોમર્સની મફત નોટ્સ")}<br />{choose("for ", "")}<em>{choose("Classes 11 & 12", "ધોરણ 11 અને 12")}</em></h1>
-          <p className="ssc-home-lead">{choose("Choose your board and class. Read online or download the chapter PDF without signing in.", "બોર્ડ અને ધોરણ પસંદ કરો. લૉગિન કર્યા વિના પ્રકરણ વાંચો અથવા PDF ડાઉનલોડ કરો.")}</p>
+          <p className="ssc-home-eyebrow"><span className="ink-stroke" />{choose("CBSE & GSEB   /   Classes 11 & 12", "CBSE અને GSEB   /   ધોરણ 11 અને 12")}</p>
+          <h1>{choose("Commerce, but", "કોમર્સ શીખો,")}<br /><em>{choose("make it interesting.", "રસ પડે એવી રીતે.")}</em></h1>
+          <p className="ssc-home-lead">{choose("Free English-medium notes, worked examples and practice questions. Pick your class to start without signing in.", "અંગ્રેજી માધ્યમની મફત નોટ્સ, દાખલા અને પ્રશ્નો માટે તમારું ધોરણ પસંદ કરો. લૉગિન જરૂરી નથી.")}</p>
         </header>
         <div className="board-launch" role="group" aria-label={choose("English-medium notes", "અંગ્રેજી માધ્યમની નોટ્સ")}>
           {["CBSE","GSEB"].map(board => <div key={board}>
@@ -47,12 +51,13 @@ export default function FreeLibraryShowcase({ search, setSearch, submitSearch })
           <button type="submit">{choose("Search", "શોધો")} <ArrowRight size={17} aria-hidden="true" /></button>
         </form>
         <div className="notebook-mini">
+          <a className="try-story" href="#minute-class" onClick={()=>event('home_lesson_start',{chapter:books[index]?.id})}>{choose("Try a 60-second class", "૬૦ સેકન્ડનો ક્લાસ")} ↓</a>
           <Link to="/study-material">{choose("All free notes", "બધી મફત નોટ્સ")} <ArrowRight size={15} aria-hidden="true" /></Link>
-          <a href="/net-gset-commerce" onClick={() => event("home_net_gset_click")}>NET / GSET <ArrowRight size={15} aria-hidden="true" /></a>
+
           <a href="#gujarati-medium">ગુજરાતી માધ્યમ ↓</a>
         </div>
       </div>
-      <BookStand gu={gu} />
+      <BookStand gu={gu} books={books} index={index} onChange={pick} />
     </div>
     {stats && <div className="library-facts" aria-label={choose("PDF library","PDF લાઇબ્રેરી")}>
       <span><strong>{stats.total}</strong> {choose("free PDFs", "મફત PDF")}</span>
@@ -60,6 +65,7 @@ export default function FreeLibraryShowcase({ search, setSearch, submitSearch })
       <span><strong>{stats.mocks}</strong> {choose("practice papers","પ્રેક્ટિસ પેપર")}</span>
       <span><strong>{stats.net}</strong> NET/GSET</span>
     </div>}
+    <MinuteClass books={books} index={index} onChange={pick} gu={gu} />
     <div className="ss-paths">
 
       <aside className="notebook-demo">
@@ -82,7 +88,7 @@ export default function FreeLibraryShowcase({ search, setSearch, submitSearch })
         </div>
         <a className="printed-note" href={chapter+"#page="+sample.page} target="_blank" rel="noopener noreferrer"
             onClick={() => event("home_sample_open", {page:sample.page})}>
-          <img width="714" height="1011" src={sample.image} alt={choose("Open the free Principles of Management PDF, page ", "મૅનેજમેન્ટના સિદ્ધાંતોની મફત PDF ખોલો, પાનું ")+sample.page} />
+          <img width="714" height="1011" loading="lazy" decoding="async" src={sample.image} alt={choose("Open the free Principles of Management PDF, page ", "મૅનેજમેન્ટના સિદ્ધાંતોની મફત PDF ખોલો, પાનું ")+sample.page} />
         </a>
         <figcaption aria-live="polite">
           <a href={chapter+"#page="+sample.page} target="_blank" rel="noopener noreferrer" onClick={() => event("home_sample_open", {page:sample.page})}>

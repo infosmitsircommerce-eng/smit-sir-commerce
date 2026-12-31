@@ -1,12 +1,9 @@
 import { useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { demos } from '../../data/premiumShelf';
+
 import { trackEvent } from '../../lib/analytics';
 
-// The home collection uses only existing public, full-chapter demos.
-const books = ['micro-1','bst-2','bst-9'].map(id => demos.find(book => book.id === id)).filter(Boolean);
-export default function BookStand({ gu }) {
-  const [index, setIndex] = useState(0);
+export default function BookStand({ gu, books, index, onChange }) {
   const [direction, turn] = useState(1);
   const touch = useRef(null);
   const current = books[index];
@@ -14,7 +11,7 @@ export default function BookStand({ gu }) {
   const label = gu ? 'સંપૂર્ણ PDF વાંચો' : 'Read free PDF';
   const move = step => {
     turn(step);
-    setIndex(n => (n + books.length + step) % books.length);
+    onChange((index + books.length + step) % books.length);
   };
   const logOpen = () => void trackEvent('home_sample_open', { placement:'home_books', chapter:current.id });
   function swipe(event) {

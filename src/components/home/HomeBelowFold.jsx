@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, CirclePlay } from "lucide-react";
 import teacherPhoto from "../../assets/teacher-photo-opt.jpg";
 import { localTuitionService } from "../../data/localTuitionService";
 
@@ -8,14 +8,15 @@ export default function HomeBelowFold() {
     <div className="ssc-home-refined ssc-home-below">
       <div className="ssc-home-shell">
         <section className="ssc-home-teacher section-light" aria-labelledby="home-teacher-heading">
-          <img src={teacherPhoto} alt="Smit Thaker, Commerce teacher in Mehsana" width="594" height="700" loading="lazy" decoding="async" />
+          <div className="ss-portrait"><img src={teacherPhoto} alt="Smit Thaker, Commerce teacher in Mehsana" width="594" height="700" loading="lazy" decoding="async" /></div>
           <div>
-            <p className="ssc-home-eyebrow">YOUR COMMERCE TEACHER</p>
+            <p className="ssc-home-eyebrow">MEHSANA · IN PERSON &amp; ONLINE</p>
             <h2 id="home-teacher-heading">Meet Smit Sir</h2>
-            <p>Smit Thaker teaches Economics, Business Studies and Entrepreneurship, with a focus on clear explanations, practice and exam preparation.</p>
-            <p>Students and parents can enquire about Class 11 and 12 tuition in Mehsana or online support. Timings, fees and availability are confirmed before you join.</p>
+            <p>What does a ₹40 decision at the market have to do with Economics? That’s how Smit Thaker teaches. Start with a choice you recognise, name the concept, then put it into exam language.</p>
+            <p>For Class 11 and 12 Economics, Business Studies and Entrepreneurship, try a demo lesson and ask about timings and fees before you enrol.</p>
             <div className="ssc-home-teacher-actions">
-              <Link className="ssc-home-primary" to="/commerce-coaching-mehsana">Tuition &amp; free demo details <ArrowRight size={17} aria-hidden="true" /></Link>
+              <Link className="ssc-home-primary" to="/book-demo">Request a free demo <ArrowRight size={17} aria-hidden="true" /></Link>
+              <a className="ss-watch" href="https://www.instagram.com/reel/DhSweCgS2KI/" target="_blank" rel="noopener noreferrer"><CirclePlay size={20} aria-hidden="true" /> Watch an Economics lesson</a>
               <Link to="/about">About Smit Sir <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
           </div>
@@ -24,18 +25,18 @@ export default function HomeBelowFold() {
         <section className="ssc-home-help section-light" aria-labelledby="home-help-heading">
           <div>
             <h2 id="home-help-heading">Need help choosing a resource?</h2>
-            <p>Share your board, class, medium and subject so we can point you to the right material.</p>
+            <p>Tell us your board, class, medium and subject. We’ll help you find the right notes or a tuition option.</p>
+            <Link to="/commerce-coaching-mehsana">Tuition in Mehsana <ArrowRight size={17} aria-hidden="true" /></Link>
             <Link to="/contact">Contact Smit Sir <ArrowRight size={17} aria-hidden="true" /></Link>
             <a href={`tel:${localTuitionService.phone}`}>{localTuitionService.phoneLabel}</a>
           </div>
           <div>
             <h3>Before you start</h3>
-            <p>Free PDFs open without an account. Premium products show their own price and access details; Gujarati SPCC notes are available by enquiry.</p>
+            <p>Free PDFs open without an account. You can read three complete PremiumBooks chapters before buying. Ask us separately about Gujarati SPCC notes.</p>
             <Link to="/faq">Read common questions <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
         </section>
 
-        <p className="ssc-home-social-note">Commerce through real-life examples: <a href="https://www.instagram.com/reel/DhSweCgS2KI/" target="_blank" rel="noopener noreferrer">Watch Smit Sir’s Economics reel on Instagram <ExternalLink size={14} aria-hidden="true" /></a></p>
       </div>
     </div>
   );
