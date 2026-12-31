@@ -31,19 +31,33 @@ try{
   await p.setViewportSize({width,height:844});
   const diag=await p.evaluate(()=>{
    const over=[...document.querySelectorAll('.ssc-home-refined :is(h1,h2,h3,p,a,button,span,.minute-picks,.minute-sheet,.minute-result,.edition-copy,.notebook-start,.library-facts)')].filter(el=>el.clientWidth>8 && el.scrollWidth>el.clientWidth+3).map(el=>el.className||el.tagName);
+   // A full-bleed background and a rotated paper shadow extend beyond their wrappers by design.
+   // Assert that the actual text, icons and images on those surfaces are inside the viewport.
+   const clipped=[...document.querySelectorAll('.library-facts span,.library-facts strong,.printed-note img,.ss-stand button,.minute-options button,.notebook-mini a,.board-launch a,.ssc-home-search button,.ssc-home-refined h1,.edition-links a,.minute-picks button')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.left<-.5||r.right>window.innerWidth+.5)}).map(e=>e.className||e.tagName);
    const rect=s=>document.querySelector(s).getBoundingClientRect();
-   return {over:[...new Set(over)],viewport:document.documentElement.scrollWidth,titleRight:Math.round(rect('.notebook-start em').right),bookTop:Math.round(rect('.ss-book').top),quiz:Math.round(rect('.minute-sheet').width)};
+   return {clipped,over:[...new Set(over.filter(name=>!['library-facts','printed-note'].includes(name)))],viewport:document.documentElement.scrollWidth,titleRight:Math.round(rect('.notebook-start em').right),bookTop:Math.round(rect('.ss-book').top),quiz:Math.round(rect('.minute-sheet').width)};
   });
   console.log('QA '+width,JSON.stringify(diag));
-  if(diag.viewport>width||diag.titleRight>width||diag.over.length) errors.push(width);
+  if(diag.viewport>width||diag.titleRight>width||diag.clipped.length||diag.over.length) errors.push(width);
  }
  await p.setViewportSize({width:390,height:844});
+ await p.locator('.ss-notes summary').tap({timeout:4000});
+ await p.locator('.note-switch button').nth(1).tap({timeout:4000});
+ const studyPage=await p.locator('.printed-note').getAttribute('href');
+ if(!studyPage.endsWith('page=14'))throw Error('Wrong sample');
+ const note=await p.locator('.printed-note img').boundingBox();
+ if(!note||note.x<0||note.x+note.width>390)throw Error('Note outside phone viewport');
+ await p.locator('.ss-notes summary').tap({timeout:4000});
  await p.locator('.try-story').tap({timeout:4000});
  for(const key of [1,0,2]){
    await p.locator('.minute-options button').nth(key).tap({timeout:4000});
    await p.locator('.minute-label.correct').waitFor({timeout:3000});
    await p.locator('.minute-result button').tap({timeout:4000});
  }
+ await p.locator('.minute-options button').nth(2).tap({timeout:4000});
+ await p.locator('.minute-label.retry').waitFor({timeout:3000});
+ await p.locator('.minute-result a').waitFor({timeout:3000});
+ console.log('QA sample, retry explanation and phone tap checks passed.');
  console.log('QA completed three correct answers. Check widths',JSON.stringify(errors));
  if(errors.length) process.exitCode=1;
 }finally{await browser.close();await server.httpServer.close()}
