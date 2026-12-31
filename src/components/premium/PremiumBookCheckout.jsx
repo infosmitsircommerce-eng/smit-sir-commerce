@@ -1,3 +1,4 @@
+import { trackEvent } from '../../lib/analytics';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
@@ -9,6 +10,15 @@ const paid = shelf.filter(book => !book.demo);
 const title = book => subjects[book.subject] + ' · Ch ' + book.n + ' · ' + book.title;
 
 export default function PremiumBookCheckout({ item, user, close }) {
+  // No identities, reference numbers, amounts or API messages in analytics.
+  const seen = useRef(new Set());
+  function stage(step, once = false) {
+    if (once && seen.current.has(step)) return;
+    seen.current.add(step);
+    const meta = { pack: item === 'collection' ? 'collection' : 'chapter' };
+    void trackEvent('pb_' + step, meta);
+    try { window.gtag?.('event', 'pb_' + step, meta); } catch { /* optional */ }
+  }
   const dialog = useRef(null);
   const [order, setOrder] = useState(null);
   const [reference, setReference] = useState('');
@@ -23,14 +33,20 @@ export default function PremiumBookCheckout({ item, user, close }) {
     return () => node.close();
   }, []);
   useEffect(() => {
-    if (!user?.id) return;
+    if (!user?.id) { stage('signin_prompt', true); return; }
+    stage('order_lookup', true);
     let current = true;
     setError('');
     supabase.rpc('quote_premiumbook', { p_item: item }).then(({ data, error: problem }) => {
       if (!current) return;
-      if (problem || !data?.id) setError('Your order could not load. Try again before paying.');
-      else setOrder(data);
-    }).catch(() => { if (current) setError('Connection interrupted. Reopen your order before paying.'); });
+      if (problem || !data?.id) {
+        stage('lookup_error');
+        setError('Your order could not load. Try again before paying.');
+      } else {
+        setOrder(data);
+        stage(({ approved: 'access_ready', pending: 'pending_view', rejected: 'rejected_view' })[data.status] || 'quote_view', true);
+      }
+    }).catch(() => { if (current) { stage('lookup_error'); setError('Connection interrupted. Reopen your order before paying.'); } });
     return () => { current = false; };
   }, [user?.id, item, attempt]);
 
@@ -42,8 +58,9 @@ export default function PremiumBookCheckout({ item, user, close }) {
     try {
       const { error: problem } = await supabase.rpc('submit_premiumbook_reference', { p_id: order.id, p_reference: reference.trim() });
       if (problem) throw new Error(problem.code === '23505' ? 'This reference has already been submitted. Check the 12 digits or contact Smit Sir.' : 'Could not confirm submission. Refresh the status before trying again.');
+      stage('reference_sent');
       setOrder({ ...order, status: 'pending' });
-    } catch (problem) { setError(problem.message); }
+    } catch (problem) { stage('reference_error'); setError(problem.message); }
     finally { setBusy(false); }
   }
 
@@ -61,15 +78,18 @@ export default function PremiumBookCheckout({ item, user, close }) {
         body: JSON.stringify(micro ? { microChapter: book.n } : { resourceKey: 'chapter-' + book.n }),
       });
       if (!response.ok || !response.headers.get('content-type')?.includes('application/pdf')) throw new Error('Your PDF could not open. Please try again.');
-      const url = URL.createObjectURL(await response.blob());
+      const pdf = await response.blob();
+      if (await pdf.slice(0,5).text() !== '%PDF-') throw new Error('Incomplete PDF. Retry the download without paying again.');
+      const url = URL.createObjectURL(pdf);
       const link = document.createElement('a');
       link.href = url;
       link.download = 'PremiumBooks-' + book.id + '.pdf';
       document.body.append(link);
       link.click();
       link.remove();
+      stage('pdf_received');
       setTimeout(() => URL.revokeObjectURL(url), 60000);
-    } catch (problem) { setError(problem.message); }
+    } catch (problem) { stage('pdf_error'); setError(problem.message); }
     finally { setBusy(false); }
   }
 
@@ -86,9 +106,11 @@ export default function PremiumBookCheckout({ item, user, close }) {
         {item === 'collection' && <label>Choose a paid chapter<select value={downloadId} onChange={e => selectDownload(e.target.value)}>{paid.map(book => <option key={book.id} value={book.id}>{title(book)}</option>)}</select></label>}
         <button className="pb-button" disabled={busy} onClick={downloadBook}>{busy ? 'Opening…' : 'Download chapter PDF'}</button>
       </> : order.status === 'pending' ? <>
-        <p role="status"><strong>Payment reference received.</strong> Smit Sir will match your ₹{order.amount_inr} credit in PhonePe. Return to this order after approval to download.</p>
+        <p role="status"><strong>Payment reference received.</strong> Smit Sir will match your ₹{order.amount_inr} credit in PhonePe. Please don’t pay again. After approval, sign in with the same account and open Your PremiumBooks to download.</p>
         <button className="pb-button" onClick={() => retry(attempt + 1)}>Refresh payment status</button>
-      </> : <>
+      </> : order.status === 'rejected' ? (
+        <p role="status">This reference was rejected. If you paid, contact Smit Sir before trying again.</p>
+      ) : <>
         <p>Pay <strong>₹{order.amount_inr.toLocaleString('en-IN')}</strong> once to Smit Sir Commerce. This is the amount reserved for this order.</p>
         <div className="pb-pay-grid"><div><img className="pb-qr" src={qr} width="720" height="960" alt="Smit Sir Commerce PhonePe merchant payment QR" />
         <a className="pb-link" href={qr} download="Smit-Sir-Commerce-PhonePe.png">Save QR for this phone</a></div>

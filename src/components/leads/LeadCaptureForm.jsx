@@ -53,9 +53,27 @@ export default function LeadCaptureForm({
     message: fromLibrary ? demoPreference(queryParams) : '', consent: false,
   });
 
-  useEffect(() => {
+  const formRef = useRef(null);
+  const viewed = useRef(false);
+  const markVisible = () => {
+    if (viewed.current) return;
+    viewed.current = true;
     trackEvent('lead_form_view', { intent, source: initialSource, landingContext, hasSlot: Boolean(demoSlot?.id) }, user?.id || null);
     emitLeadLifecycle(window.gtag, 'view', { intent, classLevel: form.classLevel, board: form.board, mode: form.studyMode, hasSlot: Boolean(demoSlot?.id) });
+  };
+
+  useEffect(() => {
+    const element = formRef.current;
+    if (!element || viewed.current) return;
+    if (typeof IntersectionObserver === 'undefined') { markVisible(); return; }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .05)) {
+        markVisible();
+        observer.disconnect();
+      }
+    }, { threshold: .05 });
+    observer.observe(element);
+    return () => observer.disconnect();
   }, [intent, initialSource, user?.id, demoSlot?.id]);
 
   useEffect(() => {
@@ -70,6 +88,7 @@ export default function LeadCaptureForm({
   }, [demoSlot?.id]);
 
   const startTracking = () => {
+    markVisible();
     if (trackedStart.current) return;
     trackedStart.current = true;
     trackEvent('lead_form_start', { intent, source: form.source, landingContext, hasSlot: Boolean(demoSlot?.id) }, user?.id || null);
@@ -112,29 +131,39 @@ export default function LeadCaptureForm({
       navigate('/demo-success', { replace: true });
       return;
     }
+    startTracking();
+    function invalid(field) {
+      void trackEvent('lead_validation_error', { intent, field });
+    }
     if (Date.now() - startedAt.current < 1200) {
+      invalid('speed');
       setError('Please review the form once and submit again.');
       return;
     }
     const digits = form.mobile.replace(/\D/g, '');
     if (digits.length < 10 || digits.length > 15) {
+      invalid('mobile');
       setError('Please enter a valid mobile number.');
       return;
     }
     const parentDigits = form.parentMobile.replace(/\D/g, '');
     if (form.parentMobile.trim() && (parentDigits.length < 10 || parentDigits.length > 15)) {
+      invalid('parent');
       setError('Please enter a valid parent or guardian mobile number.');
       return;
     }
     if (form.fullName.trim().length < 2) {
+      invalid('name');
       setError('Enter the student name (at least two characters).');
       return;
     }
     if (!form.subjects.length) {
+      invalid('subject');
       setError('Choose at least one subject.');
       return;
     }
     if (!form.consent) {
+      invalid('consent');
       setError('Please confirm that we may contact you about this enquiry.');
       return;
     }
@@ -227,7 +256,7 @@ export default function LeadCaptureForm({
   };
 
   return (
-    <form onSubmit={submit} onFocus={startTracking} aria-busy={busy} className={compact ? 'space-y-4' : 'space-y-5'}>
+    <form ref={formRef} onSubmit={submit} onFocus={startTracking} aria-busy={busy} className={compact ? 'space-y-4' : 'space-y-5'}>
       <div>
         <span className="eyebrow">Admission enquiry</span>
         <h2 className="text-3xl mt-2" style={{ fontFamily: 'var(--font-serif)', color: 'var(--ink)' }}>{heading}</h2>

@@ -26,18 +26,19 @@ export default function BookDemo() {
   return (
     <div className="min-h-screen" style={{ background: 'var(--bg-ivory)' }}>
       <SEO
-        title="Free Commerce Paper Analysis & Demo in Mehsana"
-        description="Class 11 and 12 Commerce students in Mehsana can get a free test-paper analysis, weak-topic plan and demo class with Smit Sir Commerce. Economics, Business Studies, Entrepreneurship and Physical Education."
+        title="Free Commerce Demo Class in Mehsana | Class 11 & 12"
+        description="Request a free Class 11 or 12 Commerce demo in Mehsana. Choose a difficult topic or bring a test for paper analysis. Ask about home or online tuition."
         path="/book-demo"
       />
 
       <section className="page-hero">
         <div className="page-container max-w-5xl text-center">
           <span className="eyebrow">Mehsana · Class 11 &amp; 12 · No admission pressure</span>
-          <h1 className="mt-5">Bring your latest paper. <em>Find out where the marks are going.</em></h1>
+          <h1 className="mt-5">Free Commerce demo class <em>in Mehsana</em></h1>
           <p className="mt-5 max-w-3xl mx-auto text-lg leading-relaxed" style={{ color: 'var(--muted)' }}>
-            Already enrolled in another tuition? That is completely fine. Start with a free academic analysis and demo. The goal is to understand your weak areas first — not to pressure you into changing classes.
+            Choose one difficult topic or bring a recent test for paper analysis. Request home tuition in Mehsana or an online demo. We’ll confirm the timing and availability with you.
           </p>
+          <a className="inline-flex mt-5 rounded-full px-6 py-3 font-bold" style={{ background: '#104a3d', color: '#fff' }} href="#demo-enquiry-form" onClick={() => document.getElementById('demo-enquiry-form')?.scrollIntoView({block:'start'})}>Request my free demo ↓</a>
           <div className="flex flex-wrap justify-center gap-2 mt-6 text-sm" style={{ color: 'var(--muted)' }}>
             {['Economics', 'Business Studies', 'Entrepreneurship', 'Physical Education'].map((subject) => (
               <span key={subject} className="tile-paper px-3 py-2">{subject}</span>
@@ -55,7 +56,7 @@ export default function BookDemo() {
               <div className="space-y-4 mt-5">
                 {[
                   ['1', 'Tell me the weak subject', 'Share your class, board and the subject or chapter that is troubling you.'],
-                  ['2', 'Bring your latest test paper', 'If you have one, bring it to the demo so we can identify the exact mistakes and lost marks.'],
+                  ['2', 'Bring a test paper if you have one', 'If you have one, bring it to the demo so we can identify the exact mistakes and lost marks.'],
                   ['3', 'Get a focused next-step plan', 'You leave knowing what to fix first, which topics need attention and how I would approach the improvement.'],
                 ].map(([n, title, text]) => <div key={n} className="flex gap-3"><div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black flex-shrink-0" style={{ background: 'var(--gold-bg)', color: 'var(--gold)' }}>{n}</div><div><div className="font-semibold" style={{ color: 'var(--ink)' }}>{title}</div><div className="text-sm mt-1 leading-relaxed" style={{ color: 'var(--muted)' }}>{text}</div></div></div>)}
               </div>

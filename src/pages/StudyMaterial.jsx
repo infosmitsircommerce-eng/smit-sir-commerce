@@ -1,3 +1,4 @@
+import { revisionTools } from '../data/revisionTools.js';
 import { MICRO_DEMO, MICRO_LIBRARY } from '../data/microPremiumBooks';
 import { chapterHint, libraryDemoLink, NOTES_CONTEXT } from '../lib/notesEnquiry.js';
 import SpccPremiumCatalogue from '../components/premium/SpccPremiumCatalogue';
@@ -203,6 +204,12 @@ export default function StudyMaterial() {
             <p className="my-2">Try the full 35-page illustrated first chapter with a workbook and solutions. The regular notes below remain free.</p>
             <div className="flex gap-4 flex-wrap font-bold"><a className="underline" href={MICRO_DEMO} target="_blank" rel="noopener noreferrer">Read Chapter 1 free</a><Link className="underline" to={MICRO_LIBRARY}>All 13 PremiumBooks chapters</Link></div>
           </aside>
+        )}
+        {board === 'CBSE' && revisionTools[group.name] && !query && (
+          <div className="mb-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <strong>Check your working</strong>
+            {revisionTools[group.name].map(([url,label]) => <a className="underline" key={url} href={url}>{label}</a>)}
+          </div>
         )}
         <div className="nl-grid">{group.items.map(item => <PdfCard key={item.id} item={item} />)}</div>
       </section>)}
