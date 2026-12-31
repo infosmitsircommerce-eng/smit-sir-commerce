@@ -35,7 +35,7 @@ function replaceMeta(html, key, value, attribute = 'name') {
 }
 
 function premiumBody() {
-  // Cashfree belongs to the legacy product flow. Keep the preview page read-only.
+  // Cashfree still serves the separate legacy packs. PremiumBooks orders use PhonePe.
   return `<main class="page-container section-padding" data-prerendered="core-page"><article>
     <h1>The PremiumBooks Collection</h1>
     <p>“There’s no such thing as a free lunch.” If waiting for a free sandwich means missing your cricket game, the game is your opportunity cost.</p>
@@ -72,7 +72,7 @@ function premiumSchema() {
         offers: [{
           '@type': 'Offer',
           priceCurrency: 'INR',
-          price: '999',
+          price: String(PREMIUM_MEGA_PACK.price),
           priceValidUntil: '2027-01-10',
           availability: 'https://schema.org/InStock',
           url: `${BASE}${PREMIUM_PATH}`,
