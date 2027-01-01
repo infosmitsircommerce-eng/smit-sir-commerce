@@ -175,3 +175,17 @@ const iconCount = brandedIco.readUInt16LE(4);
 const sizes = Array.from({length:iconCount}, (_,i)=> [brandedIco[6+i*16], brandedIco[7+i*16]]);
 for (const size of [16,32,48,96]) assert(sizes.some(([w,h])=>w===size && h===size), 'Missing favicon ICO size '+size);
 console.log('Brand favicon contracts PASS — square PNG, multi-size ICO, crawlable and startup logos.');
+
+const revised12 = seoMaterials.filter(m=>['class-12-business-studies','class-12-macroeconomics','class-12-indian-economic-development'].includes(m.hubId));
+assert.equal(revised12.length, 26);
+for (const m of revised12) {
+  assert.equal(m.questions.length,5,m.seo_path);
+  assert.equal(m.mcqs.length,5,m.seo_path);
+  assert.equal(new Set([...m.questions,...m.mcqs].map(x=>x.question)).size,10,m.seo_path);
+  for(const q of m.mcqs) assert(q.options.length===4 && q.options[q.answer] && q.explanation,m.seo_path);
+  const html = await load(m.seo_path.slice(1)+'.html');
+  assert(html.includes(m.file_url) && !html.includes('What should students explain about'),m.seo_path);
+  const plain = html.replace(/&amp;/g,'&').replace(/&#039;|&#39;|&apos;/g,"'").replace(/&quot;/g,'"');
+  assert(plain.includes(m.mcqs[4].question), 'Fifth MCQ missing from '+m.seo_path);
+}
+console.log('[Class12] 26 chapters checked with 130 worked questions and 130 MCQs.');

@@ -410,7 +410,7 @@ export function gujaratiLesson(m) {
   if (!entry) return null;
   const [question, answer] = entry;
   const label = 'ધોરણ ' + m.class_level + ' · ' + (subjects[m.subject] || m.subject) + (m.part ? ' ભાગ ' + m.part : '') + ' · પ્રકરણ ' + m.chapterNumber;
-  const title = m.chapter + ' | ધોરણ ' + m.class_level + (m.part ? ' ભાગ ' + m.part : '') + ' પ્રકરણ ' + m.chapterNumber + ' PDF';
+  const title = m.chapter + ' | GSEB ધોરણ ' + m.class_level + (m.part ? ' ભાગ ' + m.part : '') + ' પ્રકરણ ' + m.chapterNumber + ' PDF';
   const description = 'GSEB ' + label + ' · ' + m.chapter + '. ગુજરાતી માધ્યમની ' + m.pages + ' પાનાંની મફત નોટ્સ. ' + question;
   return {label,title,description,question,answer};
 }
