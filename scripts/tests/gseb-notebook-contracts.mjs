@@ -48,3 +48,21 @@ for (const row of gsebNotebookManifest) {
   assert(page.includes(row.fileUrl),`Chapter page missing current download ${m.seo_path}`);
 }
 console.log(`GSEB notebook contracts: ${unique.size} published chapters checked (manifest, bytes, discovery, generated pages).`);
+
+const study = await readFile(new URL('study-material.html',distRoot),'utf8');
+let guCount=0, switchCount=0, guideCount=0;
+for (const item of freeNotesLibrary.filter(i=>i.available)) {
+  if(item.path === item.pdf || !item.path.startsWith('/')) continue;
+  if(!study.includes('href="'+item.path+'"')) throw Error('Missing library chapter link: '+item.path);
+  guideCount++;
+  if (item.board !== 'GSEB' || item.medium !== 'gujarati') continue;
+  const html = await readFile(new URL('.'+item.path+'.html',distRoot),'utf8');
+  assert(html.includes('data-gu-practice') && html.includes('lang="gu-IN"'), 'Gujarati prompt missing '+item.path);
+  guCount++;
+  const en = freeNotesLibrary.find(i=>i.board==='GSEB' && i.classLevel===item.classLevel && i.medium==='english' && i.group===item.group && i.chapterNumber===item.chapterNumber && i.available);
+  if (en && en.path !== en.pdf) {
+    assert(html.includes('href="'+en.path+'"'),'Check matching English edition: '+item.path);
+    switchCount++;
+  }
+}
+console.log('[lesson-audit] '+guideCount+' links, '+guCount+' Gujarati lessons, '+switchCount+' paired English links.');

@@ -33,7 +33,7 @@ function readPreference() {
 function remember(item, action) {
   try {
     const recent = JSON.parse(localStorage.getItem('ssc-resource-recents-v1') || '[]');
-    const entry = { id: item.id, title: item.chapterNumber ? (item.formatLabel || 'Chapter ' + item.chapterNumber) + ' - ' + item.title : item.title, path: item.path,
+    const entry = { id: item.id, title: item.chapterNumber ? (item.formatLabel || 'Chapter ' + item.chapterNumber) + ' - ' + item.title : item.title, path: item.id.startsWith('note:revision-') ? item.pdf : item.path,
       board: item.board, classLevel: item.classLevel, subject: item.subject, kind: 'Notes', viewedAt: new Date().toISOString() };
     localStorage.setItem('ssc-resource-recents-v1', JSON.stringify([entry, ...(Array.isArray(recent) ? recent : []).filter(old => old.id !== item.id)].slice(0, 5)));
     window.dispatchEvent(new CustomEvent('ssc-study-state-changed'));
