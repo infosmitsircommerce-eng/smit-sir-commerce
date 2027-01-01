@@ -445,7 +445,7 @@ const pages = [
       `<main class="page-container section-padding" data-prerendered="core-page"><article><h1>${esc(notesHeading)}</h1><p>${esc(notesIntro)}</p>
        <nav aria-label="Commerce notes shortcuts">${notesShortcuts.map(([href,label,lang]) =>
          `<a href="${esc(href)}"${lang ? ' lang="' + esc(lang) + '"' : ''}>${esc(label)}</a>`).join(' · ')}</nav>` +
-      '<p><a href="/gseb-commerce-practice">GSEB Commerce practice · English and Gujarati worksheets</a></p>' + notesLibraryHtml() +
+      '<p><a href="/board-exam-2027">2027 Commerce revision · CBSE and GSEB practice tests and papers</a></p><p><a href="/gseb-commerce-practice">GSEB Commerce practice · English and Gujarati worksheets</a></p>' + notesLibraryHtml() +
       '<h2>More resources</h2><p><a href="/cbse-commerce-workbooks.html">Practice papers</a> · <a href="/quizzes">Practice</a> · <a href="/premium">Premium resources</a></p><h2>Need a teacher’s help in Mehsana?</h2><p>Free notes stay free. For personal Economics, Business Studies or Entrepreneurship tuition, <a href="/commerce-coaching-mehsana">ask about a demo and batch availability</a>.</p>' +
       coreNav() +
       "</article></main>",

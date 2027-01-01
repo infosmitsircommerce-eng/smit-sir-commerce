@@ -83,6 +83,7 @@ export default function AnalyticsTracker() {
 
       const metadata = { destination: href.split(/[?#]/)[0].slice(0, 160), from };
 
+      if (href === '/board-exam-2027') emit('exam_hub_click', metadata);
       if (href.split(/[?#]/)[0] === '/gseb-commerce-practice') emit('worksheet_click', metadata);
       if (link.dataset.januaryDemo === 'home') emit('january_demo_click', { placement:'home', campaign:'admissions-2027-28' });
 

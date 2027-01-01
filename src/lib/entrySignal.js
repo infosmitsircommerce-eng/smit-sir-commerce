@@ -6,6 +6,7 @@ export function entrySignal(referrer, search, origin) {
   if (['utm_source','utm_medium','utm_campaign','source'].some(k => query.has(k))) return 'tagged';
   try {
     const url = new URL(referrer);
+    if (url.origin === origin && /^\/board-exam-2027(?:\/|$)/.test(url.pathname)) return 'exam_hub';
     if (url.origin === origin) return url.pathname === '/gseb-commerce-practice' ? 'worksheet' : 'internal';
     if (/^https?:$/.test(url.protocol) && /^(www\.)?google\.(com|co\.in)$/.test(url.hostname)) return 'google_referral';
     return 'other_referral';

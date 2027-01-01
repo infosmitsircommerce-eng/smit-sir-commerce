@@ -139,6 +139,7 @@ export const POSTBUILD_STAGES = [
       "scripts/link-student-paths.mjs",
       "scripts/render-revision-guides.mjs",
       "scripts/render-gseb-practice.mjs",
+      "scripts/render-exam-hub.mjs",
       "scripts/dedupe-structured-data.mjs",
       "scripts/normalize-clean-url-canonicals.mjs",
       "scripts/generate-gseb-notebook-discovery.mjs",

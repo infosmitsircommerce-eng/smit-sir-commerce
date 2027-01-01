@@ -64,6 +64,10 @@ export default function MobileLearningHome() {
       <div className="ssc-home-shell">
         <FreeLibraryShowcase search={search} setSearch={setSearch} submitSearch={submitSearch} practicePath={studyPath("/quizzes", preferences)} />
 
+        <a href="/board-exam-2027" style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:14,flexWrap:'wrap',background:'#fff3cb',border:'1px solid #dfc685',borderRadius:16,color:'#103e35',padding:'16px 20px',marginBlock:18,textDecoration:'none'}}>
+          <span><strong style={{display:'block'}}>Commerce exams 2027 · CBSE &amp; GSEB</strong>Class 12 boards and Class 11 finals · English &amp; ગુજરાતી</span>
+          <span style={{display:'inline-flex',alignItems:'center',gap:8,fontWeight:700,textDecoration:'underline'}}>Start a six-question test <ArrowRight size={17} aria-hidden="true"/></span>
+        </a>
         {recent && (
           <aside className="ssc-home-recent" aria-label="Continue learning">
             <BookOpen size={20} aria-hidden="true" />
