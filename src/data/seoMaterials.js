@@ -1,3 +1,4 @@
+import { microPractice } from './microConceptPractice.js';
 import { bstCollection, bstChapter } from './bstNotebook2026.js';
 import { acc11Hub, acc11Chapters } from './cbse11AccountancyNotebook.js';
 import { isRetiredNotebookPdf, notebookUpdateNotice } from './retiredNotebookPdfs.js';
@@ -782,44 +783,37 @@ export const seoMaterials = [
     hubId: 'class-11-microeconomics', chapterNumber: 1,
     slug: 'economics-and-economy', chapter: 'Economics and Economy', pages: 17,
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-01-economics-and-economy.pdf',
-    gscTitle: 'Economics and Economy Class 11 Notes PDF — Economics Chapter 1',
-    gscDescription: 'Free Economics and Economy Class 11 notes PDF for CBSE Economics Chapter 1. Revise scarcity, choice, opportunity cost, economic activities, micro vs macro and types of economy.',
     gscH1: 'Economics and Economy Class 11 Notes PDF — Chapter 1',
-    gscIntro: 'This Economics and Economy Class 11 notes page is built for CBSE Economics Chapter 1 revision. Start with scarcity, choice and opportunity cost, then revise economic activities, microeconomics versus macroeconomics and market, planned and mixed economies.',
-    updated: '2026-12-24',
-    summary: 'Economics and Economy introduces scarcity, choice and the allocation of limited resources. These notes establish the basic language of microeconomics and explain how economic activities and different types of economies are organised.',
     keyTopics: ['Meaning and scope of economics', 'Scarcity, choice and opportunity cost', 'Economic and non-economic activities', 'Microeconomics and macroeconomics', 'Market, planned and mixed economies'],
     examFocus: ['Use scarcity and alternative uses when explaining an economic problem.', 'Differentiate positive and normative ideas where applicable.', 'Support types of economies with simple examples.'],
+    ...microPractice[1],
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 2,
     slug: 'central-problems-of-economy', chapter: 'Central Problems of an Economy', pages: 27,
-    updated: '2026-12-24',
     seoTitle: 'Central Problems Notes — Class 11 Economics',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-02-central-problems-of-economy.pdf',
-    summary: 'The Central Problems of an Economy arise because resources are scarce while wants are unlimited. This chapter explains what, how and for whom to produce and uses the production possibility curve to show choice, efficiency and opportunity cost.',
     keyTopics: ['What, how and for whom to produce', 'Production possibility curve and schedule', 'Opportunity cost and marginal opportunity cost', 'Efficient, inefficient and unattainable combinations', 'Shifts and rotations of the PPC'],
     examFocus: ['Draw and label the PPC accurately.', 'Explain movement versus shift using the correct cause.', 'Practise marginal opportunity cost calculations from a schedule.'],
+    ...microPractice[2],
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 3,
     slug: 'consumers-equilibrium-utility-analysis', chapter: "Consumer's Equilibrium — Utility Analysis", pages: 30,
-    updated: '2026-12-24',
     seoTitle: 'Consumer Equilibrium Utility Notes — Class 11',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-03-consumers-equilibrium-utility.pdf',
-    summary: 'Utility Analysis explains how a consumer allocates limited income to obtain maximum satisfaction. The notes cover total and marginal utility, the law of diminishing marginal utility and equilibrium conditions for one and two commodities.',
     keyTopics: ['Meaning and measurement of utility', 'Total utility and marginal utility relationship', 'Law of diminishing marginal utility', 'Consumer equilibrium for one commodity', 'Equilibrium for two commodities and equi-marginal utility'],
     examFocus: ['Interpret TU and MU schedules correctly.', 'State both equilibrium conditions, including the falling-MU condition.', 'Practise numerical questions using MUx/Px and MUy/Py.'],
+    ...microPractice[3],
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 4,
     slug: 'indifference-curve-analysis', chapter: "Consumer's Equilibrium — Indifference Curve Analysis", pages: 38,
-    updated: '2026-12-24',
     seoTitle: 'Indifference Curve Notes — Class 11 Economics',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-04-indifference-curve-analysis.pdf',
-    summary: 'Indifference Curve Analysis studies consumer choice without measuring satisfaction in numerical units. These notes explain preferences, indifference curves, marginal rate of substitution, the budget line and equilibrium through tangency.',
     keyTopics: ['Preferences and indifference sets', 'Indifference curve and indifference map', 'Properties of indifference curves', 'Budget set and budget line', 'Consumer equilibrium using MRS and price ratio'],
     examFocus: ['Draw convex indifference curves and explain their slope.', 'Show changes in the budget line caused by income or price.', 'State the tangency and convexity conditions together.'],
+    ...microPractice[4],
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 5,
@@ -916,11 +910,8 @@ export const seoMaterials = [
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 6,
     slug: 'price-elasticity-of-demand', chapter: 'Price Elasticity of Demand', pages: 36,
-    updated: '2026-12-24',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-06-price-elasticity-of-demand.pdf',
-    summary: 'Price Elasticity of Demand measures the responsiveness of quantity demanded to a price change. These notes cover degrees of elasticity, percentage and expenditure methods, geometric measurement and major determinants.',
-    keyTopics: ['Meaning and degrees of price elasticity', 'Percentage method', 'Total expenditure method', 'Geometric or point method', 'Factors affecting elasticity of demand'],
-    examFocus: ['Ignore the negative sign when reporting the degree unless specifically discussed.', 'Practise percentage and geometric numerical problems.', 'Connect the total expenditure direction with elastic, inelastic and unitary demand.'],
+    ...microPractice[6],
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 7,
@@ -1136,11 +1127,8 @@ export const seoMaterials = [
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 10,
     slug: 'producers-equilibrium', chapter: "Producer's Equilibrium", pages: 35,
-    updated: '2026-12-24',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-10-producers-equilibrium.pdf',
-    summary: 'Producer’s Equilibrium identifies the output level that maximises profit. These notes present the total revenue-total cost approach and the marginal revenue-marginal cost approach with schedules, diagrams and equilibrium conditions.',
-    keyTopics: ['Meaning of profit and producer equilibrium', 'TR-TC approach', 'MR-MC approach', 'Equilibrium conditions', 'Numerical schedules and diagrams'],
-    examFocus: ['State both MR-MC conditions, not only MR equals MC.', 'Use the rising-MC condition when selecting between equal points.', 'Practise profit calculations using TR minus TC.'],
+    ...microPractice[10],
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 11,
@@ -1172,11 +1160,8 @@ export const seoMaterials = [
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 12,
     slug: 'forms-of-market', chapter: 'Forms of Market', pages: 31,
-    updated: '2026-12-24',
     fileUrl: '/materials/cbse/class-11/microeconomics/chapter-12-forms-of-market.pdf',
-    summary: 'Forms of Market compares market structures according to number of firms, product nature, entry conditions and price control. These notes focus on perfect competition and the distinguishing features of monopoly, monopolistic competition and oligopoly.',
-    keyTopics: ['Meaning and classification of markets', 'Features of perfect competition', 'Monopoly', 'Monopolistic competition', 'Oligopoly and market comparison'],
-    examFocus: ['Compare structures using common bases.', 'Explain why a perfectly competitive firm is a price taker.', 'Use product differentiation and entry barriers correctly.'],
+    ...microPractice[12],
   }),
   makeMaterial({
     hubId: 'class-11-microeconomics', chapterNumber: 13,

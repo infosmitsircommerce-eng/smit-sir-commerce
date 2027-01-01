@@ -88,7 +88,9 @@ for (const item of available) {
 }
 console.log(`SEO/AEO contracts PASS — subject/part deep links, verified catalogue, truthful AI summary, concise snippets, visible local FAQ/enquiry, calculator guide paths, ${available.length} unchanged public/build PDF bytes.`);
 
+const newLessons = ["economics-and-economy","central-problems-of-economy","consumers-equilibrium-utility-analysis","indifference-curve-analysis","price-elasticity-of-demand","producers-equilibrium","forms-of-market"];
 const sprintChapters = [
+  ...newLessons,
   'theory-of-demand', 'production-function-and-returns-to-a-factor',
   'concept-of-revenue', 'market-equilibrium',
 ];
@@ -106,6 +108,13 @@ for (const slug of sprintChapters) {
     const html = await load(path.slice(1) + suffix);
     assert(html.includes('Original practice questions and worked answers'), path+suffix);
     assert(html.includes('Practice questions with worked answers'), path+suffix);
+    if (newLessons.includes(slug)) {
+      assert(!html.includes('What should students explain about'), path);
+      assert(!html.includes('Which of the following is directly covered in Chapter'), path);
+      assert(html.includes(material.file_url), path);
+      assert.equal(new Set(material.questions.map(q => q.question)).size, 5);
+      for (const item of material.mcqs) assert.equal(new Set(item.options).size, 4);
+    }
     assert(html.includes('CBSE Economics syllabus 2026–27'), path+suffix);
   }
 }
