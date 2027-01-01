@@ -28,7 +28,7 @@ const teacherPhotoPath = teacherPhoto ? '/assets/' + teacherPhoto : '/teacher.jp
 // FreeLibraryShowcase and HomeBelowFold. Use the same verified build input for
 // the public count; never keep an old deployment's count in static HTML.
 const boardLinks = ['CBSE','GSEB'].map(board => `<div><h2>${board}</h2>${['11','12'].map(level=>`<a href="/study-material?board=${board}&amp;class=${level}&amp;medium=english" aria-label="${board} Class ${level} English-medium free notes">Class ${level} →</a>`).join('')}</div>`).join('');
-const book = demos.find(b=>b.id==='micro-1');
+const book = demos.find(b=>b.id==='bst11-1') || demos.find(b=>b.id==='micro-1');
 const backCovers = ['bst-2','bst-9'].map((id,i)=>`<img alt="" class="ss-leaf leaf-${i}" width="816" height="1154" src="/bookshelf/${id}.webp">`).join('');
 const homeBody = `<main data-prerendered="home-refined" class="ssc-home-refined section-light">
   <div class="ssc-home-shell">
@@ -72,10 +72,10 @@ const homeBody = `<main data-prerendered="home-refined" class="ssc-home-refined 
     <section id="compare-books" class="ss-editions">
       <div class="edition-copy"><p class="ssc-home-eyebrow">PremiumBooks · CBSE · English</p><h2>One chapter. Two ways to study.</h2>
         <p>Use the free notes for a quick revision. Open the full PremiumBook to work through examples, practise questions and check the solutions.</p>
-        <div class="edition-demo"><strong>${escape(book.title)}</strong><div class="edition-links"><a href="/materials/cbse/class-11/microeconomics/chapter-01-economics-and-economy.pdf?v=20261224">Free notes ↗</a><a href="${escape(book.demo)}">Free Premium sample · ${book.pages} pages ↗</a></div></div>
+        <div class="edition-demo"><strong>${escape(book.title)}</strong><div class="edition-links"><a href="/materials/cbse/class-11/business-studies/01-business-trade-and-commerce.pdf">Free notes ↗</a><a href="${escape(book.demo)}">Free Premium sample · ${book.pages} pages ↗</a></div></div>
       </div>
       <div class="edition-art">${['micro-5','bst-4',book.id].map(id=>`<img width="816" height="1154" src="/bookshelf/${id}.webp" loading="lazy" alt="">`).join('')}</div>
-      <div class="edition-decision"><p>Class 11 Microeconomics + Class 12 Business Studies · ${totalPages} pages across ${shelf.length} books, including ${demos.length} free samples</p><a href="/premium">Explore PremiumBooks →</a></div>
+      <div class="edition-decision"><p>Class 11 Microeconomics + Class 11 &amp; 12 Business Studies · ${totalPages} pages across ${shelf.length} books, including ${demos.length} free samples</p><a href="/premium?subject=bst11#chapters">Explore PremiumBooks →</a></div>
     </section>
   </div>
   <div class="ssc-home-below"><div class="ssc-home-shell">
