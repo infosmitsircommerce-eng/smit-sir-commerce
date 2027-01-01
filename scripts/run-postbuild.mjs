@@ -4,3 +4,5 @@ import { POSTBUILD_STAGES } from './build-stages.mjs';
 for (const stage of POSTBUILD_STAGES) {
   await runScriptPipeline(stage.name, stage.scripts);
 }
+
+await import('./tests/exam-preview.mjs');
