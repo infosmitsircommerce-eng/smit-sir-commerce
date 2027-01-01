@@ -33,6 +33,21 @@ export default async function handler(req, res) {
     return res.status(200).json({ alreadyOwned: true, product: publicProduct(product), accessPath: product.accessPath });
   }
 
+  // Never collect money for a new PDF pack before all promised chapters are stored.
+  if (product.id === 'gseb-11-gujarati-accountancy-premiumbooks') {
+    try {
+      const rows = await serviceRequest('/rest/v1/gseb11_gujarati_accountancy_premium_files?select=resource_key');
+      if (!Array.isArray(rows) || rows.length !== 22) {
+        return res.status(503).json({
+          error: 'All 22 PremiumBooks PDFs must be securely uploaded before checkout opens. No payment has been taken.',
+          code: 'inventory_pending',
+        });
+      }
+    } catch {
+      return res.status(503).json({ error: 'PDF availability could not be verified. No payment has been taken.', code: 'inventory_unavailable' });
+    }
+  }
+
   const phone = String(req.body?.phone || '').replace(/\D/g, '');
   if (!/^[6-9]\d{9}$/.test(phone)) {
     return res.status(400).json({ error: 'Enter a valid 10-digit Indian mobile number.', code: 'phone_required' });
