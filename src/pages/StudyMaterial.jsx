@@ -147,7 +147,7 @@ export default function StudyMaterial() {
     <SEO title={TITLE} description={DESCRIPTION} path={PATH} structuredData={structuredData} />
     <main className="page-container nl-main">
       <header className="nl-heading">
-        <div><h1>Notes &amp; PDF Library</h1><p>Choose your board, class, medium and subject. Open available chapter PDFs directly, or follow the free online study guides.</p></div>
+        <div><h1>Notes &amp; PDF Library</h1><p>Choose your board, class, medium and subject. Open available chapter PDFs directly, or follow the free online study guides.</p><p><a className="underline font-semibold" href="/gseb-commerce-practice">GSEB Commerce practice · English and Gujarati worksheets</a></p></div>
         <div className="nl-total"><BookOpen aria-hidden="true" /><strong>{verifiedFreePdfStats?.school ?? freeNotesLibrary.filter(item => item.available).length}</strong><span>Free PDFs</span></div>
       </header>
 

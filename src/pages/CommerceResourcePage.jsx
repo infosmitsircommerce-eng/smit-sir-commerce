@@ -1,3 +1,4 @@
+import { englishLesson } from '../data/gsebEnglishPractice.js';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { ArrowLeft, BookOpen, Copy, Download, ExternalLink, FileText, Loader2, Share2, ShieldCheck } from 'lucide-react';
@@ -14,9 +15,10 @@ function localGsebResource(pathname) {
   const material = gsebMaterials.find((item) => item.seo_path === pathname);
   if (!material) return null;
   const lesson = gujaratiLesson(material);
+  const check = englishLesson(material);
   return {
     lesson, counterpart: otherEdition(material,gsebMaterials),
-    seoTitle: lesson?.title, seoDescription: lesson?.description,
+    check, seoTitle: lesson?.title || check?.title, seoDescription: lesson?.description || check?.description,
     stage: 'school',
     title: material.title,
     board: material.board,
@@ -35,7 +37,7 @@ function localGsebResource(pathname) {
     pages: material.pages,
     path: material.seo_path,
     sourceLabel: 'Smit Sir Commerce',
-    updatedAt: material.updated,
+    updatedAt: (check || lesson) ? '2027-01-01' : material.updated,
   };
 }
 
@@ -196,6 +198,15 @@ export default function CommerceResourcePage() {
                 <p className="mt-2">{resource.lesson.answer}</p>
               </details>
             </div> : <p className="mt-4 leading-8" style={{ color: 'var(--muted)' }}>{resource.description}</p>}
+            {resource.check && <section className="mt-6" data-en-practice>
+              <h2 className="text-2xl" style={{ color:'var(--ink)' }}>Try it yourself</h2>
+              <p className="mt-3 leading-7">{resource.check.question}</p>
+              <details className="rounded-xl p-4 my-4" style={{background:'#e3f4ed',color:'#123f35'}}>
+                <summary className="font-semibold cursor-pointer">Show worked answer</summary>
+                <p className="mt-2 leading-7">{resource.check.answer}</p>
+              </details>
+            </section>}
+            {(resource.check || resource.lesson) && <p className="my-4"><a className="underline font-semibold" href="/gseb-commerce-practice">{resource.lesson ? 'વધુ અભ્યાસ · ગુજરાતી અને અંગ્રેજી' : 'More practice in English and Gujarati'}</a></p>}
             {resource.counterpart && <a data-medium-link className="inline-block underline my-3 font-semibold" lang={resource.counterpart.lang} href={resource.counterpart.path}>{resource.counterpart.text}</a>}
 
             {resource.keyTopics?.length > 0 && <>

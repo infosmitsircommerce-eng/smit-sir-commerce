@@ -35,6 +35,7 @@ const basePages = [
     "0.97",
   ]),
   ["/", "weekly", "1.0"],
+  ["/gseb-commerce-practice", "monthly", "0.8"],
   ["/study-material", "weekly", "1.0"],
   ["/gseb-class-11-accountancy-notes", "weekly", "1.0"],
   ["/premium/accountancy", "weekly", "0.92"],

@@ -66,3 +66,17 @@ for (const item of freeNotesLibrary.filter(i=>i.available)) {
   }
 }
 console.log('[lesson-audit] '+guideCount+' links, '+guCount+' Gujarati lessons, '+switchCount+' paired English links.');
+
+const worksheet=await readFile(new URL('gseb-commerce-practice.html',distRoot),'utf8');
+assert(study.includes('href="/gseb-commerce-practice"'));
+let enTotal=0;
+for (const m of gsebMaterials.filter(m=>m.notebookId && m.is_free && m.available!==false)){
+  const html=await readFile(new URL('.'+m.seo_path+'.html',distRoot),'utf8');
+  assert(worksheet.includes('href="'+m.seo_path+'"'),m.seo_path);
+  if(m.medium==='english'){
+    assert(html.includes('data-en-practice') && html.includes('data-medium-link'),m.seo_path);
+    enTotal++;
+  }
+}
+assert.equal(enTotal,guCount);
+console.log('[bilingual] Checked '+enTotal+' English lessons and reciprocal navigation.');

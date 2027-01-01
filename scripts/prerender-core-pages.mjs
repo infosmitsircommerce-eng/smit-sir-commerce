@@ -443,7 +443,7 @@ const pages = [
     collection: true,
     body:
       '<main class="page-container section-padding" data-prerendered="core-page"><article><h1>Notes &amp; PDF Library</h1><p>Find free Class 11 and 12 Commerce notes by board, subject and chapter. Each listing identifies the language of the material. Open or download available PDFs without signing in.</p>' +
-      notesLibraryHtml() +
+      '<p><a href="/gseb-commerce-practice">GSEB Commerce practice · English and Gujarati worksheets</a></p>' + notesLibraryHtml() +
       '<h2>More resources</h2><p><a href="/cbse-commerce-workbooks.html">Practice papers</a> · <a href="/quizzes">Practice</a> · <a href="/premium">Premium resources</a></p><h2>Need a teacher’s help in Mehsana?</h2><p>Free notes stay free. For personal Economics, Business Studies or Entrepreneurship tuition, <a href="/commerce-coaching-mehsana">ask about a demo and batch availability</a>.</p>' +
       coreNav() +
       "</article></main>",
