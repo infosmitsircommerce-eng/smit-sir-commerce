@@ -57,6 +57,16 @@ for(const tool of commerceTools.filter(tool=>calculatorStudyLinks(tool.slug).len
   }
 }
 
+// Gujarati chapter landing pages must identify their subject and avoid unverified future product promises.
+const guEconomicsPath = 'school-resource/gseb/class-12/economics/gseb-class-12-economics-chapter-1-graphs-in-economics-gujarati-notes.html';
+const guEconomicsHtml = await load(guEconomicsPath);
+assert(/<title>[^<]*GSEB 12 Economics Gujarati[^<]*<\/title>/i.test(guEconomicsHtml), 'Gujarati chapter title must identify the subject');
+assert(guEconomicsHtml.includes('lang="gu-IN"'), 'Gujarati learning text needs language markup');
+assert(guEconomicsHtml.includes('નોંધણી જરૂરી નથી'), 'Gujarati page needs a direct free-access answer');
+assert(!guEconomicsHtml.includes('Detailed numericals will be published later'), 'Theory pages must not promise a future numerical edition');
+const guSupplementaryHtml = await load('school-resource/gseb/class-11/economics/gseb-class-11-economics-chapter-12-components-of-natural-farming-gujarati-notes.html');
+assert(/exact alignment with the revised textbook remains unverified/i.test(guSupplementaryHtml), 'Show supplementary provenance to students and crawlers');
+
 const ai=JSON.parse(await load('ai-summary.json'));
 assert.equal(ai.freePdfInventory.total,available.length);
 assert.equal(ai.freePdfInventory.originalGsebNotebookChapters,gsebNotebookManifest.length);
