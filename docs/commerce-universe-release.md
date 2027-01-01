@@ -1,0 +1,3 @@
+# Commerce Universe public pilot
+
+Release the tested V4 static subject hub with seven sectors, fourteen original investigations and eleven additional labs. Existing preview code for V1/V2 is deliberately not merged. Public access on /universe and /universe-casefiles (clean URL). Homepage CTA uses a normal full-document link. Keep noindex during the early-access pilot. Local-only progress, reset control and inclusion in existing device export/restore. No new DB, auth, paid APIs, data collection or payment changes. English topic-practice only; not full CBSE/GSEB coverage, not an unlimited daily release. Build runs sector content and simulation checks; verify actual production HTML and routes before announcing.
