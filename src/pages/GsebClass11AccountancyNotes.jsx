@@ -199,6 +199,7 @@ export default function GsebClass11AccountancyNotes() {
               <div className="g11-hero-actions">
                 <a href="#free-chapters" className="g11-btn g11-btn-primary"><BookOpen aria-hidden="true" /> Open free chapters</a>
                 <a href="/premium/accountancy" className="g11-btn g11-btn-light" onClick={() => void trackEvent('gseb_11_accountancy_premium_preview', { placement: 'hero' })}><LockKeyhole aria-hidden="true" /> See Premium Part 1</a>
+                <a href="/gseb-class-11-gujarati-accountancy-premium.html" className="g11-btn g11-btn-light" onClick={() => void trackEvent('gseb_11_gujarati_accountancy_premium_preview', { placement: 'hero' })}>Gujarati PremiumBooks · 22 Chapters</a>
               </div>
               <div className="g11-proof-row" aria-label="Collection highlights">
                 <span><Check aria-hidden="true" /> {gsebFreeAccountancyMaterials.length} PDFs available</span>
