@@ -185,7 +185,7 @@ export default function Premium(){
   useEffect(()=>{
     void trackEvent('premium_page_view',{source:params.get('from')||'direct'},user?.id||null);
     if(hash==='#spcc-premium')return;
-    const section=['#samples','#subject-preview','#chapters'].includes(hash)?hash.slice(1):params.get('plan')==='999'?'prices':params.has('subject')&&!params.has('book')?'chapters':null;
+    const section=['#samples','#subject-preview','#chapters','#class11-business-studies'].includes(hash)?hash.slice(1):params.get('plan')==='999'?'prices':params.has('subject')&&!params.has('book')?'chapters':null;
     if(!section)return;
     const frame=requestAnimationFrame(()=>jump(section));
     return ()=>cancelAnimationFrame(frame);

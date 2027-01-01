@@ -68,6 +68,12 @@ function PdfCard({ item }) {
 
 export default function StudyMaterial() {
   const [params, setParams] = useSearchParams();
+  const lastRead = useMemo(() => {
+    try {
+      const [last] = JSON.parse(localStorage.getItem('ssc-resource-recents-v1') || '[]');
+      return freeNotesLibrary.find(item => item.available && item.id === last?.id && item.pdf && (item.path === last.path || item.pdf === last.path));
+    } catch { return null; }
+  }, []);
   const initialPreference = useMemo(readPreference, []);
   const board = params.has('board') ? (params.get('board')?.toUpperCase() === 'GSEB' ? 'GSEB' : 'CBSE') : initialPreference.board === 'GSEB' ? 'GSEB' : 'CBSE';
   const classLevel = ['11','12'].includes(params.get('class')) ? params.get('class') : String(initialPreference.classLevel) === '12' ? '12' : '11';
@@ -156,6 +162,8 @@ export default function StudyMaterial() {
         {notesShortcuts.map(([href, label, lang]) =>
           <a key={href} href={href} lang={lang} className="underline underline-offset-4">{label}</a>)}
       </nav>
+      {lastRead && lastRead.board === board && lastRead.classLevel === Number(classLevel) && (!medium || lastRead.medium === medium) && !query && !subject &&
+        <p className="my-3"><a className="underline font-semibold" href={libraryPdfUrl(lastRead)} target="_blank" rel="noopener noreferrer" onClick={() => remember(lastRead,'resume_pdf')}>Reopen your last PDF · {lastRead.group} · {lastRead.title}</a></p>}
       <section className="nl-filters" aria-label="Choose board and class">
         <Choice legend="Board" values={ [['CBSE','CBSE'],['GSEB','GSEB']] } value={board} onChange={next => select(next, classLevel)} />
         <Choice legend="Class" values={ [['11','Class 11'],['12','Class 12']] } value={classLevel} onChange={next => select(board, next)} />
@@ -207,9 +215,24 @@ export default function StudyMaterial() {
           <aside className="rounded-2xl p-4 mb-5" style={{ background: '#e4f3eb', color: '#123f38' }}>
             <strong>PremiumBooks · Free sample</strong>
             <p className="my-2">Try the full 35-page illustrated first chapter with a workbook and solutions. The regular notes below remain free.</p>
-            <div className="flex gap-4 flex-wrap font-bold"><a className="underline" href={MICRO_DEMO} target="_blank" rel="noopener noreferrer">Read Chapter 1 free</a><Link className="underline" to={MICRO_LIBRARY}>All 13 PremiumBooks chapters</Link></div>
+            <div className="flex gap-4 flex-wrap font-bold"><a className="underline" href={MICRO_DEMO} onClick={() => trackLibraryCta("sample_micro_11")} target="_blank" rel="noopener noreferrer">Read Chapter 1 free</a><Link className="underline" to={MICRO_LIBRARY}>All 13 PremiumBooks chapters</Link></div>
           </aside>
         )}
+        {board === 'CBSE' && group.name === 'Business Studies' && !query && (
+          <aside className="rounded-2xl p-4 mb-5" style={{background:'#e4f3eb',color:'#123f38'}}>
+            <strong>Business Studies · Try a full PremiumBooks chapter</strong>
+            <p className="my-2">Work through a case study and check your answer before choosing more chapters.</p>
+            <div className="flex gap-4 flex-wrap font-bold">
+              {(classLevel === '12'
+                ? [['2','Principles of Management','bst-principles-of-management'],['9','Financial Management','bst-financial-management']]
+                : [['1','Business, Trade and Commerce','cbse-11-bst-chapter-01'],['8','Sources of Business Finance','cbse-11-bst-chapter-08']]
+              ).map(([number,title,file]) => <a key={file} href={'/premium/demos/'+file+'.pdf'} className="underline" onClick={() => trackLibraryCta('sample_bst_'+classLevel+'_'+number)} target="_blank" rel="noopener noreferrer">Free PDF · Ch {number} · {title}</a>)}
+              <Link className="underline" to={classLevel==='12'?'/premium?subject=bst':'/premium#class11-business-studies'} onClick={()=>trackLibraryCta('bst_edition_'+classLevel)}>Explore Class {classLevel} workbooks</Link>
+            </div>
+          </aside>
+        )}
+        {board === 'GSEB' && classLevel === '11' && group.name === 'Accountancy — Part 1' && medium !== 'english' && !query &&
+          <p className="mb-4" lang="gu-IN"><a className="underline font-semibold" href="/gseb-class-11-gujarati-accountancy-premium.html#samples" onClick={()=>trackLibraryCta('sample_gu_11_accounts')}>ગુજરાતી માધ્યમ · પ્રીમિયમ પુસ્તક પસંદ કરતાં પહેલાં પ્રથમ બે પ્રકરણ મફત વાંચો</a></p>}
         {board === 'CBSE' && revisionTools[group.name] && !query && (
           <aside className="mb-5 grid gap-3 sm:grid-cols-2" aria-label="Worked examples">
             {revisionTools[group.name].map(([url,label],i) => {
@@ -218,6 +241,7 @@ export default function StudyMaterial() {
                 <summary className="cursor-pointer font-semibold">{title}</summary>
                 <p className="mt-3 mb-2 leading-7">{example}</p>
                 <a className="underline" href={url}>{label}</a>
+                {group.name==='Microeconomics' && <a className="underline block mt-2" href="/cbse/class-11/microeconomics/concepts-of-cost-notes">Revise total, average and marginal cost</a>}
               </details>;
             })}
           </aside>

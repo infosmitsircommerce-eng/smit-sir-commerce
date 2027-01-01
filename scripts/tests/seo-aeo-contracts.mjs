@@ -189,3 +189,13 @@ for (const m of revised12) {
   assert(plain.includes(m.mcqs[4].question), 'Fifth MCQ missing from '+m.seo_path);
 }
 console.log('[Class12] 26 chapters checked with 130 worked questions and 130 MCQs.');
+
+import { entrySignal, januaryWindow } from '../../src/lib/entrySignal.js';
+assert.equal(entrySignal('https://www.google.co.in/','', 'https://www.smitsircommerce.in'),'google_referral');
+assert.equal(entrySignal('https://google.com.example.org/',''),'other_referral');
+assert.equal(entrySignal('https://www.google.com/','?gclid=test'),'ad_tag');
+assert.equal(entrySignal('','?utm_source=whatsapp'),'tagged');
+assert.equal(entrySignal('https://www.smitsircommerce.in/gseb-commerce-practice','', 'https://www.smitsircommerce.in'),'worksheet');
+assert.equal(entrySignal('',''),'direct_or_unknown');
+assert.equal(januaryWindow(Date.parse('2026-12-31T18:30:00Z')),true);
+assert.equal(januaryWindow(Date.parse('2027-01-31T18:30:00Z')),false);

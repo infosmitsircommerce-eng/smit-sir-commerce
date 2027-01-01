@@ -1,3 +1,4 @@
+import { entrySignal } from '../../lib/entrySignal.js';
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -17,19 +18,19 @@ export default function AnalyticsTracker() {
 
   useEffect(() => {
     const attribution = captureAcquisition(pathname, search);
-    // Filtering the library changes the query string without a new visit.
-    const library = pathname === '/study-material';
-    const repeatedLibrary = library && previousRoute.current === pathname;
+    // Login refresh and same-page filtering do not start a new visit.
+    if (previousRoute.current === pathname) return;
+    const entry = previousRoute.current === null ? entrySignal(document.referrer, search, window.location.origin) : 'internal';
     previousRoute.current = pathname;
-    if (repeatedLibrary) return;
     const source = attribution?.first?.source || 'Direct';
-    const pagePath = library ? pathname : `${pathname}${search || ''}`;
-    const baseMetadata = { route: pathname, source };
+    const pagePath = pathname;
+    const baseMetadata = { route: pathname, source, entry_source: entry };
 
     trackEvent('page_view', { ...baseMetadata, page_path: pagePath }, user?.id || null);
     sendGoogleEvent('page_view', {
       page_path: pagePath,
-      page_location: library ? window.location.origin + pathname : window.location.href,
+      page_location: window.location.origin + pathname,
+      entry_source: entry,
       page_title: document.title,
       route: pathname,
       source,
@@ -80,7 +81,10 @@ export default function AnalyticsTracker() {
         return;
       }
 
-      const metadata = { destination: href.slice(0, 160), from };
+      const metadata = { destination: href.split(/[?#]/)[0].slice(0, 160), from };
+
+      if (href.split(/[?#]/)[0] === '/gseb-commerce-practice') emit('worksheet_click', metadata);
+      if (link.dataset.januaryDemo === 'home') emit('january_demo_click', { placement:'home', campaign:'admissions-2027-28' });
 
       if ((href === '/book-demo' || href.startsWith('/book-demo?')) && isMehsanaLanding(from)) {
         emit('local_demo_click', metadata);

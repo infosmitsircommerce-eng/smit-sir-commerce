@@ -264,7 +264,13 @@ function CalculatorDetails({ toolSlug }) {
         </div>
       </section>
 
-      {calculatorStudyLinks(tool.slug).length > 0 && <section className="page-container pb-8"><div className="card-paper p-5 sm:p-7"><h2 className="text-xl font-semibold" style={{color:'var(--ink)'}}>Study the full chapter</h2><p className="text-sm mt-2" style={{color:'var(--muted)'}}>Free notes and examples to understand why the formula works.</p><ul className="mt-3 space-y-2">{calculatorStudyLinks(tool.slug).map(link=><li key={link.href}><Link to={link.href} className="underline font-semibold" style={{color:'var(--ink)'}}>{link.label}</Link></li>)}</ul></div></section>}
+      {calculatorStudyLinks(tool.slug).length > 0 && <section className="page-container pb-8"><div className="card-paper p-5 sm:p-7"><h2 className="text-xl font-semibold" style={{color:'var(--ink)'}}>Study the full chapter</h2><p className="text-sm mt-2" style={{color:'var(--muted)'}}>Free notes and examples to understand why the formula works.</p>{tool.slug === 'cost-curves-calculator' && (
+          <div className="mt-4 leading-7">
+            <h3 className="font-bold">Can average cost fall while marginal cost rises?</h3>
+            <p>Yes. A printer spends ₹102 to make 9 notebooks, ₹110 for 10 and ₹119 for 11. The extra cost rises from ₹8 to ₹9.</p>
+            <p>The eleventh notebook still costs less than the previous average of ₹110 ÷ 10 = ₹11. That brings the average down to ₹119 ÷ 11 ≈ ₹10.82.</p>
+          </div>
+        )}<ul className="mt-3 space-y-2">{calculatorStudyLinks(tool.slug).map(link=><li key={link.href}><Link to={link.href} className="underline font-semibold" style={{color:'var(--ink)'}}>{link.label}</Link></li>)}</ul></div></section>}
       <div className="page-container"><SearchPractice path={`/tools/${tool.slug}`} /></div>
 
       <section className="page-container pb-10">

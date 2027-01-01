@@ -1,3 +1,4 @@
+import { januaryWindow } from "../../lib/entrySignal.js";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, BookOpen } from "lucide-react";
@@ -79,6 +80,14 @@ export default function MobileLearningHome() {
           </div>
           <div className="ssc-universe-actions"><a href="/universe-casefiles" className="ssc-universe-link">Explore the Universe <ArrowRight size={18} aria-hidden="true" /></a><a href="/commerce-chronicle" className="ssc-chronicle-link">Read the Daily Chronicle <ArrowRight size={16} aria-hidden="true" /></a></div>
         </section>
+        {januaryWindow(Date.now()) && (
+          <aside aria-label="January demo invitation" style={{marginBlock:20, background:'#103f37',color:'#fffbef',borderRadius:18,padding:'18px 22px',display:'flex',gap:16,alignItems:'center',justifyContent:'space-between',flexWrap:'wrap'}}>
+            <div><strong style={{color:'#ffe29b'}}>January 2027 · Mehsana &amp; online</strong>
+              <div>Class 11 &amp; 12 · Economics or Business Studies · 2027–28</div>
+            </div>
+            <Link to="/admissions-2027-28" data-january-demo="home" style={{display:'inline-flex',alignItems:'center',gap:8,color:'#08372e',background:'#ffdf93',fontWeight:700,padding:'12px 16px',borderRadius:12}}>Request a free demo <ArrowRight size={16} aria-hidden="true" /></Link>
+          </aside>
+        )}
         <HomeEditions />
       </div>
     </section>
