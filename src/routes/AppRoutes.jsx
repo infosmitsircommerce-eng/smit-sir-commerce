@@ -35,7 +35,6 @@ const PyqHub = lazy(() => import("../pages/PyqHub"));
 const Quizzes = lazy(() => import("../pages/Quizzes"));
 const ExamMode = lazy(() => import("../pages/ExamMode"));
 const ExamTestLanding = lazy(() => import("../pages/ExamTestLanding"));
-const CommerceUniverse = lazy(() => import("../pages/CommerceUniverse"));
 const MarketShift = lazy(() => import("../pages/MarketShift"));
 const DailyPractice = lazy(() => import("../pages/DailyPractice"));
 const StudyCoach = lazy(() => import("../pages/StudyCoach"));
@@ -156,6 +155,7 @@ function AnimatedRoutes() {
         <Route path="/admin-studio" element={withPage(<AdminStudio />)} />
         <Route path="/login" element={withPage(<Login />)} />
         <Route path="/reset-password" element={withPage(<Login recovery />)} />
+        {["/universe","/universe/journey","/universe/episode/1","/universe/revision","/universe/notebook"].map(path=><Route key={path} path={path} element={withPage(<MarketShift />)} />)}
         <Route
           element={
             <Layout>
@@ -377,7 +377,6 @@ function AnimatedRoutes() {
             path="/tests/:testSlug"
             element={withPage(<ExamTestLanding />)}
           />
-          {["/universe","/universe/journey","/universe/episode/1","/universe/revision","/universe/notebook"].map(path=><Route key={path} path={path} element={withPage(<MarketShift />)} />)}
           <Route path="/daily-practice" element={withPage(<DailyPractice />)} />
           <Route path="/study-coach" element={withPage(<StudyCoach />)} />
           <Route path="/study-tools" element={withPage(<StudyTools />)} />
