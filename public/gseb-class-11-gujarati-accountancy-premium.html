@@ -51,7 +51,7 @@
 </section>
 </main><footer class="footer"><div class="wrap">© Smit Sir Commerce · <a href="/gseb-class-11-accountancy-notes">Free Accountancy notes</a> · <a href="/premium">Premium collections</a> · Mehsana, Gujarat</div></footer>
 <script>
-const productId='gseb-11-gujarati-accountancy-premiumbooks', endpoint='/api/gseb11-gujarati-accountancy';
+const productId='gseb-11-gujarati-accountancy-premiumbooks', endpoint='/api/premium-accountancy?library=gseb11gu';
 const chapters=[
  ['હિસાબી પદ્ધતિ અને તેના પારિભાષિક શબ્દો','વ્યવહારોની દ્વિ-અસર અને ખાતાના પ્રકાર','વસ્તુઓ અને સેવાઓ કર : પરિચય','આમનોંધ','હિસાબી સમીકરણ અને ધંધાના વ્યવહારો','પેટાનોંધો','રોકડમેળ અને તેના પ્રકારો','ખાસ આમનોંધ','ખાતાવહીમાં ખાતા પાડવાં','કાચું સરવૈયું','બેંક સિલકમેળ'],
  ['ભૂલ-સુધારણા','ઘસારાના હિસાબો','જોગવાઈઓ અને અનામતો','હૂંડીઓ','ધંધાકીય એકમોનાં નાણાકીય (હિસાબી) પત્રકો','હિસાબી પદ્ધતિની પ્રણાલિકાઓ, ધારણાઓ, ખ્યાલો અને સિદ્ધાંતો','હિસાબી ધોરણો : ખ્યાલ અને ઉદ્દેશો','દેશી નામા પદ્ધતિનો પરિચય','બિનવેપારી સંસ્થાઓના હિસાબો','અપૂર્ણ નોંધ પરથી હિસાબો','કમ્પ્યુટર અને હિસાબી પદ્ધતિ']
@@ -86,7 +86,7 @@ async function download(key,free){
  if(!free&&!token()){location.href='/login?next='+encodeURIComponent('/gseb-class-11-gujarati-accountancy-premium.html?open='+key);return}
  const button=document.querySelector('[data-key="'+key+'"] button');button.disabled=true;button.textContent='Verifying PDF…';
  try{
-  const response=await fetch(endpoint+'?resourceKey='+encodeURIComponent(key),{headers:!free?{Authorization:'Bearer '+token()}:{}});
+  const response=await fetch(endpoint+'&resourceKey='+encodeURIComponent(key),{headers:!free?{Authorization:'Bearer '+token()}:{}});
   if(response.status===401){location.href='/login?next='+encodeURIComponent('/gseb-class-11-gujarati-accountancy-premium.html?open='+key);return}
   if(response.status===403){orderNotice('This chapter requires a verified purchase. See the purchase section below.');document.getElementById('buy').scrollIntoView({behavior:'smooth'});return}
   if(!response.ok)throw new Error((await response.json().catch(()=>({}))).error||'Unable to open PDF.');
@@ -98,7 +98,7 @@ async function download(key,free){
 }
 async function refresh(){
  try{
-  const response=await fetch(endpoint+'?manifest=1',{cache:'no-store'});const body=await response.json();
+  const response=await fetch(endpoint+'&manifest=1',{cache:'no-store'});const body=await response.json();
   if(!response.ok)throw new Error(body.error||'Unable to check library.');
   storage.clear();(body.files||[]).forEach(f=>storage.add(f.resource_key));allReady=body.allReady===true;
   for(const card of document.querySelectorAll('[data-key]')){
@@ -107,7 +107,7 @@ async function refresh(){
   }
   for(let i=1;i<=2;i++){
    const el=document.getElementById('sample0'+i),key='part-1-chapter-0'+i;
-   if(storage.has(key)){el.href=endpoint+'?resourceKey='+key;el.textContent='Read the full PremiumBooks PDF ↗'}
+   if(storage.has(key)){el.href=endpoint+'&resourceKey='+key;el.textContent='Read the full PremiumBooks PDF ↗'}
   }
   notice(allReady?'All 22 premium PDFs are securely available. Chapters 1 and 2 are free to everyone. The other 20 require verified access.':storage.size+' of 22 premium PDFs uploaded. Purchase checkout remains disabled until all chapters are verified. The existing free concept notes are still available.');
  }catch(e){notice('PremiumBooks availability cannot be verified right now. The regular free notes links remain available.',true)}
