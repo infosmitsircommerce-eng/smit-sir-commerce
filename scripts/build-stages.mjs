@@ -26,7 +26,8 @@ export const PREBUILD_STAGES = [
       "scripts/audit-free-pdf-inventory.mjs",
       "scripts/tests/bst11-premium-books.mjs",
       "scripts/tests/commerce-universe.mjs",
-      "scripts/tests/market-shift.mjs"
+      "scripts/tests/market-shift.mjs",
+      "scripts/tests/commerce-sectors.mjs"
     ]
   },
   {
