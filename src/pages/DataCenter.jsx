@@ -4,7 +4,7 @@ import SEO from '../components/ui/SEO';
 import { useAuth } from '../context/AuthContext';
 import { CLOUD_KEYS, collectLocalLearningState, syncLearningState } from '../lib/cloudSync';
 
-const EXTRA_KEYS = ['ssc-commerce-universe-pilot-v1', 'ssc-exam-attempts-v1', 'ssc-chapter-progress-v1', 'ssc-analytics-events-v1'];
+const EXTRA_KEYS = ['ssc-commerce-universe-pilot-v1', 'ssc-market-shift-v2', 'ssc-exam-attempts-v1', 'ssc-chapter-progress-v1', 'ssc-analytics-events-v1'];
 
 function downloadJson(filename, data) {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
