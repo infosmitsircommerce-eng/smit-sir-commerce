@@ -888,6 +888,19 @@
           "value": "noindex, nofollow, nosnippet"
         }
       ]
+    },
+    {
+      "source": "/universe-casefiles.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, nosnippet"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -1097,11 +1110,11 @@
     },
     {
       "source": "/universe",
-      "destination": "/"
+      "destination": "/universe-casefiles.html"
     },
     {
       "source": "/universe/:path*",
-      "destination": "/"
+      "destination": "/universe-casefiles.html"
     }
   ]
 }
