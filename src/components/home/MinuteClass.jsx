@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check, RotateCcw } from 'lucide-react';
 import { trackEvent } from '../../lib/analytics';
@@ -48,6 +49,9 @@ export default function MinuteClass({books,index,onChange,gu}) {
   const [title,story,question,answers,why,line]=gu?item.gu:item.en;
   const selected=attempts[book.id];
   const done=selected!=null;
+  const admission = book.subject==='micro' ? 'class=11&subject=Economics' : 'class=12&subject=Business%20Studies';
+  const today = Date.now();
+  const january = today >= Date.parse('2027-01-01T00:00:00+05:30') && today < Date.parse('2027-02-01T00:00:00+05:30');
   const right=selected===item.answer;
   function show(n,reset=false) {
     if(reset)record({});
@@ -101,6 +105,16 @@ export default function MinuteClass({books,index,onChange,gu}) {
           </button>
           <a href={book.demo} target="_blank" rel="noopener noreferrer">{choose('Free PDF','મફત PDF')} · {book.pages} {choose('pages','પાનાં')} <ArrowUpRight size={16}/></a>
         </div>}
+        {done && <aside style={{borderTop:'1px solid #abc4b9',marginTop:18,paddingTop:16}}>
+          <strong style={{display:'block',fontSize:'1rem',color:'#184c40'}}>
+            {january ? choose('January demos · Mehsana & online','જાન્યુઆરી ડેમો · મહેસાણા અને ઑનલાઇન') : choose('Mehsana & online','મહેસાણા અને ઑનલાઇન')}
+          </strong>
+          <p style={{margin:'6px 0 10px',fontSize:'1rem'}}>{choose('Bring one question from your last test. We’ll work it out together.','છેલ્લી કસોટીનો એક પ્રશ્ન લાવો. આપણે સાથે મળીને ઉકેલીએ.')}</p>
+          <Link data-lesson-demo={book.id} className="ssc-home-primary" to={'/admissions-2027-28?'+admission}
+            onClick={()=>void trackEvent('home_demo_click',{placement:'minute-class',chapter:book.id,campaign:'admissions-2027-28'})}>
+            {choose('Request a free demo','મફત ડેમો માગો')} <ArrowRight size={16} aria-hidden="true"/>
+          </Link>
+        </aside>}
       </div>
     </div>
   </section>;

@@ -1,4 +1,4 @@
-import { revisionTools } from '../data/revisionTools.js';
+import { revisionTools, workedChecks } from '../data/revisionTools.js';
 import { MICRO_DEMO, MICRO_LIBRARY } from '../data/microPremiumBooks';
 import { chapterHint, libraryDemoLink, NOTES_CONTEXT } from '../lib/notesEnquiry.js';
 import SpccPremiumCatalogue from '../components/premium/SpccPremiumCatalogue';
@@ -206,10 +206,16 @@ export default function StudyMaterial() {
           </aside>
         )}
         {board === 'CBSE' && revisionTools[group.name] && !query && (
-          <div className="mb-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-            <strong>Check your working</strong>
-            {revisionTools[group.name].map(([url,label]) => <a className="underline" key={url} href={url}>{label}</a>)}
-          </div>
+          <aside className="mb-5 grid gap-3 sm:grid-cols-2" aria-label="Worked examples">
+            {revisionTools[group.name].map(([url,label],i) => {
+              const [title, example] = workedChecks[group.name][i];
+              return <details open key={url} className="rounded-2xl p-4" style={{background:'#e6f3ed',color:'#123f38'}}>
+                <summary className="cursor-pointer font-semibold">{title}</summary>
+                <p className="mt-3 mb-2 leading-7">{example}</p>
+                <a className="underline" href={url}>{label}</a>
+              </details>;
+            })}
+          </aside>
         )}
         <div className="nl-grid">{group.items.map(item => <PdfCard key={item.id} item={item} />)}</div>
       </section>)}

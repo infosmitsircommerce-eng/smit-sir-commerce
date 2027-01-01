@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { localTuitionService } from '../src/data/localTuitionService.js';
-import { revisionTools } from '../src/data/revisionTools.js';
+import { revisionTools, workedChecks } from '../src/data/revisionTools.js';
 
 // Keep the static entry points consistent with the interactive React routes.
 for (const page of ['book-demo', 'study-material', 'admissions-2027-28', 'commerce-coaching-mehsana']) {
@@ -38,8 +38,11 @@ for (const page of ['book-demo', 'study-material', 'admissions-2027-28', 'commer
       for (const [subject, tools] of Object.entries(revisionTools)) {
         const heading = '<h3>'+subject+'</h3>';
         if (html.includes(heading) && !html.includes('data-revision="'+subject+'"')) {
-          const links = tools.map(([url,label])=>'<a href="'+url+'">'+label+'</a>');
-          html = html.replace(heading, heading+'<p data-revision="'+subject+'">Check your working with '+links.join(' or ')+'.</p>');
+          const examples = tools.map(([url,label],i)=>{
+            const [title, example] = workedChecks[subject][i];
+            return '<details open><summary>'+title+'</summary><p>'+example+' <a href="'+url+'">'+label+'</a></p></details>';
+          });
+          html = html.replace(heading, heading+'<aside data-revision="'+subject+'">'+examples.join('')+'</aside>');
         }
       }
     }
