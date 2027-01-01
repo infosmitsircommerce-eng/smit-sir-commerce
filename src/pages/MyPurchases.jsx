@@ -7,8 +7,9 @@ import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
 import { BOARD_BOOSTER_PRODUCTS } from '../data/boardBoosterProducts';
 import { PREMIUM_MEGA_PACK } from '../data/premiumMegaPack';
+import { GSEB11_GUJARATI_ACCOUNTANCY_PRODUCT } from '../data/gseb11GujaratiAccountancyProduct';
 
-const products = new Map([...BOARD_BOOSTER_PRODUCTS, PREMIUM_MEGA_PACK].map((product) => [product.id, product]));
+const products = new Map([...BOARD_BOOSTER_PRODUCTS, PREMIUM_MEGA_PACK, GSEB11_GUJARATI_ACCOUNTANCY_PRODUCT].map((product) => [product.id, product]));
 
 function productFor(id) {
   return products.get(id) || {
