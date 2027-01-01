@@ -23,7 +23,8 @@ export const PREBUILD_STAGES = [
       "scripts/generate-direct-pdf-seo.mjs",
       "scripts/strengthen-price-elasticity-pdf-discovery.mjs",
       "scripts/generate-pdf-provenance.mjs",
-      "scripts/audit-free-pdf-inventory.mjs"
+      "scripts/audit-free-pdf-inventory.mjs",
+      "scripts/tests/bst11-premium-books.mjs"
     ]
   },
   {
