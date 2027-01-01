@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import uploadGsebGujarati from '../src/server/gseb11GujaratiUpload.js';
 import { deflateSync } from 'node:zlib';
 import {
   getAuthorization,
@@ -49,6 +50,7 @@ async function isAdmin(userId) {
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  if (req.query?.library === 'gseb11gu') return uploadGsebGujarati(req, res);
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
 
   const authorization = getAuthorization(req);
