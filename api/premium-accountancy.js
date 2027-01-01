@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import readGsebGujarati from '../src/server/gseb11GujaratiRead.js';
 import { inflateSync } from 'node:zlib';
 import {
   getAuthorization,
@@ -50,6 +51,8 @@ export default async function handler(req, res) {
   res.setHeader('Vary', 'Authorization');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow, nosnippet');
 
+  // Reuse this deployed route to stay below Vercel's Hobby function limit.
+  if (req.query?.library === 'gseb11gu') return readGsebGujarati(req, res);
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
 
   const cbse12 = req.body?.library === 'cbse12';
