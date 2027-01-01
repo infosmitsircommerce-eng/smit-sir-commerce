@@ -1,3 +1,4 @@
+import { includeClass12Practice } from './class12Practice.js';
 import { microPractice } from './microConceptPractice.js';
 import { bstCollection, bstChapter } from './bstNotebook2026.js';
 import { acc11Hub, acc11Chapters } from './cbse11AccountancyNotebook.js';
@@ -2100,7 +2101,7 @@ export const seoMaterials = [
   ]
 }),
   ...acc11Chapters.map(makeMaterial),
-];
+].map(includeClass12Practice);
 
 export const materialByPath = Object.fromEntries(seoMaterials.map((material) => [material.seo_path, material]));
 export const hubByPath = Object.fromEntries(seoHubs.map((hub) => [hub.path, hub]));
