@@ -77,7 +77,7 @@ export default function MobileLearningHome() {
             <h2 id="ssc-universe-title">Commerce Universe</h2>
             <p>Solve business mysteries, experiment with prices and practise exam concepts. 7 subject sectors, 14 interactive cases. English-medium pilot.</p>
           </div>
-          <a href="/universe" className="ssc-universe-link">Explore the Universe <ArrowRight size={18} aria-hidden="true" /></a>
+          <a href="/universe-casefiles" className="ssc-universe-link">Explore the Universe <ArrowRight size={18} aria-hidden="true" /></a>
         </section>
         <HomeEditions />
       </div>
