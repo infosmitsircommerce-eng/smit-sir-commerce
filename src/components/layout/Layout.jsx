@@ -95,7 +95,6 @@ function DeferredEnhancements() {
 
   return (
     <Suspense fallback={null}>
-      <AnalyticsTracker />
       {user && <CloudSyncBridge />}
       {isChapterRoute && <ChapterProgressTracker />}
     </Suspense>
@@ -160,6 +159,10 @@ export default function Layout({ children }) {
       <WhatsAppButton />
       <SearchOnDemand />
       {finderOpen && <Suspense fallback={<p role="status" className="fixed top-20 right-4 z-[180] card-paper p-4">Opening notes and tests…</p>}><StudyAccessDialog onClose={() => setFinderOpen(false)} /></Suspense>}
+      {/* Short visits can end before the optional sync and progress timer. */}
+      <EnhancementBoundary>
+        <Suspense fallback={null}><AnalyticsTracker /></Suspense>
+      </EnhancementBoundary>
       <EnhancementBoundary>
         <DeferredEnhancements />
       </EnhancementBoundary>
