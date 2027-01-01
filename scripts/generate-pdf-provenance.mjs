@@ -34,6 +34,13 @@ function classify(path) {
       basis: "Full Chapter 1, Economics and Economy. Original Smit Sir Commerce explanations, diagrams, practice questions and illustrations, approved for free public access."
     };
   }
+  if (["premium/demos/cbse-11-bst-chapter-01.pdf", "premium/demos/cbse-11-bst-chapter-08.pdf"].includes(path)) {
+    return {
+      collection: "CBSE Class 11 Business Studies PremiumBooks demos",
+      provenance: "creator_resource",
+      basis: "Full Chapter 1 and Chapter 8 from original Smit Sir Commerce notebook-style explanations, examples, diagrams and practice questions aligned to NCERT and CBSE 2026–27. Creator approved both chapters for free public access; textbook PDFs are not published."
+    };
+  }
   const notebook = notebookPaths.get(path);
   if (notebook) return {collection:`GSEB Class ${notebook.classLevel} ${notebook.subject}${notebook.part ? ` Part ${notebook.part}` : ''} original notebook notes`, provenance:"creator_resource", basis:`Original Smit Sir Commerce ${notebook.medium === 'gujarati' ? 'Gujarati' : 'English'}-medium chapter notebook aligned to the prescribed GSSTB textbook, with independently written explanations, examples and practice.`};
   if (["admissions-assets/commerce-admissions-parent-poster.pdf", "admissions-assets/commerce-admissions-student-poster.pdf"].includes(path)) {
