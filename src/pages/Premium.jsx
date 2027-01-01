@@ -131,7 +131,7 @@ function ExistingCatalogue() {
     <div className="pb-row">
       <Link to="/premium/economics?board=CBSE">CBSE Economics</Link><Link to="/premium/economics?board=GSEB">GSEB Economics</Link>
       <Link to="/premium/cbse-12-business-studies">Business Studies</Link><Link to="/premium/accountancy">GSEB Accountancy</Link>
-      <Link to="/premium/cbse-12-accountancy">CBSE Accountancy</Link><Link to="/board-booster-packs">Subject packs</Link>
+      <Link to="/premium/cbse-12-accountancy">CBSE Accountancy</Link><a href="/gseb-class-11-gujarati-accountancy-premium.html">GSEB 11 Gujarati Accountancy PremiumBooks</a><Link to="/board-booster-packs">Subject packs</Link>
     </div>
     {availability.status !== 'available' && <details><summary>Ask about existing Complete Commerce access</summary>
       <PremiumInterestForm product={PREMIUM_MEGA_PACK} status={availability.status} retry={availability.retry}/></details>}
