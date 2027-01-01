@@ -9,6 +9,7 @@ import SpccPremiumCatalogue from '../components/premium/SpccPremiumCatalogue';
 import PremiumInterestForm from '../components/premium/PremiumInterestForm';
 import useCheckoutAvailability from '../lib/useCheckoutAvailability';
 import { PREMIUM_MEGA_PACK } from '../data/premiumMegaPack';
+import Class11BstPreview from '../components/premium/Class11BstPreview';
 import SubjectSampler from '../components/premium/SubjectSampler';
 import PremiumBookOrders from '../components/premium/PremiumBookOrders';
 import PremiumBookCheckout from '../components/premium/PremiumBookCheckout';
@@ -202,7 +203,7 @@ export default function Premium(){
     requestAnimationFrame(()=>jump('prices'));
   }
   return <main className="pb">
-    <SEO title="PremiumBooks • CBSE Commerce previews and prices" description="Preview 25 illustrated chapters in Class 11 Microeconomics and Class 12 Business Studies. Read three complete PDFs free. Choose one chapter or the full collection with verified PhonePe payment." path="/premium"/>
+    <SEO title="PremiumBooks • CBSE Commerce previews and prices" description="Explore Class 11 and 12 Commerce PremiumBooks, including the new Class 11 Business Studies collection with two full free PDF samples. Existing illustrated-book checkout uses verified PhonePe payment." path="/premium"/>
     <Introduction open={open} pricing={pricing}/>
     <div className="pb-ribbon"><span>{shelf.length} illustrated chapters</span><i/><span>{totalPages} pages</span><i/><span>3 full demos</span></div>
     <aside className="pb-shell" style={{paddingTop:20}}>
@@ -230,6 +231,7 @@ export default function Premium(){
       {!query&&<button className="pb-button outline" aria-expanded={expanded} onClick={()=>{expand(!expanded);if(expanded)jump('chapters')}}>{expanded?'Show fewer':'Show all '+visible.length+' chapters'}</button>}
     </section>
     <aside className="pb-excerpt"><div className="pb-shell"><span className="pb-small">Inside the notes · Class 11 Microeconomics</span><blockquote>When did a free lunch cost you a cricket match?</blockquote><p>If the canteen queue takes your entire break, the game you gave up is your <strong>opportunity cost</strong>.</p><button className="pb-link" onClick={()=>open(shelf[0])}>Open the lesson <ArrowUpRight size={16}/></button></div></aside>
+    <Class11BstPreview/>
     <Prices selected={selected} select={select} open={open} pricing={pricing} buy={buy}/>
     <section className="pb-shell pb-section" id="samples">
       <div className="pb-small">03 &nbsp; / &nbsp; Full PDF demos</div><h2>Read a complete chapter.</h2>
