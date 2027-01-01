@@ -870,6 +870,24 @@
           "value": "public, max-age=0, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/universe",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, nosnippet"
+        }
+      ]
+    },
+    {
+      "source": "/universe/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, nosnippet"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -1075,6 +1093,14 @@
     },
     {
       "source": "/premium/cbse-12-business-studies",
+      "destination": "/"
+    },
+    {
+      "source": "/universe",
+      "destination": "/"
+    },
+    {
+      "source": "/universe/:path*",
       "destination": "/"
     }
   ]

@@ -28,6 +28,7 @@ export const LIGHT_ROUTES = [
 export function isLightRoute(pathname) {
   return (
     LIGHT_ROUTES.includes(pathname) ||
+    pathname === "/universe" || pathname.startsWith("/universe/") ||
     pathname.startsWith("/cbse/") ||
     pathname.endsWith("-diagnostic-test") ||
     pathname.startsWith("/practice/cbse/") ||

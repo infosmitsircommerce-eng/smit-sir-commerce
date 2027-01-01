@@ -250,6 +250,7 @@ export function routeUsesOwnSeo(pathname) {
     pathname === "/board-booster-packs" ||
     pathname === "/board-exam-diagnostic" ||
     pathname === "/concept-lab" ||
+    pathname === "/universe" || pathname.startsWith("/universe/") ||
     pathname === "/commerce-city"
   );
 }

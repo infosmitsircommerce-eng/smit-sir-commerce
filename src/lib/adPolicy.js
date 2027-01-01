@@ -17,6 +17,7 @@ const NEVER_AD_PREFIXES = [
   '/marks-recovery',
   '/exam-mode',
   '/daily-practice',
+  '/universe',
   '/test-series',
   '/tests/',
   '/pdf-viewer',
