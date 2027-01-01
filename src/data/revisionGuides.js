@@ -116,11 +116,16 @@ const chapters = [
  ]
 ];
 
+export const revisionPaths = {
+  11: '/cbse-class-11-statistics-for-economics-notes',
+  12: '/cbse-class-12-accountancy-notes',
+};
+
 export const revisionGuides = chapters.map(([classLevel, chapterNumber, title, pdf]) => {
   const group = classLevel === 11 ? 'Statistics for Economics' : 'Accountancy';
   return {
     id: 'note:revision-' + classLevel + '-' + chapterNumber,
-    classLevel, chapterNumber, group, title, pdf, path: pdf, board: 'CBSE',
+    classLevel, chapterNumber, group, title, pdf, path: revisionPaths[classLevel] + '#chapter-' + chapterNumber, board: 'CBSE',
     subject: classLevel === 11 ? 'Economics' : 'Accountancy', medium: 'english',
     available: true, pages: 3, label: 'Quick revision · Worked example and answers',
     formatLabel: 'Revision ' + chapterNumber,

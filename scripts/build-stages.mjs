@@ -134,6 +134,7 @@ export const POSTBUILD_STAGES = [
       "scripts/finalize-local-service-truth.mjs",
       "scripts/final-adsense-polish.mjs",
       "scripts/link-student-paths.mjs",
+      "scripts/render-revision-guides.mjs",
       "scripts/dedupe-structured-data.mjs",
       "scripts/normalize-clean-url-canonicals.mjs",
       "scripts/generate-gseb-notebook-discovery.mjs",

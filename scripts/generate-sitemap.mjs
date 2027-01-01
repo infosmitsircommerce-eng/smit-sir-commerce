@@ -176,7 +176,10 @@ function urlEntry(path, changefreq, priority, lastmod = "") {
     .join("\n");
 }
 
+import { revisionPaths } from '../src/data/revisionGuides.js';
+
 const entries = [
+  ...Object.values(revisionPaths).map(path => urlEntry(path, 'monthly', '0.8')),
   ...basePages.map(([p, f, pr]) => urlEntry(p, f, pr)),
   ...silentSearchPages
     .filter((page) => !page.path.startsWith("/gseb-class-12-economics-chapter-"))

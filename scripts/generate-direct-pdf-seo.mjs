@@ -5,6 +5,8 @@ import { ccspMaterials } from '../src/data/ccspMaterials.js';
 import { gsebNotebookManifest } from '../src/data/gsebNotebookManifest.js';
 
 const SITE = 'https://www.smitsircommerce.in';
+import { revisionGuides } from '../src/data/revisionGuides.js';
+
 const publicDir = new URL('../public/', import.meta.url);
 const ccspTitles = new Map(ccspMaterials.filter(item => item.available !== false).map(item => [item.file_url, item.title]));
 
@@ -85,7 +87,7 @@ async function collectPdfs(root) {
           root,
           path: `/${rel}`,
           title: ccspTitles.get(`/${rel}`) || titleFromFile(entry.name),
-          lastmod: info.mtime.toISOString().slice(0, 10),
+          // Deployment mtimes do not describe editorial changes. Leave unknown dates out.
           size: info.size,
         });
       }
@@ -102,6 +104,22 @@ for (const root of ORIGINAL_FREE_PDF_ROOTS) {
   if (files.length) groups.push({ root, label: LABELS[root] || root, files });
 }
 
+// The public revision catalogue is an allowlist, never scan a new directory.
+for (const guide of revisionGuides.filter(item => item.available)) {
+  const folder = guide.classLevel === 11 ? 'stats-revision' : 'accounts-revision';
+  if (!guide.pdf.startsWith('/materials/cbse/class-' + guide.classLevel + '/' + folder + '/') ||
+      !/^\/materials\/cbse\/class-(11|12)\/(stats|accounts)-revision\/[a-z0-9-]+\.pdf$/.test(guide.pdf)) {
+    throw new Error('Unexpected revision path: ' + guide.pdf);
+  }
+  if (groups.some(g => g.files.some(file => file.path === guide.pdf))) continue;
+  const info = await stat(join(publicDir.pathname, guide.pdf));
+  const label = 'CBSE Class ' + guide.classLevel + ' ' + guide.group + ' · Quick revision';
+  let group = groups.find(g => g.label === label);
+  if (!group) { group = { root: folder, label, files: [] }; groups.push(group); }
+  group.files.push({ root: folder, path: guide.pdf, size: info.size,
+    title: 'Chapter ' + guide.chapterNumber + ' - ' + guide.title });
+}
+
 // Add only checked manuscript paths, never broad new roots that could contain protected material.
 for (const row of gsebNotebookManifest) {
   const oldGroup = groups.find(group => group.files.some(item => item.path === row.fileUrl));
@@ -114,7 +132,7 @@ for (const row of gsebNotebookManifest) {
 }
 for (let index = groups.length - 1; index >= 0; index--) if (!groups[index].files.length) groups.splice(index, 1);
 const all = groups.flatMap((group) => group.files);
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${SITE}/free-pdf-library</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.92</priority>\n  </url>\n${all.map((item) => `  <url>\n    <loc>${escapeXml(`${SITE}${item.path}`)}</loc>\n    <lastmod>${item.lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.78</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${SITE}/free-pdf-library</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.92</priority>\n  </url>\n${all.map((item) => `  <url>\n    <loc>${escapeXml(`${SITE}${item.path}`)}</loc>\n${item.lastmod ? `    <lastmod>${escapeXml(item.lastmod)}</lastmod>\n` : ''}    <changefreq>monthly</changefreq>\n    <priority>0.78</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
 
 await writeFile(join(publicDir.pathname, 'pdf-sitemap.xml'), sitemap, 'utf8');
 

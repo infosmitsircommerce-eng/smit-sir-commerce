@@ -40,7 +40,7 @@ function notesLibraryHtml() {
         if (!pdfUrl) return `<li>${label} · <strong>PDF temporarily unavailable.</strong></li>`;
         const href = esc(pdfUrl);
         const remote = /^https?:/.test(pdfUrl);
-        return `<li>${item.cacheVersion ? `<a href="${esc(item.path)}">${label}</a>` : label} · <a href="${href}" target="_blank" rel="noopener noreferrer">Open PDF</a> · <a href="${href}" ${remote ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>${remote ? 'Save PDF' : 'Download PDF'}</a></li>`;
+        return `<li>${item.path && item.path !== item.pdf && item.path.startsWith("/") ? `<a href="${esc(item.path)}">${label}</a>` : label} · <a href="${href}" target="_blank" rel="noopener noreferrer">Open PDF</a> · <a href="${href}" ${remote ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>${remote ? 'Save PDF' : 'Download PDF'}</a></li>`;
       }).join('')}</ul></section>`).join('')}</section>`)).join('');
 }
 
