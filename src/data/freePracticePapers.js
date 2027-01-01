@@ -3,6 +3,18 @@ import { commerceWorkbooks } from './commerceWorkbooks.js';
 // Public practice PDFs are separate from chapter notes and retired workbooks.
 // Keep every linked paper here so the verified homepage count covers the full set.
 export const freePracticePapers = [
+  {
+    id: 'mock:commerce-2027-multi',
+    boards: ['CBSE','GSEB'],
+    classLevels: [11,12],
+    subject: 'Commerce',
+    title: '2027 Class 11 and 12 Commerce mini tests with worked answers',
+    pdf: '/downloads/commerce-2027-mini-mocks.pdf',
+    medium: 'English and Gujarati',
+    marks: 6,
+    sets: 6,
+    pages: 13,
+  },
   ...commerceWorkbooks.map(item => ({
     id: 'mock:' + item.key,
     board: 'CBSE',
