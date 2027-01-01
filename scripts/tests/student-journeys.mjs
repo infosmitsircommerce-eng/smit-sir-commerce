@@ -5,6 +5,7 @@ import { getStudyOffer } from '../../src/data/studyOffers.js';
 import { emitLeadLifecycle } from '../../src/lib/leadLifecycle.js';
 import { growthManifest } from '../growth-manifest.mjs';
 import { renderStudySupport } from '../study-support-html.mjs';
+import { MICRO_LIBRARY, MICRO_DEMO } from '../../src/data/microPremiumBooks.js';
 import { authorityGuides } from '../../src/data/authorityGuides.js';
 import { seoMaterials } from '../../src/data/seoMaterials.js';
 const read = path => readFile(new URL('../../' + path, import.meta.url), 'utf8');
@@ -34,7 +35,17 @@ assert.equal(getStudyOffer('/cbse/class-11/microeconomics/supply-notes', {subjec
 assert.equal(getStudyOffer('/cbse/class-12/macroeconomics/national-income-notes')?.product.id, 'cbse-12-economics');
 assert.equal(getStudyOffer('/net-gset-commerce/unit-1-business-environment-international-business-notes'), null);
 assert.equal(getStudyOffer('/net-gset-commerce/unit-3-business-economics-notes'), null);
-assert(renderStudySupport('/cbse/class-11/microeconomics/concepts-of-cost-notes').includes('pack=cbse-11-microeconomics'));
+for (const slug of ['concepts-of-cost','supply','concept-of-revenue']) {
+  const support = renderStudySupport('/cbse/class-11/microeconomics/' + slug + '-notes');
+  assert(support.includes('href="' + MICRO_LIBRARY + '"'), 'Microeconomics catalogue link: ' + slug);
+  assert(support.includes('href="' + MICRO_DEMO + '"'), 'Free sample link: ' + slug);
+  assert(support.includes('Your free notes and practice stay free.'), 'Free access stays visible');
+}
+const premiumEconomics = await read('src/pages/PremiumEconomics.jsx');
+assert(premiumEconomics.includes("get('board') === 'CBSE' ? 'micro'"), 'Catalogue opens the correct subject');
+assert(premiumEconomics.includes('<MicroPremiumBooks'), 'Catalogue renders the sample and chapter list');
+const microBooks = await read('src/components/premium/MicroPremiumBooks.jsx');
+assert(microBooks.includes('href={MICRO_DEMO}') && microBooks.includes('/premium?subject=micro'), 'Sample and prices are available from the catalogue');
 assert(renderStudySupport('/cbse/class-12/business-studies-case-study-questions').includes('/premium/cbse-12-business-studies'));
 assert.equal(renderStudySupport('/net-gset-commerce/unit-3-business-economics-notes'), '');
 const events = [];
