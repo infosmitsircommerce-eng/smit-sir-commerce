@@ -77,7 +77,7 @@ function render(){
 }
 function setProgress(n){progress.setAttribute('aria-valuenow',String(n));bar.style.width=Math.round(n/22*100)+'%'}
 async function refresh(){
- try{const response=await fetch('/api/gseb11-gujarati-accountancy?manifest=1',{cache:'no-store'});const data=await response.json();if(!response.ok)throw new Error(data.error||'Status request failed');
+ try{const response=await fetch('/api/premium-accountancy?library=gseb11gu&manifest=1',{cache:'no-store'});const data=await response.json();if(!response.ok)throw new Error(data.error||'Status request failed');
  uploaded=new Set((data.files||[]).map(x=>x.resource_key));render();return data;
  }catch(e){setStatus('Cannot fetch live upload status: '+e.message,'bad');throw e}
 }
@@ -148,7 +148,7 @@ uploadBtn.addEventListener('click',async()=>{
    states[item.key]='uploading';render();
    try{
      const blob=mapped.get(item.key).blob;
-     const response=await fetch('/api/admin-gseb11-gujarati-accountancy-upload?resourceKey='+encodeURIComponent(item.key),{
+     const response=await fetch('/api/admin-accountancy-upload?library=gseb11gu&resourceKey='+encodeURIComponent(item.key),{
        method:'POST',headers:{'Content-Type':'application/pdf','Authorization':'Bearer '+auth},body:blob,
      });
      const data=await response.json().catch(()=>({}));
