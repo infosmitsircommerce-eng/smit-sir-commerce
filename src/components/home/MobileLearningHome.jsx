@@ -70,7 +70,7 @@ export default function MobileLearningHome() {
           </aside>
         )}
 
-        <section className="ssc-universe-launch" aria-labelledby="ssc-universe-title">
+        <section className="ssc-universe-launch section-light" aria-labelledby="ssc-universe-title">
           <div className="ssc-universe-emblem" aria-hidden="true">CU</div>
           <div className="ssc-universe-copy">
             <span>NEW · FREE EARLY ACCESS</span>

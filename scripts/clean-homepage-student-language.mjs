@@ -69,7 +69,7 @@ const homeBody = `<main data-prerendered="home-refined" class="ssc-home-refined 
     </nav>
     <details class="ss-notes"><summary>Inside the free notes <span>Mind map &amp; worked example</span></summary>
       <a href="/materials/cbse/class-12/business-studies/2026-27/chapter-02-principles-of-management.pdf#page=3">Open the free Principles of Management PDF ↗</a></details>
-    <section class="ssc-universe-launch" aria-labelledby="ssc-universe-title"><div class="ssc-universe-emblem" aria-hidden="true">CU</div><div class="ssc-universe-copy"><span>NEW · FREE EARLY ACCESS</span><h2 id="ssc-universe-title">Commerce Universe</h2><p>Solve business mysteries, experiment with prices and practise exam concepts. 7 subject sectors, 14 interactive cases. English-medium pilot.</p></div><a class="ssc-universe-link" href="/universe-casefiles">Explore the Universe →</a></section>
+    <section class="ssc-universe-launch section-light" aria-labelledby="ssc-universe-title"><div class="ssc-universe-emblem" aria-hidden="true">CU</div><div class="ssc-universe-copy"><span>NEW · FREE EARLY ACCESS</span><h2 id="ssc-universe-title">Commerce Universe</h2><p>Solve business mysteries, experiment with prices and practise exam concepts. 7 subject sectors, 14 interactive cases. English-medium pilot.</p></div><a class="ssc-universe-link" href="/universe-casefiles">Explore the Universe →</a></section>
     <section id="compare-books" class="ss-editions">
       <div class="edition-copy"><p class="ssc-home-eyebrow">PremiumBooks · CBSE · English</p><h2>One chapter. Two ways to study.</h2>
         <p>Use the free notes for a quick revision. Open the full PremiumBook to work through examples, practise questions and check the solutions.</p>
