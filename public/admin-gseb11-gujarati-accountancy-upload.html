@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,nosnippet">
+<title>Owner Upload · GSEB 11 Gujarati Accountancy PremiumBooks</title>
+<style>
+:root{--ink:#13213b;--muted:#657187;--gold:#eac56b;--paper:#fbf8f0;--border:#e5dac5}
+*{box-sizing:border-box}body{margin:0;background:#0b1734;font:15px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+main{width:min(1080px,calc(100% - 24px));margin:26px auto 56px;background:var(--paper);padding:clamp(16px,3vw,40px);border-radius:24px;box-shadow:0 30px 90px #0003}
+a{color:#856117;font-weight:750}small{color:var(--muted)}h1{font-size:clamp(28px,4vw,46px);line-height:1.16;margin:12px 0}h2{font-size:21px;margin:0 0 12px}
+.tag{background:#f3e3b7;color:#685019;border-radius:20px;padding:7px 12px;font-size:11px;letter-spacing:.1em;font-weight:900}
+.lead{max-width:760px;color:var(--muted)}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.stat{padding:18px;border:1px solid var(--border);border-radius:17px;background:white}.stat b{display:block;font-size:26px}.stat span{font-size:12px;color:var(--muted)}
+.drop{border:2px dashed #d2b46b;border-radius:20px;padding:30px;text-align:center;background:white;display:block;cursor:pointer}.drop input{display:block;margin:14px auto 0;max-width:100%}
+button{border:0;background:var(--ink);color:white;border-radius:12px;padding:13px 19px;font-weight:850;cursor:pointer}button:disabled{background:#9da3ac;cursor:not-allowed}.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+#status{padding:15px 17px;background:#fff3cf;border:1px solid #dfc681;border-radius:14px;margin:16px 0;min-height:52px;white-space:pre-wrap}
+#status.good{background:#e8f7ee;border-color:#b4d6bf}#status.bad{background:#fff0ef;border-color:#e0b7af}
+.progress{height:10px;background:#eee2c9;border-radius:20px;overflow:hidden;margin:12px 0 20px}.bar{height:100%;width:0%;background:linear-gradient(90deg,#c79d3d,#f1d88a);transition:width .25s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{padding:12px 15px;border:1px solid var(--border);background:#fff;border-radius:14px;display:flex;align-items:center;gap:10px}.item b{font-size:13px}.item .dot{width:11px;height:11px;border-radius:50%;background:#c4a66d;flex:none}.item .dot.ready{background:#17804e}.item .dot.failed{background:#b63a31}.item small{display:block;font-size:11px}
+.foot{border-top:1px solid var(--border);padding-top:20px;margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:660px){.grid{grid-template-columns:1fr}.statrow{grid-template-columns:1fr 1fr 1fr}.stat{padding:12px}.stat b{font-size:22px}.drop{padding:18px}}
+</style>
+</head>
+<body><main>
+<span class="tag">OWNER ACCOUNT ONLY · PRIVATE STORAGE</span>
+<h1>Upload Gujarati Accountancy PremiumBooks</h1>
+<p class="lead">Use the approved <b>22-chapter ZIP</b> or select all 22 PDFs together. Your browser unpacks the ZIP locally and sends each verified chapter to a private Supabase bucket. Only the first two full PremiumBooks are public samples. The other 20 require verified access.</p>
+<div class="statrow">
+<div class="stat"><b>22</b><span>PDF chapters</span></div>
+<div class="stat"><b>1,478</b><span>verified pages</span></div>
+<div class="stat"><b id="stored">0 / 22</b><span>uploaded privately</span></div>
+</div>
+<label class="drop"><b>Choose the approved ZIP or all 22 chapter PDFs</b><small>ZIP: Smit_Sir_Commerce_PremiumBooks_GSEB_Class11_COMPLETE_22_Chapters.zip</small><input id="pick" type="file" multiple accept=".zip,.pdf,application/pdf,application/zip"></label>
+<div class="tools"><button id="upload" disabled>Upload and verify 22 PDFs</button><button id="refresh" type="button">Refresh live status</button><small id="selected">No files selected</small></div>
+<div id="status" role="status" aria-live="polite">Sign in as the website owner, then select the ZIP or all 22 PDFs. Paid files will never enter the public GitHub repository.</div>
+<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="22" aria-valuenow="0" id="progress"><div class="bar" id="bar"></div></div>
+<h2>Upload checklist</h2><div class="grid" id="chapters"></div>
+<p class="lead" style="font-size:13px;margin-top:20px">Every PDF is checked against the approved release SHA-256 hash and re-downloaded privately for integrity verification before being marked as available. A partly completed upload can be safely repeated.</p>
+<div class="foot"><a href="/gseb-class-11-gujarati-accountancy-premium.html">Student catalogue ↗</a><a href="/my-purchases">My Purchases ↗</a><a href="/admin">Owner dashboard ↗</a></div>
+</main>
+<script>
+const catalog=Array.from({length:22},(_,i)=>{const part=i<11?1:2;const chapter=i%11+1;return {key:'part-'+part+'-chapter-'+String(chapter).padStart(2,'0'),part,chapter}});
+const chapters=document.getElementById('chapters');
+const fileInput=document.getElementById('pick');
+const selected=document.getElementById('selected');
+const uploadBtn=document.getElementById('upload');
+const status=document.getElementById('status');
+const progress=document.getElementById('progress');
+const bar=document.getElementById('bar');
+let mapped=new Map(),uploaded=new Set(),states={};
+function setStatus(s,type=''){status.className=type;status.textContent=s}
+function token(){
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('sb-abpruwygnsmeqisaehip-auth-token')){const s=JSON.parse(localStorage.getItem(k)||'{}');if(s.access_token)return s.access_token;if(s.currentSession?.access_token)return s.currentSession.access_token}}}catch(e){}
+  return '';
+}
+function keyFor(name){
+  const basename=name.split('/').pop();
+  if(!/\.pdf$/i.test(basename))return null;
+  const part2=basename.match(/Part2_Ch(\d{2})_/i);
+  const part1=basename.match(/Accountancy_Ch(\d{2})_/i);
+  const part=part2?2:part1?1:0, num=Number((part2||part1||[])[1]);
+  if(!part||num<1||num>11)return null;
+  return 'part-'+part+'-chapter-'+String(num).padStart(2,'0');
+}
+function render(){
+  document.getElementById('stored').textContent=uploaded.size+' / 22';
+  chapters.replaceChildren();
+  for(const c of catalog){
+    const el=document.createElement('div');el.className='item';
+    const dot=document.createElement('span');dot.className='dot'+(states[c.key]==='failed'?' failed':uploaded.has(c.key)?' ready':'');
+    const desc=document.createElement('div');const b=document.createElement('b');b.textContent='PART '+c.part+' · CHAPTER '+String(c.chapter).padStart(2,'0');
+    const small=document.createElement('small');
+    small.textContent=states[c.key]==='failed'?'Upload error':states[c.key]==='uploading'?'Uploading…':uploaded.has(c.key)?'Verified in private storage':mapped.has(c.key)?'Ready to upload':'Not uploaded';
+    desc.append(b,small);el.append(dot,desc);chapters.appendChild(el);
+  }
+}
+function setProgress(n){progress.setAttribute('aria-valuenow',String(n));bar.style.width=Math.round(n/22*100)+'%'}
+async function refresh(){
+ try{const response=await fetch('/api/gseb11-gujarati-accountancy?manifest=1',{cache:'no-store'});const data=await response.json();if(!response.ok)throw new Error(data.error||'Status request failed');
+ uploaded=new Set((data.files||[]).map(x=>x.resource_key));render();return data;
+ }catch(e){setStatus('Cannot fetch live upload status: '+e.message,'bad');throw e}
+}
+async function unpackZip(file){
+ if(file.size>100*1024*1024)throw new Error('ZIP is too large.');
+ const tailSize=Math.min(file.size,65557);
+ const tailOffset=file.size-tailSize;
+ const tail=new DataView(await file.slice(tailOffset).arrayBuffer());
+ let eocd=-1;
+ for(let i=tail.byteLength-22;i>=0;i--){if(tail.getUint32(i,true)===0x06054b50){eocd=i;break}}
+ if(eocd<0)throw new Error('ZIP end record not found.');
+ const count=tail.getUint16(eocd+10,true),size=tail.getUint32(eocd+12,true),offset=tail.getUint32(eocd+16,true);
+ if(count!==22 && count!==23)throw new Error('Expected the original 22-chapter ZIP.');
+ if(offset+size>file.size||size>100000)throw new Error('Unsupported ZIP central directory.');
+ const index=new DataView(await file.slice(offset,offset+size).arrayBuffer());
+ const result=[];
+ let p=0;
+ for(let i=0;i<count;i++){
+   if(p+46>index.byteLength||index.getUint32(p,true)!==0x02014b50)throw new Error('Damaged ZIP file index.');
+   const flags=index.getUint16(p+8,true),method=index.getUint16(p+10,true);
+   const compSize=index.getUint32(p+20,true),uncompSize=index.getUint32(p+24,true);
+   const nameSize=index.getUint16(p+28,true),extra=index.getUint16(p+30,true),comment=index.getUint16(p+32,true),local=index.getUint32(p+42,true);
+   const bytes=new Uint8Array(index.buffer,index.byteOffset+p+46,nameSize);
+   const name=new TextDecoder('utf-8').decode(bytes);
+   p+=46+nameSize+extra+comment;
+   const key=keyFor(name);if(!key)continue;
+   if(flags&1)throw new Error('Encrypted ZIP archives are not supported.');
+   if(![0,8].includes(method)||uncompSize>5242880)throw new Error('Unexpected PDF compression or size in ZIP.');
+   const hdr=new DataView(await file.slice(local,local+30).arrayBuffer());
+   if(hdr.byteLength<30||hdr.getUint32(0,true)!==0x04034b50)throw new Error('Damaged PDF entry header.');
+   const begin=local+30+hdr.getUint16(26,true)+hdr.getUint16(28,true);
+   if(begin+compSize>file.size)throw new Error('Incomplete PDF entry.');
+   const compressed=file.slice(begin,begin+compSize);
+   let pdf;
+   if(method===0)pdf=compressed;
+   else{
+     if(!globalThis.DecompressionStream)throw new Error('Please open this ZIP uploader in a modern Chrome/Edge browser.');
+     pdf=await new Response(compressed.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();
+   }
+   if(pdf.size!==uncompSize||await pdf.slice(0,5).text()!=='%PDF-')throw new Error('Corrupted PDF: '+name);
+   result.push({key,blob:pdf,name});
+ }
+ return result;
+}
+fileInput.addEventListener('change',async()=>{
+ uploadBtn.disabled=true;mapped=new Map();states={};
+ selected.textContent='Inspecting selected file(s)…';render();
+ try{
+   const files=[...fileInput.files];
+   if(files.length===1&&/\.zip$/i.test(files[0].name)){
+      for(const item of await unpackZip(files[0])){if(mapped.has(item.key))throw new Error('Duplicate chapter in ZIP');mapped.set(item.key,item);}
+   }else{
+      for(const file of files){const key=keyFor(file.name);if(!key)continue;if(mapped.has(key))throw new Error('Duplicate chapter: '+key);mapped.set(key,{key,blob:file,name:file.name});}
+   }
+   selected.textContent=mapped.size+' of 22 recognised';
+   if(mapped.size!==22)throw new Error('Please select all 22 PDFs or the complete original ZIP. Recognised '+mapped.size+'.');
+   setStatus('All 22 chapters recognised. Sign in as owner and select Upload. This is a private transfer.','good');
+   uploadBtn.disabled=false;
+ }catch(e){selected.textContent=mapped.size+' of 22 recognised';setStatus(e.message,'bad');}
+ render();
+});
+uploadBtn.addEventListener('click',async()=>{
+ if(mapped.size!==22)return;
+ const auth=token();if(!auth){setStatus('Sign in with your owner account at /admin, then return here and select the ZIP.','bad');return}
+ uploadBtn.disabled=true;document.getElementById('refresh').disabled=true;
+ setProgress(0);let finished=0;const failed=[];
+ for(const item of catalog){
+   states[item.key]='uploading';render();
+   try{
+     const blob=mapped.get(item.key).blob;
+     const response=await fetch('/api/admin-gseb11-gujarati-accountancy-upload?resourceKey='+encodeURIComponent(item.key),{
+       method:'POST',headers:{'Content-Type':'application/pdf','Authorization':'Bearer '+auth},body:blob,
+     });
+     const data=await response.json().catch(()=>({}));
+     if(!response.ok||!data.verified)throw new Error(data.error||'Server did not verify this PDF');
+     uploaded.add(item.key);delete states[item.key];
+   }catch(e){states[item.key]='failed';failed.push(item.key+': '+e.message);}
+   finished++;setProgress(finished);render();setStatus('Processed '+finished+' of 22 · '+uploaded.size+' privately verified'+(failed.length?' · '+failed.length+' errors':''),failed.length?'bad':'good');
+ }
+ try{const result=await refresh();if(result.allReady&&failed.length===0)setStatus('All 22 PremiumBooks PDFs are uploaded and verified. Chapters 1–2 now serve as free full-PDF samples; the other 20 require Premium access.','good');
+ else setStatus(uploaded.size+' of 22 uploaded. Failed chapters can be retried by uploading the ZIP again.\n'+failed.slice(0,5).join('\n'),'bad');}
+ catch{/* existing error message */}
+ uploadBtn.disabled=false;document.getElementById('refresh').disabled=false;
+});
+document.getElementById('refresh').onclick=async()=>{try{await refresh();setStatus('Storage status refreshed. '+uploaded.size+' of 22 are available.','good')}catch{/* already shown */}};
+render();refresh().then(()=>setStatus('Upload status loaded. Sign in as owner, select the approved ZIP, and start your private sync.')).catch(()=>{});
+</script></body></html>
