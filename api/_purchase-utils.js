@@ -1,4 +1,5 @@
 import { randomUUID, createHmac, timingSafeEqual } from 'node:crypto';
+import { GSEB11_GUJARATI_ACCOUNTANCY_PRODUCT } from '../src/data/gseb11GujaratiAccountancyProduct.js';
 import { BOARD_BOOSTER_PRODUCTS } from '../src/data/boardBoosterProducts.js';
 import {
   PREMIUM_MEGA_INCLUDED_PRODUCT_IDS,
@@ -10,7 +11,7 @@ export const SUPABASE_ANON_KEY = 'sb_publishable_9eybAsihq3-YNL1uGmGo3w_DWheWwRg
 export const CASHFREE_API_VERSION = '2025-01-01';
 
 const PRODUCTS = new Map(
-  [...BOARD_BOOSTER_PRODUCTS, PREMIUM_MEGA_PACK].map((product) => [product.id, product]),
+  [...BOARD_BOOSTER_PRODUCTS, PREMIUM_MEGA_PACK, GSEB11_GUJARATI_ACCOUNTANCY_PRODUCT].map((product) => [product.id, product]),
 );
 const MEGA_INCLUDED_PRODUCTS = new Set(PREMIUM_MEGA_INCLUDED_PRODUCT_IDS);
 
