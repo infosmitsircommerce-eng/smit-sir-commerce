@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { trackEvent } from '../../lib/analytics';
 import { getStudyOffer } from '../../data/studyOffers';
+import { MICRO_DEMO, MICRO_LIBRARY, MICRO_PRODUCT } from '../../data/microPremiumBooks';
 
 export function trackStudyOfferClick(offer, productId, board, classLevel, subject, source) {
   const metadata = { offer, productId, board, classLevel, subject, source };
@@ -21,7 +22,8 @@ export default function StudyRevenueBridge({ subject = '', classLevel = 12, sour
   const { product, subject: resolvedSubject, classLevel: resolvedClass, board } = resolved;
   const productId = product?.id || 'cbse-12-business-studies-notebooks';
   const demoHref = `/book-demo?from=${encodeURIComponent(resolvedSource)}&board=${board}&class=${resolvedClass}&subject=${encodeURIComponent(resolvedSubject)}&mode=Either#demo-enquiry-form`;
-  const productHref = product
+  const isMicro = productId === MICRO_PRODUCT;
+  const productHref = isMicro ? MICRO_LIBRARY : product
     ? `/board-booster-packs?pack=${product.id}&from=${encodeURIComponent(resolvedSource)}#catalog`
     : '/premium/cbse-12-business-studies';
   const onClick = action => trackStudyOfferClick(action, productId, board, resolvedClass, resolvedSubject, resolvedSource);
@@ -33,8 +35,9 @@ export default function StudyRevenueBridge({ subject = '', classLevel = 12, sour
       </p>
       <div className="flex flex-wrap gap-2 mt-4">
         <Link to={productHref} onClick={() => onClick('premium-preview')} className="btn-secondary inline-flex items-center justify-center gap-2">
-          {product ? `Explore ₹${product.price} pack` : 'See 2 free Premium demos'} <ArrowRight className="w-4 h-4" />
+          {isMicro ? 'Explore Microeconomics PremiumBooks' : product ? `Explore ₹${product.price} pack` : 'See 2 free Premium demos'} <ArrowRight className="w-4 h-4" />
         </Link>
+        {isMicro && <a href={MICRO_DEMO} target="_blank" rel="noopener noreferrer" onClick={() => onClick('premium-free-sample')} className="btn-outline-ink inline-flex items-center justify-center gap-2">Read the free 35-page sample</a>}
         <Link to={demoHref} onClick={() => onClick('free-paper-analysis')} className="btn-outline-ink inline-flex items-center justify-center gap-2">Request free demo</Link>
       </div>
     </aside>

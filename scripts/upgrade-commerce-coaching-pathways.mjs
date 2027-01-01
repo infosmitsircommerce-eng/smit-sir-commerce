@@ -15,6 +15,8 @@ const block = `<section data-mehsana-pathways="true" style="margin:22px 0;paddin
     <li><a href="/gseb-economics-tuition-mehsana"><strong>GSEB Economics tuition + free GSEB proof</strong></a></li>
     <li><a href="/cbse-commerce-classes-mehsana"><strong>CBSE Commerce classes in Mehsana</strong></a></li>
     <li><a href="/mehsana-commerce-student-resources"><strong>Free Commerce resources for Mehsana students</strong></a></li>
+    <li lang="gu-IN"><a href="/study-material?board=GSEB&amp;class=11&amp;medium=gujarati">ધોરણ 11 ગુજરાતી માધ્યમની મફત કોમર્સ નોટ્સ</a></li>
+    <li lang="gu-IN"><a href="/study-material?board=GSEB&amp;class=12&amp;medium=gujarati">ધોરણ 12 ગુજરાતી માધ્યમની મફત કોમર્સ નોટ્સ</a></li>
     <li><a href="/book-demo?from=commerce-coaching-pathways&mode=Offline"><strong>Free paper analysis + demo</strong></a></li>
   </ul>
 </section>`;

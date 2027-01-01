@@ -45,6 +45,12 @@ export default function PremiumInterestForm({ product, status, retry }) {
       if (insertError) throw insertError;
       setState('saved');
       void trackEvent('premium_interest_saved', { productId: product.id });
+      // A saved availability request is a lead, never a completed sale.
+      // Only fixed catalogue identifiers are sent; never form inputs.
+      try {
+        window.gtag?.('event', 'premium_interest_saved', { product_id: product.id });
+        window.gtag?.('event', 'generate_lead', { lead_type: 'premium_availability', product_id: product.id });
+      } catch { /* The saved enquiry must still succeed. */ }
     } catch { setState('idle'); setError('We could not save your request. Please try again or use the contact page.'); }
     finally { submitting.current = false; }
   }

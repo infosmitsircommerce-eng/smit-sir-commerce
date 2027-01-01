@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { libraryGroups, freeNotesLibrary, selectLibrarySubject } from '../../src/data/notesLibrary.js';
 import { gsebNotebookManifest } from '../../src/data/gsebNotebookManifest.js';
+import { gsebMaterials } from '../../src/data/gsebMaterials.js';
 import { calculatorStudyLinks } from '../../src/data/toolLearningLinks.js';
 import { commerceTools } from '../../src/data/allCommerceTools.js';
 import { validateCalculatorInputs } from '../../src/lib/calculatorInputs.js';
@@ -57,7 +58,19 @@ for(const tool of commerceTools.filter(tool=>calculatorStudyLinks(tool.slug).len
   }
 }
 
+// Derive routes from the catalogue, not guessed slugs.
+const guEconomics = gsebMaterials.find(m=>m.class_level===12 && m.subject==='Economics' && m.medium==='gujarati' && m.chapterNumber===1);
+const guSupplementary = gsebMaterials.find(m=>m.notebookId==='eco11-12-gu');
+assert(guEconomics?.seo_path && guSupplementary?.seo_path);
+const guEconomicsHtml=await load(guEconomics.seo_path.slice(1)+'.html');
+assert(guEconomicsHtml.includes('lang="gu-IN"') && guEconomicsHtml.includes('નોંધણી જરૂરી નથી'));
+assert(!guEconomicsHtml.includes('Detailed numericals will be published later'));
+assert(/exact alignment with the revised textbook remains unverified/i.test(await load(guSupplementary.seo_path.slice(1)+'.html')));
 const ai=JSON.parse(await load('ai-summary.json'));
+assert.equal(ai.freePdfInventory.gsebByMedium.length,4);
+for(const row of ai.freePdfInventory.gsebByMedium) {
+  assert.equal(row.count,libraryGroups('GSEB',row.classLevel,row.medium).flatMap(g=>g.items).filter(i=>i.available!==false).length);
+}
 assert.equal(ai.freePdfInventory.total,available.length);
 assert.equal(ai.freePdfInventory.originalGsebNotebookChapters,gsebNotebookManifest.length);
 assert.equal(ai.publishedGsebEconomicsChapters.length,12);

@@ -46,7 +46,11 @@ function getGsebChapterSearchMeta(path) {
 
   const accessLabel = material.is_free === false ? "Explore" : "Download free";
   const resourceLabel = material.type || "Notes PDF";
-  const subject = material.subject + (material.part ? ` Part ${material.part}` : "");
+  const subject = (material.subject === "Business Administration" ? "Business Administration (OCM)" : material.subject) + (material.part ? ` Part ${material.part}` : "");
+  if (material.medium === "gujarati") return {
+    title: `${material.chapter} PDF · GSEB ${material.class_level} ${subject} Gujarati`,
+    description: material.description || `Free GSEB Class ${material.class_level} ${subject} Gujarati chapter notes PDF.`,
+  };
   return {
     title: `GSEB Class ${material.class_level} ${subject} Chapter ${material.chapterNumber} ${material.chapter} Notes PDF`,
     description: `${accessLabel} GSEB Class ${material.class_level} ${subject} Chapter ${material.chapterNumber} ${material.chapter} ${resourceLabel.toLowerCase()} from Smit Sir Commerce. ${material.description || "View the chapter resource online with clear subject-specific details."}`,

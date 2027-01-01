@@ -39,6 +39,12 @@ const interest = await read('src/components/premium/PremiumInterestForm.jsx');
 assert(interest.includes("landing_context: ('premium:' + product.id)"), 'Keep product enquiries separate from tuition in CRM');
 assert(interest.indexOf('if (insertError) throw insertError') < interest.indexOf("'premium_interest_saved'"));
 assert(!interest.includes('/api/create-checkout'), 'Interest must never create checkout');
+assert(interest.indexOf('if (insertError) throw insertError') < interest.indexOf("'generate_lead'"), 'Report a lead only after successful save');
+assert(!interest.includes("gtag?.('event', 'purchase'"), 'Availability is not a purchase');
+for (const p of ['src/components/leads/StudyRevenueBridge.jsx','scripts/study-support-html.mjs']) {
+  const bridge = await read(p);
+  assert(bridge.includes('MICRO_LIBRARY') && bridge.includes('MICRO_DEMO'), 'Route Microeconomics offers to the correct catalogue and free sample');
+}
 for (const p of ['src/pages/Premium.jsx','src/pages/BoardBoosterPacks.jsx']) {
   const content = await read(p);
   assert(content.includes('PremiumInterestForm'));

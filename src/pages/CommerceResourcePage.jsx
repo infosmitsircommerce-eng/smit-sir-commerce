@@ -167,9 +167,10 @@ export default function CommerceResourcePage() {
             {resource.isOfficial && <span className="eyebrow">Official source</span>}
             {resource.isFree !== false && <span className="eyebrow">Free access</span>}
           </div>
-          <h1 className="mt-5 max-w-5xl">{resource.title}</h1>
+          <h1 className="mt-5 max-w-5xl" lang={resource.language === "gu-IN" ? "gu-IN" : undefined}>{resource.title}</h1>
           <p className="mt-4 text-sm font-semibold" style={{ color: 'var(--gold)' }}>{commerceResourceContext(resource)}</p>
-          <p className="mt-5 max-w-4xl text-lg leading-8" style={{ color: 'var(--muted)' }}>{resource.description}</p>
+          {resource.language === "gu-IN" && resource.isFree && <p lang="gu-IN" className="mt-3 font-semibold">આ ગુજરાતી અભ્યાસની નોંધો મફત વાંચો અને ડાઉનલોડ કરો.</p>}
+          <p lang={resource.language === "gu-IN" ? "gu-IN" : undefined} className="mt-5 max-w-4xl text-lg leading-8" style={{ color: 'var(--muted)' }}>{resource.description}</p>
 
           {fileUrl && (
             <div className="flex flex-wrap gap-3 mt-7">
