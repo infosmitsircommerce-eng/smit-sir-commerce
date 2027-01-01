@@ -18,7 +18,7 @@ export default function SubjectSampler() {
   return <section className="pb-shell pb-section" id="subject-preview" aria-labelledby="sample-heading">
     <div className="pb-small">Practice workbooks · Preview</div>
     <h2 id="sample-heading">Try another subject.</h2>
-    <p className="pb-muted">These six CBSE practice workbooks are separate from the 25-book collection. Try a question here before you enquire.</p>
+    <p className="pb-muted">These six CBSE practice workbooks are separate from the 36-book collection. Try a question here before you enquire.</p>
     <div style={{background:'#e7f2ea',borderRadius:22,padding:'clamp(16px,4vw,34px)',marginTop:18,color:'#143e35'}}>
       <label style={{fontWeight:700}}>Choose class and subject
         <select id="sample-subject" style={{display:'block',width:'100%',maxWidth:440,marginTop:8,border:'1px solid #79998a',borderRadius:12,padding:12,background:'#fff',color:'#12372d',fontSize:16}}

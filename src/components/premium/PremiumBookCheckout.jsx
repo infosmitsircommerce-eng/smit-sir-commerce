@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
+import { fetchBst11Pdf } from '../../lib/bst11Download.js';
 import { shelf, subjects } from '../../data/premiumShelf';
 
 const qr = '/bookshelf/phonepe-smit-sir-commerce.png';
@@ -73,14 +74,19 @@ export default function PremiumBookCheckout({ item, user, close }) {
     try {
       const { data } = await supabase.auth.getSession();
       if (!data.session) throw new Error('Please sign in again to download.');
-      const micro = book.subject === 'micro';
-      const response = await fetch(micro ? '/api/premium-study' : '/api/premium-business-studies', {
-        method: 'POST',
-        headers: { Authorization: 'Bearer ' + data.session.access_token, 'Content-Type': 'application/json' },
-        body: JSON.stringify(micro ? { microChapter: book.n } : { resourceKey: 'chapter-' + book.n }),
-      });
-      if (!response.ok || !response.headers.get('content-type')?.includes('application/pdf')) throw new Error('Your PDF could not open. Please try again.');
-      const pdf = await response.blob();
+      let pdf;
+      if (book.subject === 'bst11') {
+        pdf = await fetchBst11Pdf(supabase, book.n);
+      } else {
+        const micro = book.subject === 'micro';
+        const response = await fetch(micro ? '/api/premium-study' : '/api/premium-business-studies', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + data.session.access_token, 'Content-Type': 'application/json' },
+          body: JSON.stringify(micro ? { microChapter: book.n } : { resourceKey: 'chapter-' + book.n }),
+        });
+        if (!response.ok || !response.headers.get('content-type')?.includes('application/pdf')) throw new Error('Your PDF could not open. Please try again.');
+        pdf = await response.blob();
+      }
       if (await pdf.slice(0,5).text() !== '%PDF-') throw new Error('Incomplete PDF. Retry the download without paying again.');
       const url = URL.createObjectURL(pdf);
       const link = document.createElement('a');

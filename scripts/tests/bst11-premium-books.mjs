@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { shelf, demos, totalPages } from '../../src/data/premiumShelf.js';
+import { bookPrices } from '../../src/data/premiumBookOffer.js';
+import { decodeBst11Pdf, fetchBst11Pdf } from '../../src/lib/bst11Download.js';
+const bst = shelf.filter(b=>b.subject==='bst11');
+assert.equal(shelf.length,36);
+assert.equal(demos.length,5);
+assert.equal(bst.length,11);
+assert.equal(bst.reduce((s,b)=>s+b.pages,0),594);
+assert.equal(totalPages,1536);
+assert.deepEqual(bst.filter(b=>b.demo).map(b=>b.n),[1,8]);
+assert.equal(new Set(shelf.map(b=>b.id)).size,shelf.length);
+for(const b of bst) {
+  const cover=await readFile(new URL('../../public'+b.cover,import.meta.url));
+  assert.equal(cover.subarray(0,4).toString(),'RIFF');
+  assert.equal(cover.subarray(8,12).toString(),'WEBP');
+  if (b.demo) assert.equal((await readFile(new URL('../../public'+b.demo,import.meta.url))).subarray(0,5).toString(),'%PDF-');
+}
+assert.deepEqual(bookPrices(Date.parse('2027-01-10T23:59:59+05:30')),{onOffer:true,chapter:299,collection:999});
+assert.deepEqual(bookPrices(Date.parse('2027-01-11T00:00:00+05:30')),{onOffer:false,chapter:854,collection:3223});
+const bytes=Buffer.from('%PDF-1.7\nsynthetic integrity-test fixture');
+const payload=bytes.toString('base64'),sha256=createHash('sha256').update(bytes).digest('hex');
+const pdf=await decodeBst11Pdf({payload,sha256});
+assert.equal(pdf.type,'application/pdf');
+assert.equal(await pdf.text(),bytes.toString());
+await assert.rejects(()=>decodeBst11Pdf({payload,sha256:'0'.repeat(64)}));
+const client={from(table){assert.equal(table,'premium_cbse_11_bst_books');return {select(fields){assert.equal(fields,'payload,sha256');return {eq(key,value){assert.equal(key,'chapter');assert.equal(value,2);return {single:async()=>({data:{payload,sha256},error:null})}}}}}}};
+assert.equal(await (await fetchBst11Pdf(client,2)).text(),bytes.toString());
+await assert.rejects(()=>fetchBst11Pdf(client,1));
+const denied={from(){return {select(){return {eq(){return {single:async()=>({data:null,error:{code:'PGRST116'}})}}}}}}};
+await assert.rejects(()=>fetchBst11Pdf(denied,2));
+console.log('PASS: 36 books, 1536 pages, 5 demos, 11 cover files, offer cutoff, PDF integrity and protected-download response contracts.');

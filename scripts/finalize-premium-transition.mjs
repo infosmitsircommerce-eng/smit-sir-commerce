@@ -11,7 +11,7 @@ const DIST = new URL('../dist/', import.meta.url).pathname;
 const BASE = 'https://www.smitsircommerce.in';
 const PREMIUM_PATH = '/premium';
 const TITLE = 'Premium Commerce Notes, PDFs & Quizzes | Smit Sir Commerce';
-const DESCRIPTION = `Preview ${shelf.length} CBSE PremiumBooks and read three full chapters free. Choose one chapter or the full collection with verified PhonePe payment.`;
+const DESCRIPTION = `Preview ${shelf.length} CBSE PremiumBooks and read ${demos.length} full chapters free. Choose one chapter or the full collection with verified PhonePe payment.`;
 
 function esc(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
@@ -39,10 +39,12 @@ function premiumBody() {
   return `<main class="page-container section-padding" data-prerendered="core-page"><article>
     <h1>The PremiumBooks Collection</h1>
     <p>“There’s no such thing as a free lunch.” If waiting for a free sandwich means missing your cricket game, the game is your opportunity cost.</p>
-    <p>${esc(DESCRIPTION)} ${totalPages} pages across Class 11 Microeconomics and Class 12 Business Studies.</p>
+    <p>${esc(DESCRIPTION)} ${totalPages} pages across Class 11 Microeconomics and Class 11 &amp; 12 Business Studies.</p>
     <h2>Read a complete chapter</h2>
+    <p>New: <a href="/premium?subject=bst11#chapters">CBSE Class 11 Business Studies PremiumBooks</a> — 11 chapter workbooks, 594 pages, two free full chapters. Pay only for the books you want; the remaining nine unlock after payment verification.</p>
     <ul>${demos.map(b=>`<li><a href="${b.demo}">${esc(b.title)} · ${b.pages} pages</a></li>`).join('')}</ul>
     <h2>First-page previews</h2>
+    <p>One paid chapter ₹299 or all ${shelf.length} books ₹999 during the New Year offer through 10 January 2027 IST; thereafter ₹854 and ₹3,223 respectively. Payment references are checked by Smit Sir before private PDF access is granted.</p>
     <ul>${shelf.map(b=>`<li><a href="${b.cover}">${esc(subjects[b.subject])} · ${b.n}. ${esc(b.title)}</a></li>`).join('')}</ul>
     <p><a href="/premium/cbse-12-business-studies">Business Studies</a> · <a href="/premium/economics?board=CBSE">Economics</a> · <a href="/my-purchases">My purchases</a> · <a href="/study-material">Free study material</a></p>
   </article></main>`;
@@ -67,7 +69,7 @@ function premiumSchema() {
         '@type': 'Product',
         '@id': `${BASE}${PREMIUM_PATH}#complete-commerce`,
         name: 'PremiumBooks collection',
-        description: DESCRIPTION,
+        description: DESCRIPTION + ` ${totalPages} original pages across Class 11 Microeconomics and Class 11 and 12 Business Studies.`,
         brand: { '@type': 'Brand', name: 'Smit Sir Commerce' },
         offers: [{
           '@type': 'Offer',

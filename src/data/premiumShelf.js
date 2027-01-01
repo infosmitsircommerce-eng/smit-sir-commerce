@@ -1,13 +1,15 @@
+import { bst11Books, bst11WarmUps } from './bst11PremiumBooks.js';
 import { microBooks, MICRO_DEMO } from './microPremiumBooks.js';
 import { cbse12BusinessStudiesPremiumMaterials } from './cbse12BusinessStudiesPremium.js';
 import { PREMIUM_MEGA_PACK } from './premiumMegaPack.js';
 
 export const chapterPrice = 299;
 export const collectionPrice = PREMIUM_MEGA_PACK.price;
-export const subjects = { micro: 'Class 11 · Microeconomics', bst: 'Class 12 · Business Studies' };
+export const subjects = { micro: 'Class 11 · Microeconomics', bst: 'Class 12 · Business Studies', bst11: 'Class 11 · Business Studies' };
 
 // Original warm-ups for the catalogue. These do not embed private PDF pages.
 const warmUps = {
+  bst11: bst11WarmUps,
   micro: [
     ['A free lunch takes your whole break. What did it cost?', 'If playing cricket was your next best use of that break, the missed game is your opportunity cost.'],
     ['A bakery can bake bread or cakes in its one oven. Which problem comes first?', 'What to produce, and how much of each. The oven time is scarce, so every batch uses time another batch could have used.'],
@@ -47,6 +49,6 @@ function build(subject, source) {
       cover: '/bookshelf/' + id + '.webp', demo: id === 'micro-1' ? MICRO_DEMO : c.demoPdf };
   });
 }
-export const shelf = [...build('micro', microBooks), ...build('bst', cbse12BusinessStudiesPremiumMaterials)];
+export const shelf = [...build('micro', microBooks), ...build('bst', cbse12BusinessStudiesPremiumMaterials), ...build('bst11', bst11Books)];
 export const demos = shelf.filter(b => b.demo);
 export const totalPages = shelf.reduce((n,b) => n + b.pages, 0);

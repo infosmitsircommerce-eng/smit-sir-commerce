@@ -9,14 +9,13 @@ import SpccPremiumCatalogue from '../components/premium/SpccPremiumCatalogue';
 import PremiumInterestForm from '../components/premium/PremiumInterestForm';
 import useCheckoutAvailability from '../lib/useCheckoutAvailability';
 import { PREMIUM_MEGA_PACK } from '../data/premiumMegaPack';
-import Class11BstPreview from '../components/premium/Class11BstPreview';
 import SubjectSampler from '../components/premium/SubjectSampler';
 import PremiumBookOrders from '../components/premium/PremiumBookOrders';
 import PremiumBookCheckout from '../components/premium/PremiumBookCheckout';
 import { bookPrices, offerEnds } from '../data/premiumBookOffer';
 import './premiumShelf.css';
 
-const featured = [shelf[4],shelf[14],shelf[5],shelf[21]];
+const featured = [shelf.find(b=>b.id==='bst11-1'),shelf[4],shelf[14],shelf.find(b=>b.id==='bst11-8')];
 const number = n => String(n).padStart(2,'0');
 const price = n => '₹' + n.toLocaleString('en-IN');
 const findBook = id => shelf.find(b => b.id === id);
@@ -39,9 +38,10 @@ function Introduction({open, pricing}) {
       <div>
         <div className="pb-small"><BookOpen size={19}/> Smit Sir Commerce · English medium</div>
         <h1>The <em>PremiumBooks</em><br/>Collection</h1>
-        <p className="pb-deck">Illustrated chapter notes for Class 11 Microeconomics and Class 12 Business Studies. Study a worked example, draw the diagram, then test yourself with the chapter workbook.</p>
+        <p className="pb-deck">Illustrated chapter notes for Class 11 Microeconomics and Class 11 &amp; 12 Business Studies. Study a worked example, draw the diagram, then test yourself with the chapter workbook.</p>
         <div className="pb-row"><button className="pb-button gold" onClick={()=>jump('samples')}>Read a free chapter <ArrowUpRight size={18}/></button>
           <button className="pb-link" onClick={()=>jump('chapters')}>Explore the bookshelf <ArrowRight size={17}/></button></div>
+        <p className="pb-muted"><a className="pb-link" href="/premium?subject=bst11#chapters">New: Class 11 Business Studies · 11 books · 594 pages <ArrowUpRight size={16}/></a></p>
         <button className="pb-hero-offer" onClick={()=>jump('prices')}>
           <span>{pricing.onOffer ? 'New Year offer · through 10 Jan 2027' : 'Collection pricing'}</span>
           <strong>One chapter {price(pricing.chapter)} <i> / </i> All {shelf.length} books {price(pricing.collection)}</strong>
@@ -99,22 +99,22 @@ function Prices({selected,open,pricing,buy,select}) {
   return <section id="prices" className="pb-pricing"><div className="pb-shell">
     <div className="pb-small">{onOffer ? 'New Year offer · through 10 January 2027 (IST)' : 'Choose your edition'}</div>
     <h2>One chapter or the collection?</h2>
-    <p className="pb-muted">One payment. Read three complete chapters free, then choose the books you want to keep.</p>
+    <p className="pb-muted">One payment. Read {demos.length} complete chapters free, then choose the books you want to keep.</p>
     <div className="pb-plans">
       <article><span className="pb-small">Single chapter</span>{onOffer && <div className="pb-discount"><span>65% off</span><small>From 11 Jan · ₹854</small></div>}<h3>{price(chapterPrice)} <small>once</small></h3>
-        <p>One paid chapter from either subject, with detailed notes, worked examples and a revision map.</p>
+        <p>One paid chapter from any listed subject, with detailed notes, worked examples and a revision map.</p>
         <label className="pb-plan-select">Choose your chapter<select value={selected.id} onChange={e=>select(findBook(e.target.value))}>{Object.entries(subjects).map(([id,name])=><optgroup key={id} label={name}>{shelf.filter(b=>b.subject===id&&!b.demo).map(b=><option key={b.id} value={b.id}>Ch {number(b.n)} · {b.title}</option>)}</optgroup>)}</select></label>
         <button className="pb-choice" onClick={()=>open(selected)}>
           <Cover book={selected}/><span><small>{subjects[selected.subject]} · Ch {number(selected.n)}</small>{selected.title}</span><ZoomIn size={18}/></button>
         <button className="pb-button pb-buy" onClick={()=>buy(selected.id)}>Get this chapter <ArrowRight size={17}/></button>
       </article>
       <article className="pb-full"><span className="pb-small">Mega Pack &nbsp; / &nbsp; Full collection</span>{onOffer && <div className="pb-discount"><span>69% off</span><small>From 11 Jan · ₹3,223</small></div>}<h3>{price(collectionPrice)} <small>once</small></h3>
-        <p>All {shelf.length} PremiumBooks titles in this collection, including the three demos. {totalPages} original pages in English.</p>
-        <ul><li>Class 11 Microeconomics <b>13 PDFs</b></li><li>Class 12 Business Studies <b>12 PDFs</b></li></ul>
+        <p>All {shelf.length} PremiumBooks titles in this collection, including {demos.length} full free demos. {totalPages} original pages in English.</p>
+        <ul>{Object.entries(subjects).map(([key,label])=><li key={key}>{label} <b>{shelf.filter(b=>b.subject===key).length} PDFs</b></li>)}</ul>
         <button className="pb-button gold pb-buy" onClick={()=>buy('collection')}>Get the collection <ArrowRight size={17}/></button>
       </article>
     </div>
-    <p className="pb-fine">Both options include the chapter’s practice questions and solutions. A complimentary printable question book collects those same pages for revision. Separate SPCC packs and unpublished titles are excluded.</p>
+    <p className="pb-fine">Both options include the chapter’s practice questions and solutions. Practice questions and solutions are included inside the chapter PDFs. Separate SPCC packs and unpublished titles are excluded.</p>
     <div className="pb-math">
       <div><label htmlFor="pb-count">How many paid chapters do you need?</label>
         <div className="pb-calc"><input id="pb-count" type="range" min="1" max={shelf.length-demos.length} value={count} onChange={e=>setCount(Number(e.target.value))}/><output htmlFor="pb-count">{count}</output></div>
@@ -143,7 +143,8 @@ export default function Premium(){
   const {user}=useAuth();
   const [params,setParams]=useSearchParams();
   const initial=findBook(params.get('book'));
-  const [subject,setSubject]=useState(initial?.subject || (params.get('subject')==='bst'?'bst':'micro'));
+  const requestedSubject = params.get('subject');
+  const [subject,setSubject]=useState(initial?.subject || (Object.prototype.hasOwnProperty.call(subjects,requestedSubject)?requestedSubject:'micro'));
   const [filter,setFilter]=useState('');
   const [expanded,expand]=useState(false);
   const [selected,select]=useState(initial&&!initial.demo?initial:shelf[4]);
@@ -203,9 +204,9 @@ export default function Premium(){
     requestAnimationFrame(()=>jump('prices'));
   }
   return <main className="pb">
-    <SEO title="PremiumBooks • CBSE Commerce previews and prices" description="Explore Class 11 and 12 Commerce PremiumBooks, including the new Class 11 Business Studies collection with two full free PDF samples. Existing illustrated-book checkout uses verified PhonePe payment." path="/premium"/>
+    <SEO title="PremiumBooks • CBSE Commerce previews and prices" description={`Explore ${shelf.length} CBSE Class 11 and 12 Commerce PremiumBooks across Microeconomics and Business Studies. ${totalPages} pages, ${demos.length} full free PDF samples, and protected downloads after PhonePe payment verification.`} path="/premium"/>
     <Introduction open={open} pricing={pricing}/>
-    <div className="pb-ribbon"><span>{shelf.length} illustrated chapters</span><i/><span>{totalPages} pages</span><i/><span>3 full demos</span></div>
+    <div className="pb-ribbon"><span>{shelf.length} illustrated chapters</span><i/><span>{totalPages} pages</span><i/><span>{demos.length} full demos</span></div>
     <aside className="pb-shell" style={{paddingTop:20}}>
       <details className="pb-other"><summary>Already paid? Find your order or download</summary>
         <p className="pb-muted">Sign in with the same account. If you have paid but have not submitted your 12-digit reference, reopen that chapter or collection and enter it once. A pending order needs manual verification. Please don’t pay again.</p>
@@ -231,7 +232,6 @@ export default function Premium(){
       {!query&&<button className="pb-button outline" aria-expanded={expanded} onClick={()=>{expand(!expanded);if(expanded)jump('chapters')}}>{expanded?'Show fewer':'Show all '+visible.length+' chapters'}</button>}
     </section>
     <aside className="pb-excerpt"><div className="pb-shell"><span className="pb-small">Inside the notes · Class 11 Microeconomics</span><blockquote>When did a free lunch cost you a cricket match?</blockquote><p>If the canteen queue takes your entire break, the game you gave up is your <strong>opportunity cost</strong>.</p><button className="pb-link" onClick={()=>open(shelf[0])}>Open the lesson <ArrowUpRight size={16}/></button></div></aside>
-    <Class11BstPreview/>
     <Prices selected={selected} select={select} open={open} pricing={pricing} buy={buy}/>
     <section className="pb-shell pb-section" id="samples">
       <div className="pb-small">03 &nbsp; / &nbsp; Full PDF demos</div><h2>Read a complete chapter.</h2>
