@@ -4,6 +4,7 @@ import { ArrowLeft, BookOpen, Copy, Download, ExternalLink, FileText, Loader2, S
 import SEO from '../components/ui/SEO';
 import { getPublishedCommerceResource } from '../lib/commerceResourceStore';
 import { commerceResourceContext, resourceSeoTitle } from '../lib/commerceResourceModel';
+import { gujaratiLesson, otherEdition } from '../data/gujaratiPractice.js';
 import { gsebMaterials } from '../data/gsebMaterials';
 import { trackEvent } from '../lib/analytics';
 
@@ -12,7 +13,10 @@ const BASE = 'https://www.smitsircommerce.in';
 function localGsebResource(pathname) {
   const material = gsebMaterials.find((item) => item.seo_path === pathname);
   if (!material) return null;
+  const lesson = gujaratiLesson(material);
   return {
+    lesson, counterpart: otherEdition(material,gsebMaterials),
+    seoTitle: lesson?.title, seoDescription: lesson?.description,
     stage: 'school',
     title: material.title,
     board: material.board,
@@ -57,28 +61,25 @@ function backPath(resource) {
 export default function CommerceResourcePage() {
   const { resourceSlug } = useParams();
   const location = useLocation();
-  const [resource, setResource] = useState(null);
-  const [state, setState] = useState('loading');
+  // Public local chapters must never pass through the remote noindex loading state.
+  const local = localGsebResource(location.pathname);
+  const [remote, setRemote] = useState(null);
+  const result = remote?.path === location.pathname ? remote : null;
+  const resource = local || result?.item;
+  const state = local || result ? 'ready' : 'loading';
   const [shareNotice, setShareNotice] = useState('');
 
   useEffect(() => {
     let active = true;
-    setState('loading');
-    const localResource = localGsebResource(location.pathname);
-    if (localResource) {
-      setResource(localResource);
-      setState('ready');
-      return () => { active = false; };
-    }
+    if (localGsebResource(location.pathname)) return;
     getPublishedCommerceResource(resourceSlug)
       .then((item) => {
         if (!active) return;
-        setResource(item);
-        setState(item ? 'ready' : 'missing');
+        setRemote({ path:location.pathname, item });
       })
       .catch(() => {
         if (!active) return;
-        setState('missing');
+        setRemote({ path:location.pathname, item:null });
       });
     return () => { active = false; };
   }, [resourceSlug, location.pathname]);
@@ -146,7 +147,7 @@ export default function CommerceResourcePage() {
   };
 
   return (
-    <div className="min-h-screen" style={{ background: 'var(--bg-ivory)' }}>
+    <div className="min-h-screen" lang={resource.lesson ? 'gu-IN' : undefined} style={{ background: 'var(--bg-ivory)' }}>
       <SEO
         title={resource.seoTitle || resourceSeoTitle(resource)}
         description={resource.seoDescription || resource.description}
@@ -168,14 +169,14 @@ export default function CommerceResourcePage() {
             {resource.isFree !== false && <span className="eyebrow">Free access</span>}
           </div>
           <h1 className="mt-5 max-w-5xl">{resource.title}</h1>
-          <p className="mt-4 text-sm font-semibold" style={{ color: 'var(--gold)' }}>{commerceResourceContext(resource)}</p>
+          <p className="mt-4 text-sm font-semibold" style={{ color: 'var(--gold)' }}>{resource.lesson?.label || commerceResourceContext(resource)}</p>
           <p className="mt-5 max-w-4xl text-lg leading-8" style={{ color: 'var(--muted)' }}>{resource.description}</p>
 
           {fileUrl && (
             <div className="flex flex-wrap gap-3 mt-7">
               <a href={fileUrl} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2">
                 {resource.fileUrl ? <Download className="w-4 h-4" /> : <ExternalLink className="w-4 h-4" />}
-                {resource.fileUrl ? 'Open / Download PDF' : 'Open verified source'}
+                {resource.lesson ? 'મફત PDF ખોલો' : resource.fileUrl ? 'Open / Download PDF' : 'Open verified source'}
               </a>
               <Link to="/study-material" className="btn-outline-ink inline-flex items-center gap-2"><BookOpen className="w-4 h-4" /> Explore Notes & PDFs</Link>
               <button type="button" onClick={shareResource} className="btn-outline-ink inline-flex items-center gap-2"><Share2 className="w-4 h-4" /> Share chapter</button>
@@ -187,17 +188,24 @@ export default function CommerceResourcePage() {
       <main className="page-container section-padding">
         <div className="grid lg:grid-cols-[1.2fr_.8fr] gap-6">
           <article className="card-paper p-6 sm:p-8">
-            <h2 className="text-2xl" style={{ color: 'var(--ink)' }}>About this resource</h2>
-            <p className="mt-4 leading-8" style={{ color: 'var(--muted)' }}>{resource.description}</p>
+            <h2 className="text-2xl" style={{ color: 'var(--ink)' }}>{resource.lesson ? 'જાતે અજમાવો' : 'About this resource'}</h2>
+            {resource.lesson ? <div data-gu-practice className="mt-4 leading-8">
+              <p>{resource.lesson.question}</p>
+              <details className="rounded-xl p-4 my-4" style={{background:'#e3f4ed',color:'#123f35'}}>
+                <summary className="font-semibold cursor-pointer">જવાબ અને સમજૂતી</summary>
+                <p className="mt-2">{resource.lesson.answer}</p>
+              </details>
+            </div> : <p className="mt-4 leading-8" style={{ color: 'var(--muted)' }}>{resource.description}</p>}
+            {resource.counterpart && <a data-medium-link className="inline-block underline my-3 font-semibold" lang={resource.counterpart.lang} href={resource.counterpart.path}>{resource.counterpart.text}</a>}
 
             {resource.keyTopics?.length > 0 && <>
-              <h2 className="text-2xl mt-8" style={{ color: 'var(--ink)' }}>Topics covered</h2>
+              <h2 className="text-2xl mt-8" style={{ color: 'var(--ink)' }}>{resource.lesson ? 'પ્રકરણના મુખ્ય મુદ્દા' : 'Topics covered'}</h2>
               <ul className="mt-4 space-y-2">{resource.keyTopics.map((topic) => <li key={topic} className="text-sm leading-6" style={{ color: 'var(--charcoal)' }}>• {topic}</li>)}</ul>
             </>}
 
             {resource.notes && <>
-              <h2 className="text-2xl mt-8" style={{ color: 'var(--ink)' }}>Study guidance</h2>
-              <p className="mt-4 leading-8 whitespace-pre-line" style={{ color: 'var(--muted)' }}>{resource.notes}</p>
+              <h2 className="text-2xl mt-8" style={{ color: 'var(--ink)' }}>{resource.lesson ? 'અભ્યાસ માટે સૂચના' : 'Study guidance'}</h2>
+              <p className="mt-4 leading-8 whitespace-pre-line" style={{ color: 'var(--muted)' }} lang={resource.lesson ? 'en-IN' : undefined}>{resource.notes}</p>
             </>}
           </article>
 

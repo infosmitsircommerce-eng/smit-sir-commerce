@@ -81,7 +81,8 @@ export default function SEO({
   keywords = "free commerce notes, commerce study material, CBSE Commerce notes, GSEB Class 12 Economics notes PDF, Economics notes, Business Studies notes, Accountancy tools, Commerce games",
 }) {
   const normalizedPath = path === "/" ? "/" : path.replace(/\/$/, "");
-  const gsebMeta = getGsebChapterSearchMeta(normalizedPath);
+  const isGujaratiChapter = gsebMaterialByPath[normalizedPath]?.medium === 'gujarati';
+  const gsebMeta = isGujaratiChapter ? {title, description} : getGsebChapterSearchMeta(normalizedPath);
   const chapterMeta = getChapterSearchMeta(normalizedPath);
   const localMeta = getLocalSearchMeta(normalizedPath);
   const searchMeta = getPrioritySearchSnippet(normalizedPath) || gsebMeta || chapterMeta || localMeta;
@@ -126,7 +127,7 @@ export default function SEO({
 
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content={SITE} />
-      <meta property="og:locale" content="en_IN" />
+      <meta property="og:locale" content={isGujaratiChapter ? 'gu_IN' : 'en_IN'} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={effectiveDescription} />
       <meta property="og:url" content={url} />
