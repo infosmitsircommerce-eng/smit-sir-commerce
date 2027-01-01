@@ -1,3 +1,4 @@
+import { cbseRevision } from '../data/commerceNotesDiscovery.js';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -104,9 +105,13 @@ export default function CbseNotes() {
             <p className="mt-5 text-lg leading-relaxed" style={{ color: 'var(--muted)' }}>
               Find free CBSE Commerce notes for Class 11 and Class 12 in one organised library. Use published chapter notebooks, online chapter guides and practice. Class 11 Accountancy has 10 free chapter notebooks. Class 12 Economics includes both Macroeconomics and Indian Economic Development.
             </p>
-            <p className="mt-3 leading-7" style={{ color: 'var(--muted)' }}>
-              The aim is simple: instead of searching for scattered PDFs, students can choose a class, subject and chapter, read the online guide or download a published PDF, then continue with practice and exam-preparation resources on the same website.
-            </p>
+            <nav aria-label="CBSE revision shortcuts" className="mt-4 space-y-2 leading-7">
+              {cbseRevision.map(([subject,links]) => <div key={subject} className="flex flex-wrap gap-x-4">
+                <strong>{subject}</strong>
+                {links.map(([to,label]) => <Link className="underline underline-offset-4" key={to} to={to}>{label}</Link>)}
+              </div>)}
+              <Link className="inline-block underline underline-offset-4" to="/study-material">All free Commerce notes for CBSE and GSEB</Link>
+            </nav>
 
             <div className="flex flex-wrap gap-3 mt-7">
               <span className="tile-paper px-4 py-2 text-sm inline-flex items-center gap-2">

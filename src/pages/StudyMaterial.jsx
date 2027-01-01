@@ -1,3 +1,4 @@
+import { notesTitle, notesHeading, notesDescription, notesIntro, notesShortcuts } from '../data/commerceNotesDiscovery.js';
 import { revisionTools, workedChecks } from '../data/revisionTools.js';
 import { MICRO_DEMO, MICRO_LIBRARY } from '../data/microPremiumBooks';
 import { chapterHint, libraryDemoLink, NOTES_CONTEXT } from '../lib/notesEnquiry.js';
@@ -15,8 +16,8 @@ import { seoHubs } from '../data/seoMaterials.js';
 import '../styles/notes-library-v2.css';
 
 const PATH = '/study-material';
-const TITLE = 'Free Commerce Notes PDF — CBSE & GSEB Class 11 and 12 | Smit Sir Commerce';
-const DESCRIPTION = 'Free CBSE and GSEB Class 11–12 Commerce notes by subject and chapter. Open the original notebook PDFs and study guides directly, without login.';
+const TITLE = notesTitle;
+const DESCRIPTION = notesDescription;
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -147,10 +148,14 @@ export default function StudyMaterial() {
     <SEO title={TITLE} description={DESCRIPTION} path={PATH} structuredData={structuredData} />
     <main className="page-container nl-main">
       <header className="nl-heading">
-        <div><h1>Notes &amp; PDF Library</h1><p>Choose your board, class, medium and subject. Open available chapter PDFs directly, or follow the free online study guides.</p><p><a className="underline font-semibold" href="/gseb-commerce-practice">GSEB Commerce practice · English and Gujarati worksheets</a></p></div>
+        <div><h1>{notesHeading}</h1><p>{notesIntro}</p><p><a className="underline font-semibold" href="/gseb-commerce-practice">GSEB Commerce practice · English and Gujarati worksheets</a></p></div>
         <div className="nl-total"><BookOpen aria-hidden="true" /><strong>{verifiedFreePdfStats?.school ?? freeNotesLibrary.filter(item => item.available).length}</strong><span>Free PDFs</span></div>
       </header>
 
+      <nav aria-label="Commerce notes shortcuts" className="mb-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+        {notesShortcuts.map(([href, label, lang]) =>
+          <a key={href} href={href} lang={lang} className="underline underline-offset-4">{label}</a>)}
+      </nav>
       <section className="nl-filters" aria-label="Choose board and class">
         <Choice legend="Board" values={ [['CBSE','CBSE'],['GSEB','GSEB']] } value={board} onChange={next => select(next, classLevel)} />
         <Choice legend="Class" values={ [['11','Class 11'],['12','Class 12']] } value={classLevel} onChange={next => select(board, next)} />
