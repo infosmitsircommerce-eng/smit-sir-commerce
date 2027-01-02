@@ -2,6 +2,7 @@ import CommerceMark from "../ui/CommerceMark";
 import MinuteClass from './MinuteClass';
 import { demos } from '../../data/premiumShelf';
 import BookStand from "./BookStand";
+import NewYearHeroOffer from "./NewYearHeroOffer";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Search, BookOpen, PencilLine, Languages } from "lucide-react";
@@ -36,6 +37,7 @@ export default function FreeLibraryShowcase({ search, setSearch, submitSearch, p
           <h1>{choose("Commerce, but", "કોમર્સ શીખો,")}<br /><em>{choose("make it interesting.", "રસ પડે એવી રીતે.")}</em></h1>
           <p className="ssc-home-lead">{choose("Pick your class for free English-medium notes, worked examples and practice. No login needed.", "અંગ્રેજી માધ્યમની મફત નોટ્સ, દાખલા અને પ્રશ્નો માટે તમારું ધોરણ પસંદ કરો. લૉગિન જરૂરી નથી.")}</p>
         </header>
+        <NewYearHeroOffer gu={gu} />
         <div className="board-launch" role="group" aria-label={choose("English-medium notes", "અંગ્રેજી માધ્યમની નોટ્સ")}>
           {["CBSE","GSEB"].map(board => <div key={board}>
             <h2>{board}</h2>
