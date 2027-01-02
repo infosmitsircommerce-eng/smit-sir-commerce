@@ -1,0 +1,68 @@
+/* Scoped, temporary campaign. No remote media or animation dependency. */
+.ssc-home-refined .ssc-ny-offer {
+  position: relative; isolation: isolate; overflow: hidden;
+  margin-top: 17px; padding: 15px 18px 16px;
+  border: 1px solid #edcb756e; border-radius: 15px;
+  background: radial-gradient(ellipse at 93% 10%, #286a52, transparent 65%), #082f2c;
+  box-shadow: 0 8px 24px #031d1d33; color: #fffaf0;
+}
+.ssc-home-refined .ssc-ny-fireworks {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: -2; pointer-events: none;
+}
+.ssc-home-refined .ssc-ny-offer::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, #082f2cf0 0%, #082f2cde 42%, #082f2c40 100%);
+}
+.ssc-home-refined .ssc-ny-burst {
+  transform-box: fill-box; transform-origin: center;
+  animation: ssc-ny-bloom 1.75s cubic-bezier(.15,.6,.35,1) var(--burst-delay) both;
+}
+@keyframes ssc-ny-bloom {
+  0% { transform: scale(.08); opacity: 0; }
+  17% { opacity: .95; }
+  66% { transform: scale(1.13); opacity: .75; }
+  100% { transform: scale(1.22); opacity: .22; }
+}
+.ssc-home-refined .ssc-ny-content { min-width: 0; }
+.ssc-home-refined .ssc-ny-kicker {
+  display: block; font: 800 10px/1.4 system-ui,sans-serif;
+  letter-spacing: .16em; color: #ffe1a1;
+}
+.ssc-home-refined .ssc-ny-greeting {
+  font: 700 clamp(23px,2.65vw,34px)/1.18 Georgia,serif;
+  color: #fff9e9; letter-spacing: -.025em; margin: 4px 25px 9px 0;
+}
+.ssc-home-refined .ssc-ny-greeting span { color: #ffda83; }
+.ssc-home-refined .ssc-ny-offer:lang(gu) .ssc-ny-greeting {
+  font-family: var(--font-sans,system-ui); letter-spacing: 0;
+}
+.ssc-home-refined .ssc-ny-prices { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 12px; }
+.ssc-home-refined .ssc-ny-prices > span { display: flex; flex-wrap: wrap; gap: 3px 7px; align-items: baseline; }
+.ssc-home-refined .ssc-ny-prices strong { font: 800 21px/1.15 system-ui,sans-serif; color: #ffdf93; font-variant-numeric: tabular-nums; }
+.ssc-home-refined .ssc-ny-prices small { font: 600 11px/1.45 system-ui,sans-serif; color: #f3f7ee; }
+.ssc-home-refined .ssc-ny-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.ssc-home-refined .ssc-ny-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; border-radius: 9px; background: #ffda83; color: #102f2b;
+  padding: 7px 13px; font: 800 13px/1.35 system-ui,sans-serif; text-decoration: none;
+}
+.ssc-home-refined .ssc-ny-cta:hover { background: #ffecb7; color: #102f2b; }
+.ssc-home-refined .ssc-ny-deadline { font: 650 11px/1.4 system-ui,sans-serif; color: #fff4d7; }
+.ssc-home-refined .ssc-ny-replay {
+  position: absolute; top: 4px; right: 4px; width: 44px; height: 44px;
+  display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: transparent; color: #ffdf93; font-size: 22px; line-height: 1;
+}
+.ssc-home-refined .ssc-ny-replay:hover { background: #ffffff14; }
+@media (max-width: 600px) {
+  .ssc-home-refined .ssc-ny-offer { padding: 13px 12px; margin-top: 13px; }
+  .ssc-home-refined .ssc-ny-greeting { font-size: clamp(21px,6vw,27px); }
+  .ssc-home-refined .ssc-ny-prices { column-gap: 12px; }
+  .ssc-home-refined .ssc-ny-prices > span { display: grid; gap: 2px; }
+  .ssc-home-refined .ssc-ny-cta { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ssc-home-refined .ssc-ny-burst { animation: none; opacity: .23; }
+  .ssc-home-refined .ssc-ny-replay { display: none; }
+}
