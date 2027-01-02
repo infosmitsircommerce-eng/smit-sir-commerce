@@ -12,7 +12,7 @@ for (const path of paths) {
   for (const file of candidates) {
     try { await access(file); } catch { continue; }
     const source = await readFile(file, 'utf8');
-    const clean = source.replace(/<section\b[^>]*data-study-pathway="true"[^>]*>[\s\S]*?<\/section>/g, '');
+    const clean = source.replace(/<section\b[^>]*(?:data-study-pathway|data-topical-authority)="true"[^>]*>[\s\S]*?<\/section>/g, '');
     if (!clean.includes('</main>')) throw new Error(`Missing content container on ${path}`);
     // Use the same visible links as React; keep this step after all page generators.
     const block = `<section class="card-paper p-5 sm:p-7 mt-8" data-study-pathway="true" aria-label="Related study resources"><h2>${esc(pathway.title)}</h2><p>${esc(pathway.description)}</p><ul>${pathway.links.map(([to, label]) => `<li><a href="${esc(to)}">${esc(label)}</a></li>`).join('')}</ul></section>`;

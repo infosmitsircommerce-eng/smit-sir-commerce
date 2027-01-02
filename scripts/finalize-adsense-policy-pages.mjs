@@ -1,3 +1,5 @@
+import { advertisingPrivacy } from '../src/data/advertisingPrivacy.js';
+import { replacePrerenderedRoot } from './replace-prerendered-root.mjs';
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -46,7 +48,11 @@ const privacyPage = pages.find((page) => page.route === "/privacy");
 privacyPage.body = privacyPage.body
   .replace(
     "Last updated: 8 September 2026.",
-    "Last updated: 11 September 2026.",
+    "Last updated: 2 January 2027.",
+  )
+  .replace(
+    "<section><h2>How information is used</h2>",
+    `<section><h2>${esc(advertisingPrivacy.heading)}</h2><p>${esc(advertisingPrivacy.text)}</p><ul>${advertisingPrivacy.links.map(({ href, label }) => `<li><a href="${esc(href)}">${esc(label)}</a></li>`).join('')}</ul></section><section><h2>How information is used</h2>`,
   )
   .replace(
     "<section><h2>Learning and website usage information</h2>",
@@ -89,16 +95,6 @@ function removeRouteMeta(html) {
     .replace(/<meta[^>]+name=["']twitter:description["'][^>]*>/gi, "");
 }
 
-function replaceRoot(html, body) {
-  const nextRoot = `<div id="root">${body}</div>`;
-  if (/<div id="root">[\s\S]*?<\/div>\s*(?=<\/body>)/.test(html)) {
-    return html.replace(
-      /<div id="root">[\s\S]*?<\/div>\s*(?=<\/body>)/,
-      nextRoot,
-    );
-  }
-  return html.replace('<div id="root"></div>', nextRoot);
-}
 
 function buildSchema(page) {
   const url = `${BASE}${page.route}`;
@@ -145,7 +141,7 @@ for (const page of pages) {
     const cleaned = removeRouteMeta(original)
       .replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(fullTitle)}</title>`)
       .replace("</head>", `${meta}\n</head>`);
-    const finished = replaceRoot(cleaned, page.body);
+    const finished = replacePrerenderedRoot(cleaned, page.body);
     await writeFile(filePath, finished, "utf8");
   }
 }

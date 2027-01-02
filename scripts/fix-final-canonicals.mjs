@@ -33,8 +33,7 @@ function escapeHtml(value) {
 }
 
 function discoveryBlock(pathname) {
-  const baLibrary = pathname === '/study-material' || pathname === '/gseb-class-12-economics.html'
-    || pathname.includes('/school-resource/gseb/') && pathname.includes('/business-administration/');
+  const baLibrary = pathname === '/study-material' || pathname === '/gseb-class-12-economics.html';
   if (baLibrary) {
     return `<section data-search-revenue="gseb-ba"><h2>GSEB Business Administration (BA / OCM) notes</h2><p>Business Administration is a separate subject from Economics. Choose your class and chapter below; the published notes are free to read and download.</p><h3>Class 12 BA (OCM): chapter-wise notes</h3><ul>${baChapters.map((chapter) => `<li><a href="${escapeHtml(chapter.seo_path)}">${escapeHtml(chapter.title)}</a></li>`).join('')}</ul>${class11Ba.length ? `<h3>Class 11 Business Administration</h3><ul>${class11Ba.map((chapter) => `<li><a href="${escapeHtml(chapter.seo_path)}">Chapter ${chapter.chapterNumber} — ${escapeHtml(chapter.chapter)}</a></li>`).join('')}</ul>` : ''}</section>`;
   }

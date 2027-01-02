@@ -1,3 +1,4 @@
+import { renderBusinessCase } from './render-business-case.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fetchPublishedCommerceResources } from './commerce-resource-manifest.mjs';
@@ -106,7 +107,7 @@ for (const resource of resources) {
     '<p><strong>' + esc(resource.resourceType) + '</strong> · ' + esc(context) + '</p>' +
     '<p>' + esc(description) + '</p>' +
     '<p><strong>Source:</strong> ' + esc(sourceLabel) + (resource.academicYear ? ' · <strong>Academic year:</strong> ' + esc(resource.academicYear) : '') + (resource.subjectCode ? ' · <strong>Subject code:</strong> ' + esc(resource.subjectCode) : '') + '</p>' +
-    fileLink + topics + guidance +
+    fileLink + renderBusinessCase(resource.path, undefined, esc) + topics + guidance +
     '<h2>Continue learning</h2><p><a href="' + esc(parentPath(resource)) + '">Back to ' + esc(parentLabel(resource)) + '</a> · <a href="/study-material">Notes & PDF Library</a></p>' +
     '</article></main>';
 

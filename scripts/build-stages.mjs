@@ -146,6 +146,7 @@ export const POSTBUILD_STAGES = [
       "scripts/retire-notebook-pdf-links.mjs",
       "scripts/tests/gseb-notebook-contracts.mjs",
       "scripts/tests/seo-aeo-contracts.mjs",
+      "scripts/tests/publisher-pages.mjs",
       "scripts/audit-adsense-content.mjs",
       "scripts/audit-seo-integrity.mjs",
       "scripts/tests/architecture-contracts.mjs",

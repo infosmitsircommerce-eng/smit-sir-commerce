@@ -198,7 +198,7 @@
       }
     </script>
 
-    <!-- Third-party analytics/ads never compete with the first useful paint. -->
+    <!-- AdSense ownership is verified by the meta tag above. Defer Analytics until after the first paint. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
@@ -229,27 +229,6 @@
             "https://www.googletagmanager.com/gtag/js?id=G-6ZVG9CJEG8",
             "data-ga-loader",
           );
-          window.setTimeout(function () {
-            var path = window.location.pathname || "/";
-            var blockedForAds =
-              /^\/(?:login|onboarding|premium|admin(?:\/|$)|admin-studio|dashboard|learning-insights|my-data|contact|book-demo|demo-success|marks-recovery|board-exam-diagnostic|pdf-viewer|reel|ask|commerce-learning|college-commerce|commerce-exams|ugc-net-commerce|gset-commerce)(?:\/|$)/.test(
-                path,
-              ) ||
-              /^\/practice\//.test(path) ||
-              /^\/(?:college|competitive)\//.test(path) ||
-              /^\/(?:daily-practice|study-coach|exam-mode)(?:\/|$)/.test(
-                path,
-              ) ||
-              /^\/tests\//.test(path) ||
-              /^\/(?:privacy|terms|access-policy|disclaimer|content-provenance)(?:\/|$)/.test(path);
-
-            if (!blockedForAds) {
-              addScript(
-                "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8111198978029240",
-                "data-adsense-loader",
-              );
-            }
-          }, 1200);
         }
 
         function cleanup() {
@@ -272,7 +251,7 @@
           "load",
           function () {
             // Slow phones may still be painting the hero at four seconds.
-            // Give learning content priority; engagement still loads ads sooner.
+            // Give learning content priority; interaction can load analytics sooner.
             fallbackTimer = window.setTimeout(loadDeferredThirdParty, 8000);
           },
           { once: true },

@@ -29,6 +29,7 @@ const teacherPhotoPath = teacherPhoto ? '/assets/' + teacherPhoto : '/teacher.jp
 // the public count; never keep an old deployment's count in static HTML.
 const boardLinks = ['CBSE','GSEB'].map(board => `<div><h2>${board}</h2>${['11','12'].map(level=>`<a href="/study-material?board=${board}&amp;class=${level}&amp;medium=english" aria-label="${board} Class ${level} English-medium free notes">Class ${level} →</a>`).join('')}</div>`).join('');
 const book = demos.find(b=>b.id==='bst11-1') || demos.find(b=>b.id==='micro-1');
+const economicsLesson = demos.find(b => b.id === 'micro-1');
 const backCovers = ['bst-2','bst-9'].map((id,i)=>`<img alt="" class="ss-leaf leaf-${i}" width="816" height="1154" src="/bookshelf/${id}.webp">`).join('');
 const homeBody = `<main data-prerendered="home-refined" class="ssc-home-refined section-light">
   <div class="ssc-home-shell">
@@ -54,11 +55,11 @@ const homeBody = `<main data-prerendered="home-refined" class="ssc-home-refined 
       <div class="minute-head"><div><p class="ssc-home-eyebrow">Smit Sir explains</p><h2>Try a 60-second class</h2></div></div>
       <div class="minute-sheet"><div class="minute-story">
         <span class="minute-label">Class 11 · Economics / Ch. 1</span>
-        <div class="minute-art"><img src="${escape(book.cover)}" alt="" width="816" height="1154"></div>
+        <div class="minute-art"><img src="${escape(economicsLesson.cover)}" alt="" width="816" height="1154"></div>
         <h3>The last ₹40</h3><p>Asha has ₹40. She can buy a notebook or a fruit bowl. She picks the notebook.</p></div>
         <div class="minute-quiz"><h3>What is her opportunity cost?</h3>
           <details class="minute-key"><summary>Show the answer</summary>The fruit bowl was her next best choice. Opportunity cost is the value of the next best alternative forgone.</details>
-          <a href="${escape(book.demo)}">Read the free chapter ↗</a>
+          <a href="${escape(economicsLesson.demo)}">Read the free chapter ↗</a>
         </div>
       </div>
     </section>

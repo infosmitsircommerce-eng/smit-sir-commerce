@@ -1,3 +1,4 @@
+import { replacePrerenderedRoot } from './replace-prerendered-root.mjs';
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -25,12 +26,6 @@ function stripRouteMeta(html) {
     .replace(/<meta\s+[^>]*property=["']og:url["'][^>]*>\s*/gi, '');
 }
 
-function replaceRoot(html, body) {
-  if (/<div id=["']root["']>[\s\S]*?<\/div>\s*<\/body>/i.test(html)) {
-    return html.replace(/<div id=["']root["']>[\s\S]*?<\/div>\s*<\/body>/i, `<div id="root">${body}</div>\n</body>`);
-  }
-  return html.replace(/<div id=["']root["']><\/div>/i, `<div id="root">${body}</div>`);
-}
 
 const sourcePath = join(DIST, 'index.html');
 let source = await readFile(sourcePath, 'utf8');
@@ -100,7 +95,7 @@ let gamesHtml = stripRouteMeta(source)
   ]
 })}</script>
 </head>`);
-gamesHtml = replaceRoot(gamesHtml, gamesBody);
+gamesHtml = replacePrerenderedRoot(gamesHtml, gamesBody);
 
 const gamesClean = join(DIST, 'games.html');
 const gamesDir = join(DIST, 'games', 'index.html');

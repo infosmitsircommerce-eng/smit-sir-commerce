@@ -1,3 +1,4 @@
+import { gsebBusinessCase } from '../data/gsebBusinessCases.js';
 import { englishLesson } from '../data/gsebEnglishPractice.js';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
@@ -17,6 +18,7 @@ function localGsebResource(pathname) {
   const lesson = gujaratiLesson(material);
   const check = englishLesson(material);
   return {
+    notebookId: material.notebookId,
     lesson, counterpart: otherEdition(material,gsebMaterials),
     check, seoTitle: lesson?.title || check?.title, seoDescription: lesson?.description || check?.description,
     stage: 'school',
@@ -68,6 +70,7 @@ export default function CommerceResourcePage() {
   const [remote, setRemote] = useState(null);
   const result = remote?.path === location.pathname ? remote : null;
   const resource = local || result?.item;
+  const businessCase = gsebBusinessCase(location.pathname, resource?.notebookId);
   const state = local || result ? 'ready' : 'loading';
   const [shareNotice, setShareNotice] = useState('');
 
@@ -198,6 +201,14 @@ export default function CommerceResourcePage() {
                 <p className="mt-2">{resource.lesson.answer}</p>
               </details>
             </div> : <p className="mt-4 leading-8" style={{ color: 'var(--muted)' }}>{resource.description}</p>}
+            {businessCase && <section className="mt-6" data-business-case>
+              <h2 className="text-2xl">{businessCase.title}</h2>
+              <p className="mt-3 leading-7">{businessCase.situation}</p>
+              <details className="my-4 rounded-xl bg-emerald-50 p-4 text-emerald-950">
+                <summary className="cursor-pointer font-semibold">Show the explanation</summary>
+                <p className="mt-2 leading-7">{businessCase.answer}</p>
+              </details>
+            </section>}
             {resource.check && <section className="mt-6" data-en-practice>
               <h2 className="text-2xl" style={{ color:'var(--ink)' }}>Try it yourself</h2>
               <p className="mt-3 leading-7">{resource.check.question}</p>

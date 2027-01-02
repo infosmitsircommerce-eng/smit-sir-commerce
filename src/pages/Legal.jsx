@@ -1,3 +1,4 @@
+import { advertisingPrivacy } from '../data/advertisingPrivacy.js';
 import { useLocation } from "react-router-dom";
 import SEO from "../components/ui/SEO";
 
@@ -47,10 +48,7 @@ const documents = {
         "Advertising and Google AdSense",
         "Smit Sir Commerce may use Google AdSense or other advertising services in the future on selected public learning pages. If advertising is enabled, Google and its advertising partners may use cookies, local storage, device identifiers or similar technologies to serve, measure and improve ads, subject to applicable consent choices and Google policies. Advertising is not intended to be shown on private dashboards, admin areas, login flows, marks-recovery diagnostics, demo or admission forms, or other sensitive conversion pages.",
       ],
-      [
-        "Advertising cookies and choices",
-        "When advertising is active, third-party vendors including Google may use advertising cookies or identifiers to show personalized or non-personalized ads where permitted. Available consent or ad-personalization choices may depend on the visitor’s location, age signals, browser settings and the consent tools required by applicable law or Google policy. Users can also manage browser cookies through their browser settings.",
-      ],
+      [advertisingPrivacy.heading, advertisingPrivacy.text, advertisingPrivacy.links],
       [
         "Third-party services",
         "Hosting, authentication, database, analytics, advertising, storage and related infrastructure may be provided by services such as Vercel, Supabase and Google. Optional calendar actions can open a calendar provider with the demo time and basic booking details when the owner chooses to use them. Their own privacy and security terms also apply to data processed by those services.",
@@ -253,13 +251,13 @@ export default function Legal() {
             {doc.description}
           </p>
           <div className="text-xs mt-4" style={{ color: "var(--subtle)" }}>
-            Last updated: 18 September 2026
+            Last updated: {doc === documents["/privacy"] ? "2 January 2027" : "18 September 2026"}
           </div>
         </div>
       </section>
       <main className="page-container section-padding max-w-4xl">
         <div className="card-paper p-6 sm:p-9 space-y-8">
-          {doc.sections.map(([heading, body]) => (
+          {doc.sections.map(([heading, body, links]) => (
             <section key={heading}>
               <h2
                 className="text-2xl"
@@ -270,6 +268,9 @@ export default function Legal() {
               <p className="mt-3 leading-8" style={{ color: "var(--muted)" }}>
                 {body}
               </p>
+              {links && <ul className="mt-2 list-disc pl-6">
+                {links.map(({ href, label }) => <li key={href}><a className="underline" href={href}>{label}</a></li>)}
+              </ul>}
             </section>
           ))}
         </div>
